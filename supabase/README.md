@@ -27,6 +27,11 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
 * `migrations/20261102000000_last_seen.sql`: Last seen and active accounts on the admin page. The map and the admin
   page call `touch_seen()` while they are open and visible; `account_activity` keeps the latest time per account.
   The sign-in date alone says little, because a session stays open for weeks.
+* `migrations/20261129000000_admin_posts_opens.sql`: the admin page lists what members made public (`admin_posts()`:
+  discussions, replies and shared tasting notes; nothing private, nothing a member deleted) and shows per account how
+  many times and on how many days the atlas was opened. `account_activity` keeps the two totals next to the latest
+  time, counted by `touch_seen()` since 29 November 2026 (a visit after 30 minutes away is a new open). No history
+  of visits is stored; the privacy page says so.
 
 The browser reads the project URL and the publishable key from `web/config.js`, with two switches: `accountsOpen`
 (sign-in, profile, sync) and `foundingOpen` (the Founding form). Both stay `false` until the email settings below

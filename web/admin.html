@@ -92,13 +92,17 @@ h2 { font: 500 26px/1.15 var(--f-display); margin: 0; }
 .rep .sub { color: var(--muted); font-size: 12px; }
 .rep-acts button { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 500 13px var(--f-body, inherit); cursor: pointer; }
 .rep-acts button:hover { border-color: var(--gold); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chips button[aria-pressed="true"] { background: var(--gold); color: #17130b; border-color: transparent; font-weight: 600; }
+.post-body { margin: 0; color: var(--text); white-space: pre-line; max-height: 220px; overflow: auto; }
+.posts { max-height: 900px; overflow: auto; }
 
 /* users */
 .tools { display: flex; gap: 8px; flex-wrap: wrap; }
 .tools input { padding: 8px 12px; background: var(--night); color: var(--parchment); border: 1px solid #3a3a42; border-radius: 999px; font: inherit; font-size: 13px; min-width: 240px; outline: none; }
 .tools input:focus { border-color: var(--gold); }
 .table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 980px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 1140px; }
 th { text-align: left; font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: pointer; user-select: none; }
 th[aria-sort] { color: var(--gold); }
 td { padding: 11px 12px; border-bottom: 1px solid #1f1f25; color: var(--text); vertical-align: top; }
@@ -192,6 +196,20 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       <p id="forumStats" style="color:var(--muted);margin:14px 0 0;font-size:13px"></p>
     </section>
 
+    <section class="sec card">
+      <div class="sec-h">
+        <h2>Member posts <span id="postCount" style="color:var(--muted)"></span></h2>
+        <div class="tools">
+          <div class="chips" id="postTypes" role="group" aria-label="Kind of post">
+            <button type="button" data-type="" aria-pressed="true">All</button><button type="button" data-type="thread" aria-pressed="false">Discussions</button><button type="button" data-type="comment" aria-pressed="false">Replies</button><button type="button" data-type="tasting" aria-pressed="false">Tasting notes</button>
+          </div>
+          <input id="postFilter" type="search" placeholder="Search text, member, place…" aria-label="Search posts">
+        </div>
+      </div>
+      <p class="note" style="margin:0 0 14px">Everything members made public, newest first: discussions, replies and shared tasting notes. Private notes and tastings are not here, and neither is anything a member deleted.</p>
+      <div class="posts" id="posts"></div>
+    </section>
+
     <section class="sec">
       <div class="sec-h">
         <h2>Accounts <span id="userCount" style="color:var(--muted)"></span></h2>
@@ -200,11 +218,13 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       <div class="table"><table>
         <thead><tr>
           <th data-sort="email">Account</th><th data-sort="created_at" aria-sort="descending">Joined</th><th data-sort="last_seen_at">Last seen</th>
+          <th data-sort="opens" title="Times the atlas was opened while signed in, and on how many days. Counted since 29 November 2026.">Opens</th>
           <th data-sort="founding_spot">Founding</th><th data-sort="level">Profile</th><th data-sort="signup_source">From</th>
-          <th data-sort="saved">Saved</th><th data-sort="tastings">Tastings</th><th data-sort="notes">Notes</th><th data-sort="study">Study</th>
+          <th data-sort="saved">Saved</th><th data-sort="tastings">Tastings</th><th data-sort="notes">Notes</th><th data-sort="study">Study</th><th data-sort="posts">Posts</th>
         </tr></thead>
         <tbody id="users"></tbody>
       </table></div>
+      <p class="note">Opens: how many times an account opened the atlas while signed in (a visit after at least 30 minutes away counts as a new one), with the number of days below. Counted since 29 November 2026; accounts seen before that start at 1. Posts: discussions, replies and shared tasting notes.</p>
     </section>
 
     <footer>Page views and visitors: <a href="https://vercel.com/wncr/open-wine-atlas/analytics" rel="noopener">Vercel Web Analytics</a>. Data refreshes every minute while this page is open.</footer>
@@ -235,7 +255,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   const SOURCES = { deep_wall: "Deep Region wall (Burgundy, Champagne, Bordeaux, Switzerland)", founding: "Founding page", account: "My atlas › Account", direct: "Before tracking" };
   const LEVELS = { enthusiast: "Wine lover", student: "Student", sommelier: "Sommelier", trade: "Trade", winemaker: "Winemaker", other: "Other", "not set": "Not set" };
   const show = (id) => ["gate", "denied", "app"].forEach((x) => { $(x).hidden = x !== id; });
-  let sb = null, timer = 0, USERS = [], NAMES = null, sortKey = "created_at", sortDir = -1;
+  let sb = null, timer = 0, USERS = [], POSTS = [], postType = "", NAMES = null, sortKey = "created_at", sortDir = -1;
 
   function client() {
     if (sb) return Promise.resolve(sb);
@@ -300,7 +320,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     if (e1 || e2) { $("updated").textContent = "could not load"; console.warn(e1 || e2); return; }
     USERS = users || [];
     renderKpis(o); renderChart(o); renderActive(o); renderFunnel(o); renderLists(o, await names()); renderUsers();
-    loadReports();
+    loadReports(); loadPosts();
     $("updated").textContent = "updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
 
@@ -424,7 +444,43 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     b.disabled = true;
     const { error } = await sb.rpc("admin_moderate", { p_action: b.dataset.mod, p_handle: b.dataset.h, p_item: b.dataset.i || null, p_reason: null });
     if (error) { alert("Could not do it: " + error.message); b.disabled = false; return; }
-    loadReports();
+    loadReports(); loadPosts();
+  });
+
+  // ---------- everything members made public (admin_posts)
+  async function loadPosts() {
+    const { data, error } = await sb.rpc("admin_posts", { p_limit: 500 });
+    if (error) { $("posts").innerHTML = '<p style="color:var(--muted);margin:0">Could not load the posts.</p>'; return; }
+    POSTS = data || []; renderPosts();
+  }
+  function renderPosts() {
+    const q = $("postFilter").value.trim().toLowerCase(), NM = NAMES || new Map();
+    const KIND = { thread: "Discussion", comment: "Reply", tasting: "Tasting note" };
+    const list = POSTS.filter((p) => (!postType || p.type === postType) &&
+      (!q || [p.title, p.body, p.handle, p.name, p.email, p.place, p.place_id, NM.get(p.place_id), p.room].some((v) => String(v || "").toLowerCase().includes(q))));
+    $("postCount").textContent = "· " + n(list.length) + (list.length !== POSTS.length ? " of " + n(POSTS.length) : "");
+    $("posts").innerHTML = list.length ? list.map((p) => {
+      const where = p.place_id ? (NM.get(p.place_id) || p.place || p.place_id) : (p.place || p.room || "");
+      const head = p.type === "thread" ? '<b><a href="/t/' + esc(p.id) + '" target="_blank" rel="noopener">' + esc(p.title || "(no title)") + "</a></b>"
+        : p.type === "comment" ? '<b>Reply in <a href="/t/' + esc(p.thread || "") + '" target="_blank" rel="noopener">' + esc(p.title || "(discussion)") + "</a></b>"
+        : "<b>" + esc(p.title || p.place || "Tasting note") + "</b>" + (p.points ? ' <span class="sub">' + n(p.points) + " points</span>" : "");
+      const stats = p.type === "thread" ? " · " + n(p.score) + " upvotes · " + n(p.replies) + " replies" : p.type === "comment" ? " · " + n(p.score) + " upvotes" : "";
+      return '<div class="rep"><div class="rep-h"><span class="pill">' + KIND[p.type] + "</span> " +
+        (p.handle ? '<a href="/u/' + esc(p.handle) + '" target="_blank" rel="noopener">@' + esc(p.handle) + "</a>" : "") +
+        ' <span class="sub">' + esc([p.name, p.email].filter(Boolean).join(" · ")) + '</span> <span class="sub" title="' + esc(stamp(p.at)) + '">' + ago(p.at) + stats + "</span>" +
+        (p.hidden ? ' <span class="pill no">hidden</span>' : "") + (p.blocked ? ' <span class="pill no">member blocked</span>' : "") + "</div>" +
+        head + (where ? ' <span class="sub">' + esc(where) + "</span>" : "") +
+        (p.body ? '<p class="post-body">' + esc(p.body) + "</p>" : "") +
+        (p.handle ? '<div class="rep-acts"><button data-mod="' + (p.hidden ? "unhide" : "hide") + '" data-h="' + esc(p.handle) + '" data-i="' + esc(p.item) + '">' + (p.hidden ? "Show again" : "Hide from the site") + "</button></div>" : "") +
+        "</div>";
+    }).join("") : '<p style="color:var(--muted);margin:0">' + (POSTS.length ? "No posts match." : "No member posts yet.") + "</p>";
+  }
+  $("postFilter").addEventListener("input", renderPosts);
+  $("postTypes").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-type]"); if (!b) return;
+    postType = b.dataset.type;
+    $("postTypes").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    renderPosts();
   });
 
   function rows(el, pairs, label = (k) => k) {
@@ -454,11 +510,12 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       '<td><span class="em">' + esc(u.email) + "</span>" + (u.display_name ? '<span class="sub">' + esc(u.display_name) + "</span>" : "") + (u.confirmed ? "" : ' <span class="pill no">code never entered</span>') + "</td>" +
       '<td class="mono">' + day(u.created_at) + "</td>" +
       '<td class="mono" title="' + esc(stamp(u.last_seen_at)) + '">' + ago(u.last_seen_at) + "</td>" +
+      '<td class="mono">' + (u.opens ? n(u.opens) + '<span class="sub">' + n(u.days_active) + (u.days_active === 1 ? " day" : " days") + "</span>" : '<span style="color:var(--muted)">0</span>') + "</td>" +
       "<td>" + (u.founding_spot ? '<span class="pill ' + (u.founding_spot <= 1000 ? "f" : "w") + '">#' + n(u.founding_spot) + "</span>" : '<span class="pill">no</span>') + "</td>" +
       "<td>" + esc(LEVELS[u.level] || "") + (u.studying ? '<span class="sub">' + esc(u.studying) + "</span>" : "") + (u.location ? '<span class="sub">' + esc(u.location) + "</span>" : "") + "</td>" +
       "<td>" + esc(SOURCES[u.signup_source] || u.signup_source) + "</td>" +
-      ["saved", "tastings", "notes", "study"].map((k) => '<td class="mono">' + (u[k] ? n(u[k]) : '<span style="color:var(--muted)">0</span>') + "</td>").join("") +
-      "</tr>").join("") || '<tr><td colspan="10" style="color:var(--muted)">No accounts match.</td></tr>';
+      ["saved", "tastings", "notes", "study", "posts"].map((k) => '<td class="mono">' + (u[k] ? n(u[k]) : '<span style="color:var(--muted)">0</span>') + "</td>").join("") +
+      "</tr>").join("") || '<tr><td colspan="12" style="color:var(--muted)">No accounts match.</td></tr>';
     document.querySelectorAll("th[data-sort]").forEach((th) => {
       if (th.dataset.sort === sortKey) th.setAttribute("aria-sort", sortDir < 0 ? "descending" : "ascending"); else th.removeAttribute("aria-sort");
     });
@@ -469,7 +526,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     renderUsers();
   }));
   $("csv").onclick = () => {
-    const cols = ["email", "display_name", "created_at", "last_seen_at", "last_sign_in_at", "confirmed", "founding_spot", "level", "studying", "location", "signup_source", "saved", "tastings", "notes", "study"];
+    const cols = ["email", "display_name", "created_at", "last_seen_at", "last_sign_in_at", "confirmed", "founding_spot", "level", "studying", "location", "signup_source", "opens", "days_active", "saved", "tastings", "notes", "study", "posts"];
     const cell = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const csv = [cols.join(",")].concat(USERS.map((u) => cols.map((c) => cell(u[c])).join(","))).join("\n");
     const a = document.createElement("a");
