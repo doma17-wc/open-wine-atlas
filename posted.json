@@ -607,6 +607,24 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
     "Open Wine Atlas web/data/details-fr.json"
    ]
+  },
+  {
+   "slug": "deep-meursault",
+   "place": "Meursault",
+   "slot": "2026-11-28T17:50+01:00",
+   "hook": "Can Meursault be red?",
+   "classic": true,
+   "style": "2 s fly-in southward from Beaune at zoom 11.3 to 12.7 (no globe, labels off), hook on screen from frame 0; layers Place, Colour, Premiers crus, Terrain, Heat, Rain (new Colour layer right after Place to answer the hook, Grapes folded into Colour, Sun dropped: no sunshine at Savigny); colour shot pitched 38-44 with Slope overlay and a Chardonnay vs Pinot Noir hectares compare chart; premiers crus shot pitched 34-42 with Aspect overlay and Perrières, Genevrières, Charmes markers; 3D shot terrain 2.2 slow orbit from the plain looking west, bearing 250 to 298, pitch 62 to 66, alt tint plus Aspect, second terrain card with a bedrock shares chart; climate shot zoomed out to 9.95-9.75 with the Savigny-lès-Beaune station marker; heat as range chart, rain as two-station months chart vs Bordeaux-Mérignac; quiz on wide calm shot; music dusk seed 47 (waltz); voice bm_george (male, en-gb), music ducked 6 dB under voice.",
+   "voice": "bm_george",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=4398645861974297716",
+   "sources": [
+    "https://www.burgundywine.com/appellations/meursault/",
+    "https://www.inao.gouv.fr/node/39438/printable/pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+    "Open Wine Atlas web/data/details-fr.json"
+   ]
   }
  ]
 }

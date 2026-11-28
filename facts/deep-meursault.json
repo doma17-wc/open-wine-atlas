@@ -1,0 +1,239 @@
+{
+ "slug": "deep-meursault",
+ "place": "Meursault",
+ "atlas_id": "fr-inao-a204",
+ "made": "2026-11-28",
+ "hook": {
+  "text": "Can Meursault be red?",
+  "answer": "Yes: about 11 ha of Pinot Noir against about 380 ha of Chardonnay (BIVB). INAO: red Meursault exists 'de façon anecdotique'. INAO rules in the atlas list a red Meursault with Pinot Noir as main grape.",
+  "sources": [
+   {
+    "name": "BIVB Meursault page: 'There are 11 hectares of land dedicated to growing Pinot Noir, whereas Chardonnay grows over around 380 hectares.'",
+    "url": "https://www.burgundywine.com/appellations/meursault/"
+   },
+   {
+    "name": "INAO fiche produit: 'De façon anecdotique on peut découvrir des vins rouges sous cette appellation.'",
+    "url": "https://www.inao.gouv.fr/node/39438/printable/pdf"
+   },
+   {
+    "name": "Open Wine Atlas INAO rules",
+    "url": "web/data/details-fr.json (fr-inao-a204)"
+   }
+  ]
+ },
+ "topical": "No dated event this week; plan 'why' is the Burgundy study path (Côte de Beaune lesson, section Meursault and Blagny). Kept as is.",
+ "station": {
+  "name": "Savigny-lès-Beaune",
+  "id": "21590001",
+  "height_m": 246,
+  "lat": 47.0561,
+  "lon": 4.8367,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "sun": "not available at this station",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf",
+  "edited": "2026-06-06"
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "precip_year_printed": 924.9,
+  "note": "values as recorded in facts/deep-gevrey-chambertin.json"
+ },
+ "monthly": {
+  "precip_mm": [
+   58.9,
+   49.2,
+   52,
+   57.3,
+   69.2,
+   62.1,
+   67.4,
+   56.3,
+   55.3,
+   76,
+   80.3,
+   68.9
+  ],
+  "precip_year_printed": 752.9,
+  "tx": [
+   5.9,
+   7.9,
+   12.8,
+   16.5,
+   20.5,
+   24.5,
+   26.8,
+   26.5,
+   21.9,
+   16.4,
+   10,
+   6.4
+  ],
+  "tn": [
+   0.3,
+   0.6,
+   3.6,
+   6.4,
+   10.4,
+   13.8,
+   15.6,
+   15.3,
+   11.7,
+   8.1,
+   3.7,
+   1
+  ],
+  "note": "Savigny-lès-Beaune 1991-2020, values as recorded in facts/deep-pommard.json from the Météo-France sheet"
+ },
+ "derived": {
+  "precip_apr_oct_mm": {
+   "value": 443.6,
+   "how": "sum(P[3:10]) Savigny"
+  },
+  "tmean_apr_oct_C": {
+   "value": 16.74,
+   "how": "mean over Apr..Oct of (tx+tn)/2, Savigny"
+  },
+  "station_to_meursault_km": {
+   "value": 10.99,
+   "how": "haversine station 47.0561,4.8367 to atlas centre 46.97137,4.76215"
+  },
+  "red_share_pct": {
+   "value": 2.81,
+   "how": "11/(11+380)*100 from BIVB figures; shown as 'about 3%'"
+  }
+ },
+ "claims": [
+  {
+   "claim": "19 premiers crus",
+   "sources": [
+    "BIVB 'includes 19 Premiers Crus'",
+    "INAO '19 lieux-dits ... classés en premiers crus'",
+    "atlas: 19 Meursault premier cru vineyard rows in search.json"
+   ],
+   "url": "https://www.burgundywine.com/appellations/meursault/"
+  },
+  {
+   "claim": "Leading premiers crus Perrières, Genevrières, Charmes; no grands crus",
+   "source": "Open Wine Atlas study lesson bourgogne-cote-de-beaune; atlas_note",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "AOC recognised 1937",
+   "source": "INAO fiche produit 'reconnue en appellation d'origine en 1937'",
+   "url": "https://www.inao.gouv.fr/node/39438/printable/pdf"
+  },
+  {
+   "claim": "Produced only in the commune of Meursault",
+   "source": "BIVB; atlas communes [Meursault]",
+   "url": "https://www.burgundywine.com/appellations/meursault/"
+  },
+  {
+   "claim": "443 ha delimited appellation area",
+   "value": 443.4,
+   "source": "Open Wine Atlas (INAO geodata)",
+   "url": "web/data/details-fr.json (fr-inao-a204)"
+  },
+  {
+   "claim": "8 km from Beaune (8.3 km, near_town)",
+   "value": 8.3,
+   "source": "Open Wine Atlas",
+   "url": "web/data/details-fr.json (fr-inao-a204)"
+  },
+  {
+   "claim": "terrain 227 to 381 m, mean 264 m; dominant aspect E, mean aspect 111 deg",
+   "value": [
+    227,
+    264,
+    381
+   ],
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json (fr-inao-a204)"
+  },
+  {
+   "claim": "best soils at 260-270 m, exposures in an arc between east and south",
+   "source": "BIVB",
+   "url": "https://www.burgundywine.com/appellations/meursault/"
+  },
+  {
+   "claim": "85% of the outline on carbonate sedimentary rock (limestone, marl, dolomite), 15% unconsolidated sediments",
+   "value": [
+    85,
+    15
+   ],
+   "source": "Open Wine Atlas bedrock layer",
+   "url": "web/data/details-fr.json (fr-inao-a204)"
+  },
+  {
+   "claim": "Rain 753 mm a year at Savigny-lès-Beaune (246 m), 444 mm Apr-Oct; Bordeaux-Mérignac 925 mm",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf"
+  },
+  {
+   "claim": "Apr-Oct mean 16.7 °C at Savigny; July mean max 26.8, mean min 15.6",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf"
+  },
+  {
+   "claim": "White Meursault: Chardonnay and Pinot Blanc, max yield 64 hl/ha village, 62 premier cru; red: Pinot Noir main, 58 hl/ha; min 9,000 vines/ha",
+   "source": "INAO rules in the atlas",
+   "url": "web/data/details-fr.json (fr-inao-a204)"
+  }
+ ],
+ "dropped": [
+  "'mouse's jump' name legend (BIVB calls it a legend, not history)",
+  "Santenots red sold as Volnay (only in atlas study text, not in an official source fetched today)",
+  "Sunshine: Savigny sheet has no sunshine"
+ ],
+ "quiz": [
+  {
+   "q": "How many premiers crus does Meursault have?",
+   "options": [
+    "9",
+    "19",
+    "28"
+   ],
+   "answer": "B, 19",
+   "source": "https://www.burgundywine.com/appellations/meursault/"
+  },
+  {
+   "q": "About how much Meursault vineyard is Pinot Noir?",
+   "options": [
+    "11 ha",
+    "110 ha",
+    "380 ha"
+   ],
+   "answer": "A, about 11 ha",
+   "source": "https://www.burgundywine.com/appellations/meursault/"
+  },
+  {
+   "q": "Where do the best slopes face?",
+   "options": [
+    "North to west",
+    "East to south",
+    "Due west"
+   ],
+   "answer": "B, east to south",
+   "source": "https://www.burgundywine.com/appellations/meursault/"
+  }
+ ]
+}

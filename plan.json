@@ -530,8 +530,9 @@
    "series": "",
    "not_before": "2026-11-28",
    "why": "Burgundy study path: Côte de Beaune white wine village, Chardonnay, premiers crus such as Perrières, Charmes and Genevrières, no grand cru",
-   "status": "planned",
-   "note": "Added 2026-11-22 to keep 4+ classics planned. Slot 17:50. Verify the premier cru list in the INAO data. Moved to 28 Nov on 2026-11-27 and announced as next in the Gevrey-Chambertin outro (7-day non-classic window still full on 28 Nov)."
+   "status": "posted",
+   "note": "Added 2026-11-22 to keep 4+ classics planned. Slot 17:50. Verify the premier cru list in the INAO data. Moved to 28 Nov on 2026-11-27 and announced as next in the Gevrey-Chambertin outro (7-day non-classic window still full on 28 Nov).",
+   "slot": "2026-11-28T17:50+01:00"
   },
   {
    "slug": "deep-saint-julien",
@@ -562,6 +563,16 @@
    "why": "Loire study path: Sauvignon Blanc across the river from Sancerre, silex (flint) soils, the 'fumé' name",
    "status": "planned",
    "note": "Added 2026-11-27 to keep 4+ classics planned. Slot 17:50. Source the silex soils from the appellation specification or interprofession."
+  },
+  {
+   "slug": "deep-puligny-montrachet",
+   "place": "Puligny-Montrachet",
+   "atlas_id": "fr-inao-a219",
+   "series": "",
+   "not_before": "2026-12-05",
+   "why": "Burgundy study path: white grands crus Montrachet, Chevalier, Bâtard and Bienvenues, high water table, the Meursault neighbour",
+   "status": "planned",
+   "note": "Added 2026-11-28 to keep 4+ classics planned. Slot 17:50. Verify the grand cru list and premier cru count in INAO data."
   }
  ]
 }

@@ -1,0 +1,105 @@
+{
+ "voice": "bm_george",
+ "lang": "en-gb",
+ "lines": [
+  {
+   "start": 0.15,
+   "seg_end": 3.5,
+   "end": 1.79,
+   "speed": 1.0,
+   "text": "Can Meursault be red?",
+   "phonemes": "kan mɜːsˈəʊ biː ɹˈɛd?",
+   "ok": true
+  },
+  {
+   "start": 3.75,
+   "seg_end": 9.0,
+   "end": 8.59,
+   "speed": 1.1,
+   "text": "Appellation since nineteen thirty-seven. Some four hundred and forty hectares.",
+   "phonemes": "ɐpɪlˈeɪʃən sˈɪns nˈaɪntiːn θˈɜːtisˈɛvən. sˌʌm fˈɔː hˈʌndɹɪd and fˈɔːti hˈɛkteəz.",
+   "ok": true
+  },
+  {
+   "start": 9.25,
+   "seg_end": 12.7,
+   "end": 12.27,
+   "speed": 1.05,
+   "text": "Yes. But only eleven hectares are Pinot Noir.",
+   "phonemes": "jˈɛs. bˌʌt ˈəʊnli ɪlˈɛvən hˈɛkteəz ɑː pˈiːnəʊ nwˈɑː.",
+   "ok": true
+  },
+  {
+   "start": 12.9,
+   "seg_end": 16.0,
+   "end": 15.38,
+   "speed": 1.0,
+   "text": "The whites: Chardonnay and Pinot Blanc.",
+   "phonemes": "ðə wˈaɪts: ʃˌɑːdənˈeɪ and pˈiːnəʊ blˈɒŋ.",
+   "ok": true
+  },
+  {
+   "start": 16.3,
+   "seg_end": 19.8,
+   "end": 19.3,
+   "speed": 1.0,
+   "text": "Nineteen premiers crus. Not one grand cru.",
+   "phonemes": "nˈaɪntiːn pɹəmjˈeɪ kɹˈuː. nˌɒt wˈɒn ɡɹˈɒŋ kɹˈuː.",
+   "ok": true
+  },
+  {
+   "start": 20.0,
+   "seg_end": 23.5,
+   "end": 22.74,
+   "speed": 1.0,
+   "text": "Perrières, Genevrières and Charmes lead the way.",
+   "phonemes": "pɛɹjˈeə, ʒənəvɹiˈeə and ʃˈɑːm lˈiːd ðə wˈeɪ.",
+   "ok": true
+  },
+  {
+   "start": 23.8,
+   "seg_end": 30.0,
+   "end": 29.02,
+   "speed": 1.0,
+   "text": "The best soils sit at two sixty to two seventy metres, on limestone and marl.",
+   "phonemes": "ðə bˈɛst sˈɔɪlz sˈɪt at tˈuː sˈɪksti tə tˈuː sˈɛvənti mˈiːtəz, ˌɒn lˈaɪmstəʊn and mˈɑːl.",
+   "ok": true
+  },
+  {
+   "start": 30.3,
+   "seg_end": 36.2,
+   "end": 35.76,
+   "speed": 1.0,
+   "text": "April to October: almost seventeen degrees. July days, almost twenty-seven.",
+   "phonemes": "ˈeɪpɹəl tʊ ɒktˈəʊbə: ˈɔːlməʊst sˈɛvəntˌiːn dɪɡɹˈiːz. dʒuːlˈaɪ dˈeɪz, ˈɔːlməʊst twˈɛntisˈɛvən.",
+   "ok": true
+  },
+  {
+   "start": 36.5,
+   "seg_end": 42.4,
+   "end": 41.77,
+   "speed": 1.0,
+   "text": "About seven hundred and fifty millimetres a year. Bordeaux: over nine hundred.",
+   "phonemes": "ɐbˌaʊt sˈɛvən hˈʌndɹɪd and fˈɪfti mˈɪlɪmˌiːtəz ɐ jˈiə. bˈɔːdəʊ: ˌəʊvə nˈaɪn hˈʌndɹɪd.",
+   "ok": true
+  },
+  {
+   "start": 42.75,
+   "seg_end": 52.8,
+   "end": 46.73,
+   "speed": 1.0,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈansəz ɪnðə fˈɜːst kˈɒmɛnt.",
+   "ok": true
+  },
+  {
+   "start": 53.05,
+   "seg_end": 57.9,
+   "end": 56.34,
+   "speed": 1.0,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː at ˈəʊpən wˈaɪn ˈatləs dˈɒt kˈɒm.",
+   "ok": true
+  }
+ ]
+}
