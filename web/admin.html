@@ -187,8 +187,9 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     </section>
 
     <section class="sec card">
-      <div class="sec-h"><h2>Reports <span id="repCount" style="color:var(--muted)"></span></h2><p>Public tasting notes and Passports that visitors reported. Hide a note, block a member's public presence, or dismiss.</p></div>
+      <div class="sec-h"><h2>Reports <span id="repCount" style="color:var(--muted)"></span></h2><p>Public tasting notes, Passports, discussions and replies that visitors reported. Hide one, block a member, or dismiss.</p></div>
       <div id="reports"></div>
+      <p id="forumStats" style="color:var(--muted);margin:14px 0 0;font-size:13px"></p>
     </section>
 
     <section class="sec">
@@ -385,28 +386,41 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   }
 
   // ---------- reports on public content (supabase/migrations/…_passport.sql)
+  // the community in numbers; "by members" leaves out the posts of the atlas desks
+  async function loadForumStats() {
+    const { data: f, error } = await sb.rpc("admin_forum");
+    if (error || !f) { $("forumStats").textContent = ""; return; }
+    $("forumStats").innerHTML = "Community: <b>" + n(f.threads) + "</b> discussions (" + n(f.threads_members) + " by members, " + n(f.threads_7d) + " in 7 days) · <b>" + n(f.replies) + "</b> replies (" + n(f.replies_members) +
+      " by members, " + n(f.replies_7d) + " in 7 days) · " + n(f.writers_30d) + " members wrote in 30 days · " + n(f.votes) + ' upvotes · <a href="/community" target="_blank" rel="noopener">open the community</a>';
+  }
   async function loadReports() {
+    loadForumStats();
     const { data, error } = await sb.rpc("admin_reports");
     if (error) { $("reports").innerHTML = '<p style="color:var(--muted)">Could not load the reports.</p>'; return; }
     const list = data || [];
     $("repCount").textContent = list.length ? "· " + n(list.length) + " open" : "";
     $("reports").innerHTML = list.length ? list.map((r) => {
       const c = r.content || {};
+      const KIND = { tasting: "Tasting note", profile: "Passport", thread: "Discussion", comment: "Reply" };
       const what = r.kind === "tasting"
         ? "<b>" + esc([c.wine, c.vintage].filter(Boolean).join(" ") || c.place || "(note deleted)") + "</b>" + (c.place ? ' <span class="sub">' + esc(c.place) + "</span>" : "") + (c.note ? '<p class="rep-note">' + esc(c.note) + "</p>" : "")
+        : r.kind === "thread"
+        ? '<b><a href="/t/' + esc(c.id || "") + '" target="_blank" rel="noopener">' + esc(c.title || "(discussion deleted)") + "</a></b>" + (c.place_id || c.room ? ' <span class="sub">' + esc(c.place_id || c.room) + "</span>" : "") + (c.body ? '<p class="rep-note">' + esc(c.body) + "</p>" : "")
+        : r.kind === "comment"
+        ? '<b>Reply in <a href="/t/' + esc(c.thread || "") + '" target="_blank" rel="noopener">' + esc(c.title || "(discussion)") + "</a></b>" + (c.body ? '<p class="rep-note">' + esc(c.body) + "</p>" : "")
         : "<b>Passport</b>" + (c.bio ? '<p class="rep-note">' + esc(c.bio) + "</p>" : "");
       return '<div class="rep">' +
-        '<div class="rep-h"><span class="pill">' + (r.kind === "tasting" ? "Tasting note" : "Passport") + '</span> <a href="/u/' + esc(r.handle) + '" target="_blank" rel="noopener">@' + esc(r.handle) + "</a>" +
+        '<div class="rep-h"><span class="pill">' + (KIND[r.kind] || r.kind) + '</span> <a href="/u/' + esc(r.handle) + '" target="_blank" rel="noopener">@' + esc(r.handle) + "</a>" +
         (r.name ? ' <span class="sub">' + esc(r.name) + "</span>" : "") + ' <span class="sub">' + n(r.count) + " report" + (r.count > 1 ? "s" : "") + " · " + ago(r.last) + "</span>" + (r.blocked ? ' <span class="pill no">blocked</span>' : "") + "</div>" +
         what + ((r.reasons || []).length ? '<ul class="rep-why">' + r.reasons.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
-        '<div class="rep-acts">' + (r.kind === "tasting" ? '<button data-mod="hide" data-h="' + esc(r.handle) + '" data-i="' + esc(r.item) + '">Hide this note</button>' : "") +
-        '<button data-mod="' + (r.blocked ? "unblock" : "block") + '" data-h="' + esc(r.handle) + '">' + (r.blocked ? "Unblock member" : "Block member's public page") + "</button>" +
+        '<div class="rep-acts">' + (r.kind !== "profile" && r.item ? '<button data-mod="hide" data-h="' + esc(r.handle) + '" data-i="' + esc(r.item) + '">' + (r.kind === "tasting" ? "Hide this note" : r.kind === "thread" ? "Hide this discussion" : "Hide this reply") + "</button>" : "") +
+        '<button data-mod="' + (r.blocked ? "unblock" : "block") + '" data-h="' + esc(r.handle) + '">' + (r.blocked ? "Unblock member" : "Block member (Passport and posts)") + "</button>" +
         '<button data-mod="dismiss" data-h="' + esc(r.handle) + '" data-i="' + esc(r.item || "") + '">Dismiss</button></div></div>';
     }).join("") : '<p style="color:var(--muted);margin:0">No open reports.</p>';
   }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-mod]"); if (!b) return;
-    if (b.dataset.mod === "block" && !confirm("Block @" + b.dataset.h + "? Their Passport and every shared note disappear from the site.")) return;
+    if (b.dataset.mod === "block" && !confirm("Block @" + b.dataset.h + "? Their Passport, shared notes, discussions and replies disappear from the site, and they can no longer post.")) return;
     b.disabled = true;
     const { error } = await sb.rpc("admin_moderate", { p_action: b.dataset.mod, p_handle: b.dataset.h, p_item: b.dataset.i || null, p_reason: null });
     if (error) { alert("Could not do it: " + error.message); b.disabled = false; return; }

@@ -16,6 +16,14 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   through `report_content()`; the admin page lists them (`admin_reports()`) and can hide a note or block a member
   (`admin_moderate()`). The place a note was tasted at is a venue name and a town from `web/data/cities.json`, never a
   precise position.
+* `migrations/20261128000000_forum.sql` and `web/forum.js`: the community. Discussions hang on a place, on a room (study,
+  grapes, vintages, trade) or on neither; members reply (one level) and upvote. The tables are closed to the browser:
+  the public reads `forum_feed()` and `forum_thread()`, members write through `forum_post()`, `forum_reply()`,
+  `forum_vote()` and `forum_delete()`. Writing needs a handle; young accounts write less and without links. Reports
+  and moderation are the Passport ones (`report_content()` with kind `thread` or `comment`, `admin_moderate()` with
+  the item `thread:<id>` or `comment:<id>`; a blocked member can no longer post). The atlas writes under four desks
+  (`forum_desk_post()`, `forum_desk_reply()`, admin only): a desk post has no author and shows an "Atlas team" badge.
+  Addresses: `/community` and `/t/<id>` redirect to `/?c=…` and `/?t=<id>`.
 * `migrations/20261102000000_last_seen.sql`: Last seen and active accounts on the admin page. The map and the admin
   page call `touch_seen()` while they are open and visible; `account_activity` keeps the latest time per account.
   The sign-in date alone says little, because a session stays open for weeks.

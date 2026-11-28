@@ -148,7 +148,8 @@ async function placeNotes(p, token, isCurrent) {
     (list.length ? '<div class="pp-notes">' + list.map((n) => noteCard(n, { byline: true, noPlace: true })).join("") + "</div>"
       : '<p class="pp-empty">' + t_("No member has shared a tasting note on a wine from here yet.") + "</p>") +
     '<p class="pp-cta"><button class="mini-btn" data-taste-here="' + esc(p.id) + '">' + t_("Log a tasting note from here") + "</button></p>";
-  const src = body.querySelector(".source");
+  // above the discussions of the place (forum.js) when they are already there
+  const src = body.querySelector("#fo-place") || body.querySelector(".source");
   if (src) body.insertBefore(sec, src); else body.appendChild(sec);
 }
 
@@ -188,5 +189,5 @@ document.addEventListener("click", (e) => {
   if (th) { e.preventDefault(); O.openDash("journal", th.dataset.tasteHere); }
 });
 
-window.OWA_PASSPORT = { open, placeNotes, report };
+window.OWA_PASSPORT = { open, placeNotes, report, noteCard };
 })();
