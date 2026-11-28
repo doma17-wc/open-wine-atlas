@@ -475,9 +475,26 @@ body.maponly .deep-key { display: none !important; }
 .deep-wall .deep-have { background: none; border: 0; padding: 0; font: inherit; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: start; }
 .deep-lock { position: relative; max-height: 320px; overflow: hidden; filter: blur(5px); opacity: .45; pointer-events: none; user-select: none;
   -webkit-mask-image: linear-gradient(#000 20%, transparent); mask-image: linear-gradient(#000 20%, transparent); }
-/* Community (forum.js) */
-.comm-card { border-color: var(--line); background: rgba(255,255,255,.025); }
-.comm-card b { color: var(--parchment); }
+/* the menu at the top of Explore and "More" at the foot of the rail: few rows, the rest opens on demand */
+.xmenu { display: grid; margin: 2px 6px 10px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: rgba(255,255,255,.02); }
+.xmenu > * + * { border-top: 1px solid var(--line); }
+.xgroup:not(:has(.xitem:not([hidden]))) { display: none; }
+.xrow, .xitem { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.xrow { padding: 11px 14px; font: 600 15px/1.2 var(--f-display); color: var(--parchment); }
+.xrow[hidden], .xitem[hidden] { display: none; }
+.xrow i, .xitem i { font-style: normal; color: var(--muted); font-size: 14px; }
+.xrow:hover, .xrow:focus-visible, .xitem:hover, .xitem:focus-visible { background: rgba(231,192,106,.07); }
+.xrow:hover i, .xitem:hover i { color: var(--gold); }
+#deepToggle { color: var(--gold); }
+.chev { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin: -3px 3px 0 0; transition: transform .15s; flex: none; }
+[aria-expanded="true"] > .chev { transform: rotate(-135deg); margin-top: 3px; }
+.xsub { display: grid; padding: 0 0 6px; }
+.xsub[hidden] { display: none; }
+.xitem { padding: 7px 14px 7px 24px; font-size: 13.5px; color: #cfc6b6; }
+.more-btn { display: inline-flex; align-items: center; gap: 8px; }
+.more-list { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.more-list[hidden] { display: none; }
+/* Forum (forum.js) */
 .fo-bar { display: grid; gap: 8px; }
 .fo-bar .primary, .fo-reply .primary { justify-self: start; padding: 10px 14px; border-radius: 10px; border: 0; background: var(--gold); color: #17130b; font: 600 14px var(--f-body); cursor: pointer; }
 .fo-bar .primary:disabled, .fo-reply .primary:disabled, .fo-form .primary:disabled { opacity: .55; cursor: wait; }
@@ -858,13 +875,21 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   </div>
   <div class="rail-scroll" id="railScroll">
   <nav class="explore" id="explore" role="tabpanel" aria-labelledby="tabExplore">
-    <button class="deep-card comm-card web-only" id="commCard" type="button" hidden><b data-i18n>Community</b><span data-i18n>Questions, tastings and study notes from members, on every place of the atlas.</span><i aria-hidden="true">→</i></button>
-    <button class="deep-card" id="deepCard" type="button" hidden><b data-i18n>Burgundy in depth</b><span data-i18n>Every grand cru, premier cru and village of the Côte d'Or, with its hectares.</span><i aria-hidden="true">→</i></button>
-    <button class="deep-card" id="deepCardCH" type="button" hidden><b data-i18n>Switzerland in depth</b><span data-i18n>Every canton, regional AOC, wine area, commune and grand cru, with its planted hectares.</span><i aria-hidden="true">→</i></button>
-    <button class="deep-card" id="deepCardCHAMP" type="button" hidden><b data-i18n>Champagne in depth</b><span data-i18n>Every village of the appellation with its cru rating and planted hectares, in its vineyard zone.</span><i aria-hidden="true">→</i></button>
-    <button class="deep-card" id="deepCardBX" type="button" hidden><b data-i18n>Bordeaux in depth</b><span data-i18n>Every appellation with its hectares, and the estates of the 1855, Graves and Saint-Émilion classifications.</span><i aria-hidden="true">→</i></button>
-    <button class="deep-card" id="deepCardPIE" type="button" hidden><b data-i18n>Piedmont in depth</b><span data-i18n>Every DOCG and DOC with its hectares, and the communes of Barolo, Barbaresco and Roero with their MGA.</span><i aria-hidden="true">→</i></button>
-    <button class="deep-card" id="deepCardTOS" type="button" hidden><b data-i18n>Tuscany in depth</b><span data-i18n>Every DOCG and DOC with its hectares, the Chianti sub-zones, the Chianti Classico UGA and the Pievi of Montepulciano.</span><i aria-hidden="true">→</i></button>
+    <div class="xmenu" id="xmenu">
+      <div class="xgroup" id="deepGroup">
+        <button class="xrow" id="deepToggle" type="button" aria-expanded="false" aria-controls="deepList"><span data-i18n>Regions in depth</span><i class="chev" aria-hidden="true"></i></button>
+        <div class="xsub" id="deepList" hidden>
+          <button class="xitem" id="deepCard" type="button" hidden title="Every grand cru, premier cru and village of the Côte d'Or, with its hectares." data-i18n-title="Every grand cru, premier cru and village of the Côte d'Or, with its hectares."><span data-i18n>Burgundy</span><i aria-hidden="true">→</i></button>
+          <button class="xitem" id="deepCardCH" type="button" hidden title="Every canton, regional AOC, wine area, commune and grand cru, with its planted hectares." data-i18n-title="Every canton, regional AOC, wine area, commune and grand cru, with its planted hectares."><span data-i18n>Switzerland</span><i aria-hidden="true">→</i></button>
+          <button class="xitem" id="deepCardCHAMP" type="button" hidden title="Every village of the appellation with its cru rating and planted hectares, in its vineyard zone." data-i18n-title="Every village of the appellation with its cru rating and planted hectares, in its vineyard zone."><span data-i18n>Champagne</span><i aria-hidden="true">→</i></button>
+          <button class="xitem" id="deepCardBX" type="button" hidden title="Every appellation with its hectares, and the estates of the 1855, Graves and Saint-Émilion classifications." data-i18n-title="Every appellation with its hectares, and the estates of the 1855, Graves and Saint-Émilion classifications."><span data-i18n>Bordeaux</span><i aria-hidden="true">→</i></button>
+          <button class="xitem" id="deepCardPIE" type="button" hidden title="Every DOCG and DOC with its hectares, and the communes of Barolo, Barbaresco and Roero with their MGA." data-i18n-title="Every DOCG and DOC with its hectares, and the communes of Barolo, Barbaresco and Roero with their MGA."><span data-i18n>Piedmont</span><i aria-hidden="true">→</i></button>
+          <button class="xitem" id="deepCardTOS" type="button" hidden title="Every DOCG and DOC with its hectares, the Chianti sub-zones, the Chianti Classico UGA and the Pievi of Montepulciano." data-i18n-title="Every DOCG and DOC with its hectares, the Chianti sub-zones, the Chianti Classico UGA and the Pievi of Montepulciano."><span data-i18n>Tuscany</span><i aria-hidden="true">→</i></button>
+        </div>
+      </div>
+      <button class="xrow web-only" id="openStudy" type="button" hidden><span data-i18n>Study and quiz</span><i aria-hidden="true">→</i></button>
+      <button class="xrow web-only" id="openForum" type="button" hidden><span data-i18n>Forum</span><i aria-hidden="true">→</i></button>
+    </div>
     <div class="ex-head"><span class="hd" data-i18n>Wine regions of the world</span><button class="ex-world" id="exWorld" title="Show the whole world" data-i18n-title="Show the whole world" data-i18n>World view</button></div>
     <div class="tree" id="tree" role="tree" aria-label="Countries, regions and appellations" data-i18n-aria="Countries, regions and appellations"><p class="note ex-wait" data-i18n>Loading the regions…</p></div>
   </nav>
@@ -896,14 +921,15 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   </div>
   </div>
   <div class="rail-foot">
-    <button class="link-btn" id="openGuide" data-i18n>How to read the atlas</button>
-    <button class="link-btn" id="openVintages" data-i18n>Vintage chart</button>
-    <button class="link-btn" id="openData" data-i18n>Open data &amp; sources</button>
-    <button class="link-btn" id="openSuggest" data-i18n>Suggest a place</button>
-    <a class="link-btn web-only" href="/places/" style="color:inherit;text-decoration:none" hidden data-i18n>All places A to Z</a>
     <a class="link-btn web-only fm-link" href="/founding?from=map" hidden data-i18n>Become a Founding Member</a>
-    <button class="link-btn web-only study-link" id="openStudy" hidden data-i18n>Study and quiz</button>
-    <button class="link-btn web-only" id="openCommunity" hidden data-i18n>Community</button>
+    <button class="link-btn more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="moreList"><span data-i18n>More</span><i class="chev" aria-hidden="true"></i></button>
+    <div class="more-list" id="moreList" hidden>
+      <button class="link-btn" id="openGuide" data-i18n>How to read the atlas</button>
+      <button class="link-btn" id="openVintages" data-i18n>Vintage chart</button>
+      <button class="link-btn" id="openData" data-i18n>Open data &amp; sources</button>
+      <button class="link-btn" id="openSuggest" data-i18n>Suggest a place</button>
+      <a class="link-btn web-only" href="/places/" style="color:inherit;text-decoration:none" hidden data-i18n>All places A to Z</a>
+    </div>
   </div>
   <p class="legal-links web-only" hidden><a href="/privacy" data-i18n>Privacy</a> · <a href="/terms" data-i18n>Terms of Use</a> · <a href="/legal" data-i18n>Legal notice</a></p>
   </div>
@@ -5446,7 +5472,7 @@ function loadPassport() {
   }));
 }
 function openPassport(h) { loadPassport().then(() => window.OWA_PASSPORT && window.OWA_PASSPORT.open(h)); }
-// the community (discussions on places, rooms and the feed) lives in /forum.js, loaded when a place or the feed opens
+// the forum (discussions on places, rooms and the feed) lives in /forum.js, loaded when a place or the feed opens
 let foLoading = null;
 function loadForum() {
   if (!WEB) return Promise.resolve();
@@ -5457,7 +5483,15 @@ function loadForum() {
 }
 function openCommunity(opts) { loadForum().then(() => window.OWA_FORUM && window.OWA_FORUM.openFeed(opts || {})); }
 function openThread(id) { loadForum().then(() => window.OWA_FORUM && window.OWA_FORUM.openThread(id)); }
-if (WEB) { $("commCard").onclick = () => openCommunity({ place: null, room: null }); $("openCommunity").onclick = () => openCommunity({ place: null, room: null }); }
+if (WEB) $("openForum").onclick = () => openCommunity({ place: null, room: null });
+// the two things that open on demand: the regions in depth and the rest of the links
+function disclose(btn, box, key) {
+  const set = (on) => { box.hidden = !on; btn.setAttribute("aria-expanded", String(on)); };
+  set(store.get(key) === "1");
+  btn.onclick = () => { const on = box.hidden; set(on); store.set(key, on ? "1" : "0"); };
+}
+disclose($("deepToggle"), $("deepList"), "menu.deep");
+disclose($("moreBtn"), $("moreList"), "menu.more");
 document.addEventListener("click", (e) => {
   const b = !window.OWA_PASSPORT && e.target.closest("[data-passport]");
   if (b) { e.preventDefault(); closeDash(); openPassport(b.dataset.passport); }
@@ -5571,7 +5605,7 @@ map.on("load", async () => {
     else if (PROD_HASH.test(hid)) openProducerHash(hid);
     // a Passport: /u/<handle> redirects to /?u=<handle> (vercel.json)
     if (WEB && QS.get("u")) openPassport(QS.get("u"));
-    // the community: /community and /t/<id> redirect to /?c=<all, a place or a room> and /?t=<id> (vercel.json)
+    // the forum: /forum, /community and /t/<id> redirect to /?c=<all, a place or a room> and /?t=<id> (vercel.json)
     if (WEB && QS.get("t")) openThread(QS.get("t"));
     else if (WEB && QS.get("c")) { const c = QS.get("c"); openCommunity(byId.has(c) ? { place: c } : ["study", "grapes", "vintages", "trade"].includes(c) ? { room: c } : { place: null, room: null }); }
     // a link to #<place id> followed inside the open map (or an edited address) flies there too;

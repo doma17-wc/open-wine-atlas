@@ -1,4 +1,4 @@
-// Open Wine Atlas: the community (web only).
+// Open Wine Atlas: the forum (web only).
 //
 // Discussions hang on the places of the atlas: every place has its own, a few rooms hold what belongs to no place
 // (study and exams, grapes, vintages, trade), and one feed shows them all. Members ask questions, talk about what
@@ -34,7 +34,7 @@ async function rpc(name, args) {
 // what the database refused, in plain words
 const WHY = {
   sign_in: N_("Sign in to take part."),
-  handle_needed: N_("Choose your Passport address first, under My atlas › Account. It is your name in the community."),
+  handle_needed: N_("Choose your Passport address first, under My atlas › Account. It is your name in the forum."),
   links_later: N_("New accounts can post links after three days."),
   daily_limit: N_("You reached today's limit. Come back tomorrow."),
   slow_down: N_("One moment. Try again in a few seconds."),
@@ -47,7 +47,7 @@ const why = (e) => { const m = String((e && e.message) || ""); const k = Object.
 
 // ---------- words
 const KIND = { question: N_("Question"), tasting: N_("Tasting"), study: N_("Study note") };
-const KIND_HINT = { question: N_("Ask the community"), tasting: N_("Talk about a wine you tasted"), study: N_("A study note or something you found on the map") };
+const KIND_HINT = { question: N_("Ask other members"), tasting: N_("Talk about a wine you tasted"), study: N_("A study note or something you found on the map") };
 const ROOM = { study: N_("Study and exams"), grapes: N_("Grapes"), vintages: N_("Vintages"), trade: N_("Wine trade") };
 const DESK = { daily: N_("Atlas Daily"), study: N_("Study Desk"), data: N_("Data Desk"), vintage: N_("Vintage Desk") };
 const SORT = { hot: N_("Hot"), new: N_("New"), top: N_("Top") };
@@ -98,8 +98,8 @@ async function openFeed(opts = {}) {
   const tk = ++V.token, head = $("sh-head"), body = $("sh-body"), pn = placeName(V.place);
   O.closeDash && O.closeDash();
   O.sheetChanged && O.sheetChanged();
-  head.innerHTML = '<div class="eyebrow"><span>' + t_("Community") + "</span>" + (pn || V.room ? "<span>·</span><span>" + esc(pn || t_(ROOM[V.room])) + "</span>" : "") + "</div>" +
-    "<h2>" + (pn ? esc(t_("Discussions on {name}", { name: pn })) : V.room ? esc(t_(ROOM[V.room])) : t_("Community")) + "</h2>" +
+  head.innerHTML = '<div class="eyebrow"><span>' + t_("Forum") + "</span>" + (pn || V.room ? "<span>·</span><span>" + esc(pn || t_(ROOM[V.room])) + "</span>" : "") + "</div>" +
+    "<h2>" + (pn ? esc(t_("Discussions on {name}", { name: pn })) : V.room ? esc(t_(ROOM[V.room])) : t_("Forum")) + "</h2>" +
     '<div class="crumbs">' + (pn || V.room ? '<button class="inline" data-fo-feed="">' + t_("All discussions") + "</button>"
       : t_("Questions, tastings and study notes from members, on every place of the atlas.")) + "</div>";
   body.innerHTML = '<div class="sec fo-bar"><button class="primary fo-new" data-fo-new="' + esc(V.place || "") + '">' + t_("Start a discussion") + "</button>" +
@@ -109,7 +109,7 @@ async function openFeed(opts = {}) {
     '<div class="sec" id="fo-list"><p class="pp-empty">' + t_("Loading…") + "</p></div>" +
     '<div id="fo-extra"></div>' +
     '<div class="source">' + t_("Posts are the members' own words and are shown as written. Posts marked Atlas team are written by Open Wine Atlas. Wine is for adults: taste with care.") +
-      ' <a href="/terms" target="_blank" rel="noopener">' + t_("Community rules") + "</a></div>";
+      ' <a href="/terms" target="_blank" rel="noopener">' + t_("Forum rules") + "</a></div>";
   body.scrollTop = 0;
   $("sheet").classList.add("open");
   setUrl("c=" + encodeURIComponent(V.place || V.room || "all"));
@@ -163,7 +163,7 @@ async function openThread(id) {
   O.closeDash && O.closeDash();
   O.sheetChanged && O.sheetChanged();
   if (!$("sheet").classList.contains("open") || !body.querySelector(".fo-thread")) {
-    head.innerHTML = '<div class="eyebrow"><span>' + t_("Community") + "</span></div><h2>…</h2>";
+    head.innerHTML = '<div class="eyebrow"><span>' + t_("Forum") + "</span></div><h2>…</h2>";
     body.innerHTML = '<p class="lede">' + t_("Loading…") + "</p>";
   }
   $("sheet").classList.add("open");
@@ -172,12 +172,12 @@ async function openThread(id) {
   try { T = await rpc("forum_thread", { p_id: id }); } catch (e) { console.warn(e); }
   if (tk !== V.token) return;
   if (!T) {
-    head.innerHTML = '<div class="eyebrow"><span>' + t_("Community") + "</span></div><h2>" + t_("Discussion not found") + "</h2>";
+    head.innerHTML = '<div class="eyebrow"><span>' + t_("Forum") + "</span></div><h2>" + t_("Discussion not found") + "</h2>";
     body.innerHTML = '<p class="lede">' + t_("This discussion was removed or does not exist.") + '</p><p><button class="mini-btn" data-fo-feed="">' + t_("All discussions") + "</button></p>";
     return;
   }
   const cs = T.comments || [], tops = cs.filter((c) => !c.parent), kids = (pid) => cs.filter((c) => c.parent === pid);
-  head.innerHTML = '<div class="eyebrow"><span>' + t_("Community") + "</span><span>·</span><span>" + esc(t_(KIND[T.kind] || T.kind)) + "</span></div>" +
+  head.innerHTML = '<div class="eyebrow"><span>' + t_("Forum") + "</span><span>·</span><span>" + esc(t_(KIND[T.kind] || T.kind)) + "</span></div>" +
     "<h2>" + esc(T.title) + "</h2>" + '<div class="crumbs fo-meta">' + home(T) + by(T.by) + "<span>" + esc(ago(T.at)) + "</span></div>";
   body.innerHTML = '<div class="fo-thread" data-t="' + esc(T.id) + '">' +
     '<p class="fo-back"><button class="inline" data-fo-feed="' + esc(T.place_id || "") + '"' + (T.room ? ' data-room="' + esc(T.room) + '"' : "") + ">← " +
@@ -190,7 +190,7 @@ async function openThread(id) {
       (tops.length ? tops.map((c) => comment(c) + kids(c.id).map((k) => comment(k, true)).join("")).join("") : '<p class="pp-empty">' + t_("No replies yet. Add the first.") + "</p>") + "</div>" +
     '<div class="sec">' + replyBox("") + "</div></div>" +
     '<div class="source">' + t_("Posts are the members' own words and are shown as written. Posts marked Atlas team are written by Open Wine Atlas. Wine is for adults: taste with care.") +
-      ' <a href="/terms" target="_blank" rel="noopener">' + t_("Community rules") + "</a></div>";
+      ' <a href="/terms" target="_blank" rel="noopener">' + t_("Forum rules") + "</a></div>";
   if (!keepScroll) body.scrollTop = 0;
   keepScroll = false;
 }
@@ -209,7 +209,7 @@ async function placeSection(p, token, isCurrent) {
       : '<p class="pp-empty">' + t_("Nobody has started a discussion on {name} yet. Be the first.", { name: p.name }) + "</p>") +
     '<p class="pp-cta fo-cta"><button class="mini-btn" data-fo-new="' + esc(p.id) + '">' + t_("Start a discussion") + "</button>" +
     (list.length ? '<button class="mini-btn" data-fo-feed="' + esc(p.id) + '">' + t_("All discussions here") + "</button>" : "") +
-    '<button class="mini-btn" data-fo-feed="">' + t_("Community") + "</button></p>";
+    '<button class="mini-btn" data-fo-feed="">' + t_("Forum") + "</button></p>";
   const src = body.querySelector(".source");
   if (src) body.insertBefore(sec, src); else body.appendChild(sec);
 }
@@ -346,7 +346,7 @@ document.addEventListener("submit", async (e) => {
     O.toast(esc(t_("Reply posted.")));
   } catch (err) { msg.textContent = why(err); btn.disabled = false; }
 });
-// signed in or out while the community is open: the page shows the right buttons
+// signed in or out while the forum is open: the page shows the right buttons
 window.addEventListener("owa:auth", () => {
   if (!$("sheet").classList.contains("open")) return;
   if ($("sh-body").querySelector(".fo-thread") && V.thread) { keepScroll = true; openThread(V.thread); }

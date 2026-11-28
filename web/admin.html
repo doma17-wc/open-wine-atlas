@@ -386,12 +386,12 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   }
 
   // ---------- reports on public content (supabase/migrations/…_passport.sql)
-  // the community in numbers; "by members" leaves out the posts of the atlas desks
+  // the forum in numbers; "by members" leaves out the posts of the atlas desks
   async function loadForumStats() {
     const { data: f, error } = await sb.rpc("admin_forum");
     if (error || !f) { $("forumStats").textContent = ""; return; }
-    $("forumStats").innerHTML = "Community: <b>" + n(f.threads) + "</b> discussions (" + n(f.threads_members) + " by members, " + n(f.threads_7d) + " in 7 days) · <b>" + n(f.replies) + "</b> replies (" + n(f.replies_members) +
-      " by members, " + n(f.replies_7d) + " in 7 days) · " + n(f.writers_30d) + " members wrote in 30 days · " + n(f.votes) + ' upvotes · <a href="/community" target="_blank" rel="noopener">open the community</a>';
+    $("forumStats").innerHTML = "Forum: <b>" + n(f.threads) + "</b> discussions (" + n(f.threads_members) + " by members, " + n(f.threads_7d) + " in 7 days) · <b>" + n(f.replies) + "</b> replies (" + n(f.replies_members) +
+      " by members, " + n(f.replies_7d) + " in 7 days) · " + n(f.writers_30d) + " members wrote in 30 days · " + n(f.votes) + ' upvotes · <a href="/forum" target="_blank" rel="noopener">open the forum</a>';
   }
   async function loadReports() {
     loadForumStats();

@@ -99,6 +99,11 @@
       "source": "/community",
       "destination": "/?c=all",
       "permanent": false
+    },
+    {
+      "source": "/forum",
+      "destination": "/?c=all",
+      "permanent": false
     }
   ]
 }
