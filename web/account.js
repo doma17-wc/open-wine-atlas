@@ -558,7 +558,9 @@ async function quickVerify(code) {
 }
 
 window.OWA_ACCOUNT = { render, wire, line, sync: fullSync, signedIn: () => !!S.user, quickSend, quickVerify,
-  profile: () => (S.user ? { ...(S.profile || {}) } : null), sharePassport, onboard };
+  profile: () => (S.user ? { ...(S.profile || {}) } : null), sharePassport, onboard,
+  // a database function called as the signed-in member (forum.js)
+  rpc: async (name, args) => { const sb = await client(); const { data, error } = await sb.rpc(name, args || {}); if (error) throw error; return data; } };
 
 // ---------- boot: restore a session only when there is one (or a sign-in link was just opened)
 const url = new URL(location.href);

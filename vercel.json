@@ -89,6 +89,16 @@
       "source": "/u/:handle",
       "destination": "/?u=:handle",
       "permanent": false
+    },
+    {
+      "source": "/t/:id",
+      "destination": "/?t=:id",
+      "permanent": false
+    },
+    {
+      "source": "/community",
+      "destination": "/?c=all",
+      "permanent": false
     }
   ]
 }
