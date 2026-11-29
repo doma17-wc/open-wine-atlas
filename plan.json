@@ -588,12 +588,12 @@
   {
    "slug": "deep-condrieu",
    "place": "Condrieu",
-   "atlas_id": "",
+   "atlas_id": "fr-inao-a270",
    "series": "",
    "not_before": "2026-12-06",
    "why": "Rhône study path: Viognier only, steep granite terraces just south of Côte-Rôtie",
    "status": "planned",
-   "note": "Added 2026-11-29 to keep 4+ classics planned. Slot 17:50. Look up the atlas id in search.json and source the granite from the INAO specification."
+   "note": "Added 2026-11-29 to keep 4+ classics planned. Slot 17:50. Source the granite from the INAO specification."
   }
  ]
 }
