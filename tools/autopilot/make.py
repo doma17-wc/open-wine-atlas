@@ -47,6 +47,8 @@ CSS = f"""
 
 NOLABELS = False  # spec "no_labels": true hides every map label, e.g. estate names behind a title
 SECS = {}  # spec "secs": card durations, e.g. {"hook": 3.0, "place": 2.4, "total": 2.6, "member": 3.4} (vs: hook, both, ratio, member)
+NOVINES = False  # spec "no_vines": true hides the OpenStreetMap vineyard lines, which can hide the gold in dense areas such as the Mâconnais
+NOCRUS = False  # spec "no_crus": true hides the cru and climat layers, so a whole appellation shows clean gold (vs of two appellations)
 NOAREA = False  # spec "no_area": true, for outlines drawn from whole communes, whose area is not the appellation's
 
 
@@ -115,6 +117,9 @@ class Mapper:
         await self.pg.evaluate("([b,p,z]) => window.__map.fitBounds([[b[0],b[1]],[b[2],b[3]]], {padding:p, maxZoom:z, duration:0})", [bbox, pad, maxzoom])
 
     async def shot(self, ids, out):
+        await self.pg.evaluate(owa.IDLE)  # regional sources load lazily after a move: paint and hide them too
+        await self.pg.evaluate(GOLD_PAINT)
+        await self.pg.evaluate("([nl, nv, nc]) => { const m = window.__map; m.getStyle().layers.forEach((l) => { if (['wineries','winery-labels'].includes(l.id) || (nv && ['vine-fill','vine-line','osm-vine-fill','osm-vine-line'].includes(l.id)) || (nl && l.type === 'symbol') || (nc && l['source-layer'] === 'crus')) m.setLayoutProperty(l.id, 'visibility', 'none'); }); }", [NOLABELS, NOVINES, NOCRUS])
         await self.pg.evaluate(MARK, ids)
         await self.pg.evaluate(owa.IDLE)
         await self.pg.wait_for_timeout(1200)
@@ -300,7 +305,9 @@ async def run(a):
     s = json.load(open(a.spec, encoding="utf-8"))
     if s.get("member"):
         MEMBER.update(s["member"])
-    global NOAREA, NOLABELS
+    global NOAREA, NOLABELS, NOVINES, NOCRUS
+    NOCRUS = bool(s.get("no_crus"))
+    NOVINES = bool(s.get("no_vines"))
     SECS.update(s.get("secs") or {})
     NOAREA = bool(s.get("no_area"))
     NOLABELS = bool(s.get("no_labels"))
