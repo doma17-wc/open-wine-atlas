@@ -541,8 +541,19 @@
    "series": "",
    "not_before": "2026-11-29",
    "why": "Bordeaux study path: Left Bank commune between Pauillac and Margaux, gravel, Cabernet Sauvignon, 1855 classified growths",
+   "status": "posted",
+   "note": "Added 2026-11-22. Slot 17:50. Verify the classified growth count. Moved to 29 Nov on 2026-11-27 so the 29 Nov slot has a classic.",
+   "slot": "2026-11-29T17:50+01:00"
+  },
+  {
+   "slug": "deep-saint-estephe",
+   "place": "Saint-Estèphe",
+   "atlas_id": "fr-inao-a69",
+   "series": "Médoc communes",
+   "not_before": "2026-11-30",
+   "why": "Bordeaux study path: most northerly of the four great Médoc communes, more clay, firm and sturdy wines, more Merlot; completes the run Margaux, Pauillac, Saint-Julien",
    "status": "planned",
-   "note": "Added 2026-11-22. Slot 17:50. Verify the classified growth count. Moved to 29 Nov on 2026-11-27 so the 29 Nov slot has a classic."
+   "note": "Added 2026-11-29 so the 30 Nov slot has a classic (announced as next in Saint-Julien). Slot 17:50. Verify classified growth count (atlas: 5) and look for an official Merlot share."
   },
   {
    "slug": "deep-chambolle-musigny",
@@ -573,6 +584,16 @@
    "why": "Burgundy study path: white grands crus Montrachet, Chevalier, Bâtard and Bienvenues, high water table, the Meursault neighbour",
    "status": "planned",
    "note": "Added 2026-11-28 to keep 4+ classics planned. Slot 17:50. Verify the grand cru list and premier cru count in INAO data."
+  },
+  {
+   "slug": "deep-condrieu",
+   "place": "Condrieu",
+   "atlas_id": "",
+   "series": "",
+   "not_before": "2026-12-06",
+   "why": "Rhône study path: Viognier only, steep granite terraces just south of Côte-Rôtie",
+   "status": "planned",
+   "note": "Added 2026-11-29 to keep 4+ classics planned. Slot 17:50. Look up the atlas id in search.json and source the granite from the INAO specification."
   }
  ]
 }

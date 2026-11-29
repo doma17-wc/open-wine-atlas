@@ -1,0 +1,252 @@
+{
+ "slug": "deep-saint-julien",
+ "place": "Saint-Julien",
+ "atlas_id": "fr-inao-a71",
+ "made": "2026-11-29",
+ "hook": {
+  "text": "Smallest Médoc commune. 11 classified growths.",
+  "source": "INAO product sheet Saint-Julien ('la plus petite appellation communale du Médoc', 11 crus classés en 1855); Open Wine Atlas details-fr.json estates (11 labels 1855)",
+  "urls": [
+   "https://www.inao.gouv.fr/node/1782/printable/pdf",
+   "web/data/details-fr.json"
+  ]
+ },
+ "station": {
+  "name": "Pauillac",
+  "id": "33314005",
+  "height_m": 26,
+  "lat": 45.2142,
+  "lon": -0.7828,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33314005.pdf",
+  "note": "No Météo-France fiche inside Saint-Julien; Pauillac station is 6.7 km north of the atlas centre. Values reused from facts/deep-pauillac.json (read from the same fiche on 3 Nov 2026), cross-checked against facts/deep-margaux.json."
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "lat": 44.8306,
+  "lon": -0.6911,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf"
+ },
+ "monthly": {
+  "pauillac_precip_mm": [
+   87.3,
+   60.2,
+   56.7,
+   67.4,
+   61,
+   59.2,
+   42,
+   53.7,
+   70,
+   88.2,
+   110.9,
+   100.4
+  ],
+  "pauillac_precip_year": 857,
+  "merignac_precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "merignac_precip_year": 924.9,
+  "pauillac_tmax": [
+   10.1,
+   11.5,
+   15,
+   17.8,
+   21.5,
+   24.7,
+   26.7,
+   27,
+   23.9,
+   19.3,
+   13.9,
+   10.7
+  ],
+  "pauillac_tmin": [
+   4,
+   3.7,
+   5.9,
+   8,
+   11.4,
+   14.2,
+   15.8,
+   15.6,
+   13.1,
+   10.5,
+   6.8,
+   4.5
+  ],
+  "pauillac_tmean": [
+   7.1,
+   7.6,
+   10.5,
+   12.9,
+   16.4,
+   19.5,
+   21.2,
+   21.3,
+   18.5,
+   14.9,
+   10.3,
+   7.6
+  ]
+ },
+ "derived": {
+  "dist_centre_to_pauillac_station_km": {
+   "value": 6.7,
+   "how": "haversine atlas centre (45.15662,-0.75925) to station (45.2142,-0.7828)"
+  },
+  "dist_centre_to_merignac_km": {
+   "value": 36.6,
+   "how": "haversine to Mérignac station"
+  },
+  "pauillac_precip_sum": {
+   "value": 857.0,
+   "how": "sum 12 months"
+  },
+  "pauillac_tmean_apr_oct_C": {
+   "value": 17.81,
+   "how": "mean of Apr-Oct monthly means, Pauillac"
+  },
+  "saint_julien_tiers": {
+   "value": {
+    "1er": 0,
+    "2e": 5,
+    "3e": 2,
+    "4e": 4,
+    "5e": 0
+   },
+   "how": "count of estates labels in details-fr.json fr-inao-a71"
+  },
+  "neighbours_growths": {
+   "value": {
+    "Pauillac": 18,
+    "Margaux": 21
+   },
+   "how": "count of 1855 estates in details-fr.json fr-inao-a59 and fr-inao-a52"
+  }
+ },
+ "claims": [
+  {
+   "claim": "11 classified growths of 1855; greatest density of classified growths",
+   "source": "INAO product sheet; atlas estates",
+   "url": "https://www.inao.gouv.fr/node/1782/printable/pdf"
+  },
+  {
+   "claim": "929 ha planted; smallest communal appellation of the Médoc",
+   "value": "929 ha plantés",
+   "source": "INAO product sheet",
+   "url": "https://www.inao.gouv.fr/node/1782/printable/pdf"
+  },
+  {
+   "claim": "5 second, 2 third, 4 fourth growths, no first growth",
+   "source": "Open Wine Atlas details-fr.json estates; Study Bordeaux path ('has no first growth')",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Between Pauillac and Margaux on the Gironde estuary",
+   "source": "Open Wine Atlas Study; INAO product sheet ('au bord de l'estuaire de la Gironde')",
+   "url": "https://www.inao.gouv.fr/node/1782/printable/pdf"
+  },
+  {
+   "claim": "Ground in outline 2 to 28 m, mean 17 m",
+   "value": "terrain e=[2,17,28,10,22]",
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Oceanic climate tempered by the Gironde and the Atlantic",
+   "source": "INAO product sheet",
+   "url": "https://www.inao.gouv.fr/node/1782/printable/pdf"
+  },
+  {
+   "claim": "Soils of gravel, marl and pebbles",
+   "value": "graves, marnes et cailloux",
+   "source": "INAO product sheet",
+   "url": "https://www.inao.gouv.fr/node/1782/printable/pdf"
+  },
+  {
+   "claim": "Gravel drains freely and warms up, helping late-ripening Cabernet Sauvignon",
+   "source": "Open Wine Atlas Study, Bordeaux path",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "WSET moderate band 16.5 to 18.5 C growing season",
+   "source": "Open Wine Atlas Study",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "6 permitted red varieties: Cabernet Franc, Cabernet Sauvignon, Carmenère, Cot (Malbec), Merlot, Petit Verdot; no proportion rule",
+   "source": "INAO specification (PNO text); atlas details-fr.json grapes",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCSaint-Julien.pdf"
+  },
+  {
+   "claim": "Cabernet Sauvignon predominates in the blend, with Merlot",
+   "source": "INAO product sheet",
+   "url": "https://www.inao.gouv.fr/node/1782/printable/pdf"
+  },
+  {
+   "claim": "Red wine only; min 7,000 vines/ha; max yield (butoir) 63 hl/ha",
+   "source": "INAO specification; atlas details-fr.json wines (Red), max_yield 63, density 7000",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCSaint-Julien.pdf"
+  },
+  {
+   "claim": "AOC decree 14 November 1936",
+   "source": "INAO product sheet and specification",
+   "url": "https://www.inao.gouv.fr/node/1782/printable/pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which rank holds most of Saint-Julien's growths?",
+   "options": [
+    "A First",
+    "B Second",
+    "C Fifth"
+   ],
+   "answer": "B Second (5 of them)",
+   "source": "atlas details-fr.json"
+  },
+  {
+   "q": "Which two communes are its neighbours?",
+   "options": [
+    "A Pauillac and Margaux",
+    "B Pomerol and Fronsac",
+    "C Sauternes and Barsac"
+   ],
+   "answer": "A Pauillac and Margaux",
+   "source": "Open Wine Atlas Study"
+  },
+  {
+   "q": "About how much rain falls a year at Pauillac?",
+   "options": [
+    "A 560 mm",
+    "B 860 mm",
+    "C 1,260 mm"
+   ],
+   "answer": "B 860 mm (857 mm)",
+   "source": "Météo-France 1991-2020"
+  }
+ ],
+ "dropped": [
+  "Sunshine: Pauillac fiche gives sunshine only for 2004-2020, so the Sun layer was swapped for Soil to avoid mixing periods",
+  "Release date (1 June / 1 September): only in the 2010 draft specification, left out",
+  "Soil heights and thickness: the Saint-Julien specification text found has an empty section X",
+  "Winery names: not shown to keep the atlas neutral and the cards short"
+ ]
+}

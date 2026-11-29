@@ -625,6 +625,24 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
     "Open Wine Atlas web/data/details-fr.json"
    ]
+  },
+  {
+   "slug": "deep-saint-julien",
+   "place": "Saint-Julien",
+   "slot": "2026-11-29T17:50+01:00",
+   "hook": "Smallest Médoc commune. 11 classified growths.",
+   "classic": true,
+   "style": "2 s fly-in from the Médoc at zoom 8.9 to 11.6 (no globe, labels off), hook on screen from frame 0; new neighbours shot: zoom out from Saint-Julien (11.6) to 10.35 with Pauillac (18 growths) and Margaux (21 growths) markers and the 1855 estate points; layers Place, Terrain, Soil, Rain, Heat, Grapes (Sun swapped for Soil: Pauillac sunshine only 2004-2020); 3D shot terrain 3.0 slow orbit from the estuary looking WNW, bearing 285 to 315, pitch 62 to 66, alt tint plus Aspect; Soil shot pitched 40-46 with Slope overlay; close climate shot with the Pauillac station marker 7 km north, two-station rain months chart vs Bordeaux-Mérignac, heat as range chart; grapes shot pitched 46-50 bearing 20-30; quiz on wide calm shot; music warm seed 52 (waltz); voice bf_emma (female, en-gb), music ducked 6 dB under voice.",
+   "voice": "bf_emma",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=8229132980526141283",
+   "sources": [
+    "https://www.inao.gouv.fr/node/1782/printable/pdf",
+    "https://extranet.inao.gouv.fr/fichier/PNOCDCSaint-Julien.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33314005.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+    "Open Wine Atlas web/data/details-fr.json"
+   ]
   }
  ]
 }
