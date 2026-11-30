@@ -214,12 +214,12 @@ async def reel_vs(s, a, atlas, br, base):
     async with Mapper(br, base, a.libs, atlas, big, W, H) as m:
         z = 99
         for pid in (x, y):  # a zoom at which both fit, or the long thin one gets cut
-            await m.fit(atlas.index[pid][6], 70)
+            await m.fit(atlas.index[pid][6], 70, s.get("maxzoom", 13.5))
             z = min(z, await m.pg.evaluate("() => window.__map.getZoom()"))
         solo = {}
         if s.get("game"):  # each place fitted on its own, so the first frame does not give the answer away
             for pid in (x, y):
-                await m.fit(atlas.index[pid][6], 90)
+                await m.fit(atlas.index[pid][6], 90, s.get("maxzoom", 13.5))
                 solo[pid] = os.path.join(tmp, pid + "-solo.jpg")
                 await m.shot([pid], solo[pid])
         shots = {}

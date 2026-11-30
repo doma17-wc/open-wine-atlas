@@ -6697,5 +6697,289 @@
   "uuid": null,
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Loire quiz teaser (blurred map crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4367554656573634138",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "Loire quiz: One river. Four grapes. Get all 4?",
+  "hook": "One river. Four grapes. Get all 4?",
+  "places": [
+   "Vouvray",
+   "Savennières"
+  ],
+  "question_keys": [
+   "north-france-loire-west#q4",
+   "north-france-loire-west#q5",
+   "north-france-loire-west#q7",
+   "north-france-loire-centre#q7"
+  ],
+  "experiment": "",
+  "metricool_uuid": "6447543675511656303",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "09:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "La Romanée vs Richebourg game teaser (La Romanée tile crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "898055840232852308",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "vs game",
+  "style": "game mode, fit_tiles, labels off, maxzoom 17 (new spec field for vs), hook 3.4 s, both 5.0 s, ratio 2.4 s, preset alpine seed 41, music: waltz",
+  "title": "Which is France's smallest AOC? (La Romanée 0.8 ha vs Richebourg 8.0 ha, 10.0x)",
+  "hook": "Which is France's smallest AOC?",
+  "places": [
+   "La Romanée",
+   "Richebourg"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: record hook (smallest appellation in France, from the atlas note), zoom 17 on two tiny grand crus",
+  "metricool_uuid": "7911872796300755766",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "11:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Scala Dei (answer A, given in the 18:30 caption and on the 20:20 story), with the Pouilly-Fuissé premiers crus answer (C, 22) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "iberia-catalunya-mediterranean#q3"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-8924967028392442878",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow, labels off, maxzoom 16, place 3.2 s, preset warm seed 42, music: ambient",
+  "title": "One premier cru is named after Napoleon. (Fixin premiers crus: Arvelets 3.3, Hervelets 3.7, Clos de la Perrière 5.9, Clos du Chapitre 4.8, Clos Napoléon 1.8; 19.5 ha)",
+  "hook": "One premier cru is named after Napoleon.",
+  "places": [
+   "Arvelets",
+   "Hervelets",
+   "Clos de la Perrière",
+   "Clos du Chapitre",
+   "Clos Napoléon"
+  ],
+  "question_keys": [],
+  "experiment": "Name-story hook, first Fixin reel",
+  "metricool_uuid": "-6060018228311208738",
+  "voice": "bm_george"
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member, standard card with '650 spots left' (345 confirmed today)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3736222077520267143",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "13:05",
+  "type": "post",
+  "format": "cluster",
+  "style": "carousel, labels off",
+  "title": "Two thirds of this village is premier cru. (Saint-Aubin: En Remilly 29.5, Les Murgers des Dents de Chien 16.0, Le Charmois 15.0, La Chatenière 8.3, Les Champlots 10.8; premier cru 157.3 of 238.5 ha)",
+  "hook": "Two thirds of this village is premier cru.",
+  "places": [
+   "En Remilly",
+   "Les Murgers des Dents de Chien",
+   "Le Charmois",
+   "La Chatenière",
+   "Les Champlots"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8763555758343503070",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "13:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Fixin reel teaser (map crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "1427581277108585345",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "15:00",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Saint-Aubin post teaser (map crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "8573223320910840492",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "17:20",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Saint-Estèphe deep dive teaser (plain; topic from the Saint-Julien caption: Next deep dive: Saint-Estèphe)",
+  "hook": "",
+  "places": [
+   "Saint-Estèphe"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "559606386313808775",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "18:30",
+  "type": "post",
+  "format": "cluster",
+  "style": "carousel, labels on, no_area",
+  "title": "Montsant wraps around Priorat. (no_area, commune outlines), answers the Scala Dei story",
+  "hook": "Montsant wraps around Priorat.",
+  "places": [
+   "Priorat",
+   "Montsant"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: first Priorat post, ring-shaped neighbour",
+  "metricool_uuid": "5618229097061567430",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "18:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Priorat post teaser (blurred map crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "8251933427224628606",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: pigeage (answer C, punching down, still to show), with the Scala Dei answer (A) on top (label 'Earlier today' in a temp copy)",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "foundations-winemaking#q4"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1918661360241035575",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "21:45",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member, variant 'Your numbered badge is one tap away' with '650 spots left'",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "2452123127363094598",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 345 confirmed. Followers 6,671 on 2026-11-29 (5,625 on 22 Nov, +1,046 in the week). Members 230 on 23 Nov, +115.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "06:00",
+  "type": "note",
+  "format": "stock draft kept",
+  "style": "",
+  "title": "Margaux vs Pessac-Léognan reel (2026-10-29, 13:05) left as draft: Margaux vs Pessac used on 2026-11-25, old caption with /r/ link, no member card, no voice",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-11-30",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "Pigeage answer (C, punching down the cap of skins) still to show. Petit Chablis vs Chablis tried as a game first but dropped: the two outlines overlap almost completely on the map, so it looked like the same shape (Petit Chablis 7,027 ha vs Chablis 5,282 ha). make.py: reel-vs now takes spec maxzoom. Week 23 to 29 Nov reels: average 2,851 views, skip 63.5% (week before 3,312, 65.1%); 10:05 game slot skip 62.4% vs 65.9%. Best reel: Rías Baixas deep dive 5,211; best post: Southern Italy quiz 3,234. Cinematic explainer still not made (no renderer yet). Game reels this week: 30 Nov. Voices today: af_heart then bm_george. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
