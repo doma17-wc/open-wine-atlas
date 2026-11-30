@@ -1,0 +1,114 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "lines": [
+  {
+   "t0": 0.15,
+   "seg_end": 3.65,
+   "text": "Why does Saint-Estèphe plant more Merlot?",
+   "phonemes": "wˌaɪ dˈʌz sˈæntɛstˈɛf plˈænt mˈɔːɹ mɜːlˈoʊ?",
+   "speed": 1.0,
+   "dur": 2.14,
+   "file": "l00.wav"
+  },
+  {
+   "t0": 4.05,
+   "seg_end": 6.9,
+   "text": "Five classified growths. Red only.",
+   "phonemes": "fˈaɪv klˈæsᵻfˌaɪd ɡɹˈoʊθs. ɹˈɛd ˈoʊnli.",
+   "speed": 1.1,
+   "dur": 2.43,
+   "file": "l01.wav"
+  },
+  {
+   "t0": 7.15,
+   "seg_end": 10.0,
+   "text": "The most northerly great Médoc commune.",
+   "phonemes": "ðə mˈoʊst nˈɔːɹðɚli ɡɹˈeɪt mˈeɪdɑːk kˈɑːmjuːn.",
+   "speed": 1.1,
+   "dur": 2.21,
+   "file": "l02.wav"
+  },
+  {
+   "t0": 10.35,
+   "seg_end": 14.2,
+   "text": "Low land: fourteen metres on average.",
+   "phonemes": "lˈoʊ lˈænd: fˈɔːɹtiːn mˈiːɾɚz ˌɔn ˈævɹɪdʒ.",
+   "speed": 1.1,
+   "dur": 2.27,
+   "file": "l03.wav"
+  },
+  {
+   "t0": 14.45,
+   "seg_end": 18.4,
+   "text": "Gravel ridges by the estuary, sheltered from extremes.",
+   "phonemes": "ɡɹˈævəl ɹˈɪdʒᵻz baɪ ðɪ ˈɛstjuːˌɛɹi, ʃˈɛltɚd fɹʌm ɛkstɹˈiːmz.",
+   "speed": 1.1,
+   "dur": 3.47,
+   "file": "l04.wav"
+  },
+  {
+   "t0": 18.85,
+   "seg_end": 24.9,
+   "text": "Gravel, sand and clay over limestone. And there is more clay here than further south.",
+   "phonemes": "ɡɹˈævəl, sˈænd ænd klˈeɪ ˌoʊvɚ lˈaɪmstoʊn. ænd ðɛɹ ɪz mˈɔːɹ klˈeɪ hˈɪɹ ðɐn fˈɜːðɚ sˈaʊθ.",
+   "speed": 1.0,
+   "dur": 5.17,
+   "file": "l05.wav"
+  },
+  {
+   "t0": 25.35,
+   "seg_end": 31.2,
+   "text": "April to October averages seventeen point eight degrees. Moderate.",
+   "phonemes": "ˈeɪpɹəl tʊ ɑːktˈoʊbɚɹ ˈævɹɪdʒᵻz sˈɛvəntˌiːn pˈɔɪnt ˈeɪt dᵻɡɹˈiːz. mˈɑːdɚɹət.",
+   "speed": 1.1,
+   "dur": 4.31,
+   "file": "l06.wav"
+  },
+  {
+   "t0": 31.65,
+   "seg_end": 37.4,
+   "text": "About eight hundred and fifty-seven millimetres of rain a year, a little less than Bordeaux.",
+   "phonemes": "ɐbˌaʊt ˈeɪt hˈʌndɹɪd ænd fˈɪftisˈɛvən mˈɪlɪmˌiːɾɚz ʌv ɹˈeɪn ɐ jˈɪɹ, ɐ lˈɪɾəl lˈɛs ðɐn bˈɔːɹdoʊ.",
+   "speed": 1.05,
+   "dur": 5.1,
+   "file": "l07.wav"
+  },
+  {
+   "t0": 37.85,
+   "seg_end": 41.4,
+   "text": "The answer: Merlot copes better with cooler, wetter clay.",
+   "phonemes": "ðɪ ˈænsɚ: mɜːlˈoʊ kˈoʊps bˈɛɾɚ wɪð kˈuːlɚ, wˈɛɾɚ klˈeɪ.",
+   "speed": 1.1,
+   "dur": 3.04,
+   "file": "l08.wav"
+  },
+  {
+   "t0": 41.65,
+   "seg_end": 44.9,
+   "text": "Six red grapes. Cabernet Sauvignon leads.",
+   "phonemes": "sˈɪks ɹˈɛd ɡɹˈeɪps. kˌæbɚnˈeɪ sˈoʊvinjˌɑːn lˈiːdz.",
+   "speed": 1.1,
+   "dur": 2.94,
+   "file": "l09.wav"
+  },
+  {
+   "t0": 45.35,
+   "seg_end": 55.0,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt.",
+   "speed": 1.0,
+   "dur": 3.54,
+   "file": "l10.wav"
+  },
+  {
+   "t0": 55.25,
+   "seg_end": 60.5,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː æɾ ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm.",
+   "speed": 1.0,
+   "dur": 2.88,
+   "file": "l11.wav"
+  }
+ ]
+}

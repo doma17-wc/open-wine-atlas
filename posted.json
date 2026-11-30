@@ -643,6 +643,24 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
     "Open Wine Atlas web/data/details-fr.json"
    ]
+  },
+  {
+   "slug": "deep-saint-estephe",
+   "place": "Saint-Estèphe",
+   "slot": "2026-11-30T17:50+01:00",
+   "hook": "Why more Merlot in Saint-Estèphe?",
+   "classic": true,
+   "style": "2 s fly-in from the north Médoc at zoom 9.4 to 12.1 (no globe, labels off), hook on screen from frame 0; layers Place, Terrain, Soil, Heat, Rain, Grapes (Sun dropped, Heat before Rain, hook answered in the Grapes card); 3D slow orbit 90 degrees (bearing 20 to 110, pitch 62 to 66, terrain 3.0) with Slope overlay; Aspect overlay on the soil shot; quiz on a calm wide shot",
+   "music": "ambient",
+   "voice": "am_michael",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=2157991109443731685",
+   "sources": [
+    "INAO product sheet https://www.inao.gouv.fr/node/39317/printable/pdf",
+    "INAO specification https://extranet.inao.gouv.fr/fichier/2-CDC-Saint-Estephe-PNO.pdf",
+    "Météo-France fiche 33314005 Pauillac 1991-2020",
+    "Météo-France fiche 33281001 Mérignac 1991-2020",
+    "Open Wine Atlas details-fr.json and study.json"
+   ]
   }
  ]
 }

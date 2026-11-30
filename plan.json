@@ -552,8 +552,9 @@
    "series": "Médoc communes",
    "not_before": "2026-11-30",
    "why": "Bordeaux study path: most northerly of the four great Médoc communes, more clay, firm and sturdy wines, more Merlot; completes the run Margaux, Pauillac, Saint-Julien",
-   "status": "planned",
-   "note": "Added 2026-11-29 so the 30 Nov slot has a classic (announced as next in Saint-Julien). Slot 17:50. Verify classified growth count (atlas: 5) and look for an official Merlot share."
+   "status": "posted",
+   "note": "Added 2026-11-29 so the 30 Nov slot has a classic (announced as next in Saint-Julien). Slot 17:50. Verify classified growth count (atlas: 5) and look for an official Merlot share. Made 2026-11-30. Hook 'Why more Merlot in Saint-Estèphe?' from the Study Bordeaux path (clay, Merlot) and INAO spec X.3. Climate reused: Météo-France Pauillac 33314005 1991-2020 (3.9 km south) vs Mérignac. 5 growths and 1,250 ha from the INAO product sheet. No Merlot share found.",
+   "slot": "2026-11-30T17:50+01:00"
   },
   {
    "slug": "deep-chambolle-musigny",
@@ -594,6 +595,26 @@
    "why": "Rhône study path: Viognier only, steep granite terraces just south of Côte-Rôtie",
    "status": "planned",
    "note": "Added 2026-11-29 to keep 4+ classics planned. Slot 17:50. Source the granite from the INAO specification."
+  },
+  {
+   "slug": "deep-nuits-saint-georges",
+   "place": "Nuits-Saint-Georges",
+   "atlas_id": "",
+   "series": "",
+   "not_before": "2026-12-07",
+   "why": "Burgundy study path: Côte de Nuits village with many premiers crus and no grand cru",
+   "status": "planned",
+   "note": "Added 2026-11-30 to keep 4+ classics planned. Slot 17:50. Look up the atlas id; verify premier cru count in INAO data."
+  },
+  {
+   "slug": "deep-chinon",
+   "place": "Chinon",
+   "atlas_id": "",
+   "series": "",
+   "not_before": "2026-12-08",
+   "why": "Loire study path: Cabernet Franc on tuffeau and gravel by the Vienne",
+   "status": "planned",
+   "note": "Added 2026-11-30. Slot 17:50. Look up the atlas id; Tours station for Météo-France normals."
   }
  ]
 }

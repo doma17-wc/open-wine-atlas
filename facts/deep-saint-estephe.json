@@ -1,0 +1,246 @@
+{
+ "slug": "deep-saint-estephe",
+ "place": "Saint-Estèphe",
+ "atlas_id": "fr-inao-a69",
+ "made": "2026-11-30",
+ "hook": {
+  "text": "Why more Merlot in Saint-Estèphe?",
+  "source": "Open Wine Atlas Study, Bordeaux path: 'Saint-Estèphe ... has more clay' and 'Where clay increases, as in parts of Saint-Estèphe and the northern Médoc, growers plant more Merlot, which copes better with cooler, wetter soils.' INAO specification X.3: 'Le cépage merlot N est particulièrement bien adapté à ces situations.'",
+  "urls": [
+   "web/data/study.json",
+   "https://extranet.inao.gouv.fr/fichier/2-CDC-Saint-Estephe-PNO.pdf"
+  ]
+ },
+ "station": {
+  "name": "Pauillac",
+  "id": "33314005",
+  "height_m": 26,
+  "lat": 45.2142,
+  "lon": -0.7828,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33314005.pdf",
+  "note": "No Météo-France fiche inside Saint-Estèphe; Pauillac station 33314005 is 3.9 km south of the atlas centre. Values reused from facts/deep-pauillac.json and deep-saint-julien.json (read from the official fiche). data.gouv.fr object storage blocked from the shell this run, so not re-read."
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "lat": 44.8306,
+  "lon": -0.6911,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf"
+ },
+ "monthly": {
+  "pauillac_precip_mm": [
+   87.3,
+   60.2,
+   56.7,
+   67.4,
+   61,
+   59.2,
+   42,
+   53.7,
+   70,
+   88.2,
+   110.9,
+   100.4
+  ],
+  "pauillac_precip_year": 857,
+  "merignac_precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "merignac_precip_year": 924.9,
+  "pauillac_tmax": [
+   10.1,
+   11.5,
+   15,
+   17.8,
+   21.5,
+   24.7,
+   26.7,
+   27,
+   23.9,
+   19.3,
+   13.9,
+   10.7
+  ],
+  "pauillac_tmin": [
+   4,
+   3.7,
+   5.9,
+   8,
+   11.4,
+   14.2,
+   15.8,
+   15.6,
+   13.1,
+   10.5,
+   6.8,
+   4.5
+  ],
+  "pauillac_tmean": [
+   7.1,
+   7.6,
+   10.5,
+   12.9,
+   16.4,
+   19.5,
+   21.2,
+   21.3,
+   18.5,
+   14.9,
+   10.3,
+   7.6
+  ]
+ },
+ "derived": {
+  "dist_centre_to_pauillac_station_km": {
+   "value": 3.87,
+   "how": "haversine atlas centre (45.24899,-0.78179) to station (45.2142,-0.7828)"
+  },
+  "pauillac_precip_sum": {
+   "value": 857.0,
+   "how": "sum of 12 monthly values"
+  },
+  "pauillac_tmean_apr_oct_C": {
+   "value": 17.81,
+   "how": "mean of Apr-Oct monthly means, Pauillac: (12.9+16.4+19.5+21.2+21.3+18.5+14.9)/7"
+  },
+  "saint_estephe_tiers": {
+   "value": {
+    "1er": 0,
+    "2e": 2,
+    "3e": 1,
+    "4e": 1,
+    "5e": 1
+   },
+   "how": "count of estates labels in details-fr.json fr-inao-a69"
+  }
+ },
+ "claims": [
+  {
+   "claim": "5 classified growths in the 1855 Classification",
+   "source": "INAO product sheet ('L'appellation compte 5 crus classés dans le Classement des vins de Bordeaux de 1855'); atlas estates",
+   "url": "https://www.inao.gouv.fr/node/39317/printable/pdf"
+  },
+  {
+   "claim": "vineyard of about 1,250 ha",
+   "value": "1 250 ha",
+   "source": "INAO product sheet ('qui s'étend sur 1 250 ha')",
+   "url": "https://www.inao.gouv.fr/node/39317/printable/pdf"
+  },
+  {
+   "claim": "Red wine only",
+   "source": "INAO specification I.III ('réservée aux vins tranquilles rouges'); product sheet",
+   "url": "https://extranet.inao.gouv.fr/fichier/2-CDC-Saint-Estephe-PNO.pdf"
+  },
+  {
+   "claim": "Most northerly of the four great Médoc communes, beside the Gironde estuary",
+   "source": "Open Wine Atlas Study (study.json q2, 'Saint-Estèphe is the most northerly commune'); INAO product sheet ('au bord de l'estuaire de la Gironde')",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "Terrain in outline 1 to 30 m, mean 14 m",
+   "value": "terrain e=[1,14,30,6,22]",
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Gravel ridges (croupes) very close to the estuary; estuary protects the vineyard from climatic excess",
+   "source": "INAO specification X.1.a and X.3 ('qui protège le vignoble des excès du climat')",
+   "url": "https://extranet.inao.gouv.fr/fichier/2-CDC-Saint-Estephe-PNO.pdf"
+  },
+  {
+   "claim": "Soils: sandy-gravel or clay-gravel on the croupes; Quaternary gravel over Eocene/Oligocene marls and limestones; limestone base in the west",
+   "source": "INAO specification X.1.a ('les sols sont à dominante sablo-graveleuse ou argilo-graveleuse')",
+   "url": "https://extranet.inao.gouv.fr/fichier/2-CDC-Saint-Estephe-PNO.pdf"
+  },
+  {
+   "claim": "More clay than further south",
+   "source": "Open Wine Atlas Study ('It has more clay and gives firm, sturdy wines'); atlas_note",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "Where clay increases growers plant more Merlot; copes better with cooler, wetter soils",
+   "source": "Open Wine Atlas Study, Bordeaux path",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "WSET moderate band 16.5 to 18.5 C growing season",
+   "source": "Open Wine Atlas Study",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "6 permitted red varieties: Cabernet Franc, Cabernet Sauvignon, Carmenère, Cot (Malbec), Merlot, Petit Verdot; no proportion rule",
+   "source": "INAO specification I.V; atlas details-fr.json",
+   "url": "https://extranet.inao.gouv.fr/fichier/2-CDC-Saint-Estephe-PNO.pdf"
+  },
+  {
+   "claim": "Cabernet Sauvignon predominates; Merlot gives roundness and fruit",
+   "source": "INAO product sheet ('Le cabernet-sauvignon, qui prédomine' ; 'Le merlot leur confère de la rondeur et du fruit')",
+   "url": "https://www.inao.gouv.fr/node/39317/printable/pdf"
+  },
+  {
+   "claim": "Annual rain 857 mm Pauillac, 925 mm Mérignac (924.9)",
+   "source": "Météo-France normals 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33314005.pdf"
+  },
+  {
+   "claim": "July daily range 15.8 to 26.7 C at Pauillac",
+   "source": "Météo-France normals 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33314005.pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which is the most northerly great Médoc commune?",
+   "options": [
+    "A Margaux",
+    "B Saint-Estèphe",
+    "C Saint-Julien"
+   ],
+   "answer": "B Saint-Estèphe",
+   "source": "Open Wine Atlas Study"
+  },
+  {
+   "q": "How many 1855 classified growths does Saint-Estèphe have?",
+   "options": [
+    "A 3",
+    "B 5",
+    "C 18"
+   ],
+   "answer": "B 5",
+   "source": "INAO product sheet"
+  },
+  {
+   "q": "Which grape copes better with cooler, wetter clay?",
+   "options": [
+    "A Merlot",
+    "B Cabernet Sauvignon",
+    "C Petit Verdot"
+   ],
+   "answer": "A Merlot",
+   "source": "Open Wine Atlas Study"
+  }
+ ],
+ "dropped": [
+  "Sunshine: Pauillac fiche gives sunshine only for 2004-2020; Sun layer dropped",
+  "Merlot share in percent: no official figure found",
+  "Release date 1 September and altitude 4-40 m: from a proposed modification of the specification (CNAOC 27 Nov 2025), not the text in force",
+  "AOC decree date: the specification gives both 11 Sept and 14 Nov 1936",
+  "Cru Bourgeois counts: product sheet (about twenty) and specification (about forty in 1932) differ in date"
+ ]
+}
