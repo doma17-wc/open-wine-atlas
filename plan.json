@@ -599,22 +599,22 @@
   {
    "slug": "deep-nuits-saint-georges",
    "place": "Nuits-Saint-Georges",
-   "atlas_id": "",
+   "atlas_id": "fr-inao-a212",
    "series": "",
    "not_before": "2026-12-07",
    "why": "Burgundy study path: Côte de Nuits village with many premiers crus and no grand cru",
    "status": "planned",
-   "note": "Added 2026-11-30 to keep 4+ classics planned. Slot 17:50. Look up the atlas id; verify premier cru count in INAO data."
+   "note": "Added 2026-11-30 to keep 4+ classics planned. Slot 17:50. verify premier cru count in INAO data."
   },
   {
    "slug": "deep-chinon",
    "place": "Chinon",
-   "atlas_id": "",
+   "atlas_id": "fr-inao-a85",
    "series": "",
    "not_before": "2026-12-08",
    "why": "Loire study path: Cabernet Franc on tuffeau and gravel by the Vienne",
    "status": "planned",
-   "note": "Added 2026-11-30. Slot 17:50. Look up the atlas id; Tours station for Météo-France normals."
+   "note": "Added 2026-11-30. Slot 17:50. Tours station for Météo-France normals."
   }
  ]
 }
