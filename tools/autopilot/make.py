@@ -211,6 +211,7 @@ async def reel_vs(s, a, atlas, br, base):
     ax, ay = area(atlas, x), area(atlas, y)
     big = x if ax >= ay else y
     W, H = RW, 620
+    nm = lambda pid: s.get('rename', {}).get(pid) or atlas.index[pid][0]
     async with Mapper(br, base, a.libs, atlas, big, W, H) as m:
         z = 99
         for pid in (x, y):  # a zoom at which both fit, or the long thin one gets cut
@@ -229,16 +230,16 @@ async def reel_vs(s, a, atlas, br, base):
             shots[pid] = os.path.join(tmp, pid + ".jpg")
             await m.shot([pid], shots[pid])
     def panel(pid, top):
-        return f"""<div class="block" style="top:{top}px;left:60px;right:60px;font:500 60px 'Cormorant Garamond';color:#f6eedd">{esc(atlas.index[pid][0])} <span style="color:{GOLD};font-size:50px">{esc(fmt_ha(area(atlas, pid)))}</span></div>
+        return f"""<div class="block" style="top:{top}px;left:60px;right:60px;font:500 60px 'Cormorant Garamond';color:#f6eedd">{esc(nm(pid))} <span style="color:{GOLD};font-size:50px">{esc(fmt_ha(area(atlas, pid)))}</span></div>
           <div style="position:absolute;left:0;right:0;top:{top + 86}px;height:{H}px"><img style="width:100%;height:100%;object-fit:cover" src="{owa.data_uri(shots[pid])}"></div>"""
     hook = f"""<div class="full" style="opacity:.28">{bg(shots[big])}</div><div class="block" data-fit="t" style="top:600px;height:640px;overflow:hidden"><div class="kick">{esc(s['eyebrow'])}</div>
-      <div class="h">{esc(atlas.index[x][0])}</div><div class="sub" style="margin:0">vs</div><div class="h">{esc(atlas.index[y][0])}</div><div class="sub">{esc(s.get('sub', 'drawn at the same zoom'))}</div></div>"""
+      <div class="h">{esc(nm(x))}</div><div class="sub" style="margin:0">vs</div><div class="h">{esc(nm(y))}</div><div class="sub">{esc(s.get('sub', 'drawn at the same zoom'))}</div></div>"""
     r = max(ax, ay) / min(ax, ay)
     head = '<div class="brand" style="top:150px">Open Wine Atlas</div>'
     if s.get("hook"):
         img = solo or shots
         def tile(pid, top, h2=470):
-            return f"""<div class="block" style="top:{top}px;left:60px;right:60px;font:500 64px 'Cormorant Garamond';color:#f6eedd">{esc(atlas.index[pid][0])}</div>
+            return f"""<div class="block" style="top:{top}px;left:60px;right:60px;font:500 64px 'Cormorant Garamond';color:#f6eedd">{esc(nm(pid))}</div>
               <div style="position:absolute;left:0;right:0;top:{top + 86}px;height:{h2}px"><img style="width:100%;height:100%;object-fit:{'contain' if s.get('fit_tiles') else 'cover'}" src="{owa.data_uri(img[pid])}"></div>"""
         hk = f"""<div class="block" data-fit="t" style="top:210px;height:300px;left:60px;right:60px;overflow:hidden"><div class="h" style="font-size:104px;margin:0">{esc(s['hook'])}</div>
           <div class="sub" style="font-size:46px;margin-top:10px">{esc(s.get('sub', ''))}</div></div>""" + tile(x, 520) + tile(y, 1100)
@@ -246,14 +247,14 @@ async def reel_vs(s, a, atlas, br, base):
         frames = [(await card(br, atlas, a.libs, RW, RH, hk, os.path.join(tmp, "h.jpg")), SECS.get("hook", 3.2 if solo else 2.2)),
                   (await card(br, atlas, a.libs, RW, RH, head + panel(x, 230) + panel(y, 950) + same, os.path.join(tmp, "b.jpg")), SECS.get("both", 3.0)),
                   (await card(br, atlas, a.libs, RW, RH, f"""<div class="block" data-fit="t" style="top:680px;height:560px;overflow:hidden"><div class="big">{r:.1f}×</div>
-                    <div class="h2" style="font-size:66px">{esc(atlas.index[big][0])} is {r:.1f}× bigger</div><div class="note">Delimited areas, not vineyard planted</div></div>""", os.path.join(tmp, "r.jpg")), SECS.get("ratio", 2.4)),
+                    <div class="h2" style="font-size:66px">{esc(nm(big))} is {r:.1f}× bigger</div><div class="note">Delimited areas, not vineyard planted</div></div>""", os.path.join(tmp, "r.jpg")), SECS.get("ratio", 2.4)),
                   (await card(br, atlas, a.libs, RW, RH, member_block(620), os.path.join(tmp, "e.jpg")), SECS.get("member", 2.8))]
     else:
       frames = [(await card(br, atlas, a.libs, RW, RH, hook, os.path.join(tmp, "h.jpg")), 2.4),
               (await card(br, atlas, a.libs, RW, RH, head + panel(x, 230), os.path.join(tmp, "a.jpg")), 1.7),
               (await card(br, atlas, a.libs, RW, RH, head + panel(x, 230) + panel(y, 950), os.path.join(tmp, "b.jpg")), 3.0),
               (await card(br, atlas, a.libs, RW, RH, f"""<div class="block" data-fit="t" style="top:680px;height:560px;overflow:hidden"><div class="big">{r:.1f}×</div>
-                <div class="h2" style="font-size:66px">{esc(atlas.index[big][0])} is {r:.1f}× bigger</div><div class="note">Delimited areas, not vineyard planted</div></div>""", os.path.join(tmp, "r.jpg")), 2.4),
+                <div class="h2" style="font-size:66px">{esc(nm(big))} is {r:.1f}× bigger</div><div class="note">Delimited areas, not vineyard planted</div></div>""", os.path.join(tmp, "r.jpg")), 2.4),
               (await card(br, atlas, a.libs, RW, RH, member_block(620), os.path.join(tmp, "e.jpg")), 2.8)]
     out = os.path.join(a.out, s["name"] + ".mp4")
     dur = video(frames, out, s.get("preset", "dusk"), s.get("seed", 5))
