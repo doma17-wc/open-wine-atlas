@@ -1,0 +1,529 @@
+{
+ "slug": "deep-niagara",
+ "id": "ca-world-niagara-peninsula",
+ "duration": 60.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "alpine",
+  40
+ ],
+ "markers": [],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "pad": {
+    "top": 100,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     -80.6,
+     43.3,
+     6.2,
+     0,
+     0
+    ],
+    [
+     2.0,
+     -79.58,
+     43.15,
+     8.85,
+     0,
+     0
+    ]
+   ],
+   "labels": false,
+   "fps": 15
+  },
+  {
+   "name": "place",
+   "dur": 8.5,
+   "pad": {
+    "top": 100,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     -79.58,
+     43.15,
+     8.85,
+     0,
+     0
+    ],
+    [
+     8.5,
+     -79.56,
+     43.16,
+     9.1,
+     -8,
+     10
+    ]
+   ],
+   "labels": false,
+   "fps": 6
+  },
+  {
+   "name": "icewine",
+   "dur": 8.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 460
+   },
+   "cam": [
+    [
+     0,
+     -79.4,
+     43.165,
+     11.3,
+     -12,
+     40
+    ],
+    [
+     8.0,
+     -79.38,
+     43.165,
+     11.5,
+     -22,
+     46
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.4,
+    "aspect": true
+   },
+   "labels": false
+  },
+  {
+   "name": "escarp3d",
+   "dur": 9.0,
+   "fps": 6,
+   "terrain": 3.0,
+   "pad": {
+    "top": 0,
+    "bottom": 340
+   },
+   "cam": [
+    [
+     0,
+     -79.44,
+     43.125,
+     11.9,
+     168,
+     63
+    ],
+    [
+     9.0,
+     -79.4,
+     43.125,
+     12.05,
+     196,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true
+   },
+   "labels": false
+  },
+  {
+   "name": "climate",
+   "dur": 13.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     -79.3,
+     43.16,
+     9.7,
+     0,
+     0
+    ],
+    [
+     13.0,
+     -79.3,
+     43.16,
+     9.5,
+     4,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 8.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 400
+   },
+   "cam": [
+    [
+     0,
+     -79.12,
+     43.2,
+     11.6,
+     20,
+     46
+    ],
+    [
+     8.0,
+     -79.12,
+     43.2,
+     11.75,
+     30,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 15.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -79.58,
+     43.15,
+     8.8,
+     0,
+     0
+    ],
+    [
+     15.0,
+     -79.58,
+     43.15,
+     8.95,
+     -6,
+     8
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.65,
+   "fadeIn": 0.05,
+   "kicker": "Canada · Deep dive",
+   "title": "Niagara Peninsula",
+   "sub": "Why wait for −8&nbsp;°C<br>to pick?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.8,
+   "t1": 45.4,
+   "items": [
+    "Place",
+    "Icewine",
+    "Terrain",
+    "Cold",
+    "Snow",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.8,
+     10.0
+    ],
+    [
+     10.0,
+     17.6
+    ],
+    [
+     17.6,
+     25.9
+    ],
+    [
+     25.9,
+     32.2
+    ],
+    [
+     32.2,
+     38.4
+    ],
+    [
+     38.4,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.9,
+   "t1": 6.9,
+   "kicker": "Layer 1 · The place",
+   "src": "Open Wine Atlas",
+   "nt": "Between Lake Ontario and Lake Erie. The lakes moderate the climate."
+  },
+  {
+   "kind": "card",
+   "t0": 7.0,
+   "t1": 9.9,
+   "kicker": "Layer 1 · The place",
+   "src": "Ontario Wine Appellation Authority (VQA Ontario)",
+   "n": "85",
+   "u": "%",
+   "c": "is the floor. A VQA Niagara Peninsula wine needs more than that from Niagara."
+  },
+  {
+   "kind": "card",
+   "t0": 10.1,
+   "t1": 13.7,
+   "kicker": "Layer 2 · Icewine",
+   "src": "Ontario Wine Appellation Authority (VQA Ontario)",
+   "n": "−8",
+   "u": "°C",
+   "c": "or colder at harvest. The grapes must freeze naturally on the vine."
+  },
+  {
+   "kind": "card",
+   "t0": 13.8,
+   "t1": 17.4,
+   "kicker": "Layer 2 · Icewine",
+   "src": "Ontario Wine Appellation Authority (VQA Ontario)",
+   "n": "35",
+   "u": "°Brix",
+   "count": {
+    "v": 35,
+    "d": 0
+   },
+   "c": "minimum sugar in the frozen juice. Late Harvest needs only 22."
+  },
+  {
+   "kind": "card",
+   "t0": 17.7,
+   "t1": 21.7,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Open Wine Atlas terrain",
+   "n": "327",
+   "u": "m",
+   "count": {
+    "v": 327,
+    "d": 0
+   },
+   "c": "highest point. The lowest, by Lake Ontario, is 74&nbsp;m."
+  },
+  {
+   "kind": "card",
+   "t0": 21.8,
+   "t1": 25.7,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Open Wine Atlas",
+   "nt": "The Niagara Escarpment shelters the vines between the ridge and the lake."
+  },
+  {
+   "kind": "card",
+   "t0": 26.0,
+   "t1": 32.0,
+   "kicker": "Layer 4 · Cold",
+   "src": "Canada Weather Stats (ECCC data), St. Catharines Airport 1991–2020",
+   "n": "−6.6",
+   "u": "°C",
+   "c": "average January low at St. Catharines Airport. July highs: 27.3&nbsp;°C.",
+   "chart": {
+    "type": "range",
+    "max": [
+     -0.2,
+     0.7,
+     5.3,
+     12.4,
+     19.6,
+     24.8,
+     27.3,
+     26.5,
+     22.5,
+     15.3,
+     8.7,
+     2.9
+    ],
+    "min": [
+     -6.6,
+     -6.3,
+     -2.7,
+     2.5,
+     8.6,
+     14.4,
+     17.3,
+     16.5,
+     12.7,
+     6.7,
+     1.5,
+     -3
+    ],
+    "hl": 0,
+    "lo": -10,
+    "hi": 30,
+    "grid": [
+     -10,
+     0,
+     10,
+     20,
+     30
+    ],
+    "legend": "Daily low to high, °C · January: −6.6 to −0.2",
+    "lblPos": "tb"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 32.3,
+   "t1": 38.2,
+   "kicker": "Layer 5 · Snow",
+   "src": "ECCC normals 1981–2010, St. Catharines Airport",
+   "n": "137",
+   "u": "cm",
+   "count": {
+    "v": 137,
+    "d": 0
+   },
+   "c": "of snow a year. Rain and snow together: 880&nbsp;mm.",
+   "chart": {
+    "type": "months",
+    "a": [
+     65.2,
+     54.9,
+     61.7,
+     77.0,
+     76.8,
+     85.9,
+     77.8,
+     70.3,
+     90.6,
+     67.0,
+     81.6,
+     71.5
+    ],
+    "max": 100,
+    "bands": [],
+    "hot": [
+     0
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> St. Catharines Airport &nbsp;·&nbsp; rain and snow, mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 38.5,
+   "t1": 42.0,
+   "kicker": "Layer 6 · Grapes",
+   "src": "OWAA Annual Report Statistics 2025 (litres, Ontario)",
+   "n": "68",
+   "u": "%",
+   "count": {
+    "v": 68,
+    "d": 0
+   },
+   "c": "of Ontario Icewine is Vidal, the flagship Icewine grape.",
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Vidal",
+      "v": 68.4
+     },
+     {
+      "label": "Cabernet Franc",
+      "v": 15.5
+     },
+     {
+      "label": "Riesling",
+      "v": 11.0
+     },
+     {
+      "label": "Other",
+      "v": 5.1
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 42.1,
+   "t1": 45.3,
+   "kicker": "Layer 6 · Grapes",
+   "src": "OWAA Annual Report Statistics 2025",
+   "n": "14",
+   "u": "%",
+   "c": "of all Ontario VQA wine is Riesling, the top grape. Chardonnay: 13%."
+  },
+  {
+   "kind": "card",
+   "t0": 45.6,
+   "t1": 48.8,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "Below what temperature are Icewine grapes picked?<br>A&nbsp;&nbsp;−2&nbsp;°C<br>B&nbsp;&nbsp;−8&nbsp;°C<br>C&nbsp;&nbsp;−15&nbsp;°C"
+  },
+  {
+   "kind": "card",
+   "t0": 48.9,
+   "t1": 52.1,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "Minimum sugar in Icewine juice?<br>A&nbsp;&nbsp;22&nbsp;°Brix<br>B&nbsp;&nbsp;28&nbsp;°Brix<br>C&nbsp;&nbsp;35&nbsp;°Brix"
+  },
+  {
+   "kind": "card",
+   "t0": 52.2,
+   "t1": 55.4,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "Which grape makes most Ontario Icewine?<br>A&nbsp;&nbsp;Riesling<br>B&nbsp;&nbsp;Vidal<br>C&nbsp;&nbsp;Cabernet Franc"
+  },
+  {
+   "kind": "outro",
+   "t0": 55.5,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Niagara Peninsula",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Ribera del Duero",
+   "srcs": "Sources: OWAA (VQA Ontario) · ECCC normals · Canada Weather Stats · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · Canada",
+  "title": "Niagara Peninsula",
+  "sub": "Why wait for −8&nbsp;°C<br>to pick?"
+ }
+}

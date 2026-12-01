@@ -661,6 +661,23 @@
     "Météo-France fiche 33281001 Mérignac 1991-2020",
     "Open Wine Atlas details-fr.json and study.json"
    ]
+  },
+  {
+   "slug": "deep-niagara",
+   "place": "Niagara Peninsula",
+   "slot": "2026-12-01T17:50+01:00",
+   "hook": "Why wait for −8 °C to pick?",
+   "classic": false,
+   "style": "2 s fly-in from Lake Huron/Ontario at zoom 6.2 to 8.85 (no globe, labels off), hook on screen from frame 0; new Icewine layer second to answer the hook; layers Place, Icewine, Terrain, Cold, Snow, Grapes (Sun and Rain swapped for Cold and Snow); icewine shot over the Beamsville/Vineland bench pitched 40-46 with Aspect overlay; 3D shot terrain 3.0 from over Lake Ontario looking south at the Niagara Escarpment, bearing 168 to 196, pitch 63 to 66, alt tint plus Slope; wide climate shot, no station marker (station coordinates not sourced); cold as range chart, snow card with single-station precipitation months chart; grapes shot over Niagara-on-the-Lake pitched 46-50 with Icewine-by-variety shares chart; quiz on wide calm shot; music alpine seed 40 (waltz); voice af_heart (female, en-us), music ducked 6 dB under voice.",
+   "voice": "af_heart",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=598808678963694311",
+   "sources": [
+    "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/",
+    "https://vqaontario.ca/wp-content/uploads/2025/07/OWAA-ANNUAL_REPORT_STATISTICS-2025.pdf",
+    "https://en.wikipedia.org/wiki/St._Catharines",
+    "web/data/details-ca.json"
+   ]
   }
  ]
 }

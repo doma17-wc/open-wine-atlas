@@ -1,0 +1,242 @@
+{
+ "slug": "deep-niagara",
+ "place": "Niagara Peninsula",
+ "atlas_id": "ca-world-niagara-peninsula",
+ "hook": {
+  "text": "Why wait for −8 °C to pick?",
+  "source": "Ontario Wine Appellation Authority, Wine Categories and Labelling: Icewine grapes frozen naturally on the vine, harvested when the temperature falls below -8 degrees Celsius",
+  "url": "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/"
+ },
+ "facts": [
+  {
+   "k": "icewine_temp",
+   "v": -8,
+   "unit": "°C",
+   "claim": "Icewine grapes are harvested when the temperature falls below -8 °C, frozen naturally on the vine",
+   "source": "Ontario Wine Appellation Authority (VQA Ontario), Wine Categories and Labelling",
+   "url": "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/"
+  },
+  {
+   "k": "icewine_brix",
+   "v": 35,
+   "unit": "°Brix",
+   "claim": "Icewine juice measures at least 35 degrees Brix",
+   "source": "OWAA, Wine Categories and Labelling",
+   "url": "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/"
+  },
+  {
+   "k": "late_harvest_brix",
+   "v": 22,
+   "unit": "°Brix",
+   "claim": "Late Harvest at least 22 Brix",
+   "source": "OWAA, Wine Categories and Labelling",
+   "url": "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/"
+  },
+  {
+   "k": "vidal_flagship",
+   "claim": "Vidal is the flagship grape for Icewine production",
+   "source": "OWAA, Wine Categories and Labelling",
+   "url": "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/"
+  },
+  {
+   "k": "vqa_np_share",
+   "v": 85,
+   "unit": "%",
+   "claim": "VQA Niagara Peninsula: more than 85% Niagara-grown grapes, up to 15% from elsewhere in Ontario",
+   "source": "OWAA, Wine Categories and Labelling",
+   "url": "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/"
+  },
+  {
+   "k": "location",
+   "claim": "Between Lake Ontario and Lake Erie, moderated by the lakes and sheltered by the Niagara Escarpment",
+   "source": "web/data/details-ca.json (ca-world-niagara-peninsula), Open Wine Atlas"
+  },
+  {
+   "k": "terrain",
+   "v": {
+    "min": 74,
+    "mean": 185,
+    "max": 327
+   },
+   "unit": "m",
+   "source": "web/data/details-ca.json (ca-world-niagara-peninsula), Open Wine Atlas"
+  },
+  {
+   "k": "icewine_litres_by_variety",
+   "v": {
+    "Vidal Blanc": 438087,
+    "Cabernet Franc": 99430,
+    "Riesling": 70543,
+    "Cabernet Sauvignon": 21127,
+    "Others": 11297
+   },
+   "unit": "litres, Ontario VQA Icewine, 1 Apr 2024 to 31 Mar 2025",
+   "source": "OWAA Annual Report Statistics 2025, Icewine production by variety, p.3",
+   "url": "https://vqaontario.ca/wp-content/uploads/2025/07/OWAA-ANNUAL_REPORT_STATISTICS-2025.pdf"
+  },
+  {
+   "k": "icewine_shares",
+   "v": {
+    "Vidal Blanc": 68.4,
+    "Cabernet Franc": 15.5,
+    "Riesling": 11.0,
+    "Cabernet Sauvignon": 3.3,
+    "Others": 1.8
+   },
+   "unit": "% of litres",
+   "derived": "round(litres/640484*100,1)",
+   "source": "computed from OWAA 2025 table"
+  },
+  {
+   "k": "icewine_cases",
+   "v": 71165,
+   "unit": "9L cases",
+   "source": "OWAA Annual Report Statistics 2025, p.1",
+   "url": "https://vqaontario.ca/wp-content/uploads/2025/07/OWAA-ANNUAL_REPORT_STATISTICS-2025.pdf"
+  },
+  {
+   "k": "vqa_top_varieties",
+   "v": {
+    "Riesling": 14,
+    "Chardonnay": 13,
+    "Cabernet Franc": 12
+   },
+   "unit": "% of all Ontario VQA wine production",
+   "source": "OWAA Annual Report Statistics 2025, VQA wine production by grape variety, p.2",
+   "url": "https://vqaontario.ca/wp-content/uploads/2025/07/OWAA-ANNUAL_REPORT_STATISTICS-2025.pdf"
+  },
+  {
+   "k": "st_catharines_tmax",
+   "v": [
+    -0.2,
+    0.7,
+    5.3,
+    12.4,
+    19.6,
+    24.8,
+    27.3,
+    26.5,
+    22.5,
+    15.3,
+    8.7,
+    2.9
+   ],
+   "unit": "°C mean daily max Jan-Dec",
+   "period": "1991-2020",
+   "station": "St. Catharines Airport",
+   "source": "Canada Weather Stats (ECCC station data), via Wikipedia St. Catharines climate table",
+   "url": "https://en.wikipedia.org/wiki/St._Catharines"
+  },
+  {
+   "k": "st_catharines_tmin",
+   "v": [
+    -6.6,
+    -6.3,
+    -2.7,
+    2.5,
+    8.6,
+    14.4,
+    17.3,
+    16.5,
+    12.7,
+    6.7,
+    1.5,
+    -3
+   ],
+   "unit": "°C mean daily min Jan-Dec",
+   "period": "1991-2020",
+   "source": "as above",
+   "url": "https://en.wikipedia.org/wiki/St._Catharines"
+  },
+  {
+   "k": "st_catharines_precip",
+   "v": [
+    65.2,
+    54.9,
+    61.7,
+    77.0,
+    76.8,
+    85.9,
+    77.8,
+    70.3,
+    90.6,
+    67.0,
+    81.6,
+    71.5
+   ],
+   "year": 880.1,
+   "unit": "mm Jan-Dec",
+   "period": "1981-2010",
+   "source": "Environment and Climate Change Canada normals 1981-2010, St. Catharines Airport, via Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/St._Catharines"
+  },
+  {
+   "k": "st_catharines_snow",
+   "v": [
+    38.6,
+    29.3,
+    23.2,
+    5.8,
+    0.4,
+    0,
+    0,
+    0,
+    0,
+    0.1,
+    9.6,
+    30.1
+   ],
+   "year": 137.1,
+   "unit": "cm Jan-Dec",
+   "period": "1981-2010",
+   "source": "ECCC normals 1981-2010 via Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/St._Catharines"
+  },
+  {
+   "k": "st_catharines_sun",
+   "year": 2023.4,
+   "unit": "hours",
+   "period": "1981-2010",
+   "source": "ECCC via Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/St._Catharines"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Below what temperature are Ontario Icewine grapes picked?",
+   "opts": [
+    "−2 °C",
+    "−8 °C",
+    "−15 °C"
+   ],
+   "a": "B −8 °C",
+   "source": "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/"
+  },
+  {
+   "q": "Minimum sugar in Icewine juice?",
+   "opts": [
+    "22 °Brix",
+    "28 °Brix",
+    "35 °Brix"
+   ],
+   "a": "C 35 °Brix",
+   "source": "https://vqaontario.ca/vqa-wine-program/wine-categories-and-labelling/"
+  },
+  {
+   "q": "Which grape makes most Ontario Icewine?",
+   "opts": [
+    "Riesling",
+    "Vidal",
+    "Cabernet Franc"
+   ],
+   "a": "B Vidal",
+   "source": "https://vqaontario.ca/wp-content/uploads/2025/07/OWAA-ANNUAL_REPORT_STATISTICS-2025.pdf"
+  }
+ ],
+ "dropped": [
+  "station height and coordinates (not given in the source: no station marker)",
+  "sunshine layer (period 1981-2010 only; not shown)",
+  "vineyard hectares (not in OWAA report; atlas outline 303,063 ha is admin units, not vineyards)"
+ ],
+ "notes": "Temperatures 1991-2020, precipitation and snow 1981-2010: periods named on screen."
+}

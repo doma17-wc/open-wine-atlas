@@ -161,7 +161,9 @@
    "series": "",
    "not_before": "2026-12-01",
    "why": "icewine harvest waits for -8 °C",
-   "status": "planned"
+   "status": "posted",
+   "slot": "2026-12-01T17:50+01:00",
+   "note": "Made 2026-12-01 (only non-classic in the last 7 days: Rheingau). Hook 'Why wait for −8 °C to pick?' from OWAA wine categories page. Climate: St. Catharines Airport via Wikipedia table: temperatures 1991-2020 (Canada Weather Stats), precipitation/snow 1981-2010 (ECCC); periods named on screen; no station height or coordinates, so no marker. Grapes: OWAA Annual Report Statistics 2025 (Icewine by variety, Ontario-wide; no Niagara breakdown). Ontario e-Laws O. Reg. 406/00 not reachable. Lake Ontario renders black in the 3D shot (under the cards)."
   },
   {
    "slug": "deep-wachau",

@@ -1,0 +1,136 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "lines": [
+  {
+   "t0": 0.15,
+   "seg_end": 3.65,
+   "text": "Why wait for minus eight degrees to pick?",
+   "phonemes": "wˌaɪ wˈeɪt fɔːɹ mˈaɪnəs ˈeɪt dᵻɡɹˈiːz tə pˈɪk?",
+   "speed": 1.0,
+   "dur": 2.13,
+   "file": "l00.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 4.05,
+   "seg_end": 6.9,
+   "text": "Between Lake Ontario and Lake Erie.",
+   "phonemes": "bᵻtwˌiːn lˈeɪk ɑːntˈɛɹiˌoʊ ænd lˈeɪk ˈiəɹi.",
+   "speed": 1.0,
+   "dur": 2.07,
+   "file": "l01.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 7.15,
+   "seg_end": 9.9,
+   "text": "Over eighty-five percent Niagara grown.",
+   "phonemes": "ˌoʊvɚɹ ˈeɪɾifˈaɪv pɚsˈɛnt naɪˈæɡɹə ɡɹˈoʊn.",
+   "speed": 1.0,
+   "dur": 2.2,
+   "file": "l02.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 10.25,
+   "seg_end": 13.7,
+   "text": "Frozen on the vine. Picked below minus eight.",
+   "phonemes": "fɹˈoʊzən ɔnðə vˈaɪn. pˈɪkt bᵻlˌoʊ mˈaɪnəs ˈeɪt.",
+   "speed": 1.0,
+   "dur": 2.71,
+   "file": "l03.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 13.95,
+   "seg_end": 17.4,
+   "text": "At least thirty-five Brix in the juice.",
+   "phonemes": "æt lˈiːst θˈɜːɾifˈaɪv bɹˈɪks ɪnðə dʒˈuːs.",
+   "speed": 1.0,
+   "dur": 2.03,
+   "file": "l04.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 17.85,
+   "seg_end": 21.7,
+   "text": "From seventy-four to three hundred twenty-seven metres.",
+   "phonemes": "fɹʌm sˈɛvəntifˈɔːɹ tə θɹˈiː hˈʌndɹɪd twˈɛntisˈɛvən mˈiːɾɚz.",
+   "speed": 1.0,
+   "dur": 3.05,
+   "file": "l05.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 21.95,
+   "seg_end": 25.7,
+   "text": "The Niagara Escarpment shelters the vines.",
+   "phonemes": "ðə naɪˈæɡɹə ɪskˈɑːɹpmənt ʃˈɛltɚz ðə vˈaɪnz.",
+   "speed": 1.0,
+   "dur": 2.56,
+   "file": "l06.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 26.15,
+   "seg_end": 32.0,
+   "text": "January nights at St. Catharines: minus six point six. July highs: twenty-seven.",
+   "phonemes": "dʒˈænjuːˌɛɹi nˈaɪts æt sˈeɪnt kˈæθɹɪnz: mˈaɪnəs sˈɪks pˈɔɪnt sˈɪks. dʒuːlˈaɪ hˈaɪz: twˈɛntisˈɛvən.",
+   "speed": 1.05,
+   "dur": 5.46,
+   "file": "l07.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 32.45,
+   "seg_end": 38.2,
+   "text": "A hundred and thirty-seven centimetres of snow a year. Eight hundred eighty millimetres in all.",
+   "phonemes": "ɐ hˈʌndɹɪd ænd θˈɜːɾisˈɛvən sˈɛntɪmˌiːɾɚz ʌv snˈoʊ ɐ jˈɪɹ. ˈeɪt hˈʌndɹɪd ˈeɪɾi mˈɪlɪmˌiːɾɚz ɪn ˈɔːl.",
+   "speed": 1.0,
+   "dur": 5.01,
+   "file": "l08.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 38.65,
+   "seg_end": 42.0,
+   "text": "Sixty-eight percent of Ontario Icewine is Vidal.",
+   "phonemes": "sˈɪkstiˈeɪt pɚsˈɛnt ʌv ɑːntˈɛɹiˌoʊ ˈaɪswaɪn ɪz vɪdˈæl.",
+   "speed": 1.05,
+   "dur": 2.97,
+   "file": "l09.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 42.25,
+   "seg_end": 45.3,
+   "text": "Overall in Ontario, Riesling leads.",
+   "phonemes": "ˌoʊvɚɹˈɔːl ɪn ɑːntˈɛɹiˌoʊ, ɹˈiːzlɪŋ lˈiːdz.",
+   "speed": 1.0,
+   "dur": 2.47,
+   "file": "l10.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 45.75,
+   "seg_end": 55.4,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt.",
+   "speed": 1.0,
+   "dur": 3.67,
+   "file": "l11.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 55.65,
+   "seg_end": 60.5,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː æɾ ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm.",
+   "speed": 1.0,
+   "dur": 2.86,
+   "file": "l12.wav",
+   "sr": 24000
+  }
+ ]
+}
