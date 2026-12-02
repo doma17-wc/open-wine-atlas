@@ -8,3 +8,4 @@ web/**/*.txt
 !web/robots.txt
 !web/llms.txt
 supabase
+!web/letters/*.txt

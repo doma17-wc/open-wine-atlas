@@ -8,3 +8,4 @@ __pycache__/
 web/**/*.txt
 !web/robots.txt
 !web/llms.txt
+!web/letters/*.txt
