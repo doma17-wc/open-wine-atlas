@@ -1,0 +1,330 @@
+{
+ "slug": "deep-ribera-del-duero",
+ "place": "Ribera del Duero",
+ "atlas_id": "es-eupdo-PDO-ES-A0626",
+ "made": "2026-12-02",
+ "station": {
+  "name": "Valladolid",
+  "id": "2422",
+  "height_m": 734,
+  "lat": 41.6406,
+  "lon": -4.7542,
+  "service": "AEMET",
+  "period": "1981-2010",
+  "url": "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2422",
+  "note": "Official AEMET station normals page; AEMET publishes station tables for 1981-2010. Same service and period as the Logroño comparison (deep-rioja). Valladolid is just west of the DO's western end; named on screen."
+ },
+ "comparison_station": {
+  "name": "Logroño Aeropuerto",
+  "id": "9170",
+  "height_m": 353,
+  "lat": 42.4522,
+  "lon": -2.3311,
+  "service": "AEMET",
+  "period": "1981-2010",
+  "url": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=9170",
+  "note": "values from facts/deep-rioja.json"
+ },
+ "monthly": {
+  "valladolid": {
+   "T": [
+    4.2,
+    5.9,
+    9.0,
+    10.7,
+    14.5,
+    19.3,
+    22.3,
+    22.1,
+    18.5,
+    13.2,
+    7.9,
+    5.0
+   ],
+   "TM": [
+    8.2,
+    11.2,
+    15.2,
+    16.9,
+    21.0,
+    27.0,
+    30.7,
+    30.1,
+    25.6,
+    18.9,
+    12.4,
+    8.6
+   ],
+   "Tm": [
+    0.2,
+    0.7,
+    2.8,
+    4.6,
+    7.9,
+    11.6,
+    14.0,
+    14.1,
+    11.3,
+    7.6,
+    3.5,
+    1.3
+   ],
+   "R": [
+    40,
+    27,
+    22,
+    46,
+    49,
+    29,
+    13,
+    16,
+    31,
+    55,
+    52,
+    53
+   ],
+   "DH": [
+    15.9,
+    12.8,
+    6.7,
+    2.3,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    5.8,
+    12.4
+   ],
+   "I": [
+    101,
+    147,
+    215,
+    232,
+    272,
+    322,
+    363,
+    334,
+    254,
+    182,
+    117,
+    89
+   ],
+   "year": {
+    "R": 433,
+    "DH": 56.2,
+    "I": 2624,
+    "TM": 18.8,
+    "Tm": 6.6
+   }
+  },
+  "logrono_precip_mm": [
+   28,
+   23,
+   26,
+   46,
+   47,
+   44,
+   30,
+   21,
+   26,
+   37,
+   40,
+   38
+  ],
+  "logrono_precip_year": 405,
+  "logrono_sun_year": 2305
+ },
+ "harvest_2025_kg": {
+  "Tempranillo": 125430872,
+  "CabSauv": 1237772,
+  "Merlot": 789602,
+  "Malbec": 257981,
+  "Garnacha": 400718,
+  "Albillo": 1416368,
+  "OtrasBlancas": 21564,
+  "Mixto": 580,
+  "Total": 129555457
+ },
+ "derived": [
+  {
+   "claim": "July diurnal swing at Valladolid",
+   "value": 16.7,
+   "computation": "TM[Jul]-Tm[Jul]=30.7-14.0"
+  },
+  {
+   "claim": "Share of 2025 harvest (kg) by variety",
+   "value": {
+    "Tempranillo": 96.82,
+    "CabSauv": 0.96,
+    "Merlot": 0.61,
+    "Malbec": 0.2,
+    "Garnacha": 0.31,
+    "Albillo": 1.09,
+    "OtrasBlancas": 0.02,
+    "Mixto": 0.0
+   },
+   "computation": "kg/129,555,457*100"
+  },
+  {
+   "claim": "Other (Merlot, Malbec, Garnacha, other whites, mixed) rounded for chart",
+   "value": 1.1,
+   "computation": "100-96.8-1.1-1.0"
+  },
+  {
+   "claim": "Sum checks",
+   "value": {
+    "R": 433,
+    "DH": 56.7,
+    "I": 2628
+   },
+   "note": "AEMET annual: 433, 56.2, 2624"
+  },
+  {
+   "claim": "Terrain relief of outline",
+   "value": 565
+  }
+ ],
+ "hook": {
+  "text": "Frost can strike from September to June.",
+  "source": "Pliego de condiciones DOP Ribera del Duero (version AM06, 31/07/2023), 7.a.1: frost risk period 'entre el 17 de septiembre y el 6 de junio'",
+  "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+ },
+ "facts": [
+  {
+   "claim": "Vine strip along the Duero about 115 km long and 35 km wide, more than 100 villages",
+   "value": [
+    115,
+    35
+   ],
+   "unit": "km",
+   "source": "Pliego DOP Ribera del Duero 2023, 7.a.1",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  },
+  {
+   "claim": "Zone in four provinces: Burgos, Soria, Segovia, Valladolid",
+   "value": 4,
+   "source": "Pliego 2023, section 4",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  },
+  {
+   "claim": "Registered vineyard 27,468.59 ha (25.11.2025), shown 27,469 ha",
+   "value": 27468.59,
+   "unit": "ha",
+   "source": "Consejo Regulador DO Ribera del Duero, Informe Vendimia 2025, p.4",
+   "url": "https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf"
+  },
+  {
+   "claim": "Frost risk period 17 September to 6 June",
+   "source": "Pliego 2023, 7.a.1",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  },
+  {
+   "claim": "56.2 frost days a year at Valladolid; monthly DH",
+   "value": 56.2,
+   "source": "AEMET normals 1981-2010, Valladolid 2422, 734 m",
+   "url": "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2422"
+  },
+  {
+   "claim": "Outline terrain min 716 m, mean 891 m, max 1,281 m",
+   "value": [
+    716,
+    891,
+    1281
+   ],
+   "unit": "m",
+   "source": "Open Wine Atlas details-es.json terrain e",
+   "url": "https://openwineatlas.com/places/spain/ribera-del-duero"
+  },
+  {
+   "claim": "Valleys at a mean height between 750 and 850 m",
+   "value": [
+    750,
+    850
+   ],
+   "source": "Pliego 2023, 7.a.1",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  },
+  {
+   "claim": "Tertiary fill of sandy/silty clays with alternating limestone and marl layers; Duero terraces",
+   "source": "Pliego 2023, 7.a.1",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  },
+  {
+   "claim": "July mean max 30.7 °C, mean min 14.0 °C at Valladolid",
+   "source": "AEMET normals 1981-2010",
+   "url": "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2422"
+  },
+  {
+   "claim": "Diurnal range during ripening 15 to 20 °C",
+   "value": [
+    15,
+    20
+   ],
+   "source": "Pliego 2023, 7.a.1",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  },
+  {
+   "claim": "Cool nights help keep acidity and colour",
+   "source": "Open Wine Atlas Study, lesson iberia-duero-northwest",
+   "url": "https://openwineatlas.com"
+  },
+  {
+   "claim": "Rain 433 mm a year Valladolid; Logroño 405 mm",
+   "source": "AEMET normals 1981-2010",
+   "url": "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2422"
+  },
+  {
+   "claim": "Sunshine 2,624 h a year Valladolid; Logroño 2,305 h",
+   "source": "AEMET normals 1981-2010",
+   "url": "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2422"
+  },
+  {
+   "claim": "Tempranillo 96.8% of 2025 harvest by kg (derived), synonyms Tinto Fino / Tinta del País",
+   "source": "Consejo Regulador Informe Vendimia 2025 p.2; Pliego 6.1",
+   "url": "https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf"
+  },
+  {
+   "claim": "Reds at least 75% Tempranillo; whites at least 75% Albillo Mayor",
+   "value": 75,
+   "source": "Pliego 2023, 3.c",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is Tempranillo called here?",
+   "options": [
+    "Tinta de Toro",
+    "Tinto Fino",
+    "Garnacha"
+   ],
+   "answer": "B Tinto Fino",
+   "source": "Pliego 6.1",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  },
+  {
+   "q": "Minimum Tempranillo in a Ribera red?",
+   "options": [
+    "50%",
+    "75%",
+    "95%"
+   ],
+   "answer": "B 75%",
+   "source": "Pliego 3.c",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  },
+  {
+   "q": "Until when can spring frost strike?",
+   "options": [
+    "Early April",
+    "Early May",
+    "Early June"
+   ],
+   "answer": "C Early June",
+   "source": "Pliego 7.a.1",
+   "url": "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf"
+  }
+ ]
+}

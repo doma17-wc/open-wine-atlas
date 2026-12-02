@@ -1,0 +1,620 @@
+{
+ "slug": "deep-ribera-del-duero",
+ "id": "es-eupdo-PDO-ES-A0626",
+ "duration": 59.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "south",
+  35
+ ],
+ "markers": [
+  {
+   "lng": -4.7542,
+   "lat": 41.6406,
+   "label": "Valladolid · 734 m",
+   "shots": [
+    4
+   ]
+  },
+  {
+   "lng": -2.3311,
+   "lat": 42.4522,
+   "label": "Logroño · 353 m",
+   "shots": [
+    4
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     -4.4,
+     41.0,
+     5.4,
+     0,
+     0
+    ],
+    [
+     2.0,
+     -3.77,
+     41.62,
+     7.85,
+     0,
+     0
+    ]
+   ],
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 8.5,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     -3.77,
+     41.62,
+     7.85,
+     0,
+     0
+    ],
+    [
+     8.5,
+     -3.77,
+     41.63,
+     8.05,
+     6,
+     10
+    ]
+   ],
+   "labels": false
+  },
+  {
+   "name": "frost",
+   "dur": 5.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     -3.69,
+     41.66,
+     9.25,
+     -8,
+     28
+    ],
+    [
+     5.0,
+     -3.68,
+     41.665,
+     9.4,
+     -14,
+     34
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.5,
+    "slope": true
+   },
+   "labels": false
+  },
+  {
+   "name": "valley3d",
+   "dur": 8.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 340
+   },
+   "cam": [
+    [
+     0,
+     -4.13,
+     41.625,
+     11.9,
+     345,
+     63
+    ],
+    [
+     8.0,
+     -4.11,
+     41.63,
+     12.05,
+     15,
+     66
+    ]
+   ],
+   "terrain": 2.6,
+   "layers": {
+    "alt": true,
+    "slope": true
+   },
+   "labels": false
+  },
+  {
+   "name": "climate",
+   "dur": 14.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     -3.54,
+     42.05,
+     6.35,
+     -25,
+     0
+    ],
+    [
+     14.5,
+     -3.54,
+     42.05,
+     6.25,
+     -21,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 9.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 400
+   },
+   "cam": [
+    [
+     0,
+     -4.155,
+     41.63,
+     12.0,
+     195,
+     44
+    ],
+    [
+     9.0,
+     -4.15,
+     41.63,
+     12.15,
+     205,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 15.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -3.77,
+     41.62,
+     7.8,
+     0,
+     0
+    ],
+    [
+     15.5,
+     -3.77,
+     41.62,
+     7.95,
+     -6,
+     8
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.65,
+   "fadeIn": 0.05,
+   "kicker": "Spain · Deep dive",
+   "title": "Ribera del Duero",
+   "sub": "Frost can strike<br>from September to June."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.8,
+   "t1": 44.3,
+   "items": [
+    "Place",
+    "Frost",
+    "Terrain",
+    "Heat",
+    "Rain",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.8,
+     10.0
+    ],
+    [
+     10.0,
+     14.5
+    ],
+    [
+     14.5,
+     22.0
+    ],
+    [
+     22.0,
+     27.1
+    ],
+    [
+     27.1,
+     35.5
+    ],
+    [
+     35.5,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.9,
+   "t1": 6.9,
+   "kicker": "Layer 1 · The place",
+   "src": "Pliego de condiciones DOP Ribera del Duero (2023)",
+   "n": "115",
+   "u": "km",
+   "count": {
+    "v": 115,
+    "d": 0
+   },
+   "c": "long strip of vines along the Duero, about 35&nbsp;km wide."
+  },
+  {
+   "kind": "card",
+   "t0": 7.0,
+   "t1": 9.9,
+   "kicker": "Layer 1 · The place",
+   "src": "Consejo Regulador DO Ribera del Duero, harvest report 2025",
+   "n": "27,469",
+   "u": "ha",
+   "count": {
+    "v": 27469,
+    "d": 0
+   },
+   "c": "of registered vineyard in 2025, across four provinces."
+  },
+  {
+   "kind": "card",
+   "t0": 10.1,
+   "t1": 14.4,
+   "kicker": "Layer 2 · Frost",
+   "src": "Pliego de condiciones DOP Ribera del Duero (2023) · AEMET normals 1981–2010, Valladolid",
+   "n": "56",
+   "u": "days",
+   "count": {
+    "v": 56,
+    "d": 0
+   },
+   "c": "of frost a year at Valladolid. Risk runs from 17 September to 6 June.",
+   "chart": {
+    "type": "months",
+    "a": [
+     15.9,
+     12.8,
+     6.7,
+     2.3,
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     5.8,
+     12.4
+    ],
+    "max": 18,
+    "bands": [],
+    "hot": [
+     0
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Valladolid 734&nbsp;m &nbsp;·&nbsp; frost days per month"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 14.6,
+   "t1": 18.3,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Open Wine Atlas terrain",
+   "n": "891",
+   "u": "m",
+   "count": {
+    "v": 891,
+    "d": 0
+   },
+   "c": "average height of the zone. Highest point: 1,281&nbsp;m."
+  },
+  {
+   "kind": "card",
+   "t0": 18.4,
+   "t1": 21.9,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Pliego de condiciones DOP Ribera del Duero (2023)",
+   "nt": "Valleys at <i>750 to 850&nbsp;m</i>. Layers of sand, clay, limestone and marl."
+  },
+  {
+   "kind": "card",
+   "t0": 22.1,
+   "t1": 27.0,
+   "kicker": "Layer 4 · Heat",
+   "src": "AEMET normals 1981–2010 · Pliego de condiciones DOP Ribera del Duero (2023)",
+   "n": "16.7",
+   "u": "°C",
+   "count": {
+    "v": 16.7,
+    "d": 1
+   },
+   "c": "between July days and nights at Valladolid. At ripening: 15 to 20&nbsp;°C.",
+   "chart": {
+    "type": "range",
+    "max": [
+     8.2,
+     11.2,
+     15.2,
+     16.9,
+     21.0,
+     27.0,
+     30.7,
+     30.1,
+     25.6,
+     18.9,
+     12.4,
+     8.6
+    ],
+    "min": [
+     0.2,
+     0.7,
+     2.8,
+     4.6,
+     7.9,
+     11.6,
+     14.0,
+     14.1,
+     11.3,
+     7.6,
+     3.5,
+     1.3
+    ],
+    "hl": 6,
+    "lo": 0,
+    "hi": 35,
+    "grid": [
+     0,
+     10,
+     20,
+     30
+    ],
+    "legend": "Daily low to high, °C · July: 14.0 to 30.7",
+    "lblPos": "tb"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 27.2,
+   "t1": 31.6,
+   "kicker": "Layer 5 · Rain & sun",
+   "src": "AEMET normals 1981–2010",
+   "n": "433",
+   "u": "mm",
+   "count": {
+    "v": 433,
+    "d": 0
+   },
+   "c": "a year at Valladolid. Logroño in Rioja: 405&nbsp;mm.",
+   "chart": {
+    "type": "months",
+    "a": [
+     40,
+     27,
+     22,
+     46,
+     49,
+     29,
+     13,
+     16,
+     31,
+     55,
+     52,
+     53
+    ],
+    "b": [
+     28,
+     23,
+     26,
+     46,
+     47,
+     44,
+     30,
+     21,
+     26,
+     37,
+     40,
+     38
+    ],
+    "max": 60,
+    "bands": [],
+    "hot": [
+     6
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Valladolid 734&nbsp;m &nbsp; ▢ Logroño 353&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 31.7,
+   "t1": 35.4,
+   "kicker": "Layer 5 · Rain & sun",
+   "src": "AEMET normals 1981–2010",
+   "n": "2,624",
+   "u": "h",
+   "count": {
+    "v": 2624,
+    "d": 0
+   },
+   "c": "of sun a year at Valladolid. More than Logroño in Rioja.",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Valladolid",
+      "v": 2624
+     },
+     {
+      "label": "Logroño",
+      "v": 2305
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 35.6,
+   "t1": 39.9,
+   "kicker": "Layer 6 · Grapes",
+   "src": "Consejo Regulador DO Ribera del Duero, harvest report 2025 (kg)",
+   "n": "97",
+   "u": "%",
+   "count": {
+    "v": 97,
+    "d": 0
+   },
+   "c": "of the 2025 harvest was Tempranillo, here called Tinto Fino.",
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Tempranillo",
+      "v": 96.8
+     },
+     {
+      "label": "Albillo Mayor",
+      "v": 1.1
+     },
+     {
+      "label": "Cabernet Sauvignon",
+      "v": 1.0
+     },
+     {
+      "label": "Other",
+      "v": 1.1
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 40.0,
+   "t1": 44.2,
+   "kicker": "Layer 6 · Grapes",
+   "src": "Pliego de condiciones DOP Ribera del Duero (2023)",
+   "n": "75",
+   "u": "%",
+   "count": {
+    "v": 75,
+    "d": 0
+   },
+   "c": "Tempranillo at least in every red. Whites: 75% Albillo Mayor."
+  },
+  {
+   "kind": "card",
+   "t0": 44.4,
+   "t1": 47.6,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "What is Tempranillo called here?<br>A&nbsp;&nbsp;Tinta de Toro<br>B&nbsp;&nbsp;Tinto Fino<br>C&nbsp;&nbsp;Garnacha"
+  },
+  {
+   "kind": "card",
+   "t0": 47.7,
+   "t1": 50.9,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "Minimum Tempranillo in a Ribera red?<br>A&nbsp;&nbsp;50%<br>B&nbsp;&nbsp;75%<br>C&nbsp;&nbsp;95%"
+  },
+  {
+   "kind": "card",
+   "t0": 51.0,
+   "t1": 54.2,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "Until when can spring frost strike?<br>A&nbsp;&nbsp;Early April<br>B&nbsp;&nbsp;Early May<br>C&nbsp;&nbsp;Early June"
+  },
+  {
+   "kind": "outro",
+   "t0": 54.4,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Ribera del Duero",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Chambolle-Musigny",
+   "srcs": "Sources: Pliego DOP Ribera del Duero · Consejo Regulador · AEMET normals · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · Spain",
+  "title": "Ribera del Duero",
+  "sub": "Frost can strike<br>from September to June."
+ }
+}

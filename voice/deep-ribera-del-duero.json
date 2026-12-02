@@ -1,0 +1,136 @@
+{
+ "voice": "af_bella",
+ "lang": "en-us",
+ "lines": [
+  {
+   "t0": 0.15,
+   "seg_end": 3.65,
+   "text": "Frost can strike here from September to June.",
+   "phonemes": "fɹˈɔst kæn stɹˈaɪk hˈɪɹ fɹʌm sɛptˈɛmbɚ tə dʒˈuːn.",
+   "speed": 1.0,
+   "dur": 2.47,
+   "file": "vo/l00.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 4.05,
+   "seg_end": 6.9,
+   "text": "A hundred fifteen kilometres along the Duero.",
+   "phonemes": "ɐ hˈʌndɹɪd fˈɪftiːn kˈɪləmˌiːɾɚz ɐlˈɔŋ ðə dwˈɛɹoʊ.",
+   "speed": 1.1,
+   "dur": 2.47,
+   "file": "vo/l01.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 7.15,
+   "seg_end": 9.9,
+   "text": "Twenty-seven thousand hectares of vines.",
+   "phonemes": "twˈɛntisˈɛvən θˈaʊzənd hˈɛktɛɹz ʌv vˈaɪnz.",
+   "speed": 1.0,
+   "dur": 2.18,
+   "file": "vo/l02.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 10.25,
+   "seg_end": 14.4,
+   "text": "Fifty-six frost days a year. The risk lasts into June.",
+   "phonemes": "fˈɪftisˈɪks fɹˈɔst dˈeɪz ɐ jˈɪɹ. ðə ɹˈɪsk lˈæsts ˌɪntʊ dʒˈuːn.",
+   "speed": 1.0,
+   "dur": 3.67,
+   "file": "vo/l03.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 14.75,
+   "seg_end": 18.3,
+   "text": "On average, eight hundred ninety-one metres high.",
+   "phonemes": "ˌɔn ˈævɹɪdʒ, ˈeɪt hˈʌndɹɪd nˈaɪntiwˈʌn mˈiːɾɚz hˈaɪ.",
+   "speed": 1.0,
+   "dur": 2.88,
+   "file": "vo/l04.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 18.55,
+   "seg_end": 21.9,
+   "text": "Sand, clay, limestone and marl, in layers.",
+   "phonemes": "sˈænd, klˈeɪ, lˈaɪmstoʊn ænd mˈɑːɹl, ɪn lˈeɪɚz.",
+   "speed": 1.0,
+   "dur": 2.73,
+   "file": "vo/l05.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 22.25,
+   "seg_end": 27.0,
+   "text": "A sixteen point seven degree swing in July. Cool nights keep acidity.",
+   "phonemes": "ɐ sˈɪkstiːn pˈɔɪnt sˈɛvən dᵻɡɹˈiː swˈɪŋ ɪn dʒuːlˈaɪ. kˈuːl nˈaɪts kˈiːp æsˈɪdᵻɾi.",
+   "speed": 1.0,
+   "dur": 4.44,
+   "file": "vo/l06.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 27.35,
+   "seg_end": 31.6,
+   "text": "Four hundred thirty-three millimetres. A bit more than Logroño.",
+   "phonemes": "fˈɔːɹ hˈʌndɹɪd θˈɜːɾiθɹˈiː mˈɪlɪmˌiːɾɚz. ɐ bˈɪt mˈɔːɹ ðɐn lɔɡɹˈoʊnjoʊ.",
+   "speed": 1.0,
+   "dur": 3.69,
+   "file": "vo/l07.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 31.85,
+   "seg_end": 35.4,
+   "text": "More sun than Logroño: over twenty-six hundred hours.",
+   "phonemes": "mˈɔːɹ sˈʌn ðɐn lɔɡɹˈoʊnjoʊ: ˌoʊvɚ twˈɛntisˈɪks hˈʌndɹɪd ˈaʊɚz.",
+   "speed": 1.1,
+   "dur": 3.22,
+   "file": "vo/l08.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 35.75,
+   "seg_end": 39.9,
+   "text": "Ninety-seven percent Tempranillo, here called Tinto Fino.",
+   "phonemes": "nˈaɪntisˈɛvən pɚsˈɛnt tˌɛmpɹɐnˈiːjoʊ, hˈɪɹ kˈɔːld tˈɪntoʊ fˈiːnoʊ.",
+   "speed": 1.0,
+   "dur": 3.43,
+   "file": "vo/l09.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 40.15,
+   "seg_end": 44.2,
+   "text": "Every red needs at least seventy-five percent Tempranillo.",
+   "phonemes": "ˈɛvɹi ɹˈɛd nˈiːdz æt lˈiːst sˈɛvəntifˈaɪv pɚsˈɛnt tˌɛmpɹɐnˈiːjoʊ.",
+   "speed": 1.0,
+   "dur": 3.46,
+   "file": "vo/l10.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 44.55,
+   "seg_end": 54.2,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt.",
+   "speed": 1.0,
+   "dur": 3.75,
+   "file": "vo/l11.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 54.55,
+   "seg_end": 59.5,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː æɾ ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm.",
+   "speed": 1.0,
+   "dur": 2.92,
+   "file": "vo/l12.wav",
+   "sr": 24000
+  }
+ ]
+}

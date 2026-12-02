@@ -678,6 +678,24 @@
     "https://en.wikipedia.org/wiki/St._Catharines",
     "web/data/details-ca.json"
    ]
+  },
+  {
+   "slug": "deep-ribera-del-duero",
+   "place": "Ribera del Duero",
+   "slot": "2026-12-02T17:50+01:00",
+   "hook": "Frost can strike from September to June.",
+   "classic": false,
+   "style": "2 s fly-in from central Spain at zoom 5.4 to 7.85 (no globe, labels off), hook on screen from frame 0; new Frost layer second to answer the hook (months chart of frost days); layers Place, Frost, Terrain, Heat, Rain (with a Sun card), Grapes; frost shot pitched 28-34 over Aranda with Slope overlay; 3D shot terrain 2.6 over the Duero valley near Peñafiel looking north at the páramo edges, bearing 345 to 15, pitch 63 to 66, alt tint plus Slope; new rotated climate shot (bearing -25) so Valladolid and Logroño (Rioja) sit side by side, two-station rain months chart and sun compare; heat as range chart; grapes shot over Pesquera pitched 44-50 with Aspect overlay; quiz on wide calm shot; music south seed 35 (waltz); voice af_bella (female, en-us), music at -10 dB base, ducked 6 dB under voice.",
+   "voice": "af_bella",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-5334721056458977693",
+   "sources": [
+    "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/ribera_del_duero_2023_07_31_tcm30-210154.pdf",
+    "https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf",
+    "https://www.aemet.es/en/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=2422",
+    "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=9170",
+    "https://openwineatlas.com/places/spain/ribera-del-duero"
+   ]
   }
  ]
 }
