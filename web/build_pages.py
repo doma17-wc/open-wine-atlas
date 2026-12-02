@@ -117,6 +117,8 @@ h2{font:600 26px/1.2 var(--f-display);margin:36px 0 10px}
 .badge.top{border-color:var(--gold);color:var(--gold)}.badge.pc{border-color:var(--copper);color:var(--copper)}
 .cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 6px;padding:11px 18px;border-radius:999px;background:var(--parchment);color:var(--night);
 font-weight:600;text-decoration:none}.cta:hover{background:#fff8ea}
+.cta.ghost{background:transparent;color:var(--parchment);border:1px solid var(--line)}.cta.ghost:hover{background:transparent;border-color:var(--parchment)}
+.join{border-top:1px solid var(--line);margin-top:36px}.join p{max-width:60ch}
 .atlas-note{border-left:2px solid var(--gold);padding:2px 0 2px 14px;margin:18px 0}
 dl.facts{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 18px;margin:0}
 dl.facts dt{color:var(--muted);font-size:14px}dl.facts dd{margin:0;font-variant-numeric:tabular-nums}
@@ -554,6 +556,11 @@ def main():
         if src:
             b.append("<h2>Sources</h2><p class=\"note\">" + " · ".join(src) + "</p>")
         b.append(f'<a class="cta" href="/#{esc(pid)}">Open {esc(name)} on the map →</a>')
+        # the way from a search landing to an account: without it a reader of this page never learns the study tools exist
+        b.append(f'<div class="join"><h2>Studying {esc(name)}?</h2>'
+                 '<p>A free atlas account keeps your places and notes on the map and opens the quizzes, flashcards and study paths. '
+                 'No payment, no card.</p>'
+                 '<a class="cta ghost" href="/founding?from=place">Create a free account →</a></div>')
 
         ld = [{"@context": "https://schema.org", "@type": "Place", "name": name, "description": summ, "url": SITE + path,
                "containedInPlace": {"@type": "Country", "name": cname(cc)}}, crumbs_ld(pid, name, path)]
