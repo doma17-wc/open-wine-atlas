@@ -93,6 +93,9 @@ async function onSession(session, ev) {
     touchSeen();
     // two quick questions the first time: what you study, and your Passport
     if (S.profile && !S.profile.onboarded_at) setTimeout(onboard, 600);
+    else setTimeout(nudge, 9000);
+    // the Atlas Letter box ticked at sign-up travels in the user's metadata and is written to the profile once
+    if (S.profile && u.user_metadata?.newsletter_opt_in && S.profile.newsletter === false && !S.profile.newsletter_at) saveNewsletter(true);
     // the map reopens a place that was behind the Burgundy wall
     window.dispatchEvent(new CustomEvent("owa:auth", { detail: { signedIn: true } }));
     fullSync();
@@ -105,6 +108,33 @@ async function onSession(session, ev) {
 
 // ---------- last seen: a session stays open for weeks, so the sign-in date says nothing about who still comes back
 let seenAt = 0;
+// ---------- the Atlas Letter: an account receives it only after ticking the box, and the time of the choice is kept
+async function saveNewsletter(on) {
+  const row = { newsletter: !!on, newsletter_at: new Date().toISOString() };
+  const { error } = await S.sb.from("profiles").update(row).eq("id", S.user.id);
+  if (!error) S.profile = { ...S.profile, ...row };
+  return !error;
+}
+const NEWS_TEXT = N("Send me the Atlas Letter: a short email with a region, a question to test yourself and what is new on the map. You can unsubscribe at any time.");
+
+// ---------- a reminder once in a while, never more than one every two weeks: the Founding spot, or what you study
+const NUDGE_KEY = "owa.nudge";
+function nudge() {
+  if (!S.user || !S.profile || !S.profile.onboarded_at || document.getElementById("onb")) return;
+  let n = {};
+  try { n = JSON.parse(localStorage.getItem(NUDGE_KEY)) || {}; } catch (e) {}
+  if (Date.now() - (n.t || 0) < 14 * 864e5) return;
+  const kinds = [];
+  if (!S.founding) kinds.push("founding");
+  if (!S.profile.studying) kinds.push("study");
+  if (!kinds.length) return;
+  const k = kinds.find((x) => x !== n.k) || kinds[0];
+  try { localStorage.setItem(NUDGE_KEY, JSON.stringify({ t: Date.now(), k })); } catch (e) {}
+  O.toast(k === "founding"
+    ? t_("Founding spots are still open: free, for the first 1,000.") + ' <button data-dash="account">' + t_("Reserve my spot") + "</button>"
+    : t_("Studying for an exam? Add it to your profile. It shapes what we build next.") + ' <button data-dash="account">' + t_("Add it") + "</button>", 12000);
+}
+
 function touchSeen() {
   if (!S.user || document.visibilityState !== "visible" || Date.now() - seenAt < 300000) return;
   seenAt = Date.now();
@@ -113,7 +143,10 @@ function touchSeen() {
 
 // ---------- profile
 async function loadProfile() {
-  const { data, error } = await S.sb.from("profiles").select("display_name,level,studying,location,bio,favourite_places,handle,is_public,onboarded_at").eq("id", S.user.id).maybeSingle();
+  const cols = "display_name,level,studying,location,bio,favourite_places,handle,is_public,onboarded_at";
+  let { data, error } = await S.sb.from("profiles").select(cols + ",newsletter,newsletter_at").eq("id", S.user.id).maybeSingle();
+  // a database without the newsletter columns yet still loads the profile
+  if (error) ({ data, error } = await S.sb.from("profiles").select(cols).eq("id", S.user.id).maybeSingle());
   if (!error) { S.profile = data || {}; S.fav = [...(S.profile.favourite_places || [])]; }
 }
 async function loadFounding() {
@@ -267,7 +300,8 @@ function signedOut() {
     '<form class="jform" id="acct-email-form"><label class="wide">' + t_("Email") + '<input id="acct-email" type="email" autocomplete="email" inputmode="email" maxlength="254" required value="' + esc(S.email) + '" placeholder="you@example.com"></label>' +
     // the Terms come up once, only when the email has no account yet
     (S.isNew ? '<label class="wide acct-agree"><input id="acct-terms" type="checkbox" required' + (S.agreed ? " checked" : "") + "><span>" +
-      t_("New here: I am 18 or older and accept the {terms}. See the {privacy}.", { terms: link("/terms", t_("Terms of Use")), privacy: link("/privacy", t_("privacy policy")) }) + "</span></label>" : "") +
+      t_("New here: I am 18 or older and accept the {terms}. See the {privacy}.", { terms: link("/terms", t_("Terms of Use")), privacy: link("/privacy", t_("privacy policy")) }) + "</span></label>" +
+      '<label class="wide acct-agree"><input id="acct-news" type="checkbox"' + (S.news ? " checked" : "") + "><span>" + t_(NEWS_TEXT) + "</span></label>" : "") +
     '<div class="row wide"><button class="primary" type="submit"' + (S.busy ? " disabled" : "") + ">" + (S.isNew ? t_("Create my account") : t_("Send me a code")) + "</button></div>" +
     '<p class="note wide" id="acct-msg">' + (S.msg ? esc(S.msg) : t_("No password: we email you a code.")) + "</p></form></div>";
 }
@@ -292,6 +326,8 @@ function signedIn() {
     '<label class="wide">' + t_("About you") + '<textarea id="pf-bio" maxlength="500" placeholder="' + esc(t_("What you taste, what you study, where you love to go")) + '">' + esc(p.bio || "") + "</textarea></label>" +
     '<label class="wide">' + t_("Favourite places (up to 12)") + '<div class="chips-edit" id="pf-favs">' + favs.map((f) => '<button type="button" class="mini-btn on" data-unfav="' + esc(f.id) + '">' + esc(f.name) + " ✕</button>").join("") + "</div>" +
     (S.fav.length < 12 ? '<input id="pf-fav-add" placeholder="' + esc(t_("Add a place: Musigny, Barolo, Mosel…")) + '"><ul class="sugg" id="pf-fav-sugg" hidden></ul>' : "") + "</label>" +
+    // Founding Members already chose their emails with the spot; everyone else chooses here
+    (!S.founding && "newsletter" in p ? '<label class="wide acct-agree"><input id="pf-news" type="checkbox"' + (p.newsletter ? " checked" : "") + "><span>" + t_(NEWS_TEXT) + "</span></label>" : "") +
     '<div class="row wide"><button class="primary" type="submit">' + t_("Save profile") + '</button><span class="note" id="pf-msg"></span></div></form></div>' +
     '<div><h3>' + t_("Your data") + '</h3><div class="acct-card"><p class="lead" style="margin:0">' +
     t_("Kept in your account and on this device: {list}.", { list: countList(c) }) + "</p>" +
@@ -319,7 +355,7 @@ function wire() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return msg(t_("Please enter a valid email address."));
     if (email !== S.email) S.isNew = false;
     if (S.isNew && !$("acct-terms").checked) { $("acct-terms").focus(); return msg(t_("Please confirm that you are 18 or older and accept the Terms of Use.")); }
-    if (S.isNew) S.agreed = true;
+    if (S.isNew) { S.agreed = true; S.news = !!$("acct-news")?.checked; }
     S.email = email; await sendCode();
   };
   const cf = $("acct-code-form");
@@ -379,6 +415,8 @@ function wire() {
     e.preventDefault();
     const row = { display_name: $("pf-name").value.trim() || null, level: $("pf-level").value || null, studying: $("pf-study").value.trim() || null,
       location: $("pf-loc").value.trim() || null, bio: $("pf-bio").value.trim() || null, favourite_places: S.fav.slice(0, 12) };
+    const news = $("pf-news");
+    if (news && news.checked !== !!S.profile.newsletter) { row.newsletter = news.checked; row.newsletter_at = new Date().toISOString(); }
     $("pf-msg").textContent = t_("Saving…");
     const { error } = await S.sb.from("profiles").update(row).eq("id", S.user.id);
     if (error) { $("pf-msg").textContent = t_("Could not save. Please try again."); return; }
@@ -410,7 +448,7 @@ async function sendCode() {
   const options = { shouldCreateUser: create, emailRedirectTo: location.origin + "/?signin=1" };
   let src = "account";
   try { src = sessionStorage.getItem("owa.signup_src") || src; } catch (e) {}
-  if (create) options.data = { terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString(), adult_confirmed: true, signup_source: src };
+  if (create) options.data = { terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString(), adult_confirmed: true, signup_source: src, newsletter_opt_in: !!S.news };
   const { error } = await S.sb.auth.signInWithOtp({ email: S.email, options });
   busy(false);
   if (error && (error.code === "otp_disabled" || /signups not allowed/i.test(error.message))) {
