@@ -335,7 +335,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
       track("founding_confirmed", { founding: !!r.founding });
     }).catch(() => setState("invalid"));
   } else if (unsubTok) {
-    post({ action: "unsubscribe", token: unsubTok }).then((r) => setState(r.ok ? "unsub" : "invalid")).catch(() => setState("invalid"));
+    // links from the Atlas Letter carry a token that starts with l. or p. and are answered by the letter function
+    (/^[lp]\./.test(unsubTok)
+      ? fetch(API.replace(/founding$/, "letter"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "unsubscribe", token: unsubTok }) })
+          .then((r) => r.json().catch(() => ({})))
+      : post({ action: "unsubscribe", token: unsubTok })).then((r) => setState(r.ok ? "unsub" : "invalid")).catch(() => setState("invalid"));
   } else if (!window.OWA_CONFIG?.foundingOpen) {
     setState("soon");
   } else {

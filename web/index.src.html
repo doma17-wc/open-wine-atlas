@@ -5586,6 +5586,8 @@ map.on("load", async () => {
     // a Passport: /u/<handle> redirects to /?u=<handle> (vercel.json)
     if (WEB && QS.get("u")) openPassport(QS.get("u"));
     // the forum: /forum, /community and /t/<id> redirect to /?c=<all, a place or a room> and /?t=<id> (vercel.json)
+    // a link from the Atlas Letter: /?study=1 opens the study tools
+    if (WEB && QS.has("study")) openDash("study");
     if (WEB && QS.get("t")) openThread(QS.get("t"));
     else if (WEB && QS.get("c")) { const c = QS.get("c"); openCommunity(byId.has(c) ? { place: c } : ["study", "grapes", "vintages", "trade"].includes(c) ? { room: c } : { place: null, room: null }); }
     // a link to #<place id> followed inside the open map (or an edited address) flies there too;
