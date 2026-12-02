@@ -4860,11 +4860,11 @@ function sheetActs(p) {
 }
 function refreshActs() { const box = document.querySelector("#sh-head .acts"); if (box && CURRENT) box.outerHTML = sheetActs(CURRENT.p); }
 let toastTimer = null;
-function toast(html) {
+function toast(html, ms) {
   let t = $("toast");
   if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
   t.innerHTML = html; t.hidden = false;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 4200);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms || 4200);
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]");
