@@ -7269,5 +7269,277 @@
   "uuid": null,
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Provence study buddy quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-1093200921249100915",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 6",
+  "title": "Provence study buddy quiz: Who gets 3 out of 3? (Wednesday)",
+  "hook": "Tag the friend you study with. Who gets 3 out of 3?",
+  "places": [
+   "Côtes de Provence",
+   "Bandol"
+  ],
+  "question_keys": [
+   "rhone-south-provence#q1",
+   "rhone-south-provence#q3",
+   "rhone-south-provence#q5"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-6195373452864107966",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "09:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Musigny vs Bonnes-Mares game teaser (Bonnes-Mares tile crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-1559433872532159948",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "vs game",
+  "style": "game mode, fit_tiles, labels off, maxzoom 16, hook 3.2 s, both 5.4 s, ratio 3.0 s, member 3.6 s, preset dusk seed 47, music: waltz",
+  "title": "Two grand crus. Which one is bigger? (Musigny 10.9 ha vs Bonnes-Mares 15.1 ha, 1.4x)",
+  "hook": "Two grand crus. Which one is bigger?",
+  "places": [
+   "Musigny",
+   "Bonnes-Mares"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7714365752597498850",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "11:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Picpoul de Pinet (answer B, given in the 18:30 caption and on the 20:20 story), with the Palette answer (A, Château Simone) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "rhone-south-languedoc#q4"
+  ],
+  "experiment": "",
+  "metricool_uuid": "6139021711480213102",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow and sub, map labels ON (first time in a while), no_vines, maxzoom 16, hook 3.5 s, place 3.3 s, total 3.0 s, member 3.6 s, preset alpine seed 51, music: ambient",
+  "title": "Three grand crus above one town. (Ribeauvillé: Geisberg 7.9, Kirchberg de Ribeauvillé 10.9, Osterberg 25.2; 44.0 ha)",
+  "hook": "Three grand crus above one town.",
+  "places": [
+   "Alsace grand cru Geisberg",
+   "Alsace grand cru Kirchberg de Ribeauvillé",
+   "Alsace grand cru Osterberg"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: only 3 places (shorter reel) and map labels on",
+  "metricool_uuid": "-835804586615028309",
+  "voice": "am_fenrir"
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member, standard card with 620 spots left (375 confirmed today)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8232604604186997198",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "13:05",
+  "type": "post",
+  "format": "cluster",
+  "style": "carousel, labels off, no_vines",
+  "title": "22 premiers crus. Guess the smallest. (Pouilly-Fuissé premiers crus around Fuissé: Les Ménétrières 5.2, Les Brulés 0.8, Le Clos 2.7, Les Vignes Blanches 19.1, Les Perrières 5.8; 22 premiers crus = 193.4 of 800.7 ha)",
+  "hook": "22 premiers crus. Guess the smallest.",
+  "places": [
+   "Les Ménétrières",
+   "Les Brulés",
+   "Le Clos",
+   "Les Vignes Blanches",
+   "Les Perrières"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: first Pouilly-Fuissé premier cru carousel",
+  "metricool_uuid": "-1731263506163219300",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "13:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Ribeauvillé reel teaser (map crop of the cover behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4050718334538920985",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "15:00",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Pouilly-Fuissé post teaser (cover behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6148919129145062740",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "17:20",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Ribera del Duero deep dive teaser (plain; topic from the Niagara caption: Next deep dive: Ribera del Duero)",
+  "hook": "",
+  "places": [
+   "Ribera del Duero"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6103505146791182199",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "18:30",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "Northern Italy quiz: Alps, bubbles, Friulano. Get all 4? (second quiz of the day in place of a cluster: quizzes lead the posts)",
+  "hook": "Alps, bubbles, Friulano. Get all 4?",
+  "places": [
+   "Alto Adige",
+   "Trento"
+  ],
+  "question_keys": [
+   "italy-north-east#q1",
+   "italy-north-east#q3",
+   "italy-north-east#q5",
+   "italy-north-east#q7"
+  ],
+  "experiment": "EXPERIMENT: quiz at 18:30 instead of a cluster post",
+  "metricool_uuid": "7335325301077591764",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "18:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Northern Italy quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-3678282827837715940",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Cerasuolo di Vittoria, only DOCG in Sicilia (answer C, still to show), with the Picpoul answer (B) on top (label Earlier today in a temp copy)",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "italy-south-islands#q5"
+  ],
+  "experiment": "",
+  "metricool_uuid": "909487418586909509",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "21:45",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member, variant 'Claim your numbered badge' with 620 spots left",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4261515565143273791",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 375 confirmed. Followers 6,846 on 2026-12-01.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-02",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "Cerasuolo di Vittoria answer (C) still to show. No stock drafts today. Teasers: quiz hook slides or covers with text behind a teaser duplicate the text, so use plain or a map-only crop. Cinematic explainer not made this week (still no renderer). Game reels this week: 1, 2 Dec. Last 7 days posts: 09:05 quizzes 1,800 to 3,700 views, 13:05 and 18:30 clusters 800 to 2,400, so 18:30 was a quiz today. Voices today: af_bella then am_fenrir. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
