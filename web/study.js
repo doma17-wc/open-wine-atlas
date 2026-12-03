@@ -23,23 +23,26 @@ const BOX_DAYS = [0, 1, 3, 7, 16, 35];
 const SESSION = 10;
 
 // ---------- state
-function blank() { return { cards: {}, done: {}, stats: { answered: 0, right: 0, days: [] }, today: { d: "", n: 0 } }; }
+function blank() { return { cards: {}, done: {}, stats: { answered: 0, right: 0, days: [] }, today: { d: "", n: 0 }, plan: {} }; }
+const planOf = (s) => s && s.plan && typeof s.plan === "object" && !Array.isArray(s.plan) ? s.plan : {};
 function loadState() {
   let s = null;
   try { s = JSON.parse(store.get("study") || "null"); } catch (e) {}
   const b = blank();
   if (!s || typeof s !== "object") return b;
-  return { cards: s.cards || {}, done: s.done || {}, stats: Object.assign(b.stats, s.stats || {}), today: Object.assign(b.today, s.today || {}) };
+  return { cards: s.cards || {}, done: s.done || {}, stats: Object.assign(b.stats, s.stats || {}), today: Object.assign(b.today, s.today || {}), plan: planOf(s) };
 }
 // MY.study can be replaced by a sync from another device: fill in whatever is missing each time
 function norm(s) {
   const b = blank();
   if (!s || typeof s !== "object") return b;
-  return { cards: s.cards || {}, done: s.done || {}, stats: Object.assign(b.stats, s.stats || {}), today: Object.assign(b.today, s.today || {}) };
+  return { cards: s.cards || {}, done: s.done || {}, stats: Object.assign(b.stats, s.stats || {}), today: Object.assign(b.today, s.today || {}), plan: planOf(s) };
 }
 MY.study = norm(MY.study && Object.keys(MY.study).length ? MY.study : loadState());
-const ST = () => { const s = MY.study; if (!s || !s.cards || !s.done || !s.stats || !s.today) MY.study = norm(s); return MY.study; };
+const ST = () => { const s = MY.study; if (!s || !s.cards || !s.done || !s.stats || !s.today || !s.plan) MY.study = norm(s); return MY.study; };
 const save = () => O.saveMY("study");
+// study tools still being tried out (the study plan, practice tests, levels, progress on the map): the atlas owner only
+const preview = () => !!O.preview;
 const dayStr = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 // full study = signed in with a free account (account.js). owa.auth covers the moment before account.js has loaded the session.
 const member = () => {
@@ -283,15 +286,26 @@ function card() {
   if (!el) { el = document.createElement("section"); el.id = "quiz"; el.className = "quiz"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", t_("Quiz")); document.body.appendChild(el); }
   return el;
 }
-async function start(title, qs, back) {
+let ticker = 0;
+const clockTxt = (ms) => { const sec = Math.max(0, Math.round(ms / 1000)); return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); };
+function tick() {
+  if (!QZ || !QZ.test || QZ.ended) { clearInterval(ticker); return; }
+  const left = QZ.test.ends - Date.now(), el = $("qz-clock");
+  if (el) el.textContent = clockTxt(left);
+  if (left <= 0) { clearInterval(ticker); finish(); }
+}
+async function start(title, qs, back, opts) {
   if (!qs.length) { O.toast(t_("Not enough data here for a quiz yet. Try a larger region.")); return; }
   QZ = { title, qs, i: 0, right: 0, missed: [], back, answered: false };
+  clearInterval(ticker);
+  if (opts && opts.minutes) { QZ.test = { t0: Date.now(), ends: Date.now() + opts.minutes * 60e3 }; ticker = setInterval(tick, 1000); }
   O.closeDash();
   card().hidden = false;
   window.OWA_QUIZ_CLICK = onMapClick;
   show();
 }
 function stop(toStudy) {
+  clearInterval(ticker);
   O.quizMode(false);
   window.OWA_QUIZ_CLICK = null;
   const el = $("quiz"); if (el) el.hidden = true;
@@ -314,7 +328,7 @@ function show() {
   QZ.answered = false;
   O.quizMode(q.map === "find" ? "find" : true);
   O.clearSelected();
-  const head = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + '</span><span class="qz-n">' + (QZ.i + 1) + " / " + QZ.qs.length + '</span><button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' +
+  const head = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + '</span><span class="qz-n">' + (QZ.i + 1) + " / " + QZ.qs.length + "</span>" + (QZ.test ? '<span class="qz-n qz-clock" id="qz-clock">' + clockTxt(QZ.test.ends - Date.now()) + "</span>" : "") + '<button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' +
     '<div class="qz-bar"><i style="width:' + (100 * QZ.i / QZ.qs.length).toFixed(1) + '%"></i></div>';
   let body = '<p class="qz-q">' + esc(q.q) + "</p>";
   if (q.kind === "mc") body += '<div class="qz-o">' + q.options.map((o, i) => '<button data-opt="' + i + '">' + esc(o) + "</button>").join("") + "</div>";
@@ -346,7 +360,8 @@ function answer(ok, chosen) {
   const last = QZ.i === QZ.qs.length - 1;
   f.innerHTML = '<b>' + (ok ? t_("Right.") : q.kind === "find" ? t_("Here it is.") : t_("Not quite.")) + "</b> " + (q.explain ? esc(q.explain) : "") +
     '<div class="qz-row"><button class="primary" data-qz="next">' + (last ? t_("See your score") : t_("Next")) + " →</button>" +
-    (name ? '<button class="ghost" data-qz="open" data-id="' + esc(q.place) + '">' + t_("Open {name}", { name: esc(name) }) + "</button>" : "") + "</div>";
+    (name ? '<button class="ghost" data-qz="open" data-id="' + esc(q.place) + '">' + t_("Open {name}", { name: esc(name) }) + "</button>" : "") + "</div>" +
+    (preview() ? '<button type="button" class="qz-rep" data-qz="report">' + t_("Report an error in this question") + "</button>" : "");
   f.querySelector('[data-qz="next"]').focus();
 }
 function next() {
@@ -357,8 +372,16 @@ function next() {
   finish();
 }
 function finish() {
+  if (QZ.ended) return;
+  QZ.ended = true; clearInterval(ticker);
   O.quizMode(true); O.clearSelected();
   const el = card(), n = QZ.qs.length, pct = Math.round(100 * QZ.right / n);
+  // a practice test: questions left unanswered count as missed, and the result is kept with the study plan
+  if (QZ.test) {
+    const pl = ST().plan;
+    pl.tests = (Array.isArray(pl.tests) ? pl.tests : []).concat([{ d: dayStr(), right: QZ.right, n, secs: Math.round((Math.min(Date.now(), QZ.test.ends) - QZ.test.t0) / 1000) }]).slice(-20);
+    save();
+  }
   el.innerHTML = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + '</span><button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' +
     '<div class="qz-end"><b>' + QZ.right + " / " + n + "</b><span>" + (pct >= 90 ? t_("Excellent.") : pct >= 70 ? t_("Well done.") : pct >= 50 ? t_("Good start. The misses come back in your review.") : t_("Keep going. The misses come back in your review.")) + "</span></div>" +
     '<div class="qz-row">' + (QZ.missed.length ? '<button class="primary" data-qz="missed">' + t_("Try the {n} misses again", { n: QZ.missed.length }) + "</button>" : "") +
@@ -406,6 +429,22 @@ document.addEventListener("click", (e) => {
   else if (a === "missed") missedAgain();
   else if (a === "study") stop(true);
   else if (a === "open") { const r = O.byId.get(b.dataset.id); stop(false); if (r) O.goTo(r); }
+  else if (a === "report") {
+    b.outerHTML = '<form class="qz-repf" data-qz-rep><input maxlength="300" aria-label="' + esc(t_("What is wrong with this question?")) + '" placeholder="' + esc(t_("What is wrong with this question?")) + '"><button type="submit">' + t_("Send") + "</button></form>";
+    const i = card().querySelector(".qz-repf input"); if (i) i.focus();
+  }
+});
+// a report goes to the atlas team (admin page) with the question and what the member wrote
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-qz-rep]");
+  if (!f || !QZ) return;
+  e.preventDefault();
+  const q = QZ.qs[QZ.i], why = f.querySelector("input").value.trim(), A = window.OWA_ACCOUNT;
+  const say = (txt) => { const p = document.createElement("p"); p.className = "qz-repd"; p.setAttribute("role", "status"); p.textContent = txt; f.replaceWith(p); };
+  if (!A || !A.signedIn || !A.signedIn()) return say(t_("Sign in to report a question."));
+  f.querySelector("button").disabled = true;
+  A.rpc("report_question", { p_key: q.key, p_question: q.q, p_reason: why })
+    .then(() => say(t_("Thank you. The atlas team will check this question.")), () => say(t_("The report could not be sent right now.")));
 });
 document.addEventListener("keydown", (e) => {
   if (!QZ || $("quiz")?.hidden) return;
@@ -417,10 +456,10 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---------- launching
-async function begin(title, make, back) {
+async function begin(title, make, back, opts) {
   if (leftToday() <= 0) { VIEW = Object.assign({}, VIEW, { pay: true }); O.renderDash(); return; }
   O.toast(t_("Preparing your questions…"));
-  try { const qs = await make(); start(title, qs.slice(0, member() ? qs.length : Math.min(qs.length, Math.max(leftToday(), 1))), back); }
+  try { const qs = await make(); start(title, qs.slice(0, member() ? qs.length : Math.min(qs.length, Math.max(leftToday(), 1))), back, opts); }
   catch (e) { console.warn("study", e); O.toast(t_("The questions could not be loaded right now.")); }
 }
 async function drillQs(path, kinds, n = SESSION) {
@@ -431,6 +470,126 @@ async function drillQs(path, kinds, n = SESSION) {
 async function reviewQs() {
   const keys = dueKeys().slice(0, 20);
   return (await Promise.all(keys.map((k) => fromKey(k).catch(() => null)))).filter(Boolean);
+}
+
+// ---------- preview: the study plan, practice tests, levels and progress on the map
+const TEST_N = 20, TEST_MIN = 15;
+// the names of the exams are those of their awarding bodies; the atlas is independent of all of them
+const EXAMS = [["wset2", "WSET Level 2 Award in Wines"], ["wset3", "WSET Level 3 Award in Wines"], ["wset4", "WSET Level 4 Diploma in Wines"],
+  ["cms", "Court of Master Sommeliers exam"], ["other", N_("Another exam")], ["none", N_("No exam, I study for myself")]];
+// our own levels, earned by what a member knows: none is a job title or a qualification
+const RANKS = [[N_("Newcomer"), 0], [N_("Taster"), 50], [N_("Explorer"), 200], [N_("Scholar"), 600], [N_("Connoisseur"), 1500], [N_("Cartographer"), 4000], [N_("Atlas Master"), 10000]];
+// points: a card counts for the square of its box (1 to 25), so knowing a place for weeks weighs far more than
+// answering it once; a lesson read 15; the best practice test up to 50; notes and tastings are capped, so a level
+// never rewards how much someone tasted
+function points() {
+  const s = ST(); let p = 0;
+  for (const c of Object.values(s.cards)) p += (c.b || 0) * (c.b || 0);
+  p += 15 * Object.keys(s.done).length;
+  p += Math.max(0, ...(s.plan.tests || []).map((t) => t.n ? Math.round(50 * t.right / t.n) : 0));
+  return p + Math.min(30, 3 * (MY.notes || []).length) + Math.min(50, 5 * (MY.journal || []).length);
+}
+function rank() { const p = points(); let i = 0; RANKS.forEach((r, k) => { if (p >= r[1]) i = k; }); return { p, i, next: RANKS[i + 1] || null }; }
+function levelHtml() {
+  const L = rank(), base = RANKS[L.i][1], span = L.next ? L.next[1] - base : 1, done = L.next ? L.p - base : 1;
+  return '<div class="sd-level"><div class="sd-lh"><b>' + t_("Level {n}: {name}", { n: L.i + 1, name: t_(RANKS[L.i][0]) }) + '</b><span>' + t_("{n} points", { n: O.fmtN(L.p) }) + "</span></div>" +
+    '<span class="st-prog"><i style="width:' + Math.min(100, 100 * done / span).toFixed(0) + '%"></i></span>' +
+    '<small>' + (L.next ? t_("{n} points to {name}.", { n: O.fmtN(L.next[1] - L.p), name: t_(L.next[0]) }) : t_("Top level reached.")) + "</small>" +
+    '<div class="sd-medals">' + RANKS.map((r, k) => '<div class="sd-medal' + (k <= L.i ? " on" : "") + (k === L.i ? " now" : "") + '"><i>' + (k + 1) + "</i><span>" + esc(t_(r[0])) + "</span><small>" + O.fmtN(r[1]) + "</small></div>").join("") + "</div>" +
+    '<small>' + t_("Points come from the cards you know, lessons read, practice tests, notes and tastings. Notes and tastings are capped: a level shows what you have learned, not how much you have tasted.") + "</small></div>";
+}
+// the path a card belongs to: a lesson question by its lesson, a data question by the scope its place lies in
+const PATH_OF = new Map();
+function pathOfCard(key) {
+  if (PATH_OF.has(key)) return PATH_OF.get(key);
+  const p = key.split(":"); let pid = null;
+  if (p[0] === "l") { const l = DATA.byLesson.get(p[1]); pid = l ? l.path.id : null; }
+  else if (p[0] === "g") {
+    const id = p.slice(2).join(":"), chain = O.byId.has(id) ? O.pathOf(id) || [] : [];
+    const hit = DATA.paths.find((P) => (P.scope || []).some((k) => chain.includes(k)));
+    pid = hit ? hit.id : null;
+  }
+  PATH_OF.set(key, pid);
+  return pid;
+}
+// the path with the lowest average box among those started; with no cards yet, the first path that has a drill
+function weakPath() {
+  const agg = new Map();
+  for (const [key, c] of Object.entries(ST().cards)) { const pid = pathOfCard(key); if (!pid) continue; const a = agg.get(pid) || [0, 0]; a[0] += c.b || 0; a[1]++; agg.set(pid, a); }
+  let best = null, bv = Infinity;
+  agg.forEach((a, pid) => { const P = DATA.byPath.get(pid), v = a[0] / a[1]; if (P && P.scope && P.scope.length && v < bv) { bv = v; best = P; } });
+  if (best) return { path: best, started: true };
+  const first = DATA.paths.find((P) => P.scope && P.scope.length);
+  return first ? { path: first, started: false } : null;
+}
+async function testQs() {
+  await loadData();
+  const all = [];
+  DATA.paths.forEach((P) => P.lessons.forEach((l) => l.questions.forEach((q) => all.push(lessonQ(l, q)))));
+  let qs = shuffle(all).slice(0, Math.round(TEST_N * 0.7));
+  // the rest from the atlas data of two paths, without the questions answered by a click on the map
+  const kinds = ALL_KINDS.filter((k) => k !== "find");
+  for (const P of shuffle(DATA.paths.filter((x) => x.scope && x.scope.length)).slice(0, 2)) {
+    try { qs = qs.concat(await drillQs(P, kinds, Math.ceil(TEST_N * 0.15))); } catch (e) {}
+  }
+  return shuffle(qs).slice(0, TEST_N);
+}
+// every place with at least one card: 2 when all its cards are in box 3 or higher, 1 otherwise
+function progressPlaces() {
+  const by = new Map();
+  const add = (id, b) => { if (!id || !O.byId.has(id)) return; const a = by.get(id) || []; a.push(b || 0); by.set(id, a); };
+  for (const [key, c] of Object.entries(ST().cards)) {
+    const p = key.split(":");
+    if (p[0] === "g") add(p.slice(2).join(":"), c.b);
+    else if (p[0] === "l") { const l = DATA && DATA.byLesson.get(p[1]); const q = l && l.questions.find((x) => x.id === p.slice(2).join(":")); if (q && q.place) add(q.place, c.b); }
+  }
+  const m = new Map();
+  by.forEach((bs, id) => m.set(id, bs.every((b) => b >= 3) ? 2 : 1));
+  return m;
+}
+function hideProgress() { O.studyProgress(null); const el = $("sp-bar"); if (el) el.remove(); }
+function showProgress() {
+  const m = progressPlaces();
+  if (!m.size) { O.toast(t_("Answer a few questions first. Every place you study then shows on the map.")); return; }
+  O.studyProgress(m);
+  O.closeDash();
+  let strong = 0; m.forEach((v) => { if (v === 2) strong++; });
+  let el = $("sp-bar");
+  if (!el) { el = document.createElement("div"); el.id = "sp-bar"; el.className = "sp-bar"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.innerHTML = "<b>" + t_("Your study progress") + '</b><span class="sp-k s">' + t_("Strong") + " " + strong + '</span><span class="sp-k l">' + t_("Learning") + " " + (m.size - strong) + "</span>" +
+    '<button type="button" data-sp="study">' + t_("Back to Study") + '</button><button type="button" data-sp="hide" aria-label="' + esc(t_("Hide study progress")) + '">✕</button>';
+  // frame the country with the most places studied: places on several continents would show the whole globe and no colour
+  const perCc = new Map();
+  m.forEach((v, id) => { const cc = O.byId.get(id)[2]; perCc.set(cc, (perCc.get(cc) || 0) + 1); });
+  const top = [...perCc.entries()].sort((x, y) => y[1] - x[1])[0][0];
+  const b = [180, 90, -180, -90];
+  m.forEach((v, id) => { const rec = O.byId.get(id), r = rec[6]; if (!r || rec[2] !== top) return; b[0] = Math.min(b[0], r[0]); b[1] = Math.min(b[1], r[1]); b[2] = Math.max(b[2], r[2]); b[3] = Math.max(b[3], r[3]); });
+  if (b[0] <= b[2]) { const w = Math.max(b[2] - b[0], 0.6) * 0.15, h = Math.max(b[3] - b[1], 0.4) * 0.15; O.fitTo([b[0] - w, b[1] - h, b[2] + w, b[3] + h], "region"); }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("#sp-bar [data-sp]"); if (!b) return;
+  hideProgress();
+  if (b.dataset.sp === "study") O.openDash("study");
+});
+window.addEventListener("owa:preview", () => { if (!preview()) hideProgress(); });
+function todayHtml() {
+  const s = ST(), pl = s.plan, due = dueKeys().length, weak = weakPath(), tests = Array.isArray(pl.tests) ? pl.tests : [], last = tests[tests.length - 1];
+  const days = /^\d{4}-\d{2}-\d{2}$/.test(pl.date || "") ? Math.round((new Date(pl.date + "T00:00:00") - new Date(dayStr() + "T00:00:00")) / 864e5) : null;
+  const step = (n, title, sub, btn) => '<li><span class="sd-n">' + n + '</span><div><b>' + title + "</b><small>" + sub + "</small></div>" + btn + "</li>";
+  return '<section class="sd"><div class="sd-exam">' +
+    '<label>' + t_("I am preparing for") + '<select id="sd-exam"><option value="">' + t_("Choose…") + "</option>" + EXAMS.map(([v, l]) => '<option value="' + v + '"' + (pl.exam === v ? " selected" : "") + ">" + esc(t_(l)) + "</option>").join("") + "</select></label>" +
+    '<label>' + t_("Exam date") + '<input type="date" id="sd-date" value="' + esc(pl.date || "") + '"></label>' +
+    '<div class="sd-count"><b>' + (days == null ? "–" : Math.max(0, days)) + "</b><span>" + (days == null ? t_("add your exam date") : days < 0 ? t_("the exam date has passed") : days === 1 ? t_("day to your exam") : t_("days to your exam")) + "</span></div></div>" +
+    levelHtml() +
+    "<h3>" + t_("Today, about 20 minutes") + '</h3><ol class="sd-steps">' +
+    step(1, t_("Review the cards that are due"), due ? t_("{n} cards are waiting.", { n: due }) : t_("Nothing is due. A region drill makes new cards."),
+      '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button>") +
+    (weak ? step(2, t_("Work on your weak spot: {name}", { name: esc(weak.path.title) }), weak.started ? t_("This path has your lowest scores.") : t_("You have not started this path yet."),
+      '<button class="mini-btn" data-st-drill="' + esc(weak.path.id) + '">' + t_("Region drill") + "</button>") : "") +
+    step(weak ? 3 : 2, t_("Take a practice test"), last ? t_("Last result: {right} of {n} on {date}.", { right: last.right, n: last.n, date: esc(last.d) }) : t_("{n} questions in {m} minutes.", { n: TEST_N, m: TEST_MIN }),
+      '<button class="mini-btn" data-st="test">' + t_("Start the test") + "</button>") +
+    '</ol><div class="row"><button class="mini-btn" data-st="progress">' + t_("Show my progress on the map") + "</button></div>" +
+    '<p class="note">' + t_("Preview: the study plan, practice tests, levels and progress on the map are visible to the atlas team only for now.") + "</p></section>";
 }
 
 // ---------- the Study tab in My atlas
@@ -455,9 +614,9 @@ function statusLine() {
 function hub() {
   const due = dueKeys().length, cards = Object.keys(ST().cards).length;
   return '<p class="lead">' + t_("Learn the wine regions of the world on the map. Read a lesson, then test yourself: where a place is, its grapes, its rank, its neighbours. What you miss comes back until you know it.") + "</p>" +
-    statusLine() + (VIEW.pay ? paywallHtml() : "") +
-    '<div class="st-review"><div><b>' + t_("Review") + "</b><span>" + (cards ? t_("{n} cards due today, out of {all}", { n: due, all: cards }) : t_("Every question you answer becomes a card here.")) + "</span></div>" +
-    '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button></div>" +
+    (preview() ? todayHtml() : "") + statusLine() + (VIEW.pay ? paywallHtml() : "") +
+    (preview() ? "" : '<div class="st-review"><div><b>' + t_("Review") + "</b><span>" + (cards ? t_("{n} cards due today, out of {all}", { n: due, all: cards }) : t_("Every question you answer becomes a card here.")) + "</span></div>" +
+    '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button></div>") +
     "<h3>" + t_("Study paths") + '</h3><div class="st-paths">' + DATA.paths.map((p) => {
       const done = p.lessons.filter((l) => ST().done[l.id]).length;
       return '<button class="st-path" data-st-path="' + esc(p.id) + '"><b>' + esc(p.title) + "</b><span>" + esc(t_(p.level)) + " · " + t_("{n} lessons", { n: p.lessons.length }) + "</span>" +
@@ -505,6 +664,8 @@ function wire() {
     const d = b.dataset;
     if (d.st === "hub") { VIEW = { path: null, lesson: null }; }
     else if (d.st === "review") { const back = Object.assign({}, VIEW); return begin(t_("Review"), reviewQs, back); }
+    else if (d.st === "test") { const back = Object.assign({}, VIEW); return begin(t_("Practice test"), testQs, back, { minutes: TEST_MIN }); }
+    else if (d.st === "progress") { return showProgress(); }
     else if (d.stPath) { VIEW = { path: d.stPath, lesson: null }; }
     else if (d.stLesson) { VIEW = { path: DATA.byLesson.get(d.stLesson).path.id, lesson: d.stLesson }; }
     else if (d.stDone) { const s = ST(); if (s.done[d.stDone]) delete s.done[d.stDone]; else s.done[d.stDone] = Date.now(); save(); }
@@ -519,6 +680,13 @@ function wire() {
     }
     O.renderDash();
     const db = $("dashBody"); if (db) db.scrollTop = 0;
+  });
+  // the study plan: the exam and its date are kept with the progress and sync with it
+  body.addEventListener("change", (e) => {
+    if (e.target.id !== "sd-exam" && e.target.id !== "sd-date") return;
+    const pl = ST().plan;
+    if (e.target.id === "sd-exam") pl.exam = e.target.value || undefined; else pl.date = e.target.value || undefined;
+    save(); O.renderDash();
   });
 }
 
@@ -569,6 +737,38 @@ css.textContent = `
 .st-places { margin: 6px 0 4px; }
 .st-key { margin: 22px 0 8px; padding: 12px 14px; border-left: 3px solid var(--gold); background: #1a1712; border-radius: 0 10px 10px 0; }
 .st-key ul { margin: 6px 0 0; padding-left: 18px; } .st-key li { margin: 3px 0; color: #d6cdbd; }
+.qz-clock { color: var(--gold, #e7c06a); }
+.qz-rep { margin-top: 10px; background: none; border: 0; padding: 0; color: var(--muted, #8d877c); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+.qz-repf { display: flex; gap: 6px; margin-top: 10px; } .qz-repf input { flex: 1; min-width: 0; background: #111114; border: 1px solid var(--line, #2a2a31); border-radius: 8px; padding: 7px 9px; color: inherit; font: inherit; font-size: 13px; }
+.qz-repf button { border: 1px solid var(--line, #2a2a31); background: #1b1b20; color: inherit; border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.qz-repd { margin: 10px 0 0; font-size: 12.5px; color: var(--muted, #8d877c); }
+.sd { display: grid; gap: 14px; margin: 4px 0 18px; padding: 16px; border: 1px solid #5a4a2a; border-radius: 12px; background: #15140f; }
+.sd h3 { margin: 4px 0 0; }
+.sd-exam { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.sd-exam label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); min-width: 0; }
+.sd-exam select, .sd-exam input { width: 100%; box-sizing: border-box; min-width: 0; background: #1b1b1f; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--parchment); font: 13px var(--f-body); }
+.sd-count { display: grid; justify-items: end; } .sd-count b { font: 500 30px/1 var(--f-mono); color: var(--gold); } .sd-count span { font-size: 12px; color: var(--muted); }
+.sd-level { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #17171b; }
+.sd-lh { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; } .sd-lh b { font: 600 20px/1.15 var(--f-display); } .sd-lh span { font: 12px var(--f-mono); color: var(--muted); }
+.sd-level small { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.sd-medals { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; margin: 8px 0 4px; }
+.sd-medal { display: grid; justify-items: center; gap: 3px; text-align: center; color: var(--muted); font-size: 12px; }
+.sd-medal i { font: 500 15px var(--f-mono); font-style: normal; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; margin-bottom: 8px; position: relative; }
+.sd-medal i::after { content: ""; position: absolute; bottom: -9px; left: 50%; width: 13px; height: 9px; transform: translateX(-50%); background: var(--line); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 60%, 0 100%); }
+.sd-medal.on { color: var(--parchment); } .sd-medal.on i { background: var(--gold); border-color: var(--gold); color: #17130b; } .sd-medal.on i::after { background: var(--copper); }
+.sd-medal.now i { box-shadow: 0 0 0 3px #15140f, 0 0 0 4px var(--gold); }
+.sd-medal small { font-family: var(--f-mono); font-size: 11px; }
+.sd-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.sd-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.sd-steps li:first-child { border-top: 0; }
+.sd-n { font: 12px var(--f-mono); color: var(--muted); } .sd-steps div { display: grid; gap: 2px; } .sd-steps b { font-weight: 500; } .sd-steps small { color: var(--muted); font-size: 12.5px; }
+.sd-steps .primary { background: var(--gold); color: #17130b; border: 1px solid transparent; font: inherit; font-weight: 600; padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+.sd-steps .primary:disabled { opacity: .45; cursor: default; }
+@media (max-width: 620px) { .sd-exam { grid-template-columns: minmax(0, 1fr); } .sd-count { justify-items: start; } .sd-steps li { grid-template-columns: 26px minmax(0, 1fr); } .sd-steps li > button { grid-column: 2; justify-self: start; } }
+.sp-bar { position: fixed; z-index: 25; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+  max-width: calc(100vw - 24px); padding: 9px 12px 9px 16px; background: var(--panel, #141418); border: 1px solid var(--line, #2a2a31); border-radius: 999px; color: var(--parchment, #e6dccb); font: 13px var(--f-body, sans-serif); box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.sp-bar b { font-weight: 500; } .sp-k::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; } .sp-k.s::before { background: var(--vine, #7f9b6f); } .sp-k.l::before { background: var(--gold, #e7c06a); }
+.sp-bar button { border: 1px solid var(--line, #2a2a31); background: #1b1b20; color: inherit; border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 12.5px; cursor: pointer; }
 `;
 document.head.appendChild(css);
 

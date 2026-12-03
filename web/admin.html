@@ -197,6 +197,11 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     </section>
 
     <section class="sec card">
+      <div class="sec-h"><h2>Question reports <span id="qrepCount" style="color:var(--muted)"></span></h2><p>Study questions a member reported as wrong. Check the question against its source, then mark it fixed or dismiss it.</p></div>
+      <div id="qreports"></div>
+    </section>
+
+    <section class="sec card">
       <div class="sec-h">
         <h2>Member posts <span id="postCount" style="color:var(--muted)"></span></h2>
         <div class="tools">
@@ -320,10 +325,19 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     if (e1 || e2) { $("updated").textContent = "could not load"; console.warn(e1 || e2); return; }
     USERS = users || [];
     renderKpis(o); renderChart(o); renderActive(o); renderFunnel(o); renderLists(o, await names()); renderUsers();
-    loadReports(); loadPosts();
+    loadReports(); loadPosts(); loadQuestionReports();
     $("updated").textContent = "updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
 
+  // still coming back: of the accounts that are at least N days old, how many opened the atlas N days or more after
+  // they joined. It needs no history of visits: the day an account joined and the last time it was seen are enough.
+  function retentionKpi(days) {
+    const now = Date.now(), old = USERS.filter((u) => u.created_at && now - new Date(u.created_at) >= days * 864e5);
+    const back = old.filter((u) => u.last_seen_at && new Date(u.last_seen_at) - new Date(u.created_at) >= days * 864e5).length;
+    const pct = old.length ? Math.round(100 * back / old.length) : null;
+    return '<div class="card kpi"><div class="n">' + (pct == null ? "–" : pct + "%") + '</div><div class="l">Still coming back after ' + days + " days</div>" +
+      '<div class="d' + (back ? "" : " zero") + '">' + n(back) + " of " + n(old.length) + " accounts at least " + days + " days old</div></div>";
+  }
   function renderKpis(o) {
     const items = o.items || {};
     const k = (num, label, delta, cls = "") => '<div class="card kpi"><div class="n ' + cls + '">' + num + '</div><div class="l">' + label + "</div>" +
@@ -334,6 +348,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       k(n(o.active_7d), "Active in 7 days", n(o.active_today) + " today · " + n(o.active_30d) + " in 30 days") +
       '<div class="card kpi"><div class="n gold">' + n(o.founding) + '<span style="font-size:20px;color:var(--muted)"> / 1,000</span></div><div class="l">Founding spots</div>' +
         '<div class="bar1k"><i style="width:' + Math.min(100, (o.founding || 0) / 10).toFixed(1) + '%"></i></div></div>' +
+      retentionKpi(7) + retentionKpi(30) +
       k(n(items.saved), "Places saved") + k(n(items.tasting), "Tastings logged") + k(n(items.note), "Notes written") + k(n(items.study), "Study cards in progress");
   }
 
@@ -438,6 +453,26 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
         '<button data-mod="dismiss" data-h="' + esc(r.handle) + '" data-i="' + esc(r.item || "") + '">Dismiss</button></div></div>';
     }).join("") : '<p style="color:var(--muted);margin:0">No open reports.</p>';
   }
+  // ---------- study questions reported as wrong (admin_question_reports)
+  async function loadQuestionReports() {
+    const { data, error } = await sb.rpc("admin_question_reports");
+    if (error) { $("qrepCount").textContent = ""; $("qreports").innerHTML = '<p style="color:var(--muted);margin:0">Question reports are not switched on in the database yet.</p>'; return; }
+    const list = data || [];
+    $("qrepCount").textContent = list.length ? "· " + n(list.length) + " open" : "";
+    $("qreports").innerHTML = list.length ? list.map((r) =>
+      '<div class="rep"><div class="rep-h"><span class="pill">Question</span> <span class="sub mono">' + esc(r.key) + '</span> <span class="sub">' + n(r.count) + " report" + (r.count > 1 ? "s" : "") + " · " + ago(r.last) + "</span></div>" +
+      "<b>" + esc(r.question || "(no text kept)") + "</b>" +
+      ((r.reasons || []).length ? '<ul class="rep-why">' + r.reasons.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
+      '<div class="rep-acts"><button data-qrep="fixed" data-k="' + esc(r.key) + '">Mark as fixed</button><button data-qrep="dismissed" data-k="' + esc(r.key) + '">Dismiss</button></div></div>').join("")
+      : '<p style="color:var(--muted);margin:0">No open question reports.</p>';
+  }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-qrep]"); if (!b) return;
+    b.disabled = true;
+    const { error } = await sb.rpc("admin_question_report_set", { p_key: b.dataset.k, p_status: b.dataset.qrep });
+    if (error) { alert("Could not do it: " + error.message); b.disabled = false; return; }
+    loadQuestionReports();
+  });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-mod]"); if (!b) return;
     if (b.dataset.mod === "block" && !confirm("Block @" + b.dataset.h + "? Their Passport, shared notes, discussions and replies disappear from the site, and they can no longer post.")) return;
