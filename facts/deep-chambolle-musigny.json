@@ -1,0 +1,220 @@
+{
+ "slug": "deep-chambolle-musigny",
+ "place": "Chambolle-Musigny",
+ "atlas_id": "fr-inao-a150",
+ "made": "2026-12-03",
+ "hook": {
+  "text": "A red village. A white grand cru.",
+  "answer": "Village and premier cru Chambolle-Musigny are red only; the grand cru Musigny also exists in white (Chardonnay).",
+  "sources": [
+   {
+    "name": "INAO product sheet Chambolle-Musigny: 'L'AOP Chambolle-Musigny est un vin rouge de Bourgogne' ... 'le grand cru AOP Musigny (qui existe également en blanc)'",
+    "url": "https://www.inao.gouv.fr/node/2472/printable/pdf"
+   },
+   {
+    "name": "Open Wine Atlas INAO data: Chambolle-Musigny wines Red only; Musigny wines Red and White (main Chardonnay B)",
+    "url": "web/data/details-fr.json"
+   }
+  ]
+ },
+ "topical": "No dated event this week; plan 'why' is the Burgundy study path (Côte d'Or lesson: Morey-Saint-Denis and Chambolle-Musigny). Kept.",
+ "station": {
+  "name": "Dijon-Longvic",
+  "id": "21473001",
+  "height_m": 219,
+  "lat": "47°16'04\"N",
+  "lon": "5°05'17\"E",
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "edited": "2026-06-06",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf",
+  "note": "Reused from facts/deep-gevrey-chambertin.json (same fiche, read 2026-11-27); cross-checked there against deep-pommard / deep-cote-de-beaune. No Météo-France fiche with full normals inside the AOC."
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "note": "Monthly sunshine 1991-2020 reused from facts/deep-pauillac.json, deep-margaux.json, deep-sauternes.json (same fiche, annual 2,069.8 h)."
+ },
+ "monthly": {
+  "sun_h": [
+   60.8,
+   95.1,
+   159.8,
+   193.7,
+   215.5,
+   240.3,
+   256.9,
+   239.7,
+   190.9,
+   118,
+   66.5,
+   52.9
+  ],
+  "sun_year_printed": 1890.0,
+  "frost_days_tn_le_0": [
+   16.0,
+   14.6,
+   7.7,
+   2.1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1.1,
+   6.5,
+   13.6
+  ],
+  "frost_year_printed": 61.5,
+  "merignac_sun_h": [
+   89.8,
+   117.4,
+   170.2,
+   186,
+   220.8,
+   237.7,
+   256,
+   248.8,
+   208.8,
+   150.3,
+   100,
+   84.1
+  ],
+  "merignac_sun_year": 2069.8
+ },
+ "derived": {
+  "station_to_aoc_centre_km": {
+   "value": 13.31,
+   "shown": "13",
+   "how": "haversine Dijon-Longvic 47.26778,5.08806 to atlas centre 47.18661,4.95851"
+  },
+  "sun_sum_check": {
+   "value": 1890.1,
+   "how": "sum(sun_h) vs printed 1890.0"
+  },
+  "merignac_sun_sum_check": {
+   "value": 2069.9,
+   "how": "sum vs printed 2069.8, shown 2,070"
+  },
+  "frost_sum_check": {
+   "value": 61.6,
+   "how": "sum(frost_days) 61.6 vs printed 61.5 (rounding); printed value shown"
+  },
+  "frost_free_months": {
+   "value": "May-Sep all 0",
+   "how": "frost_days[4:9]"
+  }
+ },
+ "claims": [
+  {
+   "claim": "AOC area 182.5 ha, one commune (Chambolle-Musigny)",
+   "value": 182.5,
+   "source": "Open Wine Atlas INAO geodata fr-inao-a150; INAO sheet: area covers only the commune of Chambolle-Musigny",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Commune lies between Nuits-Saint-Georges and Dijon",
+   "source": "INAO sheet 'La commune de Chambolle-Musigny est située entre Nuits-Saint-Georges et Dijon'",
+   "url": "https://www.inao.gouv.fr/node/2472/printable/pdf"
+  },
+  {
+   "claim": "In 1878 Chambolle added the name of its most famous lieu-dit, Musigny",
+   "value": 1878,
+   "source": "INAO sheet 'C'est en 1878 que le village de Chambolle associa à son nom celui du plus célèbre de ses lieux-dits : Musigny'",
+   "url": "https://www.inao.gouv.fr/node/2472/printable/pdf"
+  },
+  {
+   "claim": "Chambolle-Musigny village and premier cru: red only, Pinot Noir main grape",
+   "source": "INAO sheet 'vin rouge'; atlas INAO wines list (Red, main Pinot Noir N)",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "2 grands crus: Musigny and (most of) Bonnes-Mares; Bonnes-Mares shared with Morey-Saint-Denis",
+   "source": "INAO sheet; atlas fr-inao-a137 communes Chambolle-Musigny and Morey-Saint-Denis; Study lesson 'Chambolle-Musigny has two grands crus'",
+   "url": "https://www.inao.gouv.fr/node/2472/printable/pdf"
+  },
+  {
+   "claim": "Musigny 10.9 ha, may also be white from Chardonnay",
+   "value": 10.9,
+   "source": "Atlas fr-inao-a211 area_ha and wines (White, main Chardonnay B); INAO sheet 'qui existe également en blanc'",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "24 premiers crus",
+   "value": 24,
+   "source": "INAO sheet '24 lieux-dits ... classés en premiers crus'; atlas lists 24 (fr-inao-d450..d473)",
+   "url": "https://www.inao.gouv.fr/node/2472/printable/pdf"
+  },
+  {
+   "claim": "Les Amoureuses lies just below Musigny and is the most famous premier cru",
+   "source": "Open Wine Atlas Study lesson (Côte d'Or) and atlas_note; atlas neighbours d455 / a211",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "Terrain 238 to 351 m, mean 272 m, dominant aspect SE",
+   "value": [
+    238,
+    272,
+    351
+   ],
+   "source": "Open Wine Atlas terrain (Mapterhorn DEM)",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Sunshine 1,890 h/yr Dijon-Longvic, 2,070 h Bordeaux-Mérignac",
+   "source": "Météo-France 1991-2020 fiches 21473001 and 33281001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  },
+  {
+   "claim": "61.5 days/yr with Tn <= 0 °C at Dijon-Longvic; none May-Sep",
+   "source": "Météo-France 1991-2020 fiche 21473001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  },
+  {
+   "claim": "Max yield 49 hl/ha red Musigny, 58 village Chambolle; min 9,000 vines/ha",
+   "source": "INAO data in the atlas (details-fr.json)",
+   "url": "web/data/details-fr.json"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "When did Chambolle add Musigny to its name?",
+   "options": [
+    "1847",
+    "1878",
+    "1936"
+   ],
+   "answer": "B, 1878",
+   "source": "https://www.inao.gouv.fr/node/2472/printable/pdf"
+  },
+  {
+   "q": "Which grand cru may also be white?",
+   "options": [
+    "Bonnes-Mares",
+    "Les Amoureuses",
+    "Musigny"
+   ],
+   "answer": "C, Musigny",
+   "source": "https://www.inao.gouv.fr/node/2472/printable/pdf"
+  },
+  {
+   "q": "How many premiers crus does Chambolle have?",
+   "options": [
+    "9",
+    "24",
+    "41"
+   ],
+   "answer": "B, 24",
+   "source": "https://www.inao.gouv.fr/node/2472/printable/pdf"
+  }
+ ],
+ "dropped": [
+  "Soils: INAO sheet text extraction was incomplete around geology; atlas bedrock (70% unconsolidated sediments) not shown to avoid oversimplifying. No Soil layer.",
+  "Rain and heat not shown (already in the Gevrey deep dive from the same station); Sun and Frost used instead.",
+  "Musigny white 'tiny quantities' / 'rare' not stated: no production figure sourced."
+ ]
+}

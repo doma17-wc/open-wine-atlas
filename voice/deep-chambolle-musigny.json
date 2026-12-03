@@ -1,0 +1,108 @@
+{
+ "voice": "bm_fable",
+ "lang": "en-gb",
+ "lines": [
+  {
+   "t0": 0.15,
+   "seg_end": 3.4,
+   "text": "A red village. A white GRANDCRU.",
+   "phonemes": "ɐ ɹˈɛd vˈɪlɪdʒ. ɐ wˈaɪt ɡɹˈɒŋ kɹˈuː.",
+   "speed": 1.0,
+   "dur": 2.79,
+   "file": "l00.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 3.75,
+   "seg_end": 9.6,
+   "text": "Under 183 hectares. In eighteen seventy-eight, CHAMBOLLE added MUSIGNY.",
+   "phonemes": "ˌʌndə wˈɒnhˈʌndɹɪdən ˈeɪti θɹˈiː hˈɛkteəz. ɪn ˈeɪtiːn sˈɛvəntiˈeɪt, ʃɒmbˈɒl ˈadɪd muːziːnjˈiː.",
+   "speed": 1.05,
+   "dur": 5.55,
+   "file": "l01.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 9.85,
+   "seg_end": 13.5,
+   "text": "Village wines: red only, from PINOT.",
+   "phonemes": "vˈɪlɪdʒ wˈaɪnz: ɹˈɛd ˈəʊnli, fɹɒm pˈiːnəʊ nwˈɑː.",
+   "speed": 1.0,
+   "dur": 3.35,
+   "file": "l02.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 13.75,
+   "seg_end": 17.5,
+   "text": "But MUSIGNY may also be white.",
+   "phonemes": "bˌʌt muːziːnjˈiː mˈeɪ ˈɔːlsəʊ biː wˈaɪt.",
+   "speed": 1.0,
+   "dur": 2.5,
+   "file": "l03.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 17.85,
+   "seg_end": 24.0,
+   "text": "From 238 to 351 metres, facing mainly south-east.",
+   "phonemes": "fɹɒm tˈuːhˈʌndɹɪdən θˈɜːti ˈeɪt tə θɹˈiːhˈʌndɹɪdən fˈɪfti wˈɒn mˈiːtəz, fˈeɪsɪŋ mˈeɪnli sˈaʊθˈiːst.",
+   "speed": 1.0,
+   "dur": 5.8,
+   "file": "l04.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 24.35,
+   "seg_end": 30.5,
+   "text": "DIJON: eighteen hundred and ninety hours of sun a year. Bordeaux gets more.",
+   "phonemes": "dˈiːʒɒn lɒŋvˈiːk: ˈeɪtiːn hˈʌndɹɪd and nˈaɪnti ˈaʊəz ɒv sˈʌn ɐ jˈiə. bˈɔːdəʊ ɡˈɛts mˈɔː.",
+   "speed": 1.0,
+   "dur": 5.12,
+   "file": "l05.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 30.85,
+   "seg_end": 37.0,
+   "text": "The same station counts sixty-one and a half frosty days a year, and none from May to September.",
+   "phonemes": "ðə sˈeɪm stˈeɪʃən kˈaʊnts sˈɪkstiwˈɒn and ɐ hˈɑːf fɹˈɒsti dˈeɪz ɐ jˈiə, and nˈɒn fɹɒm mˈeɪ tə sɛptˈɛmbə.",
+   "speed": 1.0,
+   "dur": 5.85,
+   "file": "l06.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 37.35,
+   "seg_end": 45.0,
+   "text": "Twenty-four PREMIERS. AMOUREUSES lies below MUSIGNY. Red MUSIGNY: forty-nine hectolitres a hectare, at most.",
+   "phonemes": "twˈɛntifˈɔː pɹˈɛmjeɪ kɹˈuː. leɪz amuːɹˈɜːz lˈaɪz bɪlˈəʊ muːziːnjˈiː. ɹˈɛd muːziːnjˈiː: fˈɔːtinˈaɪn hˈɛktəlˌiːtəz ɐ hˈɛkteə, at mˈəʊst.",
+   "speed": 1.1,
+   "dur": 7.21,
+   "file": "l07.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 45.25,
+   "seg_end": 54.9,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈansəz ɪnðə fˈɜːst kˈɒmɛnt.",
+   "speed": 1.0,
+   "dur": 4.03,
+   "file": "l08.wav",
+   "sr": 24000
+  },
+  {
+   "t0": 55.15,
+   "seg_end": 59.5,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː at ˈəʊpən wˈaɪn ˈatləs dˈɒt kˈɒm.",
+   "speed": 1.0,
+   "dur": 3.31,
+   "file": "l09.wav",
+   "sr": 24000
+  }
+ ],
+ "slug": "deep-chambolle-musigny",
+ "music_duck_db": 6
+}

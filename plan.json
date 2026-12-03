@@ -434,20 +434,20 @@
    "place": "Valpolicella",
    "atlas_id": "it-eupdo-PDO-IT-A0442",
    "series": "",
-   "not_before": "2026-12-02",
+   "not_before": "2026-12-09",
    "why": "Italy study path: Corvina, appassimento in the fruttai, Amarone and Ripasso",
    "status": "planned",
-   "note": "Added 2026-11-17 to keep 6+ planned. Slot 17:50. Amarone outline it-eupdo-PDO-IT-A0435 is an option. Moved to 2 Dec on 2026-11-25: non-classic window full."
+   "note": "Added 2026-11-17 to keep 6+ planned. Slot 17:50. Amarone outline it-eupdo-PDO-IT-A0435 is an option. Moved to 2 Dec on 2026-11-25: non-classic window full. Moved to 9 Dec on 2026-12-03: Niagara and Ribera del Duero filled the 2 non-classic slots."
   },
   {
    "slug": "deep-jerez",
    "place": "Jerez",
    "atlas_id": "es-eupdo-PDO-ES-A1483",
    "series": "",
-   "not_before": "2026-12-03",
+   "not_before": "2026-12-10",
    "why": "Spain study path: albariza, Palomino, flor and the solera, poniente and levante",
    "status": "planned",
-   "note": "Added 2026-11-17. Slot 17:50. Outline is the 248,264 ha production zone of 9 municipalities, not vineyard area. Moved to 3 Dec on 2026-11-26: two non-classics (Rías Baixas, Rheingau) in the last 7 days."
+   "note": "Added 2026-11-17. Slot 17:50. Outline is the 248,264 ha production zone of 9 municipalities, not vineyard area. Moved to 3 Dec on 2026-11-26: two non-classics (Rías Baixas, Rheingau) in the last 7 days. Moved to 10 Dec on 2026-12-03: non-classic window full."
   },
   {
    "slug": "deep-margaux",
@@ -566,8 +566,9 @@
    "series": "",
    "not_before": "2026-12-02",
    "why": "Burgundy study path: Côte de Nuits village of fine-boned Pinot Noir, grands crus Musigny and Bonnes-Mares",
-   "status": "planned",
-   "note": "Added 2026-11-24 to keep 4+ classics planned. Slot 17:50. Look up the atlas id and verify the grand cru list in the INAO data."
+   "status": "posted",
+   "note": "Added 2026-11-24 to keep 4+ classics planned. Slot 17:50. Look up the atlas id and verify the grand cru list in the INAO data. Made 2026-12-03. Hook 'A red village. A white grand cru.' (INAO sheet: Chambolle-Musigny red; Musigny also white). Climate reused from the Dijon-Longvic Météo-France 1991-2020 fiche (Gevrey facts); Sun vs Mérignac and Frost layers instead of Rain/Heat. Grand cru marker Bonnes-Mares dropped from the colour shot (label hit the chips).",
+   "slot": "2026-12-03T17:50+01:00"
   },
   {
    "slug": "deep-pouilly-fume",

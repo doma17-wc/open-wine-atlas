@@ -1,0 +1,538 @@
+{
+ "slug": "deep-chambolle-musigny",
+ "id": "fr-inao-a150",
+ "duration": 59.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "alpine",
+  69
+ ],
+ "markers": [
+  {
+   "lng": 4.9535,
+   "lat": 47.1761,
+   "label": "Musigny",
+   "shots": [
+    2,
+    5
+   ]
+  },
+  {
+   "lng": 4.957,
+   "lat": 47.1798,
+   "label": "Les Amoureuses",
+   "shots": [
+    5
+   ]
+  },
+  {
+   "lng": 5.0881,
+   "lat": 47.2678,
+   "label": "Dijon-Longvic · 219 m",
+   "shots": [
+    4
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.978,
+     47.222,
+     11.4,
+     0,
+     0
+    ],
+    [
+     2.0,
+     4.958,
+     47.185,
+     13.0,
+     0,
+     10
+    ]
+   ],
+   "layers": {},
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 8.5,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.958,
+     47.185,
+     13.0,
+     0,
+     10
+    ],
+    [
+     8.5,
+     4.958,
+     47.185,
+     13.25,
+     -8,
+     26
+    ]
+   ],
+   "layers": {},
+   "labels": false
+  },
+  {
+   "name": "colour",
+   "dur": 8.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     4.9558,
+     47.1875,
+     13.15,
+     0,
+     32
+    ],
+    [
+     8.5,
+     4.9558,
+     47.1875,
+     13.35,
+     -14,
+     42
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 7.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     4.9555,
+     47.1835,
+     13.85,
+     236,
+     62
+    ],
+    [
+     7.0,
+     4.9555,
+     47.1835,
+     14.0,
+     292,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.4
+  },
+  {
+   "name": "climate",
+   "dur": 13.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 490
+   },
+   "cam": [
+    [
+     0,
+     4.958,
+     47.186,
+     12.3,
+     0,
+     20
+    ],
+    [
+     5.0,
+     5.02,
+     47.262,
+     10.0,
+     0,
+     4
+    ],
+    [
+     13.5,
+     5.02,
+     47.262,
+     9.95,
+     3,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "crus",
+   "dur": 8.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 380
+   },
+   "cam": [
+    [
+     0,
+     4.9562,
+     47.1792,
+     14.3,
+     20,
+     44
+    ],
+    [
+     8.5,
+     4.9562,
+     47.1792,
+     14.5,
+     32,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.958,
+     47.185,
+     12.4,
+     0,
+     0
+    ],
+    [
+     14.5,
+     4.958,
+     47.185,
+     12.55,
+     -4,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.4,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Chambolle-Musigny",
+   "sub": "A red village.<br>A white grand cru."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.5,
+   "t1": 45.0,
+   "items": [
+    "Place",
+    "Colour",
+    "Terrain",
+    "Sun",
+    "Frost",
+    "Crus"
+   ],
+   "spans": [
+    [
+     3.5,
+     9.6
+    ],
+    [
+     9.6,
+     17.6
+    ],
+    [
+     17.6,
+     24.1
+    ],
+    [
+     24.1,
+     30.6
+    ],
+    [
+     30.6,
+     37.1
+    ],
+    [
+     37.1,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 6.5,
+   "kicker": "Layer 1 · The place",
+   "src": "Open Wine Atlas (INAO geodata)",
+   "n": "182.5",
+   "u": "ha",
+   "c": "of appellation land in one commune, between Nuits-Saint-Georges and Dijon.",
+   "count": {
+    "v": 182.5,
+    "d": 1
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 6.6,
+   "t1": 9.5,
+   "kicker": "Layer 1 · The place",
+   "src": "INAO",
+   "n": "1878",
+   "u": "",
+   "c": "the year Chambolle added the name of its most famous vineyard, Musigny."
+  },
+  {
+   "kind": "card",
+   "t0": 9.7,
+   "t1": 13.5,
+   "kicker": "Layer 2 · Colour",
+   "src": "INAO (Open Wine Atlas)",
+   "n": "Red",
+   "u": "only",
+   "c": "for village and premier cru Chambolle-Musigny. Pinot Noir is the main grape."
+  },
+  {
+   "kind": "card",
+   "t0": 13.6,
+   "t1": 17.5,
+   "kicker": "Layer 2 · Colour",
+   "src": "INAO · Open Wine Atlas",
+   "n": "2",
+   "u": "grands crus",
+   "c": "Musigny, 10.9&nbsp;ha, may also be white, from Chardonnay. Bonnes-Mares is shared with Morey."
+  },
+  {
+   "kind": "card",
+   "t0": 17.7,
+   "t1": 24.0,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Open Wine Atlas terrain",
+   "n": "272",
+   "u": "m",
+   "c": "average height, from 238 to 351&nbsp;m. The main aspect is south-east."
+  },
+  {
+   "kind": "card",
+   "t0": 24.2,
+   "t1": 30.5,
+   "kicker": "Layer 4 · Sun",
+   "src": "Météo-France normals 1991–2020",
+   "n": "1,890",
+   "u": "h",
+   "c": "of sunshine a year at Dijon-Longvic, 13&nbsp;km away. Bordeaux-Mérignac: 2,070&nbsp;h.",
+   "count": {
+    "v": 1890,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     60.8,
+     95.1,
+     159.8,
+     193.7,
+     215.5,
+     240.3,
+     256.9,
+     239.7,
+     190.9,
+     118,
+     66.5,
+     52.9
+    ],
+    "b": [
+     89.8,
+     117.4,
+     170.2,
+     186,
+     220.8,
+     237.7,
+     256,
+     248.8,
+     208.8,
+     150.3,
+     100,
+     84.1
+    ],
+    "max": 300,
+    "bands": [],
+    "hot": [
+     6
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Dijon-Longvic 219&nbsp;m &nbsp; ▢ Bordeaux-Mérignac 47&nbsp;m &nbsp;·&nbsp; h"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 30.7,
+   "t1": 37.0,
+   "kicker": "Layer 5 · Frost",
+   "src": "Météo-France normals 1991–2020",
+   "n": "61.5",
+   "u": "days",
+   "c": "a year at 0&nbsp;°C or below at Dijon-Longvic. None from May to September.",
+   "count": {
+    "v": 61.5,
+    "d": 1
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     16.0,
+     14.6,
+     7.7,
+     2.1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1.1,
+     6.5,
+     13.6
+    ],
+    "max": 20,
+    "bands": [],
+    "hot": [
+     0
+    ],
+    "labels": [],
+    "legend": "Days with a low of 0&nbsp;°C or below · Dijon-Longvic"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 37.2,
+   "t1": 41.0,
+   "kicker": "Layer 6 · Crus",
+   "src": "INAO · Open Wine Atlas",
+   "n": "24",
+   "u": "premiers crus",
+   "c": "Les Amoureuses, the most famous, lies just below Musigny."
+  },
+  {
+   "kind": "card",
+   "t0": 41.1,
+   "t1": 44.9,
+   "kicker": "Layer 6 · Crus",
+   "src": "INAO rules (Open Wine Atlas)",
+   "n": "49",
+   "u": "hl/ha",
+   "c": "maximum yield for red Musigny. Village Chambolle: 58. At least 9,000 vines/ha."
+  },
+  {
+   "kind": "card",
+   "t0": 45.1,
+   "t1": 48.3,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "When did Chambolle add Musigny to its name?<br>A&nbsp;&nbsp;1847<br>B&nbsp;&nbsp;1878<br>C&nbsp;&nbsp;1936"
+  },
+  {
+   "kind": "card",
+   "t0": 48.4,
+   "t1": 51.6,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "Which grand cru may also be white?<br>A&nbsp;&nbsp;Bonnes-Mares<br>B&nbsp;&nbsp;Les Amoureuses<br>C&nbsp;&nbsp;Musigny"
+  },
+  {
+   "kind": "card",
+   "t0": 51.7,
+   "t1": 54.9,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "How many premiers crus does Chambolle have?<br>A&nbsp;&nbsp;9<br>B&nbsp;&nbsp;24<br>C&nbsp;&nbsp;41"
+  },
+  {
+   "kind": "outro",
+   "t0": 55.0,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Chambolle-Musigny",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Pouilly-Fumé",
+   "srcs": "Sources: INAO · Météo-France normals · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Chambolle-Musigny",
+  "sub": "A red village.<br>A white grand cru."
+ }
+}

@@ -696,6 +696,23 @@
     "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=9170",
     "https://openwineatlas.com/places/spain/ribera-del-duero"
    ]
+  },
+  {
+   "slug": "deep-chambolle-musigny",
+   "place": "Chambolle-Musigny",
+   "slot": "2026-12-03T17:50+01:00",
+   "hook": "A red village. A white grand cru.",
+   "classic": true,
+   "style": "2 s fly-in southward from Gevrey at zoom 11.4 to 13.0 (no globe, labels off), hook on screen from frame 0; layers Place, Colour, Terrain, Sun, Frost, Crus (Rain and Heat dropped, new Colour layer answers the hook, Frost months chart, Crus layer with premiers crus and yields); place shot labels off; colour shot pitched 32-42 with the Aspect overlay and a Musigny marker; 3D slow orbit terrain 2.4 from the plain looking west at the slope and the combe, bearing 236 to 292, pitch 62 to 66, alt tint plus Slope; climate shot zooms out from the village (12.3) to Dijon (10.0) with the Dijon-Longvic marker; sun as two-station months chart vs Bordeaux-Mérignac; crus shot pitched 44-50 with Slope overlay and Les Amoureuses and Musigny markers; quiz on wide calm shot; music alpine seed 69 (ambient); voice bm_fable (male, en-gb), music ducked 6 dB under voice.",
+   "voice": "bm_fable",
+   "music": "ambient",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=7519794979064202796",
+   "sources": [
+    "https://www.inao.gouv.fr/node/2472/printable/pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+    "https://openwineatlas.com/places/france/chambolle-musigny"
+   ]
   }
  ]
 }
