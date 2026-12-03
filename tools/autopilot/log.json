@@ -7541,5 +7541,274 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Napa quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6483348519787540869",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "Napa quiz: Fog, mountains, 1976. Get all 4?",
+  "hook": "Fog, mountains, 1976. Get all 4?",
+  "places": [
+   "Napa Valley"
+  ],
+  "question_keys": [
+   "usa-napa#q1",
+   "usa-napa#q3",
+   "usa-napa#q4",
+   "usa-napa#q6"
+  ],
+  "experiment": "",
+  "metricool_uuid": "8211628419471461620",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "09:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Chassagne vs Puligny game teaser (map tile crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "1309550692425547958",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "vs game",
+  "style": "game mode, fit_tiles, labels off, no_crus, maxzoom 15, hook 3.6 s, both 7.0 s, ratio 2.9 s, member 3.4 s, preset warm seed 53, music: waltz",
+  "title": "Montrachet sits in both. Which is bigger? (Chassagne-Montrachet 354.9 ha vs Puligny-Montrachet 236.7 ha, 1.5x)",
+  "hook": "Montrachet sits in both. Which is bigger?",
+  "places": [
+   "Chassagne-Montrachet",
+   "Puligny-Montrachet"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "6718836728775984052",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "11:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Rosé des Riceys (answer B, given in the 13:05 caption and on the 20:20 story), with the Cerasuolo answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-champagne-method#q7"
+  ],
+  "experiment": "",
+  "metricool_uuid": "5922189913579995774",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first, no sub, labels off, no_vines, total false, maxzoom 13, place 4.3 s, hook 2.9 s, member 3.4 s, Hermitage first so the small hill shows before Crozes surrounds it, preset japan seed 54, music: ambient",
+  "title": "Four Rhône names. Only one makes bubbles. (Hermitage 145.5, Crozes-Hermitage 4,226, Cornas 541.6, Saint-Péray 1,832 ha)",
+  "hook": "Four Rhône names. Only one makes bubbles.",
+  "places": [
+   "Hermitage",
+   "Crozes-Hermitage",
+   "Cornas",
+   "Saint-Péray"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "5299909148844969843",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-7431403335312849484",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "13:05",
+  "type": "post",
+  "format": "cluster",
+  "style": "carousel, labels on, no_vines",
+  "title": "Five grand crus. One allows Sylvaner. (Bas-Rhin: Kirchberg de Barr 41.0, Zotzenberg 36.2, Kastelberg 5.8, Wiebelsberg 12.2, Moenchberg 11.3), answers the Riceys story",
+  "hook": "Five grand crus. One allows Sylvaner.",
+  "places": [
+   "Alsace grand cru Kirchberg de Barr",
+   "Alsace grand cru Zotzenberg",
+   "Alsace grand cru Kastelberg",
+   "Alsace grand cru Wiebelsberg",
+   "Alsace grand cru Moenchberg"
+  ],
+  "question_keys": [],
+  "experiment": "First Bas-Rhin grand cru carousel",
+  "metricool_uuid": "-1587847511900797804",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "13:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Rhône bubbles reel teaser (map crop of the cover behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4358937750837284753",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "15:00",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Barr and Andlau post teaser (map crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "1699342891972775163",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "17:20",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Chambolle-Musigny deep dive teaser (plain; topic from the Ribera caption: Next deep dive: Chambolle-Musigny)",
+  "hook": "",
+  "places": [
+   "Chambolle-Musigny"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-434105321216914013",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "18:30",
+  "type": "post",
+  "format": "cluster",
+  "style": "carousel, no_area",
+  "title": "Three Danube neighbours. One has Smaragd. (Wachau, Kremstal, Kamptal; approximate outlines, no areas)",
+  "hook": "Three Danube neighbours. One has Smaragd.",
+  "places": [
+   "Wachau",
+   "Kremstal",
+   "Kamptal"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: first Austria post",
+  "metricool_uuid": "6695515904991315068",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "18:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Danube post teaser (cover map crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6173492686863711266",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Clairette de Die Méthode Ancestrale (answer C, Muscat à Petits Grains, still to show), with the Riceys answer (B) on top (label Earlier today in a temp copy)",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "rhone-south-northern-rhone#q8"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-2082631911545486059",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "21:45",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member, variant 'Claim your numbered badge' with 610 spots left (381 confirmed today)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8834062298330283779",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 381 confirmed. Followers 6,899 on 2026-12-02.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "Clairette de Die answer (C, Muscat à Petits Grains) still to show. No stock drafts today. Game reels this week: 1, 2, 3 Dec (quota of 3 met). Cinematic explainer not made this week (still no renderer). Last 7 days: Doctor game 3,312 views (skip 63.8%), Saint-Émilion satellites 2,790 (65.7%), Meursault deep dive 5,193. Austria Danube outlines look like whole districts: no areas. Voices today: af_heart then bf_emma. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
