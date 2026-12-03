@@ -93,7 +93,12 @@ async function onSession(session, ev) {
     }
     await Promise.all([loadProfile(), loadFounding()]);
     // features still being tried out show for the owner of the atlas only: the database says who that is
-    S.sb.rpc("is_admin").then(({ data }) => O.setPreview && O.setPreview(data === true), () => {});
+    // until the study preview is in the database, only the atlas team gets it (is_admin)
+    S.sb.rpc("study_preview").then(({ data, error }) => {
+      if (!O.setPreview) return;
+      if (!error && data) return O.setPreview(data.access === true, data.unread || 0);
+      return S.sb.rpc("is_admin").then(({ data: a }) => O.setPreview(a === true, 0));
+    }, () => {});
     rerender();
     touchSeen();
     // two quick questions the first time: what you study, and your Passport

@@ -38,10 +38,18 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   reports per question (`admin_question_reports()`) and marks them fixed or dismissed
   (`admin_question_report_set()`). The table is closed to the browser.
 
+* `migrations/20261203100000_study_preview.sql` (not applied yet on 3 December 2026): the study dashboard in
+  private preview. `study_testers` holds the emails the atlas team invited (admin page, "Study dashboard preview");
+  `study_preview()` tells the browser after sign-in whether the account may open the dashboard and how many answers
+  it has not read. `study_messages` holds the feedback conversations between each tester and the team
+  (`study_feedback_thread()`, `study_feedback_send()`, and on the admin page `admin_study_threads()`,
+  `admin_study_thread()`, `admin_study_reply()`). Both tables are closed to the browser. Until it is applied,
+  `web/account.js` falls back to `is_admin()`, so only the team sees the dashboard.
+
 **Preview features (3 December 2026).** The study plan (exam, exam date, daily plan), practice tests, levels,
 study progress on the map, the event and structured part of a tasting note, notebook folders and question reports
-show only while `OWA.preview` is on. `web/account.js` turns it on after sign-in when `is_admin()` answers true, and
-off at sign-out, so only the accounts in `public.admins` see them. Everything they save lives in the existing
+show only while `OWA.preview` is on. `web/account.js` turns it on after sign-in when `study_preview()` answers
+access (the invited testers and `public.admins`), and off at sign-out. Everyone else sees the dashboard as coming soon. Everything they save lives in the existing
 `atlas_items` rows (kind `study`, item `plan`; extra fields on `tasting` and `note` items), so they need no change
 to the database, except the question reports above. To open them to every member, replace the `preview()` and
 `PREVIEW` checks in `web/study.js` and `web/index.src.html`, translate the new texts and add the reports to the
