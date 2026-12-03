@@ -465,6 +465,8 @@ body.maponly .deep-key { display: none !important; }
 .xrow { padding: 11px 14px; font: 600 15px/1.2 var(--f-display); color: var(--parchment); }
 .xrow[hidden], .xitem[hidden] { display: none; }
 .xrow i, .xitem i { font-style: normal; color: var(--muted); font-size: 14px; }
+.xsoon { font: 500 10.5px var(--f-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.xsoon.on { color: var(--gold); border-color: #5a4a2a; }
 .xrow:hover, .xrow:focus-visible, .xitem:hover, .xitem:focus-visible { background: rgba(231,192,106,.07); }
 .xrow:hover i, .xitem:hover i { color: var(--gold); }
 #deepToggle { color: var(--gold); }
@@ -875,6 +877,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
         </div>
       </div>
       <button class="xrow web-only" id="openStudy" type="button" hidden><span data-i18n>Study and quiz</span><i aria-hidden="true">→</i></button>
+      <button class="xrow web-only" id="openStudyDash" type="button" hidden><span data-i18n>Study dashboard</span><em class="xsoon" id="studyDashPill" data-i18n>Coming soon</em></button>
       <button class="xrow web-only" id="openForum" type="button" hidden><span data-i18n>Forum</span><i aria-hidden="true">→</i></button>
     </div>
     <div class="ex-head"><span class="hd" data-i18n>Wine regions of the world</span><button class="ex-world" id="exWorld" title="Show the whole world" data-i18n-title="Show the whole world" data-i18n>World view</button></div>
@@ -4810,10 +4813,20 @@ const MY = { saved: loadJSON("saved", {}), journal: loadJSON("journal", []), rec
 const SAVE_HOOKS = []; // sync (web): called after every local save
 // features still being tried out: on for the owner of the atlas only. account.js asks the database (is_admin) after sign-in.
 let PREVIEW = store.get("preview") === "1";
-function setPreview(on) {
+// the study dashboard is in private preview: testers the atlas team invited, and the team itself (account.js asks the
+// database after sign-in). Everyone else sees it announced as coming soon.
+let PREVIEW_UNREAD = 0;
+function previewPill() {
+  const p = $("studyDashPill"); if (!p) return;
+  p.classList.toggle("on", PREVIEW);
+  p.textContent = !PREVIEW ? t_("Coming soon") : PREVIEW_UNREAD ? t_("{n} new", { n: PREVIEW_UNREAD }) : t_("Preview");
+}
+function setPreviewUnread(n) { PREVIEW_UNREAD = Math.max(0, +n || 0); previewPill(); }
+function setPreview(on, unread) {
   on = !!on;
+  if (unread !== undefined) setPreviewUnread(on ? unread : 0);
   if (on === PREVIEW) return;
-  PREVIEW = on; store.set("preview", on ? "1" : "0");
+  PREVIEW = on; store.set("preview", on ? "1" : "0"); previewPill();
   if (!on) studyProgress(null);
   if (!$("dash").hidden) renderDash();
   window.dispatchEvent(new CustomEvent("owa:preview", { detail: { on } }));
@@ -4974,6 +4987,8 @@ function openDash(tab, prefillId) {
 function closeDash() { if (dashTab === "notebook" && NB.dirty && $("nb-form")) nbSave(true); $("dash").hidden = true; }
 $("openDash").onclick = () => openDash();
 $("openStudy").onclick = () => openDash("study");
+$("openStudyDash").onclick = () => openDash("study");
+previewPill();
 $("dashClose").onclick = closeDash;
 $("dash").addEventListener("click", (e) => { if (e.target.id === "dash") closeDash(); });
 document.querySelectorAll("#dashTabs button").forEach((b) => b.onclick = () => { if (dashTab === "notebook" && NB.dirty && $("nb-form")) nbSave(true); dashTab = b.dataset.tab; renderDash(); });
@@ -5598,7 +5613,7 @@ if (WEB) {
     get INDEX() { return INDEX; }, byId, getDetails, fitTo, markSelected, clearSelected, quizMode, placesAt, closeDash, goTo,
     tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; },
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
-    get preview() { return PREVIEW; }, setPreview, studyProgress,
+    get preview() { return PREVIEW; }, setPreview, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for forum.js
     loadPassport, loadForum, openCommunity, openThread,
     // the panel now shows something else: late answers for the place that was open are dropped

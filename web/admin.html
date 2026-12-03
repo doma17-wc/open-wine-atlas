@@ -85,6 +85,22 @@ h2 { font: 500 26px/1.15 var(--f-display); margin: 0; }
 .rows .empty { color: var(--muted); justify-content: flex-start; }
 .rep { border-top: 1px solid var(--line); padding: 14px 0; display: grid; gap: 6px; font-size: 14px; }
 .rep:first-child { border-top: 0; padding-top: 0; }
+.sp-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.sp-add input, .sp-reply textarea { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--text); font: 13px var(--f-body); min-width: 0; }
+.sp-add input[type=email] { flex: 1 1 220px; } .sp-add input:not([type]) { flex: 1 1 220px; }
+.sp-t { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.sp-t b { font-weight: 500; } .sp-t .rep-acts { margin-left: auto; }
+.sp-h { margin: 22px 0 10px; }
+.sp-chat { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.sp-threads { display: grid; gap: 6px; } .sp-threads button { text-align: left; border-radius: 10px; display: grid; gap: 2px; padding: 9px 12px; }
+.sp-threads button[aria-current="true"] { border-color: var(--gold); } .sp-threads small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-msgs { display: grid; gap: 8px; max-height: 420px; overflow: auto; padding: 2px; }
+.sp-msg { max-width: 80%; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; justify-self: start; }
+.sp-msg.team { justify-self: end; background: #1f1d17; border-color: #3a3322; }
+.sp-msg p { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; } .sp-msg .sub { font-size: 11.5px; }
+.sp-reply { display: grid; gap: 8px; margin-top: 10px; } .sp-reply textarea { width: 100%; box-sizing: border-box; resize: vertical; }
+.sp-reply div { display: flex; gap: 10px; align-items: center; }
+@media (max-width: 760px) { .sp-chat { grid-template-columns: minmax(0, 1fr); } }
 .rep-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .rep-note { margin: 0; color: var(--muted); white-space: pre-line; max-height: 120px; overflow: auto; }
 .rep-why { margin: 0; padding-left: 18px; color: var(--text); }
@@ -194,6 +210,14 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       <div class="sec-h"><h2>Reports <span id="repCount" style="color:var(--muted)"></span></h2><p>Public tasting notes, Passports, discussions and replies that visitors reported. Hide one, block a member, or dismiss.</p></div>
       <div id="reports"></div>
       <p id="forumStats" style="color:var(--muted);margin:14px 0 0;font-size:13px"></p>
+    </section>
+
+    <section class="sec card" id="sp">
+      <div class="sec-h"><h2>Study dashboard preview <span id="spCount" style="color:var(--muted)"></span></h2><p>Only the people listed here, and the atlas team, can open the study dashboard. Everyone else sees it as coming soon. Add an email before or after the person creates an account.</p></div>
+      <form class="sp-add" id="spAdd"><input type="email" id="spEmail" required maxlength="254" placeholder="email@example.com" aria-label="Email of the tester"><input id="spNote" maxlength="200" placeholder="Note, e.g. WSET 3 classmate" aria-label="Note"><button type="submit">Give access</button><span id="spSay" class="sub" role="status"></span></form>
+      <div id="spTesters"></div>
+      <h3 class="sp-h">Feedback <span id="fbCount" style="color:var(--muted)"></span></h3>
+      <div class="sp-chat"><div id="fbThreads" class="sp-threads"></div><div id="fbThread" class="sp-thread"><p class="sub" style="margin:0">Choose a conversation.</p></div></div>
     </section>
 
     <section class="sec card">
@@ -325,7 +349,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     if (e1 || e2) { $("updated").textContent = "could not load"; console.warn(e1 || e2); return; }
     USERS = users || [];
     renderKpis(o); renderChart(o); renderActive(o); renderFunnel(o); renderLists(o, await names()); renderUsers();
-    loadReports(); loadPosts(); loadQuestionReports();
+    loadReports(); loadPosts(); loadQuestionReports(); loadTesters(); loadThreads();
     $("updated").textContent = "updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
 
@@ -453,6 +477,77 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
         '<button data-mod="dismiss" data-h="' + esc(r.handle) + '" data-i="' + esc(r.item || "") + '">Dismiss</button></div></div>';
     }).join("") : '<p style="color:var(--muted);margin:0">No open reports.</p>';
   }
+  // ---------- study dashboard preview: who may open it, and the feedback conversations
+  const SP_OFF = '<p class="sub" style="margin:0">The study preview is not switched on in the database yet.</p>';
+  let FB_USER = null, fbPoll = 0;
+  async function loadTesters() {
+    const { data, error } = await sb.rpc("admin_study_testers");
+    if (error) { $("spTesters").innerHTML = SP_OFF; $("spCount").textContent = ""; return; }
+    const list = data || [];
+    $("spCount").textContent = "· " + n(list.length) + " tester" + (list.length === 1 ? "" : "s");
+    $("spTesters").innerHTML = list.length ? list.map((t) => '<div class="sp-t"><b>' + esc(t.email) + "</b>" +
+      (t.name ? '<span class="sub">' + esc(t.name) + "</span>" : "") +
+      (t.user_id ? '<span class="pill">' + (t.last_seen ? "seen " + ago(t.last_seen) : "has an account") + "</span>" : '<span class="pill w">no account yet</span>') +
+      (t.note ? '<span class="sub">' + esc(t.note) + "</span>" : "") +
+      '<span class="rep-acts">' + (t.user_id ? '<button data-sp-msg="' + esc(t.user_id) + '" data-sp-label="' + esc(t.name || t.email) + '">Message</button>' : "") +
+      '<button data-sp-del="' + esc(t.email) + '">Remove access</button></span></div>').join("")
+      : '<p class="sub" style="margin:0">No testers yet.</p>';
+  }
+  async function loadThreads() {
+    const { data, error } = await sb.rpc("admin_study_threads");
+    if (error) { $("fbThreads").innerHTML = ""; $("fbThread").innerHTML = SP_OFF; $("fbCount").textContent = ""; return; }
+    const list = data || [], unread = list.reduce((a, t) => a + (t.unread || 0), 0);
+    $("fbCount").textContent = unread ? "· " + n(unread) + " unread" : list.length ? "· " + n(list.length) + " conversation" + (list.length === 1 ? "" : "s") : "";
+    $("fbThreads").innerHTML = list.length ? list.map((t) => '<button data-sp-open="' + esc(t.user_id) + '" data-sp-label="' + esc(t.name || t.email || "") + '"' + (t.user_id === FB_USER ? ' aria-current="true"' : "") + ">" +
+      "<b>" + esc(t.name || t.email || "Deleted account") + (t.unread ? ' <span class="pill f">' + n(t.unread) + " new</span>" : "") + "</b>" +
+      "<small>" + (t.last_team ? "You: " : "") + esc(t.last_body) + "</small><small>" + ago(t.last) + "</small></button>").join("")
+      : '<p class="sub" style="margin:0">No feedback yet.</p>';
+  }
+  async function openThread(uid, label) {
+    FB_USER = uid; clearInterval(fbPoll);
+    const box = $("fbThread"), keep = $("spReplyText") ? $("spReplyText").value : "";
+    const { data, error } = await sb.rpc("admin_study_thread", { p_user: uid });
+    if (error) { box.innerHTML = '<p class="sub">Could not load: ' + esc(error.message) + "</p>"; return; }
+    box.innerHTML = "<h3 style=\"margin:0 0 8px\">" + esc(label) + '</h3><div class="sp-msgs" id="spMsgs">' +
+      ((data || []).length ? data.map((m) => '<div class="sp-msg' + (m.team ? " team" : "") + '"><span class="sub">' + (m.team ? "Atlas team" : esc(label)) + " · " + esc(new Date(m.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })) +
+        (m.team ? (m.read ? " · read" : " · not read yet") : "") + "</span><p>" + esc(m.body) + "</p></div>").join("") : '<p class="sub" style="margin:0">No messages yet. Write the first one.</p>') + "</div>" +
+      '<form class="sp-reply" id="spReply"><textarea id="spReplyText" rows="3" maxlength="4000" placeholder="Answer ' + esc(label) + '" aria-label="Answer"></textarea><div><button type="submit">Send</button><span class="sub" id="spReplySay" role="status"></span></div></form>';
+    if (keep) $("spReplyText").value = keep;
+    const m = $("spMsgs"); m.scrollTop = m.scrollHeight;
+    $("spReply").dataset.uid = uid; $("spReply").dataset.label = label;
+    loadThreads();
+    // new messages from this tester show up without a reload
+    fbPoll = setInterval(() => { if (FB_USER === uid && document.visibilityState === "visible") openThread(uid, label); }, 30000);
+  }
+  document.addEventListener("click", async (e) => {
+    const o = e.target.closest("[data-sp-open], [data-sp-msg]");
+    if (o) { openThread(o.dataset.spOpen || o.dataset.spMsg, o.dataset.spLabel); if (o.dataset.spMsg) $("fbThread").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    const d = e.target.closest("[data-sp-del]"); if (!d) return;
+    if (d.dataset.confirm !== "1") { d.dataset.confirm = "1"; d.textContent = "Click again to remove"; return; }
+    d.disabled = true;
+    const { error } = await sb.rpc("admin_study_tester_remove", { p_email: d.dataset.spDel });
+    if (error) { d.textContent = "Could not remove"; return; }
+    loadTesters();
+  });
+  document.addEventListener("submit", async (e) => {
+    if (e.target.id === "spAdd") {
+      e.preventDefault();
+      const em = $("spEmail").value.trim().toLowerCase(), say = $("spSay");
+      say.textContent = "Adding…";
+      const { error } = await sb.rpc("admin_study_tester_add", { p_email: em, p_note: $("spNote").value.trim() });
+      if (error) { say.textContent = /check|violates/.test(error.message) ? "That email does not look right." : "Could not add: " + error.message; return; }
+      say.textContent = em + " can open the study dashboard once signed in."; $("spEmail").value = ""; $("spNote").value = ""; loadTesters();
+    } else if (e.target.id === "spReply") {
+      e.preventDefault();
+      const f = e.target, t = $("spReplyText"), txt = t.value.trim(), say = $("spReplySay");
+      if (!txt) return;
+      f.querySelector("button").disabled = true; say.textContent = "Sending…";
+      const { error } = await sb.rpc("admin_study_reply", { p_user: f.dataset.uid, p_body: txt });
+      if (error) { f.querySelector("button").disabled = false; say.textContent = "Could not send: " + error.message; return; }
+      t.value = ""; openThread(f.dataset.uid, f.dataset.label);
+    }
+  });
+
   // ---------- study questions reported as wrong (admin_question_reports)
   async function loadQuestionReports() {
     const { data, error } = await sb.rpc("admin_question_reports");

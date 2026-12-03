@@ -571,12 +571,24 @@ document.addEventListener("click", (e) => {
   hideProgress();
   if (b.dataset.sp === "study") O.openDash("study");
 });
-window.addEventListener("owa:preview", () => { if (!preview()) hideProgress(); });
+window.addEventListener("owa:preview", () => { if (!preview()) { hideProgress(); FB = null; clearInterval(fbTimer); } });
+// everyone without access: the dashboard announced, nothing to click into
+function soonHtml() {
+  return '<section class="sd sd-soon"><div class="sd-lh"><b>' + t_("Study dashboard") + '</b><span class="xsoon">' + t_("Coming soon") + "</span></div>" +
+    "<p>" + t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map.") + "</p>" +
+    '<p class="note">' + t_("It is in private preview with a small group of students. It opens to everyone soon.") + "</p></section>";
+}
+// testers: a line to the atlas team, with the answers they have not read yet
+function feedbackRow() {
+  const n = O.previewUnread || 0;
+  return '<div class="sd-fb"><div><b>' + t_("Feedback") + "</b><small>" + t_("Tell us what works, what is missing and what is wrong. We read every message and answer here.") + "</small></div>" +
+    '<button class="mini-btn' + (n ? " on" : "") + '" data-fb="open">' + (n === 1 ? t_("1 new answer") : n ? t_("{n} new answers", { n }) : t_("Write to us")) + "</button></div>";
+}
 function todayHtml() {
   const s = ST(), pl = s.plan, due = dueKeys().length, weak = weakPath(), tests = Array.isArray(pl.tests) ? pl.tests : [], last = tests[tests.length - 1];
   const days = /^\d{4}-\d{2}-\d{2}$/.test(pl.date || "") ? Math.round((new Date(pl.date + "T00:00:00") - new Date(dayStr() + "T00:00:00")) / 864e5) : null;
   const step = (n, title, sub, btn) => '<li><span class="sd-n">' + n + '</span><div><b>' + title + "</b><small>" + sub + "</small></div>" + btn + "</li>";
-  return '<section class="sd"><div class="sd-exam">' +
+  return '<section class="sd">' + feedbackRow() + '<div class="sd-exam">' +
     '<label>' + t_("I am preparing for") + '<select id="sd-exam"><option value="">' + t_("Choose…") + "</option>" + EXAMS.map(([v, l]) => '<option value="' + v + '"' + (pl.exam === v ? " selected" : "") + ">" + esc(t_(l)) + "</option>").join("") + "</select></label>" +
     '<label>' + t_("Exam date") + '<input type="date" id="sd-date" value="' + esc(pl.date || "") + '"></label>' +
     '<div class="sd-count"><b>' + (days == null ? "–" : Math.max(0, days)) + "</b><span>" + (days == null ? t_("add your exam date") : days < 0 ? t_("the exam date has passed") : days === 1 ? t_("day to your exam") : t_("days to your exam")) + "</span></div></div>" +
@@ -589,12 +601,47 @@ function todayHtml() {
     step(weak ? 3 : 2, t_("Take a practice test"), last ? t_("Last result: {right} of {n} on {date}.", { right: last.right, n: last.n, date: esc(last.d) }) : t_("{n} questions in {m} minutes.", { n: TEST_N, m: TEST_MIN }),
       '<button class="mini-btn" data-st="test">' + t_("Start the test") + "</button>") +
     '</ol><div class="row"><button class="mini-btn" data-st="progress">' + t_("Show my progress on the map") + "</button></div>" +
-    '<p class="note">' + t_("Preview: the study plan, practice tests, levels and progress on the map are visible to the atlas team only for now.") + "</p></section>";
+    '<p class="note">' + t_("Private preview: you see this because the atlas team invited you. Please do not share screenshots yet.") + "</p></section>";
 }
 
 // ---------- the Study tab in My atlas
 let VIEW = { path: null, lesson: null, pay: false };
+// ---------- feedback: one conversation per tester with the atlas team (study_feedback_* in the database)
+let FB = null, fbTimer = 0;
+const fbTime = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+async function fbLoad(quiet) {
+  const A = window.OWA_ACCOUNT;
+  if (!FB) return;
+  try { FB.list = await A.rpc("study_feedback_thread"); FB.err = ""; O.setPreviewUnread(0); }
+  catch (e) { if (!quiet) FB.err = t_("The conversation could not be loaded right now."); }
+  FB.loading = false;
+  // redraw, keeping what the tester is typing
+  if (FB && !$("dash").hidden && O.tab === "study") { const keep = $("fb-text") ? $("fb-text").value : ""; O.renderDash(); const t = $("fb-text"); if (t && keep) t.value = keep; const l = $("fb-list"); if (l) l.scrollTop = l.scrollHeight; }
+}
+function fbOpen() {
+  FB = { list: [], loading: true, err: "" };
+  clearInterval(fbTimer);
+  // while the conversation is open, answers from the team arrive without a reload
+  fbTimer = setInterval(() => { if (!FB || $("dash").hidden || O.tab !== "study") { clearInterval(fbTimer); return; } fbLoad(true); }, 30000);
+  O.renderDash(); fbLoad(false);
+}
+function fbClose() { FB = null; clearInterval(fbTimer); O.renderDash(); }
+function chatView() {
+  const list = FB.list || [];
+  return '<div class="st-nav"><button class="mini-btn" data-fb="close">← ' + t_("Study") + "</button></div>" +
+    '<h3 class="st-title">' + t_("Feedback to the atlas team") + "</h3>" +
+    '<p class="lead">' + t_("What works, what is missing, what is wrong or confusing. Write as you would to a friend. Only the atlas team reads this.") + "</p>" +
+    '<div class="fb-list" id="fb-list" aria-live="polite">' +
+      (FB.loading ? '<p class="note">' + t_("Loading…") + "</p>" :
+        list.length ? list.map((m) => '<div class="fb-msg' + (m.team ? " team" : "") + '"><span class="fb-who">' + (m.team ? t_("Atlas team") : t_("You")) + " · " + esc(fbTime(m.at)) + "</span><p>" + esc(m.body) + "</p></div>").join("")
+        : '<p class="note">' + t_("No messages yet. The first one is yours.") + "</p>") + "</div>" +
+    (FB.err ? '<p class="note" role="alert">' + esc(FB.err) + "</p>" : "") +
+    '<form class="fb-form" id="fb-form"><label class="sr" for="fb-text">' + t_("Your message") + '</label><textarea id="fb-text" maxlength="4000" rows="4" placeholder="' + esc(t_("Your message")) + '"></textarea>' +
+    '<div class="row"><button class="primary" type="submit">' + t_("Send") + '</button><span class="note" id="fb-say" role="status"></span></div></form>';
+}
+
 function render() {
+  if (FB && preview()) return chatView();
   if (!DATA) {
     loadData().then(() => O.renderDash()).catch(() => { const b = $("dashBody"); if (b) b.innerHTML = '<p class="lead">' + t_("The lessons could not be loaded right now.") + "</p>"; });
     return '<p class="lead">' + t_("Loading…") + "</p>";
@@ -614,7 +661,7 @@ function statusLine() {
 function hub() {
   const due = dueKeys().length, cards = Object.keys(ST().cards).length;
   return '<p class="lead">' + t_("Learn the wine regions of the world on the map. Read a lesson, then test yourself: where a place is, its grapes, its rank, its neighbours. What you miss comes back until you know it.") + "</p>" +
-    (preview() ? todayHtml() : "") + statusLine() + (VIEW.pay ? paywallHtml() : "") +
+    (preview() ? todayHtml() : soonHtml()) + statusLine() + (VIEW.pay ? paywallHtml() : "") +
     (preview() ? "" : '<div class="st-review"><div><b>' + t_("Review") + "</b><span>" + (cards ? t_("{n} cards due today, out of {all}", { n: due, all: cards }) : t_("Every question you answer becomes a card here.")) + "</span></div>" +
     '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button></div>") +
     "<h3>" + t_("Study paths") + '</h3><div class="st-paths">' + DATA.paths.map((p) => {
@@ -680,6 +727,20 @@ function wire() {
     }
     O.renderDash();
     const db = $("dashBody"); if (db) db.scrollTop = 0;
+  });
+  // feedback chat
+  body.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fb]"); if (!b) return;
+    if (b.dataset.fb === "open") fbOpen(); else fbClose();
+  });
+  body.addEventListener("submit", async (e) => {
+    if (e.target.id !== "fb-form") return;
+    e.preventDefault();
+    const t = $("fb-text"), say = $("fb-say"), btn = e.target.querySelector("button"), txt = t.value.trim();
+    if (!txt) { t.focus(); return; }
+    btn.disabled = true; say.textContent = t_("Sending…");
+    try { const m = await window.OWA_ACCOUNT.rpc("study_feedback_send", { p_body: txt, p_context: "study" }); FB.list = (FB.list || []).concat([m]); t.value = ""; O.renderDash(); const l = $("fb-list"); if (l) l.scrollTop = l.scrollHeight; }
+    catch (err) { btn.disabled = false; say.textContent = t_("The message could not be sent. Please try again."); }
   });
   // the study plan: the exam and its date are kept with the progress and sync with it
   body.addEventListener("change", (e) => {
@@ -765,6 +826,18 @@ css.textContent = `
 .sd-steps .primary { background: var(--gold); color: #17130b; border: 1px solid transparent; font: inherit; font-weight: 600; padding: 9px 12px; border-radius: 10px; cursor: pointer; }
 .sd-steps .primary:disabled { opacity: .45; cursor: default; }
 @media (max-width: 620px) { .sd-exam { grid-template-columns: minmax(0, 1fr); } .sd-count { justify-items: start; } .sd-steps li { grid-template-columns: 26px minmax(0, 1fr); } .sd-steps li > button { grid-column: 2; justify-self: start; } }
+.sd-soon p { margin: 0; } .sd-soon .xsoon { font: 500 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.sd-fb { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.sd-fb div { display: grid; gap: 2px; min-width: 0; flex: 1 1 260px; } .sd-fb b { font-weight: 500; } .sd-fb small { color: var(--muted); font-size: 12.5px; }
+.sd-fb .mini-btn.on { border-color: var(--gold); color: var(--gold); }
+.fb-list { display: grid; gap: 10px; max-height: 46vh; overflow: auto; padding: 4px 2px; margin: 10px 0; }
+.fb-msg { max-width: 78%; justify-self: end; background: #1f1d17; border: 1px solid #3a3322; border-radius: 12px; padding: 9px 12px; }
+.fb-msg.team { justify-self: start; background: #17171b; border-color: var(--line); }
+.fb-msg p { margin: 3px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; } .fb-who { font: 11px var(--f-mono); color: var(--muted); }
+.fb-msg.team .fb-who { color: var(--gold); }
+.fb-form { display: grid; gap: 8px; } .fb-form textarea { width: 100%; box-sizing: border-box; background: #111114; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--parchment); font: 14px/1.5 var(--f-body); resize: vertical; }
+.fb-form .primary { background: var(--gold); color: #17130b; border: 1px solid transparent; font: inherit; font-weight: 600; padding: 9px 14px; border-radius: 10px; cursor: pointer; } .fb-form .primary:disabled { opacity: .5; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sp-bar { position: fixed; z-index: 25; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
   max-width: calc(100vw - 24px); padding: 9px 12px 9px 16px; background: var(--panel, #141418); border: 1px solid var(--line, #2a2a31); border-radius: 999px; color: var(--parchment, #e6dccb); font: 13px var(--f-body, sans-serif); box-shadow: 0 8px 30px rgba(0,0,0,.45); }
 .sp-bar b { font-weight: 500; } .sp-k::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; } .sp-k.s::before { background: var(--vine, #7f9b6f); } .sp-k.l::before { background: var(--gold, #e7c06a); }
