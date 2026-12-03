@@ -33,6 +33,20 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   time, counted by `touch_seen()` since 29 November 2026 (a visit after 30 minutes away is a new open). No history
   of visits is stored; the privacy page says so.
 
+* `migrations/20261203000000_question_reports.sql` (not applied yet on 3 December 2026): reports on study questions.
+  A signed-in member reports a question from the quiz card (`report_question()`); the admin page lists the open
+  reports per question (`admin_question_reports()`) and marks them fixed or dismissed
+  (`admin_question_report_set()`). The table is closed to the browser.
+
+**Preview features (3 December 2026).** The study plan (exam, exam date, daily plan), practice tests, levels,
+study progress on the map, the event and structured part of a tasting note, notebook folders and question reports
+show only while `OWA.preview` is on. `web/account.js` turns it on after sign-in when `is_admin()` answers true, and
+off at sign-out, so only the accounts in `public.admins` see them. Everything they save lives in the existing
+`atlas_items` rows (kind `study`, item `plan`; extra fields on `tasting` and `note` items), so they need no change
+to the database, except the question reports above. To open them to every member, replace the `preview()` and
+`PREVIEW` checks in `web/study.js` and `web/index.src.html`, translate the new texts and add the reports to the
+privacy page.
+
 The browser reads the project URL and the publishable key from `web/config.js`, with two switches: `accountsOpen`
 (sign-in, profile, sync) and `foundingOpen` (the Founding form). Both stay `false` until the email settings below
 are done; meanwhile My atlas, the notebook and the study work on the device, and /founding says it opens soon.

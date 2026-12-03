@@ -29,10 +29,13 @@ const KINDS = {
 // study progress (study.js): one row per review card, plus the lessons read and the totals
 KINDS.study = { keys: ["study"], keep: true,
   items: () => { const s = MY.study || {};
-    return [...Object.entries(s.cards || {}).map(([k, v]) => ["c:" + k, v]), ["done", { v: s.done || {} }], ["stats", { v: s.stats || {}, today: s.today || {} }]]; },
+    return [...Object.entries(s.cards || {}).map(([k, v]) => ["c:" + k, v]), ["done", { v: s.done || {} }], ["stats", { v: s.stats || {}, today: s.today || {} }],
+      // the study plan (exam, exam date, practice test results): written only once there is one
+      ...(s.plan && Object.keys(s.plan).length ? [["plan", { v: s.plan }]] : [])]; },
   apply: (m) => { const s = MY.study && typeof MY.study === "object" ? MY.study : (MY.study = {});
     s.cards = {}; for (const [id, v] of m) if (id.startsWith("c:")) s.cards[id.slice(2)] = v;
     if (m.get("done")) s.done = m.get("done").v || {};
+    if (m.get("plan")) s.plan = m.get("plan").v || {};
     if (m.get("stats")) { s.stats = m.get("stats").v || s.stats; s.today = m.get("stats").today || s.today; } } };
 const KIND_OF = { saved: "saved", journal: "tasting", notes: "note", recent: "state", compare: "state", study: "study" };
 
@@ -89,6 +92,8 @@ async function onSession(session, ev) {
       O.toast(t_("Signed in. Your atlas is syncing."));
     }
     await Promise.all([loadProfile(), loadFounding()]);
+    // features still being tried out show for the owner of the atlas only: the database says who that is
+    S.sb.rpc("is_admin").then(({ data }) => O.setPreview && O.setPreview(data === true), () => {});
     rerender();
     touchSeen();
     // two quick questions the first time: what you study, and your Passport
@@ -102,6 +107,7 @@ async function onSession(session, ev) {
     startPolling();
   } else if (!u && S.user) {
     S.user = null; S.profile = null; S.founding = null; S.sync = "idle"; stopPolling(); rerender();
+    if (O.setPreview) O.setPreview(false);
     window.dispatchEvent(new CustomEvent("owa:auth", { detail: { signedIn: false } }));
   } else if (ev === "INITIAL_SESSION") rerender();
 }

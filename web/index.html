@@ -717,6 +717,13 @@ body.quizzing .mcrumbs, body.quizzing .sheet, body.quizzing #tag, body.quizzing 
 .jentry .j-acts { margin-left: auto; display: flex; gap: 6px; }
 .jentry .j-pub { font: 500 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid #5a4a2a; border-radius: 999px; padding: 2px 8px; }
 .jentry .j-at { font-size: 12.5px; color: var(--muted); }
+.jgroup { display: grid; gap: 8px; border-top: 1px solid #5a4a2a; padding-top: 10px; margin-top: 4px; }
+.jg-h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.jg-h div { display: grid; } .jg-h b { font: 600 19px var(--f-display); }
+.jg-h .j-pub { font: 500 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid #5a4a2a; border-radius: 999px; padding: 2px 8px; }
+.j-struct summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 4px 0; }
+.j-struct[open] summary { color: var(--parchment); }
+.j-sgrid { margin-top: 8px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 .jform .j-share { align-self: center; }
 .jform label { position: relative; }
 .lchart { width: 100%; height: auto; display: block; }
@@ -1289,6 +1296,10 @@ function addTreeHl(src, sourceLayers, zoom, before) {
     const id = src + "-thl-" + sl;
     if (map.getLayer(id)) return;
     map.addLayer({ id: id + "-f", type: "fill", source: src, "source-layer": sl, ...zoom, paint: { "fill-color": C.gold, "fill-opacity": ["case", THL, 0.18, 0] } }, before);
+    // study progress (feature-state "sp"): 2 = strong in green, 1 = learning in gold
+    map.addLayer({ id: id + "-sp", type: "fill", source: src, "source-layer": sl, ...zoom,
+      paint: { "fill-color": ["case", ["==", ["coalesce", ["feature-state", "sp"], 0], 2], C.vine, C.gold],
+        "fill-opacity": ["case", ["==", ["coalesce", ["feature-state", "sp"], 0], 2], 0.55, ["==", ["coalesce", ["feature-state", "sp"], 0], 1], 0.42, 0] } }, before);
     map.addLayer({ id, type: "line", source: src, "source-layer": sl, ...zoom,
       paint: { "line-color": "#f2d48a", "line-opacity": ["case", THL, 1, 0], "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 12, 2.6] } }, before);
   });
@@ -4130,6 +4141,18 @@ function featureRefs(ids) {
   return out;
 }
 
+// study progress on the map (study.js): the places a member has cards for, coloured by how well they know them
+let SP = null, spMarks = [], spSrcN = 0;
+function applyStudyProgress() {
+  spMarks.forEach((f) => { try { map.removeFeatureState(f, "sp"); } catch (e) {} });
+  spMarks = []; spSrcN = Object.keys(map.getStyle().sources).length;
+  if (!SP) return;
+  featureRefs([...SP.keys()]).forEach((f) => { try { map.setFeatureState(f, { sp: SP.get(f.id) }); spMarks.push(f); } catch (e) {} });
+}
+function studyProgress(m) { SP = m && m.size ? m : null; if (map.getStyle && map.getStyle()) applyStudyProgress(); }
+// tiles of a region load as the reader moves: colour what has just arrived
+map.on("idle", () => { if (SP && Object.keys(map.getStyle().sources).length !== spSrcN) applyStudyProgress(); });
+
 function openNode(k) {
   if (isGroup(k)) openGroup(k);
   else { const r = byId.get(k); if (r) goTo(r); }
@@ -4805,6 +4828,16 @@ $("openSuggest").onclick = () => openSuggest(null);
 const loadJSON = (k, def) => { try { const v = JSON.parse(store.get(k)); return v ?? def; } catch (e) { return def; } };
 const MY = { saved: loadJSON("saved", {}), journal: loadJSON("journal", []), recent: loadJSON("recent", []), compare: loadJSON("compare", []), notes: loadJSON("notes", []), study: loadJSON("study", {}) };
 const SAVE_HOOKS = []; // sync (web): called after every local save
+// features still being tried out: on for the owner of the atlas only. account.js asks the database (is_admin) after sign-in.
+let PREVIEW = store.get("preview") === "1";
+function setPreview(on) {
+  on = !!on;
+  if (on === PREVIEW) return;
+  PREVIEW = on; store.set("preview", on ? "1" : "0");
+  if (!on) studyProgress(null);
+  if (!$("dash").hidden) renderDash();
+  window.dispatchEvent(new CustomEvent("owa:preview", { detail: { on } }));
+}
 const FACTS = new Map(); // id -> measured terrain / climate / soil from this visit
 let CURRENT = null;      // the place open in the sheet
 const CMP_COLORS = ["#3987e5", "#d95926", "#199e70", "#c98500"]; // validated categorical slots (dark surface)
@@ -5051,9 +5084,48 @@ document.addEventListener("click", (e) => {
 });
 
 // journal
+// preview: the event a wine was tasted at stays filled in for the next wine, so a whole tasting is quick to enter
+let J_KEEP = null;
+const J_COLOURS = [N_("Lemon"), N_("Gold"), N_("Amber"), N_("Pink"), N_("Salmon"), N_("Purple"), N_("Ruby"), N_("Garnet"), N_("Tawny")];
+const J_SWEET = [N_("Dry"), N_("Off-dry"), N_("Medium"), N_("Sweet")];
+const J_SCALES = [["depth", N_("Depth of colour")], ["nose", N_("Intensity of the nose")], ["acid", N_("Acidity")], ["tannin", N_("Tannin")], ["body", N_("Body")], ["finish", N_("Finish")], ["quality", N_("Quality")]];
+const jOpt = (id, list, lab) => '<label>' + t_(lab) + '<select id="' + id + '"><option value="">–</option>' + list.map((v) => '<option value="' + esc(v) + '">' + esc(t_(v)) + "</option>").join("") + "</select></label>";
+const jScale = ([k, lab]) => '<label>' + t_(lab) + '<select id="j-s-' + k + '"><option value="">–</option>' + [1, 2, 3, 4, 5].map((n) => '<option value="' + n + '">' + n + "</option>").join("") + "</select></label>";
+// the structured part of a note in one line: "Ruby · Dry · Acidity 4 · Tannin 3 · Body 3 · Finish 4 · Quality 4"
+const jStructTxt = (j) => { const x = j.s || {}; return [x.colour && t_(x.colour), x.sweet && t_(x.sweet), ...J_SCALES.slice(2).map(([k, lab]) => x[k] ? t_(lab) + " " + x[k] : "")].filter(Boolean).join(" · "); };
+const jEventKey = (j) => { const a = j.tastedAt || {}; return a.event ? [a.event, a.venue || "", a.city || "", j.date || ""].join("|") : ""; };
+function jEntry(j, shareOk, inGroup) {
+  const st = PREVIEW ? jStructTxt(j) : "", x = j.s || {};
+  return '<div class="jentry"><div class="top">' + (j.score ? '<span class="sc">' + esc(j.score) + "</span>" : "") +
+    "<b>" + esc([j.wine, j.vintage].filter(Boolean).join(" ") || j.place) + '</b><button class="mini-btn" data-go="' + esc(j.placeId) + '">' + esc(j.place) + '</button><span class="note">' + esc(j.date || "") + "</span>" +
+    (j.public ? '<span class="j-pub">' + t_("On my Passport") + "</span>" : "") +
+    '<span class="j-acts">' + (shareOk ? '<button class="mini-btn" data-jpub="' + esc(j.at) + '">' + (j.public ? t_("Make private") : t_("Share")) + "</button>" : "") +
+    '<button class="mini-btn warn" data-jdel="' + esc(j.at) + '">' + t_("Delete") + "</button></span></div>" +
+    (!inGroup && tastedAtTxt(j) ? '<span class="j-at">' + esc(tastedAtTxt(j)) + "</span>" : "") +
+    (st ? '<span class="j-at">' + esc(st) + "</span>" : "") + (PREVIEW && x.aromas ? "<p>" + esc(x.aromas) + "</p>" : "") +
+    (j.note ? "<p>" + esc(j.note) + "</p>" : "") + (PREVIEW && x.call ? '<p class="note">' + esc(t_("Call: {call}", { call: x.call })) + "</p>" : "") + "</div>";
+}
+// preview: wines of one event under one heading, newest event first; notes without an event keep their place by date
+function jGrouped(list, shareOk) {
+  const out = [], seen = new Map();
+  list.forEach((j) => {
+    const k = jEventKey(j);
+    if (!k) { out.push({ j }); return; }
+    if (!seen.has(k)) { const g = { k, items: [] }; seen.set(k, g); out.push(g); }
+    seen.get(k).items.push(j);
+  });
+  return out.map((g) => {
+    if (g.j) return jEntry(g.j, shareOk, false);
+    const j = g.items[0], a = j.tastedAt || {};
+    return '<div class="jgroup"><div class="jg-h"><div><b>' + esc(a.event) + '</b><span class="note">' + esc([a.venue, a.city, j.date].filter(Boolean).join(" · ")) + "</span></div>" +
+      '<span class="j-pub">' + (g.items.length === 1 ? t_("1 wine") : t_("{n} wines", { n: g.items.length })) + "</span></div>" + g.items.map((x) => jEntry(x, shareOk, true)).join("") + "</div>";
+  }).join("");
+}
 function dashJournal() {
   const pre = dashPrefill ? placeOf(dashPrefill) : null;
   const list = [...MY.journal].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const keep = PREVIEW && J_KEEP ? J_KEEP : {};
+  const events = PREVIEW ? [...new Set(MY.journal.map((j) => j.tastedAt && j.tastedAt.event).filter(Boolean))].slice(-40) : [];
   const scored = list.filter((j) => j.score), avg = scored.length ? scored.reduce((s, j) => s + +j.score, 0) / scored.length : null;
   const shareOk = WEB && window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn();
   return '<div><h3>' + t_("Log a tasting note") + '</h3><form class="jform" id="jform" autocomplete="off">' +
@@ -5061,21 +5133,24 @@ function dashJournal() {
     '<label>' + t_("Producer and wine") + '<input id="j-wine" maxlength="140" placeholder="Domaine, cuvée"></label>' +
     '<label>' + t_("Vintage") + '<input id="j-vint" type="number" min="1900" max="2030" placeholder="2019"></label>' +
     '<label>' + t_("Score /100") + '<input id="j-score" type="number" min="50" max="100" placeholder="93"></label>' +
-    '<label>' + t_("Date") + '<input id="j-date" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></label>' +
-    '<label>' + t_("Tasted at") + '<input id="j-venue" maxlength="80" placeholder="' + esc(t_("Venue, tasting, fair or at home")) + '"></label>' +
-    '<label>' + t_("Town") + '<input id="j-city" maxlength="80" placeholder="Zurich" autocomplete="off"><ul class="sugg" id="j-city-sugg" hidden></ul></label>' +
+    '<label>' + t_("Date") + '<input id="j-date" type="date" value="' + esc(keep.date || new Date().toISOString().slice(0, 10)) + '"></label>' +
+    (PREVIEW ? '<label class="wide">' + t_("Event or occasion") + '<input id="j-event" maxlength="80" list="j-events" placeholder="' + esc(t_("Rioja tasting, masterclass, study group")) + '" value="' + esc(keep.event || "") + '">' +
+      '<datalist id="j-events">' + events.map((v) => '<option value="' + esc(v) + '">').join("") + "</datalist></label>" : "") +
+    '<label>' + t_("Tasted at") + '<input id="j-venue" maxlength="80" placeholder="' + esc(t_("Venue, tasting, fair or at home")) + '" value="' + esc(keep.venue || "") + '"></label>' +
+    '<label>' + t_("Town") + '<input id="j-city" maxlength="80" placeholder="Zurich" autocomplete="off" value="' + esc(keep.city || "") + '"><ul class="sugg" id="j-city-sugg" hidden></ul></label>' +
+    (PREVIEW ? '<details class="wide j-struct"><summary>' + t_("Structured note") + '</summary><div class="jform j-sgrid">' +
+      jOpt("j-s-colour", J_COLOURS, N_("Colour")) + jScale(J_SCALES[0]) + jScale(J_SCALES[1]) +
+      '<label class="wide">' + t_("Aromas") + '<input id="j-s-aromas" maxlength="300" placeholder="' + esc(t_("Fruit, flower, spice, oak, age")) + '"></label>' +
+      jOpt("j-s-sweet", J_SWEET, N_("Sweetness")) + J_SCALES.slice(2).map(jScale).join("") +
+      '<label class="wide">' + t_("Your call on grape and origin") + '<input id="j-s-call" maxlength="140"></label>' +
+      '<p class="note wide">' + t_("Scales run from 1 (low, light, short) to 5 (high, full, long). The form is our own.") + "</p></div></details>" : "") +
     '<label class="wide">' + t_("Tasting note") + '<textarea id="j-note" maxlength="3000" placeholder="' + esc(t_("Appearance, nose, palate, structure, finish, ageing potential")) + '"></textarea></label>' +
     (WEB ? '<label class="wide acct-agree j-share"><input id="j-public" type="checkbox"' + (shareOk ? "" : " disabled") + "><span>" +
       (shareOk ? t_("Share this note on my Wine Passport. It shows only the town, never an exact location.") : t_("Sign in to share your notes on a Wine Passport.")) + "</span></label>" : "") +
     '<div class="row wide"><button class="primary" type="submit">' + t_("Add to journal") + '</button><span class="note" id="j-msg"></span></div></form></div>' +
     '<div><div class="fbar" style="justify-content:space-between"><h3 style="margin:0">Your journal · ' + list.length + (avg ? " · average " + fmtN(avg, 1) : "") + "</h3>" +
     '<div class="row"><button class="mini-btn" id="j-csv">' + t_("Export CSV") + '</button><button class="mini-btn" id="j-json">' + t_("Export JSON") + '</button><label class="mini-btn" style="cursor:pointer">' + t_("Import JSON") + '<input id="j-imp" type="file" accept="application/json" hidden></label></div></div>' +
-    (list.length ? '<div style="display:grid;gap:8px;margin-top:10px">' + list.map((j) => '<div class="jentry"><div class="top">' + (j.score ? '<span class="sc">' + esc(j.score) + "</span>" : "") +
-      "<b>" + esc([j.wine, j.vintage].filter(Boolean).join(" ") || j.place) + '</b><button class="mini-btn" data-go="' + esc(j.placeId) + '">' + esc(j.place) + '</button><span class="note">' + esc(j.date || "") + "</span>" +
-      (j.public ? '<span class="j-pub">' + t_("On my Passport") + "</span>" : "") +
-      '<span class="j-acts">' + (shareOk ? '<button class="mini-btn" data-jpub="' + esc(j.at) + '">' + (j.public ? t_("Make private") : t_("Share")) + "</button>" : "") +
-      '<button class="mini-btn warn" data-jdel="' + esc(j.at) + '">' + t_("Delete") + "</button></span></div>" +
-      (tastedAtTxt(j) ? '<span class="j-at">' + esc(tastedAtTxt(j)) + "</span>" : "") + (j.note ? "<p>" + esc(j.note) + "</p>" : "") + "</div>").join("") + "</div>"
+    (list.length ? '<div style="display:grid;gap:8px;margin-top:10px">' + (PREVIEW ? jGrouped(list, shareOk) : list.map((j) => jEntry(j, shareOk, false)).join("")) + "</div>"
       : '<div class="empty" style="margin-top:10px">' + t_("No tastings yet. Every note is pinned to its vineyard on the map in copper.") + '</div>') + "</div>";
 }
 // "Tasted at Kronenhalle, Zurich": a venue and a town, never a precise position
@@ -5121,11 +5196,21 @@ function wireJournal() {
     if (!r) { $("j-msg").textContent = t_("Pick a place from the list."); return; }
     const s = MY.saved[id], pt = s && s.lat != null ? [s.lat, s.lon] : [(r[6][1] + r[6][3]) / 2, (r[6][0] + r[6][2]) / 2];
     const venue = $("j-venue").value.trim(), city = ci.value.trim();
-    const c = cpick && cpick[0] === city ? cpick : null;
-    const tastedAt = venue || city ? { venue: venue || undefined, city: city || undefined, cc: c ? c[1] : undefined, lat: c ? c[2] : undefined, lon: c ? c[3] : undefined } : undefined;
+    const c = cpick && cpick[0] === city ? cpick : PREVIEW && J_KEEP && J_KEEP.c && J_KEEP.c[0] === city ? J_KEEP.c : null;
+    const event = PREVIEW && $("j-event") ? $("j-event").value.trim() : "";
+    const tastedAt = venue || city || event ? { event: event || undefined, venue: venue || undefined, city: city || undefined, cc: c ? c[1] : undefined, lat: c ? c[2] : undefined, lon: c ? c[3] : undefined } : undefined;
     const pub = !!($("j-public") && $("j-public").checked);
+    // preview: the structured part, only what was filled in
+    let st;
+    if (PREVIEW && $("j-s-colour")) {
+      const v = (k) => $("j-s-" + k).value.trim(), o = { colour: v("colour"), sweet: v("sweet"), aromas: v("aromas"), call: v("call") };
+      J_SCALES.forEach(([k]) => { if (v(k)) o[k] = +v(k); });
+      Object.keys(o).forEach((k) => { if (!o[k]) delete o[k]; });
+      if (Object.keys(o).length) st = o;
+      J_KEEP = event || venue || city ? { event, venue, city, c, date: $("j-date").value } : null;
+    }
     MY.journal.push({ at: new Date().toISOString(), placeId: id, place: r[0], country: r[2], lat: pt[0], lon: pt[1], wine: $("j-wine").value.trim(),
-      vintage: $("j-vint").value, score: $("j-score").value, date: $("j-date").value, note: $("j-note").value.trim(), tastedAt, public: pub || undefined });
+      vintage: $("j-vint").value, score: $("j-score").value, date: $("j-date").value, note: $("j-note").value.trim(), tastedAt, public: pub || undefined, s: st });
     saveMY("journal"); dashPrefill = null; renderDash(); toast(pub ? t_("Tasting note logged and shared on your Passport.") : t_("Tasting note logged."));
   });
   $("j-csv").onclick = () => {
@@ -5154,7 +5239,9 @@ document.addEventListener("click", (e) => {
   saveMY("journal"); renderDash(); toast(j.public ? t_("Shared on your Passport.") : t_("This note is private again."));
 });
 // ---------- notebook: notes on regions, crus, producers and wines, pinned to a place when there is one
-const NB = { sel: null, q: "", tag: "", place: "", dirty: false, confirmDel: false };
+const NB = { sel: null, q: "", tag: "", place: "", folder: "", dirty: false, confirmDel: false };
+// preview: a note can sit in a folder the member names; the list filters by it
+const nbFolders = () => [...new Set(MY.notes.map((n) => n.folder).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 const newNoteId = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const notesFor = (id) => MY.notes.filter((n) => n.placeId === id);
 const noteTags = (s) => [...new Set(String(s || "").split(/[,#\n]/).map((t) => t.trim().toLowerCase().replace(/\s+/g, "-").slice(0, 32)).filter(Boolean))].slice(0, 12);
@@ -5162,26 +5249,29 @@ const noteDate = (iso) => { try { return new Date(iso).toLocaleDateString(LOCALE
 function nbFiltered() {
   const q = NB.q.trim().toLowerCase();
   return [...MY.notes].sort((a, b) => (b.up || b.at).localeCompare(a.up || a.at)).filter((n) =>
-    (!NB.place || n.placeId === NB.place) && (!NB.tag || (n.tags || []).includes(NB.tag)) &&
+    (!NB.place || n.placeId === NB.place) && (!NB.tag || (n.tags || []).includes(NB.tag)) && (!PREVIEW || !NB.folder || n.folder === NB.folder) &&
     (!q || [n.title, n.body, n.place, (n.tags || []).join(" ")].join(" ").toLowerCase().includes(q)));
 }
 function nbItems() {
   const list = nbFiltered();
   if (!list.length) return '<div class="empty">' + (MY.notes.length ? t_("No notes match.") : t_("No notes yet. Write about a region, a cru, a producer or a wine. Pin a note to a place and it shows on the map.")) + "</div>";
   return list.map((n) => '<button class="nb-item" data-nb="' + esc(n.id) + '" aria-current="' + (NB.sel === n.id) + '"><b>' + esc(n.title || t_("Untitled note")) + "</b>" +
-    '<span class="m">' + esc([n.place, noteDate(n.up || n.at)].filter(Boolean).join(" · ")) + "</span>" +
+    '<span class="m">' + esc([PREVIEW && n.folder, n.place, noteDate(n.up || n.at)].filter(Boolean).join(" · ")) + "</span>" +
     (n.body ? '<span class="p">' + esc(n.body.slice(0, 140)) + "</span>" : "") + "</button>").join("");
 }
 function dashNotebook() {
   if (dashPrefill) { NB.place = dashPrefill; NB.sel = "new"; NB.dirty = false; dashPrefill = null; }
   if (NB.sel && NB.sel !== "new" && !MY.notes.some((n) => n.id === NB.sel)) NB.sel = null;
   if (!NB.sel) NB.sel = nbFiltered()[0]?.id || "new";
-  const n = NB.sel === "new" ? { title: "", body: "", tags: [], placeId: NB.place || "", place: NB.place ? (placeOf(NB.place)?.name || "") : "" } : MY.notes.find((x) => x.id === NB.sel);
+  const n = NB.sel === "new" ? { title: "", body: "", tags: [], folder: PREVIEW ? NB.folder : "", placeId: NB.place || "", place: NB.place ? (placeOf(NB.place)?.name || "") : "" } : MY.notes.find((x) => x.id === NB.sel);
+  const folders = PREVIEW ? nbFolders() : [];
   const tagCount = {}; MY.notes.forEach((x) => (x.tags || []).forEach((t) => { tagCount[t] = (tagCount[t] || 0) + 1; }));
   const tags = Object.entries(tagCount).sort((a, b) => b[1] - a[1]).slice(0, 14);
   const pl = NB.place ? placeOf(NB.place) : null;
   return '<div class="nb"><div class="nb-list">' +
     '<div class="nb-bar"><input type="search" id="nb-q" placeholder="' + esc(t_("Search your notes")) + '" value="' + esc(NB.q) + '"><button class="primary" id="nb-new" type="button">' + t_("New note") + "</button></div>" +
+    (folders.length ? '<div class="row nb-chips nb-folders">' + '<button class="mini-btn' + (NB.folder ? "" : " on") + '" data-nb-folder="">' + t_("All folders") + "</button>" +
+      folders.map((f) => '<button class="mini-btn' + (NB.folder === f ? " on" : "") + '" data-nb-folder="' + esc(f) + '">' + esc(f) + " <small>" + MY.notes.filter((x) => x.folder === f).length + "</small></button>").join("") + "</div>" : "") +
     ((pl || tags.length) ? '<div class="row nb-chips">' + (pl ? '<button class="mini-btn on" data-nb-place="">' + esc(pl.name) + " ✕</button>" : "") +
       tags.map(([t, c]) => '<button class="mini-btn' + (NB.tag === t ? " on" : "") + '" data-nb-tag="' + esc(t) + '">#' + esc(t) + " <small>" + c + "</small></button>").join("") + "</div>" : "") +
     '<div class="nb-items" id="nb-items">' + nbItems() + "</div></div>" +
@@ -5189,6 +5279,8 @@ function dashNotebook() {
     '<label class="wide">' + t_("Title") + '<input id="nb-title" maxlength="140" placeholder="' + esc(t_("Chablis grand crus: soils and exposures")) + '" value="' + esc(n.title) + '"></label>' +
     '<label>' + t_("Place (optional)") + '<input id="nb-place" placeholder="' + esc(t_("Pin it to a place: Les Clos, Barolo…")) + '" value="' + esc(n.place || "") + '" data-id="' + esc(n.placeId || "") + '"><ul class="sugg" id="nb-sugg" hidden></ul></label>' +
     '<label>' + t_("Tags") + '<input id="nb-tags" maxlength="300" placeholder="' + esc(t_("wset3, burgundy, to taste")) + '" value="' + esc((n.tags || []).join(", ")) + '"></label>' +
+    (PREVIEW ? '<label>' + t_("Folder") + '<input id="nb-folder" maxlength="40" list="nb-folder-list" placeholder="' + esc(t_("France, Sparkling, Tasting vocabulary")) + '" value="' + esc(n.folder || "") + '">' +
+      '<datalist id="nb-folder-list">' + folders.map((f) => '<option value="' + esc(f) + '">').join("") + "</datalist></label>" : "") +
     '<label class="wide">' + t_("Note") + '<textarea id="nb-body" maxlength="20000" placeholder="' + esc(t_("What you learned, what to remember, what to taste next")) + '">' + esc(n.body) + "</textarea></label>" +
     '<div class="row wide"><button class="primary" type="submit">' + t_("Save note") + "</button>" +
     (n.placeId ? '<button class="mini-btn" type="button" data-go="' + esc(n.placeId) + '">' + t_("Show on map") + "</button>" : "") +
@@ -5198,6 +5290,7 @@ function dashNotebook() {
 function nbCollect() {
   const inp = $("nb-place");
   return { title: $("nb-title").value.trim(), body: $("nb-body").value.trim(), tags: noteTags($("nb-tags").value),
+    folder: $("nb-folder") ? $("nb-folder").value.trim().slice(0, 40) : undefined,
     placeId: inp.value.trim() ? inp.dataset.id || (search(inp.value)[0] || [])[1] || "" : "" };
 }
 function nbSave(quiet) {
@@ -5207,8 +5300,10 @@ function nbSave(quiet) {
   const place = r ? { placeId: r[1], place: r[0], country: r[2], lat: s && s.lat != null ? s.lat : (r[6][1] + r[6][3]) / 2, lon: s && s.lat != null ? s.lon : (r[6][0] + r[6][2]) / 2 }
     : { placeId: "", place: "", country: "", lat: null, lon: null };
   const now = new Date().toISOString();
-  if (NB.sel === "new") { const n = { id: newNoteId(), at: now, up: now, title: f.title, body: f.body, tags: f.tags, ...place }; MY.notes.push(n); NB.sel = n.id; }
-  else { const n = MY.notes.find((x) => x.id === NB.sel); if (n) Object.assign(n, { title: f.title, body: f.body, tags: f.tags, up: now }, place); }
+  // the folder field exists only in the preview: without it a note keeps the folder it has
+  const fold = f.folder === undefined ? {} : { folder: f.folder || undefined };
+  if (NB.sel === "new") { const n = { id: newNoteId(), at: now, up: now, title: f.title, body: f.body, tags: f.tags, ...fold, ...place }; MY.notes.push(n); NB.sel = n.id; }
+  else { const n = MY.notes.find((x) => x.id === NB.sel); if (n) Object.assign(n, { title: f.title, body: f.body, tags: f.tags, up: now }, fold, place); }
   NB.dirty = false; NB.confirmDel = false; saveMY("notes");
   if (!quiet) toast(t_("Note saved."));
   return true;
@@ -5224,6 +5319,7 @@ function wireNotebook() {
   $("nb-items").addEventListener("click", (e) => { const b = e.target.closest("[data-nb]"); if (!b) return; leave(); NB.sel = b.dataset.nb; renderDash(); });
   document.querySelectorAll("[data-nb-tag]").forEach((b) => b.onclick = () => { leave(); NB.tag = NB.tag === b.dataset.nbTag ? "" : b.dataset.nbTag; NB.sel = null; renderDash(); });
   document.querySelectorAll("[data-nb-place]").forEach((b) => b.onclick = () => { leave(); NB.place = ""; NB.sel = null; renderDash(); });
+  document.querySelectorAll("[data-nb-folder]").forEach((b) => b.onclick = () => { leave(); NB.folder = b.dataset.nbFolder; NB.sel = null; renderDash(); });
   const del = $("nb-del");
   if (del) del.onclick = () => {
     if (!NB.confirmDel) { NB.confirmDel = true; del.textContent = t_("Click again to delete"); return; }
@@ -5522,6 +5618,7 @@ if (WEB) {
     get INDEX() { return INDEX; }, byId, getDetails, fitTo, markSelected, clearSelected, quizMode, placesAt, closeDash, goTo,
     tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; },
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
+    get preview() { return PREVIEW; }, setPreview, studyProgress,
     // for forum.js
     loadPassport, loadForum, openCommunity, openThread,
     // the panel now shows something else: late answers for the place that was open are dropped
