@@ -2020,20 +2020,24 @@ function addRasters() {
 }
 // the French cadastre as vector tiles (DGFiP plan, tiled by data.gouv.fr), so the atlas draws the plots in its own ink:
 // a fine line for every parcel, and its number only at the closest zoom
-const CAD_LAYERS = ["cad-case", "cad-line", "cad-num"];
+const CAD_LAYERS = ["cad-fill", "cad-case", "cad-line", "cad-num"];
 function ensureCadastre() {
   if (map.getLayer("cad-line")) return;
   map.addSource("cadastre", { type: "vector", url: "https://openmaptiles.geo.data.gouv.fr/data/cadastre.json",
-    attribution: "Cadastre © DGFiP, data.gouv.fr" });
+    promoteId: { parcelles: "id" }, attribution: "Cadastre © DGFiP, data.gouv.fr" });
   const before = map.getLayer("ov-fill") ? "ov-fill" : undefined;
-  const w = (k) => ["interpolate", ["linear"], ["zoom"], 13, 0.25 * k, 15, 0.6 * k, 17, 1.1 * k];
+  const w = (k, h = k) => ["interpolate", ["linear"], ["zoom"], 13, ["case", HOV, 0.3 * h, 0.3 * k], 15, ["case", HOV, 0.8 * h, 0.8 * k], 17, ["case", HOV, 1.4 * h, 1.4 * k]];
+  // the plot under the pointer lights up; the fill is also what the pointer reads
+  map.addLayer({ id: "cad-fill", type: "fill", source: "cadastre", "source-layer": "parcelles", minzoom: 13, layout: { visibility: "none" },
+    paint: { "fill-color": "#e7c06a", "fill-opacity": ["case", HOV, 0.3, 0] } }, before);
   map.addLayer({ id: "cad-case", type: "line", source: "cadastre", "source-layer": "parcelles", minzoom: 13, layout: { visibility: "none", "line-join": "round" },
-    paint: { "line-color": "#000", "line-opacity": 0.3, "line-width": w(2.6) } }, before);
+    paint: { "line-color": "#000", "line-opacity": 0.42, "line-width": w(2.6) } }, before);
   map.addLayer({ id: "cad-line", type: "line", source: "cadastre", "source-layer": "parcelles", minzoom: 13, layout: { visibility: "none", "line-join": "round" },
-    paint: { "line-width": w(1) } }, before);
-  map.addLayer({ id: "cad-num", type: "symbol", source: "cadastre", "source-layer": "parcelles", minzoom: 16.8,
-    layout: { visibility: "none", "text-field": ["to-string", ["to-number", ["get", "numero"], 0]], "text-font": ["literal", ["noto-regular"]], "text-size": 10, "text-padding": 6 },
-    paint: { "text-opacity": 0.75, "text-halo-width": 1 } });
+    paint: { "line-width": w(1, 2.2) } }, before);
+  map.addLayer({ id: "cad-num", type: "symbol", source: "cadastre", "source-layer": "parcelles", minzoom: 16.2,
+    layout: { visibility: "none", "text-field": ["to-string", ["to-number", ["get", "numero"], 0]], "text-font": ["literal", ["noto-regular"]],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 16.2, 10.5, 17.5, 12.5], "text-padding": 5 },
+    paint: { "text-opacity": 0.95, "text-halo-width": 1.5 } });
 }
 
 function thinTints() {
@@ -2074,8 +2078,9 @@ function applyTheme() {
   // the cadastre takes the ink of the map, with a soft dark casing on the photographs. The Parcels view always shows it
   if (baseMap === "parcels") ensureCadastre();
   const cadOn = baseMap === "parcels" || $("lg-cad").checked, cadInk = isSat() ? "#fff4dc" : P.parchment;
-  setP("cad-line", "line-color", cadInk); setP("cad-line", "line-opacity", baseMap === "parcels" ? 0.85 : isSat() ? 0.7 : 0.45);
+  setP("cad-line", "line-color", cadInk); setP("cad-line", "line-opacity", baseMap === "parcels" ? 1 : isSat() ? 0.8 : 0.5);
   setP("cad-num", "text-color", cadInk); setP("cad-num", "text-halo-color", P.halo);
+  if (!cadOn) cadSet(null);
   CAD_LAYERS.forEach((id) => setVis(id, cadOn && (id !== "cad-case" || isSat())));
   $("lg-cad").closest("label").hidden = baseMap === "parcels";
   thinTints();
@@ -2676,7 +2681,7 @@ function nextIdle() {
 // every outline fragment of the place in the loaded vector tiles (parcel-level files win over the overview)
 function geometryFor(id) {
   const detail = [], ov = [];
-  const srcs = Object.entries(map.getStyle().sources).filter(([k, v]) => v.type === "vector" && !["base", "poi", "ovlo", "geo", "osm"].includes(k)).map(([k]) => k);
+  const srcs = Object.entries(map.getStyle().sources).filter(([k, v]) => v.type === "vector" && !["base", "poi", "ovlo", "geo", "osm", "cadastre"].includes(k)).map(([k]) => k);
   for (const s of srcs) for (const sl of ["appellations", "crus", "grosslagen"]) {
     let fs = [];
     try { fs = map.querySourceFeatures(s, { sourceLayer: sl, filter: ["==", ["get", "id"], id] }); } catch (e) {}
@@ -3146,9 +3151,32 @@ function openWinery(f) {
   ACTIVE = null;
   if (home) { setActive(home); ACTIVE = null; renderMapCrumbs(home, p.name); }
 }
+// ---------- cadastre: the plot under the pointer lights up and gives its reference and size
+let cadHover = null, cadTap = false;
+function cadPick(pt) {
+  if (!map.getLayer("cad-fill") || map.getLayoutProperty("cad-fill", "visibility") !== "visible" || map.getZoom() < 13) return null;
+  const f = map.queryRenderedFeatures(pt, { layers: ["cad-fill"] })[0];
+  return f && f.id != null ? f : null;
+}
+function cadSet(f) {
+  if (cadHover && (!f || f.id !== cadHover.id)) { try { map.setFeatureState(cadHover, { hover: false }); } catch (e) {} cadHover = null; }
+  if (f && !cadHover) { cadHover = { source: "cadastre", sourceLayer: "parcelles", id: f.id }; map.setFeatureState(cadHover, { hover: true }); }
+}
+function cadTag(f) {
+  if (!f) return "";
+  const p = f.properties, m2 = +p.contenance || 0;
+  const size = !m2 ? "" : m2 >= 100 ? fmtN(m2 / 1e4, 2) + " ha" : fmtN(m2) + " m²";
+  return "<small>" + esc(t_("Parcel")) + " " + esc(((p.section || "") + " " + (+p.numero || p.numero || "")).trim()) + (size ? " · " + size : "") + "</small>";
+}
+function cadShow(e, f) {
+  tag.innerHTML = cadTag(f).replace("<small>", '<small style="margin-left:0">');
+  tag.style.left = e.point.x + "px"; tag.style.top = e.point.y + "px"; tag.hidden = false;
+}
+map.on("move", () => { if (cadTap) { cadTap = false; tag.hidden = true; cadSet(null); } });
 map.on("mousemove", (e) => {
   if (QUIZ_ON) {
     // names would give the answer away: outlines light up, no label
+    cadSet(null);
     tag.hidden = true;
     const f = pick(e.point);
     if (hovered && (!f || f.id !== hovered.id)) { setState(hovered, "hover", false); hovered = null; }
@@ -3158,6 +3186,8 @@ map.on("mousemove", (e) => {
   }
   const w = pickWinery(e.point);
   setWHover(w);
+  const cp = w ? null : cadPick(e.point);
+  cadSet(cp); cadTap = false;
   if (w) {
     if (hovered) { setState(hovered, "hover", false); hovered = null; }
     map.getCanvas().style.cursor = "pointer";
@@ -3180,17 +3210,22 @@ map.on("mousemove", (e) => {
     if (!hovered) { hovered = f; setState(f, "hover", true); }
     map.getCanvas().style.cursor = "pointer";
     const p = f.properties;
-    tag.innerHTML = esc(p.name) + "<small>" + esc(RANK_LABEL[p.rank] || LEVEL_LABEL[p.level] || "") + "</small>";
+    tag.innerHTML = esc(p.name) + "<small>" + esc(RANK_LABEL[p.rank] || LEVEL_LABEL[p.level] || "") + "</small>" + cadTag(cp);
     tag.style.left = e.point.x + "px"; tag.style.top = e.point.y + "px"; tag.hidden = false;
-  } else { map.getCanvas().style.cursor = ""; tag.hidden = true; }
+  } else if (cp) { map.getCanvas().style.cursor = ""; cadShow(e, cp); }
+  else { map.getCanvas().style.cursor = ""; tag.hidden = true; }
 });
-map.on("mouseout", () => { tag.hidden = true; setWHover(null); });
+map.on("mouseout", () => { tag.hidden = true; setWHover(null); cadSet(null); });
 map.on("click", (e) => {
   if (QUIZ_ON) { if (window.OWA_QUIZ_CLICK) window.OWA_QUIZ_CLICK(e); return; }
   const w = pickWinery(e.point);
   if (w) { openWinery(w); return; }
   const gh = pickGeo(e.point);
   if (gh) { chooseGeoAt(gh, e.lngLat); return; }
+  // a tap names the plot too: touch screens have no pointer to hover with
+  const cp = cadPick(e.point);
+  cadSet(cp);
+  if (cp) { cadShow(e, cp); cadTap = true; }
   const f = pick(e.point);
   if (!f) { closeSheet(); clearHL(); return; }
   select(f.properties, f);
@@ -3205,7 +3240,7 @@ function clearSelected() {
 }
 function markSelected(id) {
   clearSelected();
-  const srcs = Object.entries(map.getStyle().sources).filter(([k, v]) => v.type === "vector" && !["base", "poi", "ovlo", "geo", "osm"].includes(k)).map(([k]) => k);
+  const srcs = Object.entries(map.getStyle().sources).filter(([k, v]) => v.type === "vector" && !["base", "poi", "ovlo", "geo", "osm", "cadastre"].includes(k)).map(([k]) => k);
   selected = [];
   srcs.forEach((s) => ["appellations", "crus", "grosslagen"].forEach((sl) => {
     const f = { source: s, sourceLayer: sl, id };

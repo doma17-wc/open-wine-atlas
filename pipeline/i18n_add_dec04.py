@@ -1,4 +1,4 @@
-"""One-off: translations for the texts of 4 December 2026 (Parcels view of the map).
+"""One-off: translations for the texts of 4 December 2026 (Parcels view of the map, the plot under the pointer).
 
 Merges into web/i18n/<lang>.json without touching existing entries. Safe to rerun.
 """
@@ -10,6 +10,7 @@ LANGS = ["fr", "it", "de", "es", "pt", "nl", "ja", "zh", "ko"]
 
 T = {
     "Parcels": ["Parcelles", "Parcelle", "Parzellen", "Parcelas", "Parcelas", "Percelen", "区画", "地块", "필지"],
+    "Parcel": ["Parcelle", "Parcella", "Parzelle", "Parcela", "Parcela", "Perceel", "区画", "地块", "필지"],
 }
 
 for i, lang in enumerate(LANGS):
