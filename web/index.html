@@ -2018,12 +2018,22 @@ function addRasters() {
     map.addLayer({ id: k, type: "raster", source: k + "-src", minzoom: 8, layout: { visibility: "none" }, paint: { "raster-opacity": k === "aspect" ? 0.7 : 0.8, "raster-resampling": "linear" } }, "lakes");
   });
 }
+// the French cadastre as vector tiles (DGFiP plan, tiled by data.gouv.fr), so the atlas draws the plots in its own ink:
+// a fine line for every parcel, and its number only at the closest zoom
+const CAD_LAYERS = ["cad-case", "cad-line", "cad-num"];
 function ensureCadastre() {
-  if (map.getLayer("cadastre")) return;
-  map.addSource("cadastre", { type: "raster", tiles: [IGN("CADASTRALPARCELS.PARCELLAIRE_EXPRESS", "PCI%20vecteur", "image/png")], tileSize: 256,
-    bounds: FR_BOUNDS, minzoom: 14, maxzoom: 19, attribution: "Cadastre © IGN, DGFiP" });
-  map.addLayer({ id: "cadastre", type: "raster", source: "cadastre", minzoom: 14, layout: { visibility: "none" }, paint: { "raster-opacity": 0.75 } },
-    map.getLayer("ov-fill") ? "ov-fill" : undefined);
+  if (map.getLayer("cad-line")) return;
+  map.addSource("cadastre", { type: "vector", url: "https://openmaptiles.geo.data.gouv.fr/data/cadastre.json",
+    attribution: "Cadastre © DGFiP, data.gouv.fr" });
+  const before = map.getLayer("ov-fill") ? "ov-fill" : undefined;
+  const w = (k) => ["interpolate", ["linear"], ["zoom"], 13, 0.25 * k, 15, 0.6 * k, 17, 1.1 * k];
+  map.addLayer({ id: "cad-case", type: "line", source: "cadastre", "source-layer": "parcelles", minzoom: 13, layout: { visibility: "none", "line-join": "round" },
+    paint: { "line-color": "#000", "line-opacity": 0.3, "line-width": w(2.6) } }, before);
+  map.addLayer({ id: "cad-line", type: "line", source: "cadastre", "source-layer": "parcelles", minzoom: 13, layout: { visibility: "none", "line-join": "round" },
+    paint: { "line-width": w(1) } }, before);
+  map.addLayer({ id: "cad-num", type: "symbol", source: "cadastre", "source-layer": "parcelles", minzoom: 16.8,
+    layout: { visibility: "none", "text-field": ["to-string", ["to-number", ["get", "numero"], 0]], "text-font": ["literal", ["noto-regular"]], "text-size": 10, "text-padding": 6 },
+    paint: { "text-opacity": 0.75, "text-halo-width": 1 } });
 }
 
 function thinTints() {
@@ -2061,12 +2071,12 @@ function applyTheme() {
   setP("relief", "hillshade-shadow-color", P.shade[0]); setP("relief", "hillshade-highlight-color", P.shade[1]); setP("relief", "hillshade-accent-color", P.shade[2]);
   ["sat-eox", "sat-es", "sat-fr", "sat-ch"].forEach((id) => setVis(id, isSat()));
   setVis("topo", baseMap === "topo");
-  // the cadastre is drawn in dark ink: invert it on the dark map and on the photographs. The Parcels view always shows it
+  // the cadastre takes the ink of the map, with a soft dark casing on the photographs. The Parcels view always shows it
   if (baseMap === "parcels") ensureCadastre();
-  const whiteInk = baseMap === "dark" || isSat();
-  setP("cadastre", "raster-brightness-min", whiteInk ? 1 : 0); setP("cadastre", "raster-brightness-max", whiteInk ? 0 : 1);
-  setP("cadastre", "raster-opacity", baseMap === "parcels" ? 0.9 : 0.75);
-  setVis("cadastre", baseMap === "parcels" || $("lg-cad").checked);
+  const cadOn = baseMap === "parcels" || $("lg-cad").checked, cadInk = isSat() ? "#fff4dc" : P.parchment;
+  setP("cad-line", "line-color", cadInk); setP("cad-line", "line-opacity", baseMap === "parcels" ? 0.85 : isSat() ? 0.7 : 0.45);
+  setP("cad-num", "text-color", cadInk); setP("cad-num", "text-halo-color", P.halo);
+  CAD_LAYERS.forEach((id) => setVis(id, cadOn && (id !== "cad-case" || isSat())));
   $("lg-cad").closest("label").hidden = baseMap === "parcels";
   thinTints();
   document.documentElement.dataset.base = baseMap;
