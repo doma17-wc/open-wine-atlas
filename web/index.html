@@ -907,7 +907,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   <div class="mapsel web-only" id="mapsel" hidden>
     <div class="hd" data-i18n>Map</div>
     <div class="seg" id="baseSeg" role="radiogroup" aria-label="Base map" data-i18n-aria="Base map">
-      <button data-base="dark" aria-checked="true" role="radio" data-i18n>Atlas</button><button data-base="light" aria-checked="false" role="radio" data-i18n>Paper</button><button data-base="satellite" aria-checked="false" role="radio" data-i18n>Satellite</button><button data-base="topo" aria-checked="false" role="radio" data-i18n>Topo</button>
+      <button data-base="dark" aria-checked="true" role="radio" data-i18n>Atlas</button><button data-base="light" aria-checked="false" role="radio" data-i18n>Paper</button><button data-base="satellite" aria-checked="false" role="radio" data-i18n>Satellite</button><button data-base="parcels" aria-checked="false" role="radio" data-i18n>Parcels</button><button data-base="topo" aria-checked="false" role="radio" data-i18n>Topo</button>
     </div>
     <div class="hd" data-i18n>Terrain</div>
     <div class="seg" id="ovSeg" role="radiogroup" aria-label="Terrain overlay" data-i18n-aria="Terrain overlay">
@@ -1204,8 +1204,16 @@ map.on("pitchend", (e) => { if (e.originalEvent && is3d) wantPitch = map.getPitc
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), "bottom-left");
 
-const fillOpacityByLevel = (base) => ["case", ["boolean", ["feature-state", "selected"], false], 0.22,
-  ["boolean", ["feature-state", "hover"], false], 0.12, base];
+// Parcels view: the photograph and the cadastre carry the map, so every tint is thinned to a trace
+const PARCEL_TINT = 0.3;
+const isSat = () => baseMap === "satellite" || baseMap === "parcels";
+// a zoom ramp must stay the outermost expression, so there the thinning goes on each stop
+const zoomRamp = (e) => Array.isArray(e) && (e[0] === "interpolate" || e[0] === "step") && Array.isArray(e[2]) && e[2][0] === "zoom";
+const onStops = (e, f) => e.map((v, i) => (e[0] === "interpolate" ? i >= 4 && i % 2 === 0 : i === 3 || (i >= 5 && i % 2 === 1)) ? f(v) : v);
+const unthin = (e) => zoomRamp(e) ? onStops(e, unthin) : Array.isArray(e) && e[0] === "*" && e[1] === PARCEL_TINT ? e[2] : e;
+const thin = (e) => baseMap !== "parcels" ? unthin(e) : zoomRamp(e) ? onStops(e, (v) => ["*", PARCEL_TINT, unthin(v)]) : ["*", PARCEL_TINT, unthin(e)];
+const fillOpacityByLevel = (base) => thin(["case", ["boolean", ["feature-state", "selected"], false], 0.22,
+  ["boolean", ["feature-state", "hover"], false], 0.12, base]);
 const INAO = ["==", ["get", "src"], "inao"];
 const SEL = ["boolean", ["feature-state", "selected"], false], HOV = ["boolean", ["feature-state", "hover"], false];
 const WHOV = ["boolean", ["feature-state", "whover"], false];
@@ -1577,7 +1585,7 @@ function geoVis() {
   LAYERS.forEach(([id, g]) => {
     if (!GEO_GROUPS.includes(g) || !map.getLayer(id)) return;
     let on = $(GROUPS[g]).checked && baseMap !== "topo";
-    if ((id === "geo-lakes" || id === "osm-water") && baseMap === "satellite") on = false;
+    if ((id === "geo-lakes" || id === "osm-water") && isSat()) on = false;
     map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
   });
   if (QUIZ_ON) quizHide();
@@ -1717,6 +1725,7 @@ const INK = {
 };
 INK.satellite = { ...INK.dark, bg: "#000000", halo: "rgba(0,0,0,.82)", label: "#f3ead9", parchment: "#f6eedf", border: "rgba(255,255,255,.35)", ctry: "#e8e2d6",
   river: "#6fa9d4", riverLabel: "#cfe5f6", relief: "#e6dccb", town: "#ece6dc" };
+INK.parcels = { ...INK.satellite };
 INK.topo = { ...INK.light, halo: "rgba(255,255,255,.92)" };
 let baseMap = "dark", overlay = "relief", P = INK.dark;
 const store = { get(k) { try { return localStorage.getItem("owa." + k); } catch (e) { return null; } },
@@ -1917,8 +1926,8 @@ function deepView() {
   $("deepKey").hidden = !R;
   if (R) { renderDeepKey(); ensureDeepHa(key); }
   const vines = ["osm-vine-fill", "vine-fill"].filter((l) => map.getLayer(l));
-  if (!DS.vineOrig) DS.vineOrig = Object.fromEntries(vines.map((l) => [l, map.getPaintProperty(l, "fill-opacity")]));
-  vines.forEach((l) => setP(l, "fill-opacity", R ? ["interpolate", ["linear"], ["zoom"], 8, 0.16, 13, 0.12] : DS.vineOrig[l]));
+  if (!DS.vineOrig) DS.vineOrig = Object.fromEntries(vines.map((l) => [l, unthin(map.getPaintProperty(l, "fill-opacity"))]));
+  vines.forEach((l) => setP(l, "fill-opacity", thin(R ? ["interpolate", ["linear"], ["zoom"], 8, 0.16, 13, 0.12] : DS.vineOrig[l])));
 }
 const DEEP_LEVELS = DEEP_REGIONS[0].levels;
 function renderDeepKey() {
@@ -2017,9 +2026,16 @@ function ensureCadastre() {
     map.getLayer("ov-fill") ? "ov-fill" : undefined);
 }
 
+function thinTints() {
+  map.getStyle().layers.forEach(({ id, type }) => {
+    if (type !== "fill" || !(/^(ov|fr-|de-).*-fill$/.test(id) || id === "vine-fill" || id === "osm-vine-fill")) return;
+    const e = map.getPaintProperty(id, "fill-opacity");
+    if (e != null) map.setPaintProperty(id, "fill-opacity", thin(e));
+  });
+}
 function applyTheme() {
   P = INK[baseMap];
-  const raster = baseMap === "satellite" || baseMap === "topo";
+  const raster = isSat() || baseMap === "topo";
   setP("bg", "background-color", P.bg);
   setP("land", "fill-color", P.land); setVis("land", !raster);
   setP("lakes", "fill-color", P.water); setVis("lakes", !raster && !map.getLayer("geo-lakes"));
@@ -2043,10 +2059,16 @@ function applyTheme() {
   setP("winery-labels", "text-color", P.wlabel); setP("winery-labels", "text-halo-color", P.night);
   deepStyleLayers();
   setP("relief", "hillshade-shadow-color", P.shade[0]); setP("relief", "hillshade-highlight-color", P.shade[1]); setP("relief", "hillshade-accent-color", P.shade[2]);
-  ["sat-eox", "sat-es", "sat-fr", "sat-ch"].forEach((id) => setVis(id, baseMap === "satellite"));
+  ["sat-eox", "sat-es", "sat-fr", "sat-ch"].forEach((id) => setVis(id, isSat()));
   setVis("topo", baseMap === "topo");
-  // the cadastre is drawn in dark ink: invert it on the dark map
-  setP("cadastre", "raster-brightness-min", baseMap === "dark" ? 1 : 0); setP("cadastre", "raster-brightness-max", baseMap === "dark" ? 0 : 1);
+  // the cadastre is drawn in dark ink: invert it on the dark map and on the photographs. The Parcels view always shows it
+  if (baseMap === "parcels") ensureCadastre();
+  const whiteInk = baseMap === "dark" || isSat();
+  setP("cadastre", "raster-brightness-min", whiteInk ? 1 : 0); setP("cadastre", "raster-brightness-max", whiteInk ? 0 : 1);
+  setP("cadastre", "raster-opacity", baseMap === "parcels" ? 0.9 : 0.75);
+  setVis("cadastre", baseMap === "parcels" || $("lg-cad").checked);
+  $("lg-cad").closest("label").hidden = baseMap === "parcels";
+  thinTints();
   document.documentElement.dataset.base = baseMap;
   geoPaint(); geoVis();
   applySky();
@@ -2080,6 +2102,7 @@ const SKY = {
   dark: { sky: "#121216", horizon: "#1d1d22", fog: "#0b0b0d", space: "#060607" },
   light: { sky: "#e7e1d5", horizon: "#f1ebdf", fog: "#f1ebdf", space: "#e4ddd0" },
   satellite: { sky: "#0e131b", horizon: "#1d2633", fog: "#06080b", space: "#020203" },
+  parcels: { sky: "#0e131b", horizon: "#1d2633", fog: "#06080b", space: "#020203" },
   topo: { sky: "#e3e8ea", horizon: "#f2f4f4", fog: "#f2f4f4", space: "#dfe4e6" },
 };
 let isGlobe = startGlobe;
@@ -2157,7 +2180,7 @@ function flyToWorld(duration = 1600) {
 if (WEB) {
   document.querySelectorAll("#baseSeg button").forEach((b) => b.onclick = () => setBase(b.dataset.base));
   document.querySelectorAll("#ovSeg button").forEach((b) => b.onclick = () => setOverlay(b.dataset.ov));
-  $("lg-cad").onchange = () => { ensureCadastre(); applyTheme(); setVis("cadastre", $("lg-cad").checked); };
+  $("lg-cad").onchange = () => { ensureCadastre(); applyTheme(); };
 }
 
 // slope and exposure tiles are computed on the fly from the elevation tiles
@@ -3642,6 +3665,7 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   if (d.cfr) rows.push([N_("Legal text"), d.cfr_url ? '<a href="' + esc(d.cfr_url) + '" target="_blank" rel="noopener">' + esc(d.cfr) + "</a>" : esc(d.cfr)]);
   if (rows.length) html += '<div class="sec"><h3>' + t_("Key facts") + '</h3><dl class="facts">' + rows.map(([k, v]) => "<dt>" + t_(k) + "</dt><dd>" + v + "</dd>").join("") + "</dl></div>";
   html += whereSection(p, d);
+  html += '<div class="sec" id="prod-sec" hidden></div>'; // producers come before terrain and weather
   if (WEB) html += '<div class="sec" id="rec-sec" hidden></div>';
   if (WEB) {
     const wait = (t) => '<div class="note terrain-wait"><i></i>' + t_(t) + "</div>";
@@ -3736,7 +3760,6 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   }
 
   // producers whose wines come from here (LWIN), filled once data/producers.json is in
-  html += '<div class="sec" id="prod-sec" hidden></div>';
 
   // registered inside, not yet mapped (Argentine parajes), and Australian GIs inside
   if (d.also_registered?.length) html += '<div class="sec"><h3>' + t_("Also registered inside · {n}", { n: d.also_registered.length }) + '</h3><div class="communes">' + d.also_registered.map(esc).join(", ") +
