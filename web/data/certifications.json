@@ -1,0 +1,1182 @@
+{
+ "checked": "2026-12-04",
+ "note": "Every figure comes from the source linked with it, checked on the date above. Where a source does not publish a figure, none is given. Formats change: confirm with the awarding body before you book.",
+ "bodies": [
+  {
+   "id": "wset",
+   "name": "Wine & Spirit Education Trust",
+   "short": "WSET",
+   "scope": "international",
+   "base": "London, United Kingdom",
+   "focus": "Knowledge and tasting for the whole trade and for enthusiasts. Taught worldwide by approved providers, in many languages.",
+   "url": "https://www.wsetglobal.com",
+   "levels": [
+    {
+     "id": "wset1",
+     "name": "WSET Level 1 Award in Wines",
+     "rows": [
+      [
+       "Entry",
+       "No wine knowledge needed."
+      ],
+      [
+       "Course",
+       "About 6 hours, including the exam."
+      ],
+      [
+       "Theory",
+       "30 multiple-choice questions in 45 minutes, closed book."
+      ],
+      [
+       "Tasting",
+       "Taught, not examined."
+      ],
+      [
+       "To pass",
+       "70%."
+      ]
+     ],
+     "test": {
+      "n": 30,
+      "min": 45
+     },
+     "src": [
+      [
+       "https://www.wsetglobal.com/wset-school-london/online-courses/wset-level-1-award-in-wines-online/",
+       "WSET School London, Level 1"
+      ]
+     ],
+     "parts": [
+      "theory"
+     ]
+    },
+    {
+     "id": "wset2",
+     "name": "WSET Level 2 Award in Wines",
+     "rows": [
+      [
+       "Entry",
+       "No restrictions."
+      ],
+      [
+       "Course",
+       "28 hours in total: 17 guided hours, including the exam, and 11 hours of private study."
+      ],
+      [
+       "Theory",
+       "50 multiple-choice questions in one hour, closed book."
+      ],
+      [
+       "Tasting",
+       "Taught, not examined."
+      ],
+      [
+       "To pass",
+       "55%. Merit from 70%, Distinction from 85%."
+      ]
+     ],
+     "test": {
+      "n": 50,
+      "min": 60
+     },
+     "src": [
+      [
+       "https://www.wsetglobal.com/wset-school-london/wset-courses/wset-level-2-award-in-wines",
+       "WSET School London, Level 2"
+      ],
+      [
+       "https://cdn.shopify.com/s/files/1/2782/1826/files/WSET_Wines_2_Specifications.pdf",
+       "WSET Level 2 Specification"
+      ]
+     ],
+     "parts": [
+      "theory"
+     ]
+    },
+    {
+     "id": "wset3",
+     "name": "WSET Level 3 Award in Wines",
+     "rows": [
+      [
+       "Entry",
+       "Level 2 or equivalent knowledge is recommended, not required."
+      ],
+      [
+       "Course",
+       "84 hours in total: 32.5 guided hours, including the exams, and 51.5 hours of private study."
+      ],
+      [
+       "Theory",
+       "Two hours, closed book: 50 multiple-choice questions and 4 short written answer questions of 25 marks each."
+      ],
+      [
+       "Tasting",
+       "Two still wines blind in 30 minutes, written with the Systematic Approach to Tasting."
+      ],
+      [
+       "To pass",
+       "55% in the multiple-choice paper, in the written paper and in the tasting. Merit from 65%. Distinction from 80% with no paper below 65%."
+      ]
+     ],
+     "test": {
+      "n": 50,
+      "min": 60,
+      "own": true,
+      "why": "The two-hour paper also holds 4 written answers, so we give the 50 multiple-choice questions one hour."
+     },
+     "src": [
+      [
+       "https://www.uoguelph.ca/hftm/system/files/2023%20wset_l3wines_specification_en_highres_may2022_issue2.pdf",
+       "WSET Level 3 Specification, Issue 2"
+      ],
+      [
+       "https://wsetglobal.com/wset-school-london/wset-courses/wset-level-3-award-in-wines",
+       "WSET School London, Level 3"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting"
+     ]
+    },
+    {
+     "id": "wset4",
+     "name": "WSET Level 4 Diploma in Wines",
+     "rows": [
+      [
+       "Entry",
+       "The WSET Level 3 Award in Wines. IELTS 6.5 is strongly recommended for non-native English speakers."
+      ],
+      [
+       "Course",
+       "116 hours of tuition and about 370 hours of private study. Usually 18 months to 3 years."
+      ],
+      [
+       "Units",
+       "Six units, all to be passed: D1 Wine production, D2 Wine business, D3 Wines of the world, D4 Sparkling wines, D5 Fortified wines, D6 Independent research assignment."
+      ],
+      [
+       "Theory",
+       "Open-response papers: D1 one and a half hours, D2 one hour, D3 3 hours 20 minutes in two parts, D4 and D5 one and a half hours each."
+      ],
+      [
+       "Tasting",
+       "D3: 12 wines blind in two papers of one and a half hours. D4: 3 sparkling wines. D5: 3 fortified wines."
+      ],
+      [
+       "Research",
+       "D6: an assignment of 3,000 words."
+      ]
+     ],
+     "src": [
+      [
+       "https://wsetglobal.com/wset-school-london/wset-courses/wset-level-4-diploma-in-wines",
+       "WSET School London, Diploma"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting",
+      "research"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cms",
+   "name": "Court of Master Sommeliers",
+   "short": "CMS",
+   "scope": "international",
+   "base": "Two chapters: Europe (also Asia, Africa and Oceania) and the Americas",
+   "focus": "Restaurant sommeliers. Theory, blind tasting spoken to examiners, and service on the floor. The formats differ between the two chapters.",
+   "url": "https://courtofmastersommeliers.org",
+   "levels": [
+    {
+     "id": "cms1",
+     "name": "CMS Level 1: Introductory Sommelier",
+     "chapters": {
+      "eu": {
+       "rows": [
+        [
+         "Entry",
+         "At least 12 months of practical hospitality experience and a good basic knowledge of wine."
+        ],
+        [
+         "Format",
+         "Three days: two days of course with Master Sommeliers, exams on the third."
+        ],
+        [
+         "Theory",
+         "65 multiple-choice questions, written."
+        ],
+        [
+         "Tasting",
+         "Taught on the course with the Deductive Tasting Method. Not examined at this level."
+        ],
+        [
+         "Service",
+         "A short practical service test."
+        ],
+        [
+         "To pass",
+         "60% in theory and 60% in service, both in the same sitting."
+        ],
+        [
+         "Study before",
+         "At least 6 weeks."
+        ]
+       ],
+       "test": {
+        "n": 65,
+        "min": 45,
+        "own": true,
+        "why": "The Court does not publish a time limit for this paper, so the time is ours."
+       },
+       "src": [
+        [
+         "https://courtofmastersommeliers.org/wp-content/uploads/2026/02/Court-of-Master-Sommeliers-Europe-Prospectus-20262027.pdf",
+         "CMS Europe, Prospectus 2026/27"
+        ]
+       ]
+      },
+      "am": {
+       "rows": [
+        [
+         "Format",
+         "A two-day course with Master Sommeliers, in person or online, then the exam."
+        ],
+        [
+         "Theory",
+         "70 multiple-choice questions in 45 minutes."
+        ],
+        [
+         "Tasting",
+         "Taught on the course with the Deductive Tasting Method. Not examined at this level."
+        ],
+        [
+         "To pass",
+         "At least 60%."
+        ]
+       ],
+       "test": {
+        "n": 70,
+        "min": 45
+       },
+       "src": [
+        [
+         "https://www.mastersommeliers.org/courses/level-1",
+         "CMS Americas, Level 1"
+        ]
+       ]
+      }
+     },
+     "parts": [
+      "theory",
+      "service"
+     ]
+    },
+    {
+     "id": "cms2",
+     "name": "CMS Level 2: Certified Sommelier",
+     "chapters": {
+      "eu": {
+       "rows": [
+        [
+         "Entry",
+         "The Introductory Sommelier Certificate."
+        ],
+        [
+         "Format",
+         "One day of exams, no course."
+        ],
+        [
+         "Theory",
+         "Written: 10 multiple-choice and 30 short-answer questions."
+        ],
+        [
+         "Tasting",
+         "Two wines tasted blind, written on the tasting grid: grape, origin, quality level, structure and faults."
+        ],
+        [
+         "Service",
+         "A short practical service test."
+        ],
+        [
+         "To pass",
+         "60% in each of the three parts, all in the same sitting."
+        ],
+        [
+         "Study before",
+         "At least 10 weeks after the Introductory."
+        ]
+       ],
+       "test": {
+        "n": 40,
+        "min": 30,
+        "own": true,
+        "why": "The Court does not publish a time limit for this paper, so the time is ours. Ours are all multiple choice: the real paper also asks for short written answers."
+       },
+       "src": [
+        [
+         "https://courtofmastersommeliers.org/wp-content/uploads/2026/02/Court-of-Master-Sommeliers-Europe-Prospectus-20262027.pdf",
+         "CMS Europe, Prospectus 2026/27"
+        ]
+       ]
+      },
+      "am": {
+       "rows": [
+        [
+         "Entry",
+         "The Introductory Sommelier Course and Examination. About one year of study after it is suggested, and three years in the trade."
+        ],
+        [
+         "Theory",
+         "45 questions in 38 minutes: multiple choice, short answer, simple math and matching."
+        ],
+        [
+         "Tasting",
+         "Four wines blind, two white and two red, written on the official grid in 45 minutes."
+        ],
+        [
+         "Service",
+         "Tableside service in a simulated restaurant: opening still or sparkling wine, spirits and cocktails, food and wine pairing."
+        ],
+        [
+         "To pass",
+         "60% in each of the three parts, all in the same sitting."
+        ]
+       ],
+       "test": {
+        "n": 45,
+        "min": 38,
+        "why": "Ours are all multiple choice: the real paper also asks for short written answers."
+       },
+       "src": [
+        [
+         "https://www.mastersommeliers.org/?p=3510",
+         "CMS Americas, Certified Sommelier"
+        ]
+       ]
+      }
+     },
+     "parts": [
+      "theory",
+      "tasting",
+      "service"
+     ]
+    },
+    {
+     "id": "cms3",
+     "name": "CMS Level 3: Advanced Sommelier",
+     "chapters": {
+      "eu": {
+       "rows": [
+        [
+         "Entry",
+         "The Introductory and Certified Sommelier Certificates."
+        ],
+        [
+         "Format",
+         "Five days: two and a half days of course, two and a half days of exams."
+        ],
+        [
+         "Theory",
+         "One hour, written: 24 multiple-choice and 60 short-answer questions."
+        ],
+        [
+         "Tasting",
+         "Six wines blind in 25 minutes, spoken to the examiners."
+        ],
+        [
+         "Service",
+         "A 45-minute practical service test."
+        ],
+        [
+         "To pass",
+         "60% in each of the three parts, all in the same sitting."
+        ],
+        [
+         "Study before",
+         "At least 12 months after the Certified."
+        ]
+       ],
+       "test": {
+        "n": 84,
+        "min": 60,
+        "why": "Ours are all multiple choice: the real paper also asks for short written answers."
+       },
+       "src": [
+        [
+         "https://courtofmastersommeliers.org/wp-content/uploads/2026/02/Court-of-Master-Sommeliers-Europe-Prospectus-20262027.pdf",
+         "CMS Europe, Prospectus 2026/27"
+        ]
+       ]
+      },
+      "am": {
+       "rows": [
+        [
+         "Entry",
+         "The Certified Sommelier Examination, the three-day Advanced Sommelier Course, and three years in restaurant service or sales within the last seven."
+        ],
+        [
+         "Theory",
+         "Written, first, at a Pearson VUE test centre."
+        ],
+        [
+         "Tasting",
+         "Spoken to the examiners, in person, together with the service exam."
+        ],
+        [
+         "Service",
+         "Hospitality and service, and the business of the sommelier."
+        ],
+        [
+         "To pass",
+         "60% in each of the three parts, all in the same calendar year. Pass the theory, then the tasting and service."
+        ]
+       ],
+       "src": [
+        [
+         "https://www.mastersommeliers.org/?p=3512",
+         "CMS Americas, Advanced Sommelier"
+        ]
+       ]
+      }
+     },
+     "parts": [
+      "theory",
+      "tasting",
+      "service"
+     ]
+    },
+    {
+     "id": "cms4",
+     "name": "CMS Level 4: Master Sommelier Diploma",
+     "chapters": {
+      "eu": {
+       "rows": [
+        [
+         "Entry",
+         "The Advanced Sommelier Certificate. By invitation only."
+        ],
+        [
+         "Format",
+         "Three days of exams, no course."
+        ],
+        [
+         "Theory",
+         "Oral, one hour."
+        ],
+        [
+         "Tasting",
+         "Six wines blind in 25 minutes, spoken: grape, country, region and appellation, vintage."
+        ],
+        [
+         "Service",
+         "A 45-minute practical service test."
+        ],
+        [
+         "To pass",
+         "75% in each of the three parts. All three within three years."
+        ],
+        [
+         "Study before",
+         "At least 24 months after the Advanced."
+        ]
+       ],
+       "src": [
+        [
+         "https://courtofmastersommeliers.org/wp-content/uploads/2026/02/Court-of-Master-Sommeliers-Europe-Prospectus-20262027.pdf",
+         "CMS Europe, Prospectus 2026/27"
+        ]
+       ]
+      },
+      "am": {
+       "rows": [
+        [
+         "Entry",
+         "The Advanced Sommelier Examination, then an application."
+        ],
+        [
+         "Theory",
+         "Oral. It must be passed first."
+        ],
+        [
+         "Tasting",
+         "Six wines blind in 25 minutes, spoken: grape, country, district and appellation, vintage."
+        ],
+        [
+         "Service",
+         "A practical hospitality and service exam, with salesmanship."
+        ],
+        [
+         "To pass",
+         "After the theory, three consecutive years to pass the tasting and the service."
+        ]
+       ],
+       "src": [
+        [
+         "https://www.mastersommeliers.org/?p=3514",
+         "CMS Americas, Master Sommelier Diploma"
+        ]
+       ]
+      }
+     },
+     "parts": [
+      "theory",
+      "tasting",
+      "service"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "imw",
+   "name": "Institute of Masters of Wine",
+   "short": "MW",
+   "scope": "international",
+   "base": "London, United Kingdom. Exams in London, Adelaide and Napa.",
+   "focus": "The whole wine trade at the highest level: production, business, tasting and research. A guided self-study programme with an MW mentor.",
+   "url": "https://www.mastersofwine.org",
+   "levels": [
+    {
+     "id": "mw",
+     "name": "Master of Wine",
+     "rows": [
+      [
+       "Entry",
+       "Admission by application, with an advanced wine qualification such as the WSET Diploma and professional experience in wine."
+      ],
+      [
+       "Stage 1",
+       "A study year ending with the Stage 1 Assessment: one day, a 12-wine blind tasting in the morning and a theory paper in the afternoon."
+      ],
+      [
+       "Stage 2",
+       "The MW exam: five theory papers (viticulture, vinification and pre-bottling procedures, handling of wine, the business of wine, contemporary issues) and three practical papers of 12 wines each, tasted blind."
+      ],
+      [
+       "Stage 3",
+       "A research paper of 6,000 to 10,000 words on a topic of the candidate's choice."
+      ],
+      [
+       "Members",
+       "426 Masters of Wine in 31 countries."
+      ]
+     ],
+     "src": [
+      [
+       "https://www.mastersofwine.org/mw-exam",
+       "IMW, The MW exam"
+      ],
+      [
+       "https://www.mastersofwine.org/",
+       "IMW, home page"
+      ],
+      [
+       "https://www.jancisrobinson.com/articles/2026-mw-exam-papers-revealed",
+       "JancisRobinson.com, 2026 MW exam papers"
+      ],
+      [
+       "https://www.tafesa.edu.au/PDF/courses/2013/T912126937/WSET%20Level%204%20Diploma%20in%20Wines%20specification.PDF",
+       "WSET Diploma Specification (entry to the MW programme)"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting",
+      "research"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wsg",
+   "name": "Wine Scholar Guild",
+   "short": "WSG",
+   "scope": "international",
+   "base": "Washington DC, United States. Online and with partner schools worldwide.",
+   "focus": "Country and region specialists: France, Italy, Spain and Germany, then single regions in depth. Theory only, no tasting exam.",
+   "url": "https://www.winescholarguild.com",
+   "levels": [
+    {
+     "id": "wsg-ess",
+     "name": "WSG Wine Essentials (French, Italian, Spanish)",
+     "rows": [
+      [
+       "Theory",
+       "50 multiple-choice questions in 45 minutes. Online or in the classroom."
+      ],
+      [
+       "Tasting",
+       "No tasting exam."
+      ],
+      [
+       "To pass",
+       "60%."
+      ]
+     ],
+     "test": {
+      "n": 50,
+      "min": 45,
+      "why": "Our questions cover the whole atlas, not one country."
+     },
+     "src": [
+      [
+       "https://winescholarguild.com/exams-faq",
+       "WSG, Exams FAQ"
+      ]
+     ],
+     "parts": [
+      "theory"
+     ]
+    },
+    {
+     "id": "wsg-scholar",
+     "name": "WSG Wine Scholar (French, Italian, Spanish, German)",
+     "rows": [
+      [
+       "Course",
+       "About 100 hours of study for the French Wine Scholar."
+      ],
+      [
+       "Theory",
+       "100 multiple-choice questions in one hour. Online or in the classroom."
+      ],
+      [
+       "Tasting",
+       "No tasting exam."
+      ],
+      [
+       "To pass",
+       "75%. Honors from 85, Highest Honors from 91."
+      ]
+     ],
+     "test": {
+      "n": 100,
+      "min": 60,
+      "why": "Our questions cover the whole atlas, not one country."
+     },
+     "src": [
+      [
+       "https://winescholarguild.com/exams-faq",
+       "WSG, Exams FAQ"
+      ],
+      [
+       "https://winescholarguild.com/french-wine-scholar/program-overview",
+       "WSG, French Wine Scholar"
+      ]
+     ],
+     "parts": [
+      "theory"
+     ]
+    },
+    {
+     "id": "wsg-masters",
+     "name": "WSG Masters (Bourgogne, Bordeaux, Champagne and more)",
+     "rows": [
+      [
+       "Theory",
+       "Two hours: map identification (10 points), 50 multiple-choice questions (50 points) and four short essays (40 points)."
+      ],
+      [
+       "Tasting",
+       "No tasting exam."
+      ]
+     ],
+     "src": [
+      [
+       "https://winescholarguild.com/exams-faq",
+       "WSG, Exams FAQ"
+      ]
+     ],
+     "parts": [
+      "theory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "swe",
+   "name": "Society of Wine Educators",
+   "short": "SWE",
+   "scope": "international",
+   "base": "United States. Exams at Pearson VUE test centres or online.",
+   "focus": "Wine knowledge for the trade and for teachers. The CSW is a theory exam from one study guide. The CWE adds tasting, faults and teaching.",
+   "url": "https://societyofwineeducators.org",
+   "levels": [
+    {
+     "id": "swe-csw",
+     "name": "SWE Certified Specialist of Wine (CSW)",
+     "rows": [
+      [
+       "Theory",
+       "100 multiple-choice questions in one hour, all drawn from the CSW Study Guide."
+      ],
+      [
+       "Tasting",
+       "No tasting exam."
+      ],
+      [
+       "To pass",
+       "75%."
+      ]
+     ],
+     "test": {
+      "n": 100,
+      "min": 60
+     },
+     "src": [
+      [
+       "https://societyofwineeducators.org/education-certifications/certified-specialist-of-wine/",
+       "SWE, Certified Specialist of Wine"
+      ]
+     ],
+     "parts": [
+      "theory"
+     ]
+    },
+    {
+     "id": "swe-cwe",
+     "name": "SWE Certified Wine Educator (CWE)",
+     "rows": [
+      [
+       "Entry",
+       "The CSW, with no exceptions, and a current Responsible Beverage Alcohol Service certificate."
+      ],
+      [
+       "Theory",
+       "100 multiple-choice questions in one hour (pass 75), and one essay from three topics in one hour (pass 65 of 100)."
+      ],
+      [
+       "Tasting",
+       "Four unidentified wines with written analysis in one hour, pass 90 of 120. Faults and imbalances in 30 minutes: identify at least 6."
+      ],
+      [
+       "Teaching",
+       "A presentation on an approved wine topic to a live audience or on video, pass 65 of 100, after all written and tasting parts are passed."
+      ]
+     ],
+     "test": {
+      "n": 100,
+      "min": 60,
+      "why": "This is the multiple-choice part only."
+     },
+     "src": [
+      [
+       "https://societyofwineeducators.org/education-certifications/certified-wine-educator/",
+       "SWE, Certified Wine Educator"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting",
+      "teaching"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "asi",
+   "name": "Association de la Sommellerie Internationale",
+   "short": "ASI",
+   "scope": "international",
+   "base": "The world federation of national sommelier associations. Exams through the member associations.",
+   "focus": "Professional sommeliers working internationally. Exams in English, French or Spanish, with a bonus for taking them in a foreign language.",
+   "url": "https://www.asi.info",
+   "levels": [
+    {
+     "id": "asi-c1",
+     "name": "ASI Certification 1",
+     "rows": [
+      [
+       "For",
+       "Hotel school students and service staff who want to specialise as sommeliers."
+      ],
+      [
+       "Theory",
+       "Written, multiple choice: wine, service, vocabulary, tasting and wine lists. In the language of the country, or English, French or Spanish."
+      ],
+      [
+       "To pass",
+       "60%."
+      ]
+     ],
+     "src": [
+      [
+       "https://asi.info/exams/asi-certification-1/",
+       "ASI, Certification 1"
+      ]
+     ],
+     "parts": [
+      "theory"
+     ]
+    },
+    {
+     "id": "asi-c2",
+     "name": "ASI Certification 2",
+     "rows": [
+      [
+       "Theory",
+       "Written, up to 60 questions in a limited time."
+      ],
+      [
+       "Service",
+       "Wine service, still or sparkling, and food and beverage pairing, before a jury of the national association."
+      ],
+      [
+       "To pass",
+       "60% for the whole test. A 10% bonus for candidates taking it in a foreign language."
+      ]
+     ],
+     "src": [
+      [
+       "https://www.asi.info/exams/asi-certification-2",
+       "ASI, Certification 2"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "service"
+     ]
+    },
+    {
+     "id": "asi-dip",
+     "name": "ASI Sommelier Diploma",
+     "rows": [
+      [
+       "Entry",
+       "At least three years of professional experience, and membership of a national association that belongs to ASI."
+      ],
+      [
+       "Stage 1",
+       "One day of theory: written blind tasting notes, local drinks and spirits, a questionnaire on wine countries, beers, spirits, grapes, viticulture and winemaking, an essay, and wine list work."
+      ],
+      [
+       "Stage 2",
+       "Oral and practical: selling and events, service such as decanting, blind tasting of drinks, and food and drink pairing."
+      ],
+      [
+       "To pass",
+       "Bronze: 60% overall and 40% in each of theory, tasting and practicals. Silver: 65% and 45%. Gold: 75% and 50%."
+      ],
+      [
+       "When",
+       "Once a year, worldwide on the same day. 614 sommeliers have passed since 2012."
+      ]
+     ],
+     "src": [
+      [
+       "https://www.asi.info/wp-content/uploads/securepdfs/2025/12/ASI-DIP-RULES-ENG.pdf",
+       "ASI, Diploma rules"
+      ],
+      [
+       "https://asi.info/exams/",
+       "ASI, Exams and education"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting",
+      "service"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ais",
+   "name": "Associazione Italiana Sommelier",
+   "short": "AIS",
+   "scope": "national",
+   "country": "Italy",
+   "base": "Italy, with regional associations and local delegations.",
+   "focus": "The classic Italian path to the title of sommelier, open to professionals and enthusiasts. Taught in Italian.",
+   "url": "https://www.aisitalia.it",
+   "levels": [
+    {
+     "id": "ais",
+     "name": "AIS Sommelier (three levels and final exam)",
+     "rows": [
+      [
+       "Course",
+       "Three levels, 45 lessons in total, about one and a half years on average. Each level can be taken on its own, but the title needs all three and the final exam."
+      ],
+      [
+       "Written",
+       "True or false and multiple-choice questions, a blind tasting of two wines and a food and wine pairing. At least 30 of 50 points to go on."
+      ],
+      [
+       "Practical",
+       "Wine service."
+      ],
+      [
+       "Oral",
+       "Tasting of one wine and a conversation on the whole course with an examiner."
+      ],
+      [
+       "To pass",
+       "At least 60 of 100 points. A failed exam can be repeated after 60 days, up to three attempts."
+      ]
+     ],
+     "src": [
+      [
+       "https://aisitalia.it/corso/sommelier/terzo-livello",
+       "AIS, Third level and final exam"
+      ],
+      [
+       "https://aisitalia.it/corso-sommelier",
+       "AIS, Sommelier course"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting",
+      "service"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fis",
+   "name": "Fondazione Italiana Sommelier",
+   "short": "FIS",
+   "scope": "national",
+   "country": "Italy",
+   "base": "Rome, Italy. Publisher of the Bibenda guide. Member of the Worldwide Sommelier Association.",
+   "focus": "A sommelier course in Italian that ends with two certificates: the FIS qualification and the international sommelier certificate of the Worldwide Sommelier Association.",
+   "url": "https://www.bibenda.it",
+   "levels": [
+    {
+     "id": "fis",
+     "name": "FIS Sommelier course",
+     "rows": [
+      [
+       "Course",
+       "A full course with tastings, food and wine pairing and service. Annual membership of the Foundation is required."
+      ],
+      [
+       "Final work",
+       "Writing a wine list, as the final paper of the course."
+      ],
+      [
+       "Certificates",
+       "The FIS professional qualification and the Worldwide Sommelier Association certificate."
+      ],
+      [
+       "Exam",
+       "The exam format is not published on the course pages. Ask the Foundation."
+      ]
+     ],
+     "src": [
+      [
+       "https://bibenda.it/dwl.php?id=83",
+       "FIS, Sommelier course brochure"
+      ],
+      [
+       "https://www.bibenda.it/upload/corsi/file_1/00000170.pdf",
+       "FIS, course programme"
+      ]
+     ],
+     "parts": []
+    }
+   ]
+  },
+  {
+   "id": "wak",
+   "name": "Weinakademie Österreich",
+   "short": "Weinakademie",
+   "scope": "national",
+   "country": "Austria, Germany and Switzerland",
+   "base": "Rust, Austria. Also at Hochschule Geisenheim (Germany) and near Zurich (Switzerland).",
+   "focus": "The German-language path to the top: the Weinakademiker Diploma, recommended as the step before the Master of Wine.",
+   "url": "https://www.weinakademie.at",
+   "levels": [
+    {
+     "id": "wak",
+     "name": "Weinakademiker Diploma",
+     "rows": [
+      [
+       "Entry",
+       "WSET Level 3 Award in Wines, the Weinakademie Aufbauseminar 2, WIFI Diplomsommelier, IHK sommelier or wine adviser, state-certified sommelier, or an equivalent international qualification."
+      ],
+      [
+       "Modules",
+       "1 Viticulture and cellar management. 2 National and international wine market and marketing. 3 Wines of the world and their markets. 4 Sparkling wines, fortified wines and spirits of the world. 5 Diploma thesis."
+      ],
+      [
+       "Exams",
+       "Tasting and theory exams for modules 1, 3 and 4."
+      ],
+      [
+       "Thesis",
+       "About 4,000 to 5,000 words, with a presentation and a final colloquium."
+      ],
+      [
+       "Format",
+       "Block seminars over about two years, in German. Campuses in Rust, Geisenheim and Au near Zurich."
+      ]
+     ],
+     "src": [
+      [
+       "https://weinakademie.at/pdf/WAKDiploma25.pdf",
+       "Weinakademie Österreich, Weinakademiker Diploma 2025"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting",
+      "research"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ihk",
+   "name": "IHK, Germany",
+   "short": "IHK",
+   "scope": "national",
+   "country": "Germany",
+   "base": "German Chambers of Commerce and Industry. A state-recognised further training qualification.",
+   "focus": "Restaurant sommeliers with a hospitality background. Theory, wine list, guest advice and tasting.",
+   "url": "https://www.ihk-muenchen.de/de/berufsbildung-berufszugang/fortbildung/pruefungen/berufsspezialist-sommelier/",
+   "levels": [
+    {
+     "id": "ihk",
+     "name": "Geprüfter Berufsspezialist Sommelier (IHK)",
+     "rows": [
+      [
+       "Entry",
+       "For example a restaurant apprenticeship, or another hospitality apprenticeship and one year of work, or a winegrower apprenticeship and two years of work, or four years of work."
+      ],
+      [
+       "Written",
+       "Restaurant management 90 minutes, marketing 60 minutes, guest advice and service 90 minutes, wine and drinks 120 minutes. Then a 20 to 30 minute oral on a work situation."
+      ],
+      [
+       "Practical",
+       "A wine and drinks list of 40 to 60 wines and 10 other drinks, discussed in two conversations of up to 15 minutes. Tasting of 4 to 6 wines and 3 to 5 other drinks."
+      ],
+      [
+       "To pass",
+       "At least 50 of 100 points in every task."
+      ],
+      [
+       "Study",
+       "About 400 hours of learning."
+      ]
+     ],
+     "src": [
+      [
+       "https://www.ihk-muenchen.de/ihk/documents/Berufliche-Bildung/Fortbildung/Fortbildungsprüfungen/Anhänge/Besondere-Rechtsvorschriften_Gepr.-Berufsspezialist-Sommelier_12.01.2024.pdf",
+       "IHK München, exam regulation of 12 January 2024"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting",
+      "service"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch",
+   "name": "Swiss federal professional exam",
+   "short": "Switzerland",
+   "scope": "national",
+   "country": "Switzerland",
+   "base": "Run by the Association suisse des sommeliers professionnels (ASSP) with Hotel & Gastro formation, under the Swiss Confederation.",
+   "focus": "The federal title for sommeliers who work in Switzerland. Modules first, then a final exam. Courses in German, French and Italian.",
+   "url": "https://hotelgastro.ch",
+   "levels": [
+    {
+     "id": "ch-bp",
+     "name": "Sommelier with federal certificate (eidg. Fachausweis)",
+     "rows": [
+      [
+       "Entry",
+       "A federal vocational certificate (EFZ) or equivalent training, the professional practice set by the regulation, and the module certificates."
+      ],
+      [
+       "Modules",
+       "Viticulture, winemaking and oenology. Wine geography, with tasting. Service, advice and food and wine pairing. Each ends with its own exam. Module certificates are valid for 5 years."
+      ],
+      [
+       "Final exam",
+       "315 minutes: welcome, advice, sales, service and tasting (practical, 60 minutes), a case study (written, 150 minutes), business management (written, 60 minutes) and a project with presentation and interview (45 minutes)."
+      ],
+      [
+       "Status",
+       "The current guidelines date from 2013. Hotel & Gastro formation is revising the qualification in 2026."
+      ]
+     ],
+     "src": [
+      [
+       "https://www.sssat.ti.ch/fileadmin/SP/sssat/files/Esami_federali/Direttive5FSommelier5FEP5FIT2Epdf.pdf",
+       "Exam guidelines, sommelier federal exam"
+      ],
+      [
+       "https://hotelgastro.ch/wp-content/uploads/2026/07/Qualifikationsprofil_SOM_v0.3_DE.pdf",
+       "Hotel & Gastro formation, draft qualification profile, July 2026"
+      ]
+     ],
+     "parts": [
+      "theory",
+      "tasting",
+      "service",
+      "research"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr",
+   "name": "French national diploma",
+   "short": "France",
+   "scope": "national",
+   "country": "France",
+   "base": "French Ministry of Education. Taught in hotel schools and apprenticeship centres.",
+   "focus": "A one-year state diploma for restaurant sommeliers, after the baccalauréat.",
+   "url": "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/cs-sommellerie",
+   "levels": [
+    {
+     "id": "fr-cs",
+     "name": "Certificat de spécialisation Sommellerie",
+     "rows": [
+      [
+       "Entry",
+       "A baccalauréat or a diploma of at least the same level. Admission through Parcoursup."
+      ],
+      [
+       "Course",
+       "One year."
+      ],
+      [
+       "Status",
+       "A national diploma at level 4. It replaced the Mention complémentaire Sommellerie; the first session under the new name was in 2025."
+      ],
+      [
+       "To pass",
+       "An average above 10 out of 20 across all exams."
+      ]
+     ],
+     "src": [
+      [
+       "https://www.onisep.fr/ressources/univers-formation/formations/post-bac/cs-sommellerie",
+       "ONISEP, CS Sommellerie"
+      ],
+      [
+       "https://www.intercariforef.org/formations/certificat-de-specialisation-sommellerie/certification-115829.html",
+       "Intercariforef, Certificat de spécialisation sommellerie"
+      ],
+      [
+       "https://www.francecompetences.fr/recherche/RNCP/37382",
+       "France Compétences, RNCP 37382"
+      ]
+     ],
+     "parts": []
+    }
+   ]
+  }
+ ]
+}

@@ -743,6 +743,10 @@ def main():
     json.dump({k: v for k, v in url_of.items() if not k.startswith("g:")}, open(os.path.join(OUT, "ids.json"), "w", encoding="utf-8"),
               separators=(",", ":"), ensure_ascii=False)
 
+    # ---------- wine certifications compared (web/build_certifications.py, from web/data/certifications.json)
+    import build_certifications
+    urls.append((build_certifications.build(), "monthly", "0.8"))
+
     # ---------- sitemap, robots
     today = date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -764,7 +768,9 @@ def main():
         f"- [All wine places]({SITE}/places/): every country and wine region in the atlas",
     ] + [f"- [{n}]({SITE}/places/{s}/): wine map of {n}" for s, n in top if os.path.isdir(os.path.join(OUT, s))] + [
         f"- [Wine records]({SITE}/records/): the highest, steepest, largest and northernmost wine places",
-        f"- [From the reels]({SITE}/reels/): every place shown in our videos", "",
+        f"- [From the reels]({SITE}/reels/): every place shown in our videos",
+        f"- [Wine certifications compared]({SITE}/certifications): WSET, Court of Master Sommeliers, Master of Wine, Wine Scholar Guild, "
+        "Society of Wine Educators, ASI and national sommelier programmes, with exam formats from official sources", "",
         "## What each place page contains", "",
         "- Official name, type (AOC, DOC, DOCG, DO, PDO, AVA, Einzellage, premier cru, grand cru), parent region, date of protection",
         "- Outline area and vineyard area, centre coordinates, distance to nearby towns",
