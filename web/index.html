@@ -931,7 +931,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   </div>
   </div>
   <div class="rail-foot">
-    <a class="link-btn web-only fm-link" href="/founding?from=map" hidden data-i18n>Become a Founding Member</a>
+    <a class="link-btn web-only fm-link" href="/founding?from=map" hidden><span id="fmA" data-i18n>Become a Founding Member</span><span id="fmB" hidden><b id="fmN"></b> <span data-i18n>Founding Members</span> · <span data-i18n>Become one too</span> →</span></a>
     <button class="link-btn more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="moreList"><span data-i18n>More</span><i class="chev" aria-hidden="true"></i></button>
     <div class="more-list" id="moreList" hidden>
       <button class="link-btn" id="openGuide" data-i18n>How to read the atlas</button>
@@ -3248,6 +3248,35 @@ function owaTrack(name) {
   cfgLoading = cfgLoading || new Promise((ok) => { const sc = document.createElement("script"); sc.src = "/config.js"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
   cfgLoading.then(go);
 }
+// the number of Founding Members, next to the Founding links, from 100 members until the 1,000 spots are gone
+// (the same rule as the Founding page). Asked once per visit, half an hour at most, a few seconds after the map opens.
+let FM_N = 0;
+try { const c = JSON.parse(sessionStorage.getItem("owa.fmn") || "null"); if (c && Date.now() - c.t < 18e5) FM_N = +c.n || 0; } catch (e) {}
+const fmShow = () => FM_N >= 100 && FM_N < 1000;
+function fmPaint() {
+  const on = fmShow();
+  if ($("fmN")) $("fmN").textContent = fmt(FM_N);
+  if ($("fmA")) $("fmA").hidden = on;
+  if ($("fmB")) $("fmB").hidden = !on;
+  if (on && !$("dash").hidden && dashTab === "overview") renderDash();
+}
+function foundingCount() {
+  if (!WEB) return;
+  if (FM_N) return fmPaint();
+  const go = () => {
+    const C = window.OWA_CONFIG;
+    if (!C || !C.foundingOpen || !C.supabaseUrl) return;
+    fetch(C.supabaseUrl + "/functions/v1/founding?action=count").then((r) => r.json()).then((j) => {
+      FM_N = +j.confirmed || 0;
+      try { sessionStorage.setItem("owa.fmn", JSON.stringify({ n: FM_N, t: Date.now() })); } catch (e) {}
+      fmPaint();
+    }).catch(() => {});
+  };
+  if (window.OWA_CONFIG) return go();
+  cfgLoading = cfgLoading || new Promise((ok) => { const sc = document.createElement("script"); sc.src = "/config.js"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+  cfgLoading.then(go);
+}
+setTimeout(foundingCount, 2500);
 function deepGate(p, d) {
   DEEP.gated = null;
   const st = deepState(p, d), body = $("sh-body");
@@ -5043,8 +5072,8 @@ function dashOverview() {
   return '<p class="lead">' + t_("Your corner of the atlas. Save places, log what you taste, compare vineyards side by side and explore every appellation in the register.") + " " +
     (synced ? t_("Everything here is synced to your account.") : t_("Everything here stays on this device.")) + '</p>' +
     (window.OWA_ACCOUNT ? window.OWA_ACCOUNT.line() : "") +
-    (WEB ? '<a class="fm-card" href="/founding?from=my-atlas"><b>' + t_("Become a Founding Member") + '</b><span>' +
-      t_("Free for the first 1,000: a numbered Founding badge and first access to every new tool.") + '</span><i>' + t_("Reserve a spot") + ' →</i></a>' : '') +
+    (WEB ? '<a class="fm-card" href="/founding?from=my-atlas"><b>' + (fmShow() ? t_("{n} Founding Members", { n: fmt(FM_N) }) : t_("Become a Founding Member")) + '</b><span>' +
+      t_("Free for the first 1,000: a numbered Founding badge and first access to every new tool.") + '</span><i>' + (fmShow() ? t_("Become one too") : t_("Reserve a spot")) + ' →</i></a>' : '') +
     '<div class="tiles">' + tile(fmt(INDEX.length), t_("wine places in the atlas")) + tile(countries.size, t_("countries")) + tile(saved.length, t_("places you saved")) +
     tile(MY.journal.length, t_("tastings logged")) + tile(MY.notes.length, t_("notes")) + tile(cc.size, t_("countries you explored")) + "</div>" +
     '<div class="dgrid"><div><h3>' + t_("Discover") + '</h3><div class="row">' +
