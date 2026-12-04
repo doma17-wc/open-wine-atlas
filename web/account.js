@@ -22,9 +22,11 @@ const KINDS = {
   saved:   { keys: ["saved"],   items: () => Object.entries(MY.saved),             apply: (m) => { MY.saved = Object.fromEntries(m); } },
   tasting: { keys: ["journal"], items: () => MY.journal.map((j) => [j.at, j]),     apply: (m) => { MY.journal = [...m.values()]; } },
   note:    { keys: ["notes"],   items: () => MY.notes.map((n) => [n.id, n]),       apply: (m) => { MY.notes = [...m.values()]; } },
-  state:   { keys: ["recent", "compare"], keep: true,
-             items: () => [["recent", { v: MY.recent }], ["compare", { v: MY.compare }]],
-             apply: (m) => { if (m.get("recent")) MY.recent = m.get("recent").v || []; if (m.get("compare")) MY.compare = m.get("compare").v || []; } },
+  // recent places, the compare list and the tools switched on or off in My atlas
+  state:   { keys: ["recent", "compare", "tools"], keep: true,
+             items: () => [["recent", { v: MY.recent }], ["compare", { v: MY.compare }], ...(MY.tools && Object.keys(MY.tools).length ? [["tools", { v: MY.tools }]] : [])],
+             apply: (m) => { if (m.get("recent")) MY.recent = m.get("recent").v || []; if (m.get("compare")) MY.compare = m.get("compare").v || [];
+               if (m.get("tools")) MY.tools = m.get("tools").v || {}; } },
 };
 // study progress (study.js): one row per review card, plus the lessons read and the totals
 KINDS.study = { keys: ["study"], keep: true,
@@ -37,7 +39,7 @@ KINDS.study = { keys: ["study"], keep: true,
     if (m.get("done")) s.done = m.get("done").v || {};
     if (m.get("plan")) s.plan = m.get("plan").v || {};
     if (m.get("stats")) { s.stats = m.get("stats").v || s.stats; s.today = m.get("stats").today || s.today; } } };
-const KIND_OF = { saved: "saved", journal: "tasting", notes: "note", recent: "state", compare: "state", study: "study" };
+const KIND_OF = { saved: "saved", journal: "tasting", notes: "note", recent: "state", compare: "state", tools: "state", study: "study" };
 
 // a fingerprint that does not depend on key order (the database stores JSON keys in its own order)
 const canon = (v) => Array.isArray(v) ? "[" + v.map(canon).join(",") + "]"
