@@ -722,6 +722,11 @@ body.quizzing .mcrumbs, body.quizzing .sheet, body.quizzing #tag, body.quizzing 
 .dt td { padding: 6px 8px; border-bottom: 1px solid var(--bg3); vertical-align: top; }
 .dt tr.go { cursor: pointer; } .dt tr.go:hover td { background: var(--bg2); }
 .dt td.n { font-family: var(--f-mono); text-align: right; white-space: nowrap; }
+.cmp-none { color: var(--dim); font-weight: 600; }
+.cmp-todo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; justify-content: space-between; padding: 12px 14px; margin: 12px 0 4px;
+  border: 1px solid var(--gold-line); border-radius: var(--r); background: var(--gold-bg); font-size: 13.5px; line-height: 1.45; }
+.cmp-todo span { flex: 1 1 320px; }
+.cmp-go { background: var(--gold); color: var(--on-gold); border: 1px solid transparent; font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
 .dt .best { color: var(--gold); }
 .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
 .rec-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
@@ -3444,6 +3449,7 @@ async function select(p, feature) {
   pushRecent(p);
   trackView("place", p.id);
   if (MY.saved[p.id]) { const s = snapshot(p, d, rec); MY.saved[p.id] = { ...MY.saved[p.id], lat: s.lat, lon: s.lon, area: s.area }; saveMY("saved"); }
+  { const s = snapshot(p, d, rec); cacheFacts(p.id, { lat: s.lat, lon: s.lon, area: s.area, m: ["sheet"] }); }
   if (!feature && rec) fitTo(rec[6], p.level);
   fillContext(p.id, sheetToken);
   if (WEB) {
@@ -4947,9 +4953,18 @@ function snapFacts(id) {
   if (f.vines && !f.vines.tooLarge && !f.vines.partial) o.vines = +f.vines.ha.toFixed(1);
   return o;
 }
+// what was measured on this browser, saved or not, so Compare keeps it across visits. Last 80 places, this device only.
+const FCACHE = (() => { try { return JSON.parse(store.get("facts") || "{}") || {}; } catch (e) { return {}; } })();
+function cacheFacts(id, o) {
+  const c = { ...(FCACHE[id] || {}), ...o, m: [...new Set([...(FCACHE[id]?.m || []), ...(o.m || [])])] };
+  delete FCACHE[id]; FCACHE[id] = c;
+  const ks = Object.keys(FCACHE); ks.slice(0, Math.max(0, ks.length - 80)).forEach((k) => delete FCACHE[k]);
+  try { store.set("facts", JSON.stringify(FCACHE)); } catch (e) {}
+}
 function noteFacts(id, part, val) {
   const f = FACTS.get(id) || {};
   f[part] = val; FACTS.set(id, f);
+  cacheFacts(id, { ...snapFacts(id), m: [part] });
   if (MY.saved[id]) { Object.assign(MY.saved[id], snapFacts(id)); saveMY("saved"); }
   if (!$("dash").hidden && (dashTab === "saved" || dashTab === "compare")) renderDash();
 }
@@ -5531,8 +5546,39 @@ function wireNotebook() {
 
 
 // compare
+const CMP_PART = { "Vineyard area": "vines", "Area": "sheet", "Mean elevation": "terrain", "Elevation range": "terrain", "Mean slope": "terrain", "Faces": "terrain",
+  "Sun on the ground": "terrain", "Growing season mean": "climate", "Degree days (Winkler)": "climate", "Huglin index": "climate", "Rain, growing season": "climate",
+  "Days above 30 °C": "climate", "Spring frost days": "climate", "Warming since the 1990s": "climate", "Topsoil": "soil", "Soil pH": "soil" };
+// terrain and vineyards are read from the outline drawn on the map, so the atlas opens each place in turn, waits for its
+// measurements, then comes back to Compare. Opening My atlas, or any other place, stops it.
+let CMP_RUN = 0;
+async function measureCompare(ids) {
+  const run = ++CMP_RUN; let miss = 0; closeDash();
+  for (let k = 0; k < ids.length; k++) {
+    const r = recOf(ids[k]); if (!r) continue;
+    toast(esc(t_("Measuring {name} ({i} of {n})…", { name: r[0], i: k + 1, n: ids.length })), 60000);
+    goTo(r);
+    const t0 = Date.now(), parts = ["terrain", "climate", "soil", "vines"];
+    while (Date.now() - t0 < 30000) {
+      await new Promise((res) => setTimeout(res, 400));
+      if (run !== CMP_RUN || !$("dash").hidden || (CURRENT && CURRENT.p.id !== ids[k])) { if (run === CMP_RUN && $("toast")) $("toast").hidden = true; return; }
+      const f = FACTS.get(ids[k]) || {}, got = parts.filter((x) => f[x]);
+      if (got.length === parts.length || (f.terrain && f.climate && f.soil && Date.now() - t0 > 12000) || (got.length && Date.now() - t0 > 20000)) break;
+    }
+    const f = FACTS.get(ids[k]) || {};
+    if (f.terrain || f.climate || f.soil) cacheFacts(ids[k], { m: ["all"] }); else miss++;
+  }
+  if (run !== CMP_RUN) return;
+  toast(esc(miss ? t_("Some data could not be loaded right now. Try again in a minute.") : t_("Done. Back to Compare.")), miss ? 5000 : 2500);
+  openDash("compare");
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#cmp-measure")) { const ids = MY.compare.filter((id) => { const c = FCACHE[id] || {}; return !(c.m || []).includes("all") && !(c.terrain && c.climate && c.soil); }); measureCompare(ids.length ? ids : MY.compare.slice()); }
+});
 function dashCompare() {
-  const items = MY.compare.map((id) => MY.saved[id] || (placeOf(id) && { ...placeOf(id) })).filter(Boolean);
+  const items = MY.compare.map((id) => { const b = MY.saved[id] || placeOf(id); if (!b) return null;
+    const c = FCACHE[id] || {}, o = { ...b }; Object.entries({ ...c, ...snapFacts(id) }).forEach(([k, v]) => { if (o[k] == null && v != null) o[k] = v; });
+    o.m = c.m || []; return o; }).filter(Boolean);
   const picker = '<div class="fbar" style="position:relative"><input type="search" id="cmp-add" placeholder="' + esc(t_("Add a place to compare (up to 4)")) + '" style="flex:1 1 260px"><ul class="sugg" id="cmp-sugg" hidden></ul></div>';
   if (items.length < 2) return '<p class="lead">' + t_("Put up to four places side by side: elevation, slope, exposure, sun, climate, soil and how much each has warmed since the 1990s.") + '</p>' + picker +
     (items.length ? '<div class="row">' + items.map((s) => '<span class="mini-btn" aria-pressed="true">' + esc(s.name) + "</span>").join("") + "</div>" : "") +
@@ -5558,11 +5604,19 @@ function dashCompare() {
   const head = "<tr><th></th>" + items.map((s, i) => '<th><span style="color:' + CMP_COLORS[i] + '">●</span> ' + esc(s.name) + "</th>").join("") + "</tr>";
   const body = rows.map(([label, f, num]) => {
     const vals = items.map((s) => num ? num(s) : null), real = vals.filter((v) => v != null), mx = real.length > 1 ? Math.max(...real) : null;
-    return "<tr><td>" + t_(label) + "</td>" + items.map((s, i) => { const v = f(s); return '<td class="' + (num ? "n" : "") + (mx != null && vals[i] === mx ? " best" : "") + '">' + (v ?? '<button class="mini-btn" data-go="' + esc(s.id) + '">' + t_("measure") + '</button>') + "</td>"; }).join("") + "</tr>";
+    const part = CMP_PART[label];
+    return "<tr><td>" + t_(label) + "</td>" + items.map((s, i) => { const v = f(s);
+      // empty: not measured yet (a dot) or measured and not available here (a dash)
+      const none = '<span class="cmp-none" title="' + esc(t_(part && !s.m.includes(part) && !s.m.includes("all") ? "Not measured yet" : "Not available for this place")) + '">' + (part && !s.m.includes(part) && !s.m.includes("all") ? "·" : "–") + "</span>";
+      return '<td class="' + (num ? "n" : "") + (mx != null && vals[i] === mx ? " best" : "") + '">' + (v ?? none) + "</td>"; }).join("") + "</tr>";
   }).join("");
   const series = items.map((s, i) => ({ name: s.name, color: CMP_COLORS[i], pts: s.climate?.series || [] })).filter((x) => x.pts.length);
-  return picker + '<div class="tbl"><table class="dt">' + head + body + '<tr><td></td>' + items.map((s) => '<td><div class="row"><button class="mini-btn" data-go="' + esc(s.id) + '">' + t_("Map") + '</button><button class="mini-btn warn" data-cmp="' + esc(s.id) + '">' + t_("Remove") + '</button></div></td>').join("") + "</tr></table></div>" +
-    '<p class="note">' + t_("Gold marks the highest value in each row. \"measure\" opens the place on the map so its terrain and climate can be read.") + '</p>' +
+  const todo = items.filter((s) => !s.m.includes("all") && !(s.terrain && s.climate && s.soil));
+  const bar = todo.length ? '<div class="cmp-todo"><span>' + t_(todo.length === 1 ? "{name} is not measured yet." : "{n} places are not measured yet.", { n: todo.length, name: todo[0].name }) +
+    " " + t_("The atlas visits each one on the map and reads its terrain, climate and soil. About ten seconds a place.") + '</span><button class="cmp-go" type="button" id="cmp-measure">' +
+    t_(todo.length === 1 ? "Measure it" : "Measure them") + " →</button></div>" : "";
+  return picker + bar + '<div class="tbl"><table class="dt">' + head + body + '<tr><td></td>' + items.map((s) => '<td><div class="row"><button class="mini-btn" data-go="' + esc(s.id) + '">' + t_("Map") + '</button><button class="mini-btn warn" data-cmp="' + esc(s.id) + '">' + t_("Remove") + '</button></div></td>').join("") + "</tr></table></div>" +
+    '<p class="note">' + t_("Gold marks the highest value in each row. A dot is not measured yet, a dash is not available for that place.") + '</p>' +
     (series.length ? "<div><h3>" + t_("Growing season temperature per vintage") + "</h3>" + '<div class="legend2">' + series.map((s) => '<span><i style="background:' + s.color + '"></i>' + esc(s.name) + "</span>").join("") + "</div>" +
       '<div style="position:relative" id="lwrap">' + lineChart(series) + '<div class="ctip" id="ctip" hidden></div></div></div>' : "");
 }
