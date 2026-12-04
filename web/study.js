@@ -474,92 +474,57 @@ async function reviewQs() {
 
 // ---------- preview: the study plan, practice tests, levels and progress on the map
 const TEST_N = 20, TEST_MIN = 15;
-// the names of the exams are those of their awarding bodies; the atlas is independent of all of them
-const EXAMS = [["wset2", "WSET Level 2 Award in Wines"], ["wset3", "WSET Level 3 Award in Wines"], ["wset4", "WSET Level 4 Diploma in Wines"],
-  ["cms1", "CMS Level 1: Introductory Sommelier"], ["cms2", "CMS Level 2: Certified Sommelier"], ["cms3", "CMS Level 3: Advanced Sommelier"],
-  ["cms4", "CMS Level 4: Master Sommelier Diploma"], ["other", N_("Another exam")], ["none", N_("No exam, I study for myself")]];
-const EXAM_GROUPS = [["WSET", ["wset2", "wset3", "wset4"]], ["Court of Master Sommeliers", ["cms1", "cms2", "cms3", "cms4"]], [N_("Other"), ["other", "none"]]];
-// The Court of Master Sommeliers runs its exams in two chapters with different formats: Europe (which also runs
-// the courses in Asia, Africa and Oceania) and the Americas. Every figure below is from the chapter's own published
-// documents, checked on 4 December 2026: the CMS Europe Prospectus 2026/27 and Examination Syllabus 2026/27, and the
-// exam pages of mastersommeliers.org. Where a chapter does not publish a figure, none is given.
-// test: the practice test for that level, n questions in min minutes; own: the time is ours, not the Court's.
-const CMS_SRC = { eu: ["https://courtofmastersommeliers.org/wp-content/uploads/2026/02/Court-of-Master-Sommeliers-Europe-Prospectus-20262027.pdf", "CMS Europe, Prospectus 2026/27"],
-  am: { cms1: "https://www.mastersommeliers.org/courses/level-1", cms2: "https://www.mastersommeliers.org/?p=3510",
-    cms3: "https://www.mastersommeliers.org/?p=3512", cms4: "https://www.mastersommeliers.org/?p=3514" } };
-const CMS = {
-  cms1: {
-    eu: { rows: [[N_("Entry"), N_("At least 12 months of practical hospitality experience and a good basic knowledge of wine.")],
-      [N_("Format"), N_("Three days: two days of course with Master Sommeliers, exams on the third.")],
-      [N_("Theory"), N_("65 multiple-choice questions, written.")],
-      [N_("Tasting"), N_("Taught on the course with the Deductive Tasting Method. Not examined at this level.")],
-      [N_("Service"), N_("A short practical service test.")],
-      [N_("To pass"), N_("60% in theory and 60% in service, both in the same sitting.")],
-      [N_("Study before"), N_("At least 6 weeks.")]], test: { n: 65, min: 45, own: true } },
-    am: { rows: [[N_("Format"), N_("A two-day course with Master Sommeliers, in person or online, then the exam.")],
-      [N_("Theory"), N_("70 multiple-choice questions in 45 minutes.")],
-      [N_("Tasting"), N_("Taught on the course with the Deductive Tasting Method. Not examined at this level.")],
-      [N_("To pass"), N_("At least 60%.")]], test: { n: 70, min: 45 } } },
-  cms2: {
-    eu: { rows: [[N_("Entry"), N_("The Introductory Sommelier Certificate.")],
-      [N_("Format"), N_("One day of exams, no course.")],
-      [N_("Theory"), N_("Written: 10 multiple-choice and 30 short-answer questions.")],
-      [N_("Tasting"), N_("Two wines tasted blind, written on the tasting grid: grape, origin, quality level, structure and faults.")],
-      [N_("Service"), N_("A short practical service test.")],
-      [N_("To pass"), N_("60% in each of the three parts, all in the same sitting.")],
-      [N_("Study before"), N_("At least 10 weeks after the Introductory.")]], test: { n: 40, min: 30, own: true } },
-    am: { rows: [[N_("Entry"), N_("The Introductory Sommelier Course and Examination. About one year of study after it is suggested, and three years in the trade.")],
-      [N_("Theory"), N_("45 questions in 38 minutes: multiple choice, short answer, simple math and matching.")],
-      [N_("Tasting"), N_("Four wines blind, two white and two red, written on the official grid in 45 minutes.")],
-      [N_("Service"), N_("Tableside service in a simulated restaurant: opening still or sparkling wine, spirits and cocktails, food and wine pairing.")],
-      [N_("To pass"), N_("60% in each of the three parts, all in the same sitting.")]], test: { n: 45, min: 38 } } },
-  cms3: {
-    eu: { rows: [[N_("Entry"), N_("The Introductory and Certified Sommelier Certificates.")],
-      [N_("Format"), N_("Five days: two and a half days of course, two and a half days of exams.")],
-      [N_("Theory"), N_("One hour, written: 24 multiple-choice and 60 short-answer questions.")],
-      [N_("Tasting"), N_("Six wines blind in 25 minutes, spoken to the examiners.")],
-      [N_("Service"), N_("A 45-minute practical service test.")],
-      [N_("To pass"), N_("60% in each of the three parts, all in the same sitting.")],
-      [N_("Study before"), N_("At least 12 months after the Certified.")]], test: { n: 84, min: 60 } },
-    am: { rows: [[N_("Entry"), N_("The Certified Sommelier Examination, the three-day Advanced Sommelier Course, and three years in restaurant service or sales within the last seven.")],
-      [N_("Theory"), N_("Written, first, at a Pearson VUE test centre.")],
-      [N_("Tasting"), N_("Spoken to the examiners, in person, together with the service exam.")],
-      [N_("Service"), N_("Hospitality and service, and the business of the sommelier.")],
-      [N_("To pass"), N_("60% in each of the three parts, all in the same calendar year. Pass the theory, then the tasting and service.")]] } },
-  cms4: {
-    eu: { rows: [[N_("Entry"), N_("The Advanced Sommelier Certificate. By invitation only.")],
-      [N_("Format"), N_("Three days of exams, no course.")],
-      [N_("Theory"), N_("Oral, one hour.")],
-      [N_("Tasting"), N_("Six wines blind in 25 minutes, spoken: grape, country, region and appellation, vintage.")],
-      [N_("Service"), N_("A 45-minute practical service test.")],
-      [N_("To pass"), N_("75% in each of the three parts. All three within three years.")],
-      [N_("Study before"), N_("At least 24 months after the Advanced.")]] },
-    am: { rows: [[N_("Entry"), N_("The Advanced Sommelier Examination, then an application.")],
-      [N_("Theory"), N_("Oral. It must be passed first.")],
-      [N_("Tasting"), N_("Six wines blind in 25 minutes, spoken: grape, country, district and appellation, vintage.")],
-      [N_("Service"), N_("A practical hospitality and service exam, with salesmanship.")],
-      [N_("To pass"), N_("After the theory, three consecutive years to pass the tasting and the service.")]] } },
-};
-const isCms = (e) => /^cms[1-4]$/.test(e || "");
+// The exams come from web/data/certifications.json, the same file as the public page /certifications
+// (web/build_certifications.py): every awarding body, its levels, the exam as the body publishes it, the source and the
+// date it was checked. A level can have chapters (the Court of Master Sommeliers: Europe and the Americas).
+// test: the practice test for that exam, n questions in min minutes; own: the time is ours; why: what differs from the real paper.
+const EXAM_OTHER = [["other", N_("Another exam")], ["none", N_("No exam, I study for myself")]];
+let CERTS = null, certsLoading = null;
+function certs() {
+  if (CERTS || certsLoading) return CERTS;
+  certsLoading = fetch("/data/certifications.json").then((r) => r.json()).then((d) => {
+    const by = new Map();
+    d.bodies.forEach((b) => b.levels.forEach((l) => by.set(l.id, { body: b, level: l })));
+    CERTS = { d, by };
+    if (O.tab === "study") O.renderDash();
+  }).catch(() => { certsLoading = null; });
+  return null;
+}
 const chapter = (pl) => (pl.chapter === "am" ? "am" : "eu");
-// the practice test of the chosen exam: the exam's own size and time where its theory is a written paper
+// the exam as chosen: its level, with the chapter's own rows, test and sources where it has chapters
+function examOf(pl) {
+  const c = certs(), e = c && c.by.get(pl.exam);
+  if (!e) return null;
+  const l = e.level, ch = l.chapters ? (l.chapters[chapter(pl)] || Object.values(l.chapters)[0]) : l;
+  return { body: e.body, level: l, rows: ch.rows, test: ch.test, src: ch.src, chapters: !!l.chapters };
+}
+function examOptions(pl) {
+  const c = certs(), opt = (v, l) => '<option value="' + esc(v) + '"' + (pl.exam === v ? " selected" : "") + ">" + esc(l) + "</option>";
+  const groups = c ? c.d.bodies.map((b) => '<optgroup label="' + esc(b.name) + '">' + b.levels.map((l) => opt(l.id, l.name)).join("") + "</optgroup>").join("") : "";
+  return groups + '<optgroup label="' + esc(t_("Other")) + '">' + EXAM_OTHER.map(([v, l]) => opt(v, t_(l))).join("") + "</optgroup>";
+}
+// the practice test of the chosen exam: the exam's own size and time where its theory is a written paper we can copy
 function testCfg() {
-  const pl = ST().plan, f = isCms(pl.exam) && CMS[pl.exam][chapter(pl)];
+  const f = examOf(ST().plan);
   return f && f.test ? f.test : { n: TEST_N, min: TEST_MIN };
 }
 function examCard(pl) {
-  if (!isCms(pl.exam)) return "";
-  const ch = chapter(pl), f = CMS[pl.exam][ch], t = f.test, src = ch === "eu" ? CMS_SRC.eu : [CMS_SRC.am[pl.exam], "CMS Americas, mastersommeliers.org"];
+  const f = examOf(pl);
+  if (!f) return "";
+  const t = f.test, ch = chapter(pl), when = CERTS.d.checked;
+  const oral = /^Oral/.test((f.rows.find((r) => r[0] === "Theory") || [])[1] || "");
   return '<div class="sd-fmt"><div class="sd-lh"><b>' + t_("The exam") + "</b>" +
-    '<label>' + t_("Chapter") + '<select id="sd-chap"><option value="eu"' + (ch === "eu" ? " selected" : "") + ">" + t_("Europe, Asia, Africa and Oceania") + '</option><option value="am"' + (ch === "am" ? " selected" : "") + ">" + t_("Americas") + "</option></select></label></div>" +
-    "<dl>" + f.rows.map(([k, v]) => "<dt>" + t_(k) + "</dt><dd>" + t_(v) + "</dd>").join("") + "</dl>" +
-    '<p class="note">' + (t ? (t.own ? t_("Your practice test: {n} questions in {m} minutes. The Court does not publish a time limit for this paper, so the time is ours.", { n: t.n, m: t.min })
-        : t_("Your practice test: {n} questions in {m} minutes, the size and time of the real paper.", { n: t.n, m: t.min })) +
-        (/short-answer|short answer/.test(f.rows.map((r) => r[1]).join(" ")) ? " " + t_("Ours are all multiple choice: the real paper also asks for short written answers.") : "")
-      : (/^Oral/.test((f.rows.find((r) => r[0] === "Theory") || [])[1] || "") ? t_("The real theory exam is oral, so your practice test stays at {n} questions in {m} minutes.", { n: TEST_N, m: TEST_MIN })
-        : t_("The Court does not publish the size of this paper, so your practice test stays at {n} questions in {m} minutes.", { n: TEST_N, m: TEST_MIN }))) + "</p>" +
+    (f.chapters ? '<label>' + t_("Chapter") + '<select id="sd-chap"><option value="eu"' + (ch === "eu" ? " selected" : "") + ">" + t_("Europe, Asia, Africa and Oceania") +
+      '</option><option value="am"' + (ch === "am" ? " selected" : "") + ">" + t_("Americas") + "</option></select></label>" : "") + "</div>" +
+    "<dl>" + f.rows.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("") + "</dl>" +
+    '<p class="note">' + (t ? t_("Your practice test: {n} questions in {m} minutes.", { n: t.n, m: t.min }) + " " +
+        (t.own ? "" : t_("The size and time of the real paper.") + " ") + (t.why ? esc(t.why) : "")
+      : oral ? t_("The real theory exam is oral, so your practice test stays at {n} questions in {m} minutes.", { n: TEST_N, m: TEST_MIN })
+      : t_("We cannot copy the theory paper of this exam, so your practice test stays at {n} questions in {m} minutes.", { n: TEST_N, m: TEST_MIN })) + "</p>" +
     '<p class="note">' + t_("The atlas trains the theory: regions, appellations, grapes and rules. Tasting and service you practise with wine and people.") + " " +
-    t_("From {source}, checked on 4 December 2026. Formats change: confirm with the Court before you book.", { source: '<a href="' + src[0] + '" target="_blank" rel="noopener">' + esc(src[1]) + "</a>" }) + "</p></div>";
+    t_("From {source}, checked on {date}. Formats change: confirm before you book.", { source: f.src.map(([u, l]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(l) + "</a>").join(", "),
+      date: new Date(when + "T12:00:00").toLocaleDateString(O.LOCALE, { day: "numeric", month: "long", year: "numeric" }) }) +
+    ' <a href="/certifications#' + esc(f.level.id) + '" target="_blank" rel="noopener">' + t_("Compare all certifications") + " →</a></p></div>";
 }
 // our own levels, earned by what a member knows: none is a job title or a qualification
 const RANKS = [[N_("Newcomer"), 0], [N_("Taster"), 50], [N_("Explorer"), 200], [N_("Scholar"), 600], [N_("Connoisseur"), 1500], [N_("Cartographer"), 4000], [N_("Atlas Master"), 10000]];
@@ -673,8 +638,7 @@ function todayHtml() {
   const days = /^\d{4}-\d{2}-\d{2}$/.test(pl.date || "") ? Math.round((new Date(pl.date + "T00:00:00") - new Date(dayStr() + "T00:00:00")) / 864e5) : null;
   const step = (n, title, sub, btn) => '<li><span class="sd-n">' + n + '</span><div><b>' + title + "</b><small>" + sub + "</small></div>" + btn + "</li>";
   return '<section class="sd">' + feedbackRow() + '<div class="sd-exam">' +
-    '<label>' + t_("I am preparing for") + '<select id="sd-exam"><option value="">' + t_("Choose…") + "</option>" + EXAM_GROUPS.map(([g, ks]) => '<optgroup label="' + esc(t_(g)) + '">' +
-      ks.map((v) => '<option value="' + v + '"' + (pl.exam === v ? " selected" : "") + ">" + esc(t_(EXAMS.find((x) => x[0] === v)[1])) + "</option>").join("") + "</optgroup>").join("") + "</select></label>" +
+    '<label>' + t_("I am preparing for") + '<select id="sd-exam"><option value="">' + t_("Choose…") + "</option>" + examOptions(pl) + "</select></label>" +
     '<label>' + t_("Exam date") + '<input type="date" id="sd-date" value="' + esc(pl.date || "") + '"></label>' +
     '<div class="sd-count"><b>' + (days == null ? "–" : Math.max(0, days)) + "</b><span>" + (days == null ? t_("add your exam date") : days < 0 ? t_("the exam date has passed") : days === 1 ? t_("day to your exam") : t_("days to your exam")) + "</span></div></div>" +
     examCard(pl) + levelHtml() +

@@ -939,6 +939,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
       <button class="link-btn" id="openData" data-i18n>Open data &amp; sources</button>
       <button class="link-btn" id="openSuggest" data-i18n>Suggest a place</button>
       <a class="link-btn web-only" href="/places/" style="color:inherit;text-decoration:none" hidden data-i18n>All places A to Z</a>
+      <a class="link-btn web-only" href="/certifications" style="color:inherit;text-decoration:none" hidden data-i18n>Wine certifications compared</a>
     </div>
   </div>
   <p class="legal-links web-only" hidden><a href="/privacy" data-i18n>Privacy</a> · <a href="/terms" data-i18n>Terms of Use</a> · <a href="/legal" data-i18n>Legal notice</a></p>
@@ -1108,7 +1109,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "b9f436ec59";
+const DATA_V = "18ef9406e3";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 const QS = new URLSearchParams(location.search);
