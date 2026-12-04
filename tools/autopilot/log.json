@@ -7810,5 +7810,274 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Sparkling and sweet quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7228775332177071508",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "Sparkling and sweet quiz: Brioche, tanks, noble rot. Get all 4?",
+  "hook": "Brioche, tanks, noble rot. Get all 4?",
+  "places": [
+   "Champagne"
+  ],
+  "question_keys": [
+   "foundations-special-wines#q1",
+   "foundations-special-wines#q2",
+   "foundations-special-wines#q3",
+   "foundations-special-wines#q4"
+  ],
+  "experiment": "EXPERIMENT: first quiz from the Foundations path (generic WSET topics, no single region)",
+  "metricool_uuid": "-4786555342714943525",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "09:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Fleurie vs Morgon game teaser (Fleurie tile crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-5652487652991545775",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "vs game",
+  "style": "game mode, fit_tiles, labels off, no_crus, maxzoom 14, hook 3.4 s, both 7.6 s, ratio 3.4 s, member 4.0 s, preset south seed 56, music: waltz",
+  "title": "Fleurie or Morgon. Which one is bigger? (Fleurie 995.6 ha vs Morgon 1,341.8 ha, 1.3x)",
+  "hook": "Fleurie or Morgon. Which one is bigger?",
+  "places": [
+   "Fleurie",
+   "Morgon"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "748075883655021765",
+  "voice": "bm_george"
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "11:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Germany's largest Anbaugebiet (answer B, Rheinhessen, given in the 13:05 caption and on the 20:20 story), with the Clairette de Die answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "germany-austria-rhine#q4"
+  ],
+  "experiment": "",
+  "metricool_uuid": "8738447275769284187",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow, no sub, labels off, no_crus, no_vines, maxzoom 13.5, hook 3.6 s, place 3.2 s, total 3.4 s, member 3.7 s, preset alpine seed 57, music: ambient",
+  "title": "Three Burgundy villages. Only one makes rosé. (Marsannay 466.0, Fixin 153.8, Gevrey-Chambertin 540.9; 1,160.7 ha)",
+  "hook": "Three Burgundy villages. Only one makes rosé.",
+  "places": [
+   "Marsannay",
+   "Fixin",
+   "Gevrey-Chambertin"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "849210597010654969",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-5048742746729331448",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "13:05",
+  "type": "post",
+  "format": "cluster",
+  "style": "carousel, labels off",
+  "title": "Five first growths. One is not in the Médoc. (Pauillac 1,636, Margaux 1,874, Pessac-Léognan 4,487 ha), answers the Rheinhessen story",
+  "hook": "Five first growths. One is not in the Médoc.",
+  "places": [
+   "Pauillac",
+   "Margaux",
+   "Pessac-Léognan"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: history angle (1855 first growths) on a 3-place carousel",
+  "metricool_uuid": "-4868242753574845717",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "13:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Marsannay rosé reel teaser (map crop of the cover behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "5876050724214227292",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "15:00",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "First growths post teaser (map crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7838672327510937433",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "17:20",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Pouilly-Fumé deep dive teaser (plain; topic from the Chambolle caption: Next deep dive: Pouilly-Fumé)",
+  "hook": "",
+  "places": [
+   "Pouilly-Fumé"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-1226545492188771923",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "18:30",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "Sherry quiz: Albariza, solera, Sanlúcar. Get all 4? (second quiz at 18:30)",
+  "hook": "Albariza, solera, Sanlúcar. Get all 4?",
+  "places": [
+   "Jerez-Xérès-Sherry"
+  ],
+  "question_keys": [
+   "iberia-jerez#q1",
+   "iberia-jerez#q2",
+   "iberia-jerez#q6",
+   "iberia-jerez#q7"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-8646768257617409059",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "18:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Sherry quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "6058555246603881944",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Collioure, dry wines of the Banyuls slopes (answer D, still to show), with the Rheinhessen answer (B) on top (label Earlier today in a temp copy)",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "rhone-south-roussillon-vdn#q3"
+  ],
+  "experiment": "",
+  "metricool_uuid": "7427940323021308287",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "21:45",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member, variant 'Claim your numbered badge' (no spots count: founding count check failed today)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4319163914602233892",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: check failed today (Supabase permission denied); last known 381 on 2026-12-03. Followers 6,968 on 2026-12-03.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "Collioure answer (D) still to show. No stock drafts today. Game reels this week: 1, 2, 3, 4 Dec. Cinematic explainer not made this week (still no renderer). Last 7 days: Doctor game 3,394 (skip 63.7%), Rhône bubbles cluster 3,086 (61.2%, best skip of the week), Meursault deep dive 5,252. Posts: 09:05 quizzes 900 to 3,900, clusters 460 to 1,800, so 18:30 was a quiz again. Pauillac first growths: Haut-Brion angle. Voices today: bm_george then af_bella. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
