@@ -1,0 +1,202 @@
+{
+ "slug": "deep-pouilly-fume",
+ "place": "Pouilly-Fumé",
+ "atlas_id": "fr-inao-a101",
+ "made": "2026-12-04",
+ "hook": {
+  "text": "Why is it called \"Fumé\"?",
+  "answer": "Le terme fumé vient de la pruine grisâtre, couleur fumée qui recouvre les grains de raisins à maturité (grey, smoke-coloured bloom on the ripe grapes). The cahier des charges X.1.b also says Sauvignon was called locally 'blanc fumé' from this grey bloom.",
+  "source": "INAO product page Pouilly-Fumé ('Le saviez-vous'); cahier des charges AOC Pouilly-Fumé, homologated by arrêté of 14 June 2023",
+  "url": [
+   "https://www.inao.gouv.fr/node/33932/printable/pdf",
+   "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  ]
+ },
+ "station": {
+  "name": "Bourges",
+  "id": "18033001",
+  "height_m": 161,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://cher.gouv.fr/contenu/telechargement/38360/296719/file/Annexes.pdf",
+  "note": "Official Météo-France fiche climatologique 18033001 (statistics 1991-2020), reproduced in an annex published by the Préfecture du Cher. Bourges is 43 km SW of the appellation (atlas near_city). The station inside the appellation (Bué 18039001, listed by Météo-France) and Sancerre 18241002 (closed 2014, partial data) had no reachable 1991-2020 fiche. Frost days not in the annex, so no Frost layer.",
+  "distance_km_atlas": 48,
+  "distance_note": "Open Wine Atlas near_city: Bourges 48 km ENE of the appellation (i.e. appellation ENE of Bourges)"
+ },
+ "monthly": {
+  "bourges_tmax": [
+   7.4,
+   8.9,
+   13.1,
+   16.3,
+   20.1,
+   23.8,
+   26.2,
+   26.2,
+   22.1,
+   17.2,
+   11.2,
+   7.9
+  ],
+  "bourges_tmin": [
+   1.6,
+   1.4,
+   3.7,
+   5.8,
+   9.5,
+   13.0,
+   14.8,
+   14.7,
+   11.3,
+   8.5,
+   4.6,
+   2.2
+  ],
+  "bourges_tmean": [
+   4.5,
+   5.1,
+   8.4,
+   11.1,
+   14.8,
+   18.4,
+   20.5,
+   20.5,
+   16.7,
+   12.9,
+   7.9,
+   5.0
+  ]
+ },
+ "derived": {
+  "bourges_aproct_tmean": 16.41,
+  "area_ratio_sancerre_over_pf": 1.79,
+  "area_diff_ha": 1598.1,
+  "atlas_relief_m": 117
+ },
+ "derived_code": "mean(bourges_tmean[3:10]); 3624.6/2026.5; 3624.6-2026.5; 269-152",
+ "facts": [
+  {
+   "claim": "Delimited area 2,026.5 ha",
+   "value": 2026.5,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-fr.json fr-inao-a101 area_ha (INAO data)"
+  },
+  {
+   "claim": "Sancerre delimited area 3,624.6 ha",
+   "value": 3624.6,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-fr.json fr-inao-a109 area_ha (INAO data)"
+  },
+  {
+   "claim": "7 communes, all in the Nièvre: Garchy, Mesves-sur-Loire, Pouilly-sur-Loire, Saint-Andelain, Saint-Laurent-l'Abbaye, Saint-Martin-sur-Nohain, Tracy-sur-Loire",
+   "value": 7,
+   "source": "INAO cahier des charges IV.1; atlas communes list",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "Right bank of the Loire, opposite Sancerre; about 20 km along the right bank",
+   "source": "Open Wine Atlas Study lesson 'Pouilly-Fumé and the neighbours'; cahier des charges (situation)",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "Name 'fumé' from the grey, smoke-coloured bloom on ripe grapes",
+   "source": "INAO product page",
+   "url": "https://www.inao.gouv.fr/node/33932/printable/pdf"
+  },
+  {
+   "claim": "1923: a court judgment gave the name Pouilly-Fumé to the Sauvignon wines and Pouilly-sur-Loire to the Chasselas wines",
+   "value": 1923,
+   "source": "cahier des charges X.1.b",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "AOC first recognised by decree of 31 July 1937",
+   "value": 1937,
+   "source": "cahier des charges I",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "Highest point 270 m, more than 100 m above the Loire valley",
+   "value": 270,
+   "unit": "m",
+   "source": "cahier des charges X.1.a",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "Atlas terrain e=[152,200,269,171,232] m (min, mean, max, p10, p90)",
+   "value": 269,
+   "unit": "m",
+   "source": "Open Wine Atlas terrain stats"
+  },
+  {
+   "claim": "Soils: Kimmeridgian marls ('terres blanches'), the most widespread; Oxfordian limestone ('caillottes'), very present in the north-east; 'silex' (flint), clayey residues of Cretaceous erosion, mainly at Saint-Andelain",
+   "source": "cahier des charges X.1.a",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "Climate 'océanique dégradé', average annual rainfall about 600 mm",
+   "value": 600,
+   "unit": "mm",
+   "source": "cahier des charges X.1.a",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "The Loire acts as a thermal regulator, draining cold air from the side valleys",
+   "source": "cahier des charges X.1.a",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "Bourges (Météo-France 18033001, 161 m) April-October mean 16.4 °C (derived), July mean max 26.2 °C",
+   "value": 16.4,
+   "unit": "°C",
+   "source": "Météo-France normals 1991-2020 (reused from facts/deep-sancerre.json)",
+   "url": "https://cher.gouv.fr/contenu/telechargement/38360/296719/file/Annexes.pdf"
+  },
+  {
+   "claim": "WSET: cool climate up to about 16.5 °C growing-season average",
+   "source": "Open Wine Atlas Study 'Climate and weather' (as in earlier episodes)"
+  },
+  {
+   "claim": "Pouilly-Fumé / Blanc Fumé de Pouilly: Sauvignon B only, locally called Blanc Fumé; Pouilly-sur-Loire: Chasselas B",
+   "source": "cahier des charges V; INAO product page; atlas wines",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  },
+  {
+   "claim": "Yield 65 hl/ha (rendement), ceiling 75 hl/ha (rendement butoir); min density 6,000 vines/ha; min natural strength 10.5% vol",
+   "source": "cahier des charges VIII, VI, VII",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "On which bank of the Loire is Pouilly-Fumé?",
+   "options": [
+    "Left",
+    "Right",
+    "Both"
+   ],
+   "answer": "B  Right",
+   "source": "Study lesson; cahier des charges"
+  },
+  {
+   "q": "Which grape makes Pouilly-sur-Loire?",
+   "options": [
+    "Sauvignon Blanc",
+    "Chasselas",
+    "Chardonnay"
+   ],
+   "answer": "B  Chasselas",
+   "source": "cahier des charges V"
+  },
+  {
+   "q": "Where does the name 'Fumé' come from?",
+   "options": [
+    "Wood smoke",
+    "Grey bloom on the grapes",
+    "Toasted barrels"
+   ],
+   "answer": "B  Grey bloom on the grapes",
+   "source": "INAO product page"
+  }
+ ]
+}

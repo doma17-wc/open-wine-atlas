@@ -1,0 +1,546 @@
+{
+ "slug": "deep-pouilly-fume",
+ "id": "fr-inao-a101",
+ "duration": 59.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "warm",
+  46
+ ],
+ "markers": [
+  {
+   "lng": 2.8367,
+   "lat": 47.3317,
+   "label": "Sancerre",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": 2.37,
+   "lat": 47.058,
+   "label": "Bourges station · 161 m",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     2.8,
+     47.33,
+     9.5,
+     0,
+     0
+    ],
+    [
+     2.0,
+     2.944,
+     47.306,
+     10.0,
+     0,
+     8
+    ]
+   ],
+   "layers": {},
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.5,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     2.944,
+     47.306,
+     10.0,
+     0,
+     8
+    ],
+    [
+     7.5,
+     2.9,
+     47.31,
+     9.85,
+     -6,
+     20
+    ]
+   ],
+   "layers": {
+    "markers": true
+   },
+   "labels": true
+  },
+  {
+   "name": "name",
+   "dur": 7.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     2.935,
+     47.305,
+     11.6,
+     10,
+     36
+    ],
+    [
+     7.0,
+     2.935,
+     47.305,
+     11.8,
+     22,
+     44
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 7.0,
+   "fps": 6,
+   "terrain": 2.4,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     2.925,
+     47.305,
+     11.7,
+     250,
+     62
+    ],
+    [
+     7.0,
+     2.925,
+     47.305,
+     11.85,
+     282,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true
+   },
+   "labels": false
+  },
+  {
+   "name": "soil",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     2.95,
+     47.31,
+     11.0,
+     -10,
+     30
+    ],
+    [
+     6.5,
+     2.95,
+     47.31,
+     11.2,
+     -18,
+     38
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "slope": true
+   },
+   "labels": false
+  },
+  {
+   "name": "climate",
+   "dur": 11.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     2.944,
+     47.306,
+     10.6,
+     0,
+     12
+    ],
+    [
+     4.5,
+     2.66,
+     47.18,
+     8.75,
+     0,
+     4
+    ],
+    [
+     11.5,
+     2.66,
+     47.18,
+     8.7,
+     4,
+     8
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 7.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     2.96,
+     47.29,
+     11.9,
+     200,
+     44
+    ],
+    [
+     7.5,
+     2.96,
+     47.29,
+     12.1,
+     212,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     2.944,
+     47.306,
+     9.9,
+     0,
+     0
+    ],
+    [
+     14.0,
+     2.944,
+     47.306,
+     10.05,
+     -4,
+     8
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.4,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Pouilly-Fumé",
+   "sub": "Why is it<br>called “Fumé”?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.5,
+   "t1": 45.4,
+   "items": [
+    "Place",
+    "Name",
+    "Terrain",
+    "Soil",
+    "Climate",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.5,
+     8.9
+    ],
+    [
+     8.9,
+     15.3
+    ],
+    [
+     15.3,
+     21.8
+    ],
+    [
+     21.8,
+     27.8
+    ],
+    [
+     27.8,
+     38.8
+    ],
+    [
+     38.8,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 8.8,
+   "kicker": "Layer 1 · The place",
+   "n": "2,026",
+   "u": "ha",
+   "count": {
+    "v": 2026,
+    "d": 0
+   },
+   "c": "in 7 communes on the right bank of the Loire, facing Sancerre.",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Pouilly-Fumé",
+      "v": 2026
+     },
+     {
+      "label": "Sancerre",
+      "v": 3624.6
+     }
+    ]
+   },
+   "src": "INAO data · Open Wine Atlas"
+  },
+  {
+   "kind": "card",
+   "t0": 9.0,
+   "t1": 12.1,
+   "kicker": "Layer 2 · The name",
+   "n": "Fumé",
+   "u": "",
+   "c": "from the grey bloom, the colour of smoke, on ripe Sauvignon grapes.",
+   "src": "INAO"
+  },
+  {
+   "kind": "card",
+   "t0": 12.2,
+   "t1": 15.2,
+   "kicker": "Layer 2 · The name",
+   "n": "1923",
+   "u": "",
+   "c": "a court ruling: Pouilly-Fumé for Sauvignon, Pouilly-sur-Loire for Chasselas.",
+   "src": "INAO appellation rules"
+  },
+  {
+   "kind": "card",
+   "t0": 15.4,
+   "t1": 21.7,
+   "kicker": "Layer 3 · Terrain",
+   "n": "270",
+   "u": "m",
+   "c": "the highest point, more than 100&nbsp;m above the Loire valley. Slopes are often steep.",
+   "src": "INAO appellation rules"
+  },
+  {
+   "kind": "card",
+   "t0": 21.9,
+   "t1": 27.7,
+   "kicker": "Layer 4 · Soil",
+   "nt": "<i>Terres blanches</i> (Kimmeridgian marl) are the most common. <i>Caillottes</i> (limestone) in the north-east. <i>Silex</i> (flint) mainly at Saint&#8209;Andelain.",
+   "src": "INAO appellation rules"
+  },
+  {
+   "kind": "card",
+   "t0": 27.9,
+   "t1": 32.9,
+   "kicker": "Layer 5 · Climate",
+   "n": "600",
+   "u": "mm",
+   "count": {
+    "v": 600,
+    "d": 0
+   },
+   "c": "of rain a year on average. The Loire drains cold air from the side valleys.",
+   "src": "INAO appellation rules"
+  },
+  {
+   "kind": "card",
+   "t0": 33.0,
+   "t1": 38.7,
+   "kicker": "Layer 5 · Climate",
+   "n": "16.4",
+   "u": "°C",
+   "count": {
+    "v": 16.4,
+    "d": 1
+   },
+   "c": "April to October average at Bourges (161&nbsp;m), 48&nbsp;km away. Cool in WSET terms.",
+   "chart": {
+    "type": "range",
+    "max": [
+     7.4,
+     8.9,
+     13.1,
+     16.3,
+     20.1,
+     23.8,
+     26.2,
+     26.2,
+     22.1,
+     17.2,
+     11.2,
+     7.9
+    ],
+    "min": [
+     1.6,
+     1.4,
+     3.7,
+     5.8,
+     9.5,
+     13.0,
+     14.8,
+     14.7,
+     11.3,
+     8.5,
+     4.6,
+     2.2
+    ],
+    "hl": 6,
+    "lo": -3,
+    "hi": 30,
+    "grid": [
+     0,
+     10,
+     20,
+     30
+    ],
+    "legend": "Daily low to high, °C · July high 26.2 °C"
+   },
+   "src": "Météo-France normals 1991–2020"
+  },
+  {
+   "kind": "card",
+   "t0": 38.9,
+   "t1": 42.1,
+   "kicker": "Layer 6 · Grapes",
+   "n": "1",
+   "u": "grape",
+   "c": "Sauvignon Blanc only, called Blanc Fumé locally. White wine only.",
+   "src": "INAO appellation rules"
+  },
+  {
+   "kind": "card",
+   "t0": 42.2,
+   "t1": 45.4,
+   "kicker": "Layer 6 · Grapes",
+   "n": "75",
+   "u": "hl/ha",
+   "c": "the yield ceiling (normal yield 65). At least 6,000 vines per hectare.",
+   "src": "INAO appellation rules"
+  },
+  {
+   "kind": "card",
+   "t0": 45.6,
+   "t1": 48.8,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "On which bank of the Loire is Pouilly-Fumé?<br>A&nbsp;&nbsp;Left<br>B&nbsp;&nbsp;Right<br>C&nbsp;&nbsp;Both",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 48.9,
+   "t1": 52.1,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "Which grape makes Pouilly-sur-Loire?<br>A&nbsp;&nbsp;Sauvignon Blanc<br>B&nbsp;&nbsp;Chasselas<br>C&nbsp;&nbsp;Chardonnay",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 52.2,
+   "t1": 55.4,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "Where does the name “Fumé” come from?<br>A&nbsp;&nbsp;Wood smoke<br>B&nbsp;&nbsp;Grey bloom on the grapes<br>C&nbsp;&nbsp;Toasted barrels",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 55.5,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Pouilly-Fumé",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Puligny-Montrachet",
+   "srcs": "Sources: INAO · Météo-France normals 1991–2020 (Bourges) · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Pouilly-Fumé",
+  "sub": "Why is it<br>called “Fumé”?"
+ }
+}

@@ -713,6 +713,23 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
     "https://openwineatlas.com/places/france/chambolle-musigny"
    ]
+  },
+  {
+   "slug": "deep-pouilly-fume",
+   "place": "Pouilly-Fumé",
+   "slot": "2026-12-04T17:50+01:00",
+   "hook": "Why is it called \"Fumé\"?",
+   "classic": true,
+   "style": "2 s fly-in eastward from Sancerre across the Loire at zoom 9.5 to 10.0 (no globe, labels off), hook on screen from frame 0; layers Place, Name, Terrain, Soil, Climate, Grapes (new Name layer second to answer the hook; Sun dropped; Rain and Heat merged into one Climate layer); place shot with a Sancerre marker and a Pouilly-Fumé vs Sancerre area compare chart (split comparison with the famous neighbour); name shot pitched 36-44 with the Aspect overlay; 3D shot terrain 2.4 from the Pouilly side looking west across the Loire towards the Sancerre hills, bearing 250 to 282, pitch 62 to 66, alt tint plus Slope; soil shot pitched 30-38 with the Slope overlay; climate shot zooms out from Pouilly (10.6) to the Bourges area (8.75) with the Bourges station marker, heat as range chart; grapes shot looking SSW (bearing 200-212) pitched 44-50; quiz on wide calm shot; music warm seed 46 (waltz); voice bf_emma (female, en-gb), music lowered and ducked 6 dB under voice.",
+   "voice": "bf_emma",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=2482608040837137651",
+   "sources": [
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-e65a8b82-3e6b-4bf6-83d6-b3f3fadeff2d/telechargement",
+    "https://www.inao.gouv.fr/node/33932/printable/pdf",
+    "https://cher.gouv.fr/contenu/telechargement/38360/296719/file/Annexes.pdf",
+    "https://openwineatlas.com/places/france/pouilly-fume"
+   ]
   }
  ]
 }

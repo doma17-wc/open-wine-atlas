@@ -577,8 +577,9 @@
    "series": "",
    "not_before": "2026-12-04",
    "why": "Loire study path: Sauvignon Blanc across the river from Sancerre, silex (flint) soils, the 'fumé' name",
-   "status": "planned",
-   "note": "Added 2026-11-27 to keep 4+ classics planned. Slot 17:50. Source the silex soils from the appellation specification or interprofession."
+   "status": "posted",
+   "note": "Added 2026-11-27 to keep 4+ classics planned. Slot 17:50. Source the silex soils from the appellation specification or interprofession.",
+   "slot": "2026-12-04T17:50+01:00"
   },
   {
    "slug": "deep-puligny-montrachet",
@@ -619,6 +620,16 @@
    "why": "Loire study path: Cabernet Franc on tuffeau and gravel by the Vienne",
    "status": "planned",
    "note": "Added 2026-11-30. Slot 17:50. Tours station for Météo-France normals."
+  },
+  {
+   "slug": "deep-gigondas",
+   "place": "Gigondas",
+   "atlas_id": "fr-inao-a281",
+   "series": "",
+   "not_before": "2026-12-11",
+   "why": "Rhône study path: Grenache-led reds below the limestone Dentelles de Montmirail, the southern cru next to Vacqueyras",
+   "status": "planned",
+   "note": "Added 2026-12-04 to keep 4+ classics planned. Slot 17:50. Source grape rules and soils from the INAO specification; Carpentras or Orange station for Météo-France normals."
   }
  ]
 }
