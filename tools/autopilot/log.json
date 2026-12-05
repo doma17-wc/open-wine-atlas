@@ -8079,5 +8079,277 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Port and Douro quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4224857709477606800",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "Port and Douro quiz: 1756, schist, spirit. Get all 4?",
+  "hook": "1756, schist, spirit. Get all 4?",
+  "places": [
+   "Douro",
+   "Porto"
+  ],
+  "question_keys": [
+   "iberia-portugal#q1",
+   "iberia-portugal#q2",
+   "iberia-portugal#q4",
+   "iberia-portugal#q5"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-6596384977456250009",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "09:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Chablis game reel teaser (map tile crop behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8989052948357558357",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "vs game",
+  "style": "game mode, fit_tiles, labels off (labels on showed the areas on the hook tiles, so off again), maxzoom 16, rename, hook 3.4 s, both 5.8 s, ratio 3.7 s, member 3.9 s, preset dusk seed 59, music: waltz",
+  "title": "Which Chablis grand cru is bigger? (Les Clos 29.3 ha vs Grenouilles 9.4 ha, 3.1x)",
+  "hook": "Which Chablis grand cru is bigger?",
+  "places": [
+   "Chablis Grand Cru Les Clos",
+   "Chablis Grand Cru Grenouilles"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6147543604949006350",
+  "voice": "bm_fable"
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "11:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Rheingau village for Spätburgunder (answer C, Assmannshausen, given on the 20:20 story), with the Collioure answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "germany-austria-rhine#q2"
+  ],
+  "experiment": "",
+  "metricool_uuid": "3074682401108346536",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first, no eyebrow (it overlapped the gold), no sub, labels off, no_crus, no_vines, total false, only 3 places, hook 3.7 s, place 3.8 s, member 3.4 s, preset warm seed 60, music: ambient",
+  "title": "Three famous villages. Only one has no grand cru. (Vougeot 67.8, Vosne-Romanée 233.9, Nuits-Saint-Georges 323.0 ha; village appellations, grand crus not in the gold)",
+  "hook": "Three famous villages. Only one has no grand cru.",
+  "places": [
+   "Vougeot",
+   "Vosne-Romanée",
+   "Nuits-Saint-Georges"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4079089802254764098",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6546058463813153137",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "13:05",
+  "type": "post",
+  "format": "cluster",
+  "style": "carousel, labels on, no_vines, rename",
+  "title": "Burgundy has its own Côte Rotie. (Morey-Saint-Denis premiers crus: Côte Rotie 1.2, Les Chaffots 2.6, Les Genavrières 1.1, Monts Luisants 5.4; 10.3 ha)",
+  "hook": "Burgundy has its own Côte Rotie.",
+  "places": [
+   "Côte Rotie",
+   "Les Chaffots",
+   "Les Genavrières",
+   "Monts Luisants"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: name-twin hook (a Burgundy premier cru named like a famous Rhône appellation)",
+  "metricool_uuid": "2742630803279266437",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "13:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Nuits no-grand-cru reel teaser (map crop of the cover behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "8692092313902205862",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "15:00",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Morey Côte Rotie post teaser (map crop of slide 2 behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-471650688408992858",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "17:20",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Puligny-Montrachet deep dive teaser (plain; topic from the Pouilly-Fumé caption: Next deep dive: Puligny-Montrachet)",
+  "hook": "",
+  "places": [
+   "Puligny-Montrachet"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8184680400476485590",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "18:30",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "New Zealand quiz: Sauvignon, gravels, Otago. Get all 4? (q6 Cloudy Bay skipped: names a producer)",
+  "hook": "Sauvignon, gravels, Otago. Get all 4?",
+  "places": [
+   "Central Otago",
+   "Marlborough"
+  ],
+  "question_keys": [
+   "southern-new-zealand#q1",
+   "southern-new-zealand#q2",
+   "southern-new-zealand#q3",
+   "southern-new-zealand#q5"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-3740029163510805698",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "18:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "New Zealand quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4995246831716055312",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: driest Madeira style (answer B, Sercial, still to show), with the Assmannshausen answer (C) on top (label Earlier today in a temp copy)",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "iberia-portugal#q8"
+  ],
+  "experiment": "",
+  "metricool_uuid": "3988352449478737934",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "21:45",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member, variant 'Claim your numbered badge' with 610 spots left (390 confirmed today)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4462763933127495628",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 390 confirmed. Followers not checked today (IGEV skipped).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "Sercial answer (B) still to show. No stock drafts today. Game reels this week: 30 Nov, 1, 2, 3, 4, 5 Dec. Cinematic explainer not made this week (still no renderer). Last 7 days: Rhône bubbles cluster 3,953 views (skip 59.0%, best), Doctor game 3,438, Saint-Émilion satellites 2,902, Fleurie vs Morgon game 915 (lowest). reel-vs game: keep no_labels true, labels print the areas on the hook tiles. Voices today: bm_fable then af_heart. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
