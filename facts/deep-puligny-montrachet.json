@@ -1,0 +1,253 @@
+{
+ "slug": "deep-puligny-montrachet",
+ "place": "Puligny-Montrachet",
+ "atlas_id": "fr-inao-a219",
+ "made": "2026-12-05",
+ "hook": {
+  "text": "Why so few deep cellars in Puligny?",
+  "answer": "The village sits on flat land with a high water table: dig deep for a cellar and it floods, so most cellars are at ground level or outside the village (there are a few, e.g. Vieux Château).",
+  "sources": [
+   {
+    "name": "Burgundy Report, Puligny-Montrachet village profile (respected wine publication): 'The water table is quite high'; 'it's almost impossible to avoid flooding if you dig deep for a cellar'; 'There are not many' cellars",
+    "url": "https://www.burgundy-report.com/burgundy-report-extra/03-2006/puligny-montrachet-village-profile/"
+   },
+   {
+    "name": "Open Wine Atlas study lesson bourgogne-cote-de-beaune: 'high water table, so few cellars are dug deep'",
+    "url": "web/data/study.json"
+   }
+  ]
+ },
+ "topical": "No dated event this week; plan 'why' is the Burgundy study path (Côte de Beaune lesson, section Puligny, Chassagne and the south). Kept.",
+ "station": {
+  "name": "Savigny-lès-Beaune",
+  "id": "21590001",
+  "height_m": 246,
+  "lat": 47.0561,
+  "lon": 4.8367,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "sun": "not available at this station",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf",
+  "note": "values reused from facts/deep-meursault.json and deep-pommard.json (same fiche)"
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "precip_year_printed": 924.9,
+  "note": "values as recorded in facts/deep-gevrey-chambertin.json"
+ },
+ "monthly": {
+  "precip_mm": [
+   58.9,
+   49.2,
+   52,
+   57.3,
+   69.2,
+   62.1,
+   67.4,
+   56.3,
+   55.3,
+   76,
+   80.3,
+   68.9
+  ],
+  "precip_year_printed": 752.9,
+  "tx": [
+   5.9,
+   7.9,
+   12.8,
+   16.5,
+   20.5,
+   24.5,
+   26.8,
+   26.5,
+   21.9,
+   16.4,
+   10,
+   6.4
+  ],
+  "tn": [
+   0.3,
+   0.6,
+   3.6,
+   6.4,
+   10.4,
+   13.8,
+   15.6,
+   15.3,
+   11.7,
+   8.1,
+   3.7,
+   1
+  ],
+  "note": "Savigny-lès-Beaune 1991-2020, values as recorded in facts/deep-pommard.json from the Météo-France sheet"
+ },
+ "derived": {
+  "precip_apr_oct_mm": {
+   "value": 443.6,
+   "how": "sum(P[3:10]) Savigny"
+  },
+  "tmean_apr_oct_C": {
+   "value": 16.74,
+   "how": "mean over Apr..Oct of (tx+tn)/2, Savigny"
+  },
+  "station_to_puligny_km": {
+   "value": 13.74,
+   "how": "haversine 47.0561,4.8367 to atlas centre 46.94928,4.74567"
+  }
+ },
+ "claims": [
+  {
+   "claim": "In 1878 the commune of Puligny added the name of its most prestigious cru, Montrachet",
+   "source": "INAO fiche produit Puligny-Montrachet premier cru blanc: 'En 1878, la commune de Puligny adjoint à son nom celui de son cru le plus prestigieux Montrachet'",
+   "url": "https://www.inao.gouv.fr/produit/puligny-montrachet-premier-cru-blanc-8088"
+  },
+  {
+   "claim": "237 ha appellation area (236.7), one commune",
+   "value": 236.7,
+   "source": "Open Wine Atlas (INAO geodata); BIVB 'Produced only in the commune of Puligny-Montrachet'",
+   "url": "web/data/details-fr.json (fr-inao-a219); https://www.burgundywine.com/appellations/puligny-montrachet/"
+  },
+  {
+   "claim": "4 km from Chagny (near_town 4.4 km N)",
+   "value": 4.4,
+   "source": "Open Wine Atlas",
+   "url": "web/data/details-fr.json (fr-inao-a219)"
+  },
+  {
+   "claim": "4 white grands crus in Puligny: Montrachet, Chevalier-Montrachet, Bâtard-Montrachet, Bienvenues-Bâtard-Montrachet",
+   "source": "INAO fiche produit; BIVB",
+   "url": "https://www.burgundywine.com/appellations/puligny-montrachet/"
+  },
+  {
+   "claim": "Montrachet and Bâtard shared with Chassagne; Chevalier and Bienvenues wholly in Puligny",
+   "source": "Open Wine Atlas INAO communes (fr-inao-a207, a130, a157, a135); study lesson",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Grands crus occupy the middle of the slope",
+   "source": "INAO fiche produit: 'Les grands crus occupent le milieu du coteau'",
+   "url": "https://www.inao.gouv.fr/produit/puligny-montrachet-premier-cru-blanc-8088"
+  },
+  {
+   "claim": "17 premiers crus, bordering the north side of the grands crus",
+   "source": "INAO '17 lieux-dits ... classés en premier cru'; BIVB 'includes 17 premiers crus', 'bordering the north side of the grands crus'; atlas 17 premier cru vineyard rows",
+   "url": "https://www.burgundywine.com/appellations/puligny-montrachet/"
+  },
+  {
+   "claim": "terrain 224 to 394 m, mean 265 m; dominant aspect SE",
+   "value": [
+    224,
+    265,
+    394
+   ],
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json (fr-inao-a219)"
+  },
+  {
+   "claim": "Exposures east and south-east at 230-320 m",
+   "source": "BIVB: 'Expositions run east and south-east at altitudes of 230-320 meters.'",
+   "url": "https://www.burgundywine.com/appellations/puligny-montrachet/"
+  },
+  {
+   "claim": "Village wines mainly from the flat lands west of the village",
+   "source": "BIVB",
+   "url": "https://www.burgundywine.com/appellations/puligny-montrachet/"
+  },
+  {
+   "claim": "88% of the outline on carbonate bedrock (limestone, marl, dolomite), 12% loose sediments",
+   "value": [
+    88,
+    12
+   ],
+   "source": "Open Wine Atlas bedrock layer",
+   "url": "web/data/details-fr.json (fr-inao-a219)"
+  },
+  {
+   "claim": "Brown limestone soils, limestone alternating with marl",
+   "source": "BIVB",
+   "url": "https://www.burgundywine.com/appellations/puligny-montrachet/"
+  },
+  {
+   "claim": "Rain 753 mm a year at Savigny-lès-Beaune (246 m), 444 mm Apr-Oct; Bordeaux-Mérignac 925 mm",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf"
+  },
+  {
+   "claim": "Apr-Oct mean 16.7 °C at Savigny; July mean max 26.8, mean min 15.6",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf"
+  },
+  {
+   "claim": "Savigny station 14 km north-east of Puligny",
+   "value": 13.74,
+   "source": "derived"
+  },
+  {
+   "claim": "Grands crus Chardonnay only, max yield 54 hl/ha (Chevalier-Montrachet); white village Chardonnay and Pinot Blanc, 64 hl/ha",
+   "source": "INAO rules in the atlas",
+   "url": "web/data/details-fr.json (fr-inao-a157, fr-inao-a219)"
+  },
+  {
+   "claim": "Red wine is fast disappearing from Puligny-Montrachet",
+   "source": "BIVB",
+   "url": "https://www.burgundywine.com/appellations/puligny-montrachet/"
+  }
+ ],
+ "dropped": [
+  "Vineyard hectares by colour (only Burgundy Report figures, not official)",
+  "AOC recognition year (not on INAO/BIVB pages read today; atlas registered 1973 is a register date)",
+  "Sunshine: Savigny sheet has none",
+  "1094 Cluny charter (not needed)"
+ ],
+ "quiz": [
+  {
+   "q": "How many grands crus lie in Puligny?",
+   "options": [
+    "2",
+    "4",
+    "7"
+   ],
+   "answer": "B, 4",
+   "source": "https://www.burgundywine.com/appellations/puligny-montrachet/"
+  },
+  {
+   "q": "Which grand cru lies wholly in Puligny?",
+   "options": [
+    "Criots-Bâtard",
+    "Chevalier",
+    "Corton"
+   ],
+   "answer": "B, Chevalier-Montrachet",
+   "source": "web/data/details-fr.json; study lesson"
+  },
+  {
+   "q": "Why are deep cellars rare in Puligny?",
+   "options": [
+    "Hard granite",
+    "High water table",
+    "Local law"
+   ],
+   "answer": "B, the high water table",
+   "source": "https://www.burgundy-report.com/burgundy-report-extra/03-2006/puligny-montrachet-village-profile/"
+  }
+ ]
+}

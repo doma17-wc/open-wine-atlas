@@ -588,8 +588,9 @@
    "series": "",
    "not_before": "2026-12-05",
    "why": "Burgundy study path: white grands crus Montrachet, Chevalier, Bâtard and Bienvenues, high water table, the Meursault neighbour",
-   "status": "planned",
-   "note": "Added 2026-11-28 to keep 4+ classics planned. Slot 17:50. Verify the grand cru list and premier cru count in INAO data."
+   "status": "posted",
+   "note": "Added 2026-11-28 to keep 4+ classics planned. Slot 17:50. Verify the grand cru list and premier cru count in INAO data. Made 2026-12-05. Hook 'Why so few deep cellars in Puligny?' (water table: Burgundy Report + atlas study lesson). Climate reused: Météo-France Savigny-lès-Beaune 1991-2020 vs Bordeaux-Mérignac. 4 grands crus and 17 premiers crus from INAO and BIVB.",
+   "slot": "2026-12-05T17:50+01:00"
   },
   {
    "slug": "deep-condrieu",
@@ -630,6 +631,16 @@
    "why": "Rhône study path: Grenache-led reds below the limestone Dentelles de Montmirail, the southern cru next to Vacqueyras",
    "status": "planned",
    "note": "Added 2026-12-04 to keep 4+ classics planned. Slot 17:50. Source grape rules and soils from the INAO specification; Carpentras or Orange station for Météo-France normals."
+  },
+  {
+   "slug": "deep-chablis-grand-cru",
+   "place": "Chablis Grand Cru",
+   "atlas_id": "",
+   "series": "",
+   "not_before": "2026-12-12",
+   "why": "Burgundy study path: seven grands crus on one Kimmeridgian slope above the Serein, frost protection",
+   "status": "planned",
+   "note": "Added 2026-12-05 to keep 6+ planned and 4+ classics. Slot 17:50. Look up the atlas id (Chablis grand cru outline) and source the 7 climats from INAO/BIVB; Auxerre station for Météo-France normals."
   }
  ]
 }

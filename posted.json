@@ -730,6 +730,25 @@
     "https://cher.gouv.fr/contenu/telechargement/38360/296719/file/Annexes.pdf",
     "https://openwineatlas.com/places/france/pouilly-fume"
    ]
+  },
+  {
+   "slug": "deep-puligny-montrachet",
+   "place": "Puligny-Montrachet",
+   "slot": "2026-12-05T17:50+01:00",
+   "hook": "Why so few deep cellars in Puligny?",
+   "classic": true,
+   "style": "2 s fly-in southward from Meursault at zoom 11.4 to 12.9 (no globe, labels off), hook on screen from frame 0; layers Place, Grands crus, Terrain, Water, Climate, Grapes (new Water layer answers the hook, Sun dropped, Rain and Heat in one Climate layer, short 4 s Grapes); grands crus shot pitched 34-42 with the Aspect overlay and Montrachet, Chevalier, Bienvenues markers; 3D shot terrain 2.4 from the plain looking WNW to NW at the slope and the hills behind, bearing 284 to 314, pitch 62 to 66, alt tint plus Slope; water shot low over the flat village (pitch 20-28, bearing -60) with the Slope overlay; climate shot zooms out from Puligny (12.6) to the Savigny-lès-Beaune station (10.0), heat as range chart, rain two-station months chart vs Bordeaux-Mérignac; NEW quiz shot: zoom out from the slope (12.4) to France on the globe (4.6) at 15 fps; music dusk seed 50 (waltz); voice bm_george (male, en-gb), music at -4.4 dB base, ducked 6 dB under voice.",
+   "voice": "bm_george",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=2558258480465133900",
+   "sources": [
+    "INAO fiche produit Puligny-Montrachet",
+    "BIVB burgundywine.com Puligny-Montrachet",
+    "Météo-France fiche 21590001 Savigny-lès-Beaune 1991-2020",
+    "Météo-France fiche 33281001 Bordeaux-Mérignac",
+    "Burgundy Report village profile (water table)",
+    "Open Wine Atlas INAO geodata, terrain, bedrock, rules"
+   ]
   }
  ]
 }

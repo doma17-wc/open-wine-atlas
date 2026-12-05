@@ -1,0 +1,79 @@
+{
+ "voice": "bm_george",
+ "lang": "en-gb",
+ "lines": [
+  {
+   "start": 0.15,
+   "end": 3.1,
+   "text": "Why so few deep cellars in Puligny?",
+   "speed": 1.0,
+   "phonemes": "wˌaɪ sˌəʊ fjˈuː dˈiːp sˈɛləz ˈɪn pˌuːliɲˈiː?",
+   "dur": 2.82
+  },
+  {
+   "start": 3.75,
+   "end": 8.6,
+   "text": "Since eighteen seventy-eight, the village bears the name Montrachet.",
+   "speed": 1.1,
+   "phonemes": "sˈɪns ˈeɪtiːn sˈɛvəntiˈeɪt, ðə vˈɪlɪdʒ bˈeəz ðə nˈeɪm mˌɒnɹaʃˈeɪ.",
+   "dur": 3.97
+  },
+  {
+   "start": 9.25,
+   "end": 15.6,
+   "text": "Four white grands crus, two of them wholly in Puligny. And seventeen premiers crus.",
+   "speed": 1.1,
+   "phonemes": "fˈɔː wˈaɪt ɡɹˈɒ̃ kɹˈuː, tˈuː ɒv ðˌɛm hˈəʊli ˈɪn pˌuːliɲˈiː. and sˈɛvəntˌiːn pɹəmjˈeɪ kɹˈuː.",
+   "dur": 5.03
+  },
+  {
+   "start": 16.25,
+   "end": 22.1,
+   "text": "Vines from two hundred and thirty to three hundred and twenty metres, facing east.",
+   "speed": 1.1,
+   "phonemes": "vˈaɪnz fɹɒm tˈuː hˈʌndɹɪd and θˈɜːti tə θɹˈiː hˈʌndɹɪd and twˈɛnti mˈiːtəz, fˈeɪsɪŋ ˈiːst.",
+   "dur": 5.16
+  },
+  {
+   "start": 22.75,
+   "end": 28.6,
+   "text": "The answer: a high water table. Deep cellars flood. Below: limestone and marl.",
+   "speed": 1.1,
+   "phonemes": "ðɪ ˈansə: ɐ hˈaɪ wˈɔːtə tˈeɪbəl. dˈiːp sˈɛləz flˈʌd. bɪlˈəʊ: lˈaɪmstəʊn and mˈɑːl.",
+   "dur": 5.16
+  },
+  {
+   "start": 29.25,
+   "end": 39.6,
+   "text": "Sixteen point seven degrees from April to October, at Savigny. About seven hundred and fifty millimetres of rain, less than Bordeaux.",
+   "speed": 1.1,
+   "phonemes": "sˈɪkstiːn pˈɔɪnt sˈɛvən dɪɡɹˈiːz fɹɒm ˈeɪpɹəl tʊ ɒktˈəʊbə, at savˈiɲi. ɐbˌaʊt sˈɛvən hˈʌndɹɪd and fˈɪfti mˈɪlɪmˌiːtəz ɒv ɹˈeɪn, lˈɛs ðɐn bˈɔːdəʊ.",
+   "dur": 8.47
+  },
+  {
+   "start": 40.25,
+   "end": 43.2,
+   "text": "Grands crus: Chardonnay only.",
+   "speed": 1.05,
+   "phonemes": "ɡɹˈɒ̃ kɹˈuː: ʃˌɑːdənˈeɪ ˈəʊnli.",
+   "dur": 2.07
+  },
+  {
+   "start": 43.85,
+   "end": 53.2,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "speed": 1.0,
+   "phonemes": "tˈɛst jɔːsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈansəz ɪnðə fˈɜːst kˈɒmɛnt.",
+   "dur": 4.07
+  },
+  {
+   "start": 53.75,
+   "end": 57.7,
+   "text": "Study it free at open wine atlas dot com.",
+   "speed": 1.0,
+   "phonemes": "stˈʌdi ɪt fɹˈiː at ˈəʊpən wˈaɪn ˈatləs dˈɒt kˈɒm.",
+   "dur": 3.37
+  }
+ ],
+ "mix": "music x0.6, ducked 6 dB under voice (0.25 s envelope), HP 80 Hz on voice, loudnorm I=-14"
+}
