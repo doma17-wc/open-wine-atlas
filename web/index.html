@@ -966,7 +966,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   <div class="mapsel web-only" id="mapsel" hidden>
     <div class="hd" data-i18n>Map</div>
     <div class="seg" id="baseSeg" role="radiogroup" aria-label="Base map" data-i18n-aria="Base map">
-      <button data-base="dark" aria-checked="true" role="radio" data-i18n>Atlas</button><button data-base="light" aria-checked="false" role="radio" data-i18n>Paper</button><button data-base="satellite" aria-checked="false" role="radio" data-i18n>Satellite</button><button data-base="topo" aria-checked="false" role="radio" data-i18n>Topo</button>
+      <button data-base="dark" aria-checked="true" role="radio" data-i18n>Atlas</button><button data-base="light" aria-checked="false" role="radio" data-i18n>Paper</button><button data-base="satellite" aria-checked="false" role="radio" data-i18n>Satellite</button><button data-base="parcels" aria-checked="false" role="radio" data-i18n>Parcels</button><button data-base="topo" aria-checked="false" role="radio" data-i18n>Topo</button>
     </div>
     <div class="hd" data-i18n>Terrain</div>
     <div class="seg" id="ovSeg" role="radiogroup" aria-label="Terrain overlay" data-i18n-aria="Terrain overlay">
@@ -1263,8 +1263,16 @@ map.on("pitchend", (e) => { if (e.originalEvent && is3d) wantPitch = map.getPitc
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), "bottom-left");
 
-const fillOpacityByLevel = (base) => ["case", ["boolean", ["feature-state", "selected"], false], 0.22,
-  ["boolean", ["feature-state", "hover"], false], 0.12, base];
+// Parcels view: the photograph and the cadastre carry the map, so every tint is thinned to a trace
+const PARCEL_TINT = 0.3;
+const isSat = () => baseMap === "satellite" || baseMap === "parcels";
+// a zoom ramp must stay the outermost expression, so there the thinning goes on each stop
+const zoomRamp = (e) => Array.isArray(e) && (e[0] === "interpolate" || e[0] === "step") && Array.isArray(e[2]) && e[2][0] === "zoom";
+const onStops = (e, f) => e.map((v, i) => (e[0] === "interpolate" ? i >= 4 && i % 2 === 0 : i === 3 || (i >= 5 && i % 2 === 1)) ? f(v) : v);
+const unthin = (e) => zoomRamp(e) ? onStops(e, unthin) : Array.isArray(e) && e[0] === "*" && e[1] === PARCEL_TINT ? e[2] : e;
+const thin = (e) => baseMap !== "parcels" ? unthin(e) : zoomRamp(e) ? onStops(e, (v) => ["*", PARCEL_TINT, unthin(v)]) : ["*", PARCEL_TINT, unthin(e)];
+const fillOpacityByLevel = (base) => thin(["case", ["boolean", ["feature-state", "selected"], false], 0.22,
+  ["boolean", ["feature-state", "hover"], false], 0.12, base]);
 const INAO = ["==", ["get", "src"], "inao"];
 const SEL = ["boolean", ["feature-state", "selected"], false], HOV = ["boolean", ["feature-state", "hover"], false];
 const WHOV = ["boolean", ["feature-state", "whover"], false];
@@ -1636,7 +1644,7 @@ function geoVis() {
   LAYERS.forEach(([id, g]) => {
     if (!GEO_GROUPS.includes(g) || !map.getLayer(id)) return;
     let on = $(GROUPS[g]).checked && baseMap !== "topo";
-    if ((id === "geo-lakes" || id === "osm-water") && baseMap === "satellite") on = false;
+    if ((id === "geo-lakes" || id === "osm-water") && isSat()) on = false;
     map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
   });
   if (QUIZ_ON) quizHide();
@@ -1776,6 +1784,7 @@ const INK = {
 };
 INK.satellite = { ...INK.dark, bg: "#000000", halo: "rgba(0,0,0,.82)", label: "#f3ead9", parchment: "#f6eedf", border: "rgba(255,255,255,.35)", ctry: "#e8e2d6",
   river: "#6fa9d4", riverLabel: "#cfe5f6", relief: "#e6dccb", town: "#ece6dc" };
+INK.parcels = { ...INK.satellite };
 INK.topo = { ...INK.light, halo: "rgba(255,255,255,.92)" };
 let baseMap = "dark", overlay = "relief", P = INK.dark;
 const store = { get(k) { try { return localStorage.getItem("owa." + k); } catch (e) { return null; } },
@@ -1976,8 +1985,8 @@ function deepView() {
   $("deepKey").hidden = !R;
   if (R) { renderDeepKey(); ensureDeepHa(key); }
   const vines = ["osm-vine-fill", "vine-fill"].filter((l) => map.getLayer(l));
-  if (!DS.vineOrig) DS.vineOrig = Object.fromEntries(vines.map((l) => [l, map.getPaintProperty(l, "fill-opacity")]));
-  vines.forEach((l) => setP(l, "fill-opacity", R ? ["interpolate", ["linear"], ["zoom"], 8, 0.16, 13, 0.12] : DS.vineOrig[l]));
+  if (!DS.vineOrig) DS.vineOrig = Object.fromEntries(vines.map((l) => [l, unthin(map.getPaintProperty(l, "fill-opacity"))]));
+  vines.forEach((l) => setP(l, "fill-opacity", thin(R ? ["interpolate", ["linear"], ["zoom"], 8, 0.16, 13, 0.12] : DS.vineOrig[l])));
 }
 const DEEP_LEVELS = DEEP_REGIONS[0].levels;
 function renderDeepKey() {
@@ -2068,17 +2077,38 @@ function addRasters() {
     map.addLayer({ id: k, type: "raster", source: k + "-src", minzoom: 8, layout: { visibility: "none" }, paint: { "raster-opacity": k === "aspect" ? 0.7 : 0.8, "raster-resampling": "linear" } }, "lakes");
   });
 }
+// the French cadastre as vector tiles (DGFiP plan, tiled by data.gouv.fr), so the atlas draws the plots in its own ink:
+// a fine line for every parcel, and its number only at the closest zoom
+const CAD_LAYERS = ["cad-fill", "cad-case", "cad-line", "cad-num"];
 function ensureCadastre() {
-  if (map.getLayer("cadastre")) return;
-  map.addSource("cadastre", { type: "raster", tiles: [IGN("CADASTRALPARCELS.PARCELLAIRE_EXPRESS", "PCI%20vecteur", "image/png")], tileSize: 256,
-    bounds: FR_BOUNDS, minzoom: 14, maxzoom: 19, attribution: "Cadastre © IGN, DGFiP" });
-  map.addLayer({ id: "cadastre", type: "raster", source: "cadastre", minzoom: 14, layout: { visibility: "none" }, paint: { "raster-opacity": 0.75 } },
-    map.getLayer("ov-fill") ? "ov-fill" : undefined);
+  if (map.getLayer("cad-line")) return;
+  map.addSource("cadastre", { type: "vector", url: "https://openmaptiles.geo.data.gouv.fr/data/cadastre.json",
+    promoteId: { parcelles: "id" }, attribution: "Cadastre © DGFiP, data.gouv.fr" });
+  const before = map.getLayer("ov-fill") ? "ov-fill" : undefined;
+  const w = (k, h = k) => ["interpolate", ["linear"], ["zoom"], 13, ["case", HOV, 0.3 * h, 0.3 * k], 15, ["case", HOV, 0.8 * h, 0.8 * k], 17, ["case", HOV, 1.4 * h, 1.4 * k]];
+  // the plot under the pointer lights up; the fill is also what the pointer reads
+  map.addLayer({ id: "cad-fill", type: "fill", source: "cadastre", "source-layer": "parcelles", minzoom: 13, layout: { visibility: "none" },
+    paint: { "fill-color": "#e7c06a", "fill-opacity": ["case", HOV, 0.3, 0] } }, before);
+  map.addLayer({ id: "cad-case", type: "line", source: "cadastre", "source-layer": "parcelles", minzoom: 13, layout: { visibility: "none", "line-join": "round" },
+    paint: { "line-color": "#000", "line-opacity": 0.42, "line-width": w(2.6) } }, before);
+  map.addLayer({ id: "cad-line", type: "line", source: "cadastre", "source-layer": "parcelles", minzoom: 13, layout: { visibility: "none", "line-join": "round" },
+    paint: { "line-width": w(1, 2.2) } }, before);
+  map.addLayer({ id: "cad-num", type: "symbol", source: "cadastre", "source-layer": "parcelles", minzoom: 16.2,
+    layout: { visibility: "none", "text-field": ["to-string", ["to-number", ["get", "numero"], 0]], "text-font": ["literal", ["noto-regular"]],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 16.2, 10.5, 17.5, 12.5], "text-padding": 5 },
+    paint: { "text-opacity": 0.95, "text-halo-width": 1.5 } });
 }
 
+function thinTints() {
+  map.getStyle().layers.forEach(({ id, type }) => {
+    if (type !== "fill" || !(/^(ov|fr-|de-).*-fill$/.test(id) || id === "vine-fill" || id === "osm-vine-fill")) return;
+    const e = map.getPaintProperty(id, "fill-opacity");
+    if (e != null) map.setPaintProperty(id, "fill-opacity", thin(e));
+  });
+}
 function applyTheme() {
   P = INK[baseMap];
-  const raster = baseMap === "satellite" || baseMap === "topo";
+  const raster = isSat() || baseMap === "topo";
   setP("bg", "background-color", P.bg);
   setP("land", "fill-color", P.land); setVis("land", !raster);
   setP("lakes", "fill-color", P.water); setVis("lakes", !raster && !map.getLayer("geo-lakes"));
@@ -2102,10 +2132,17 @@ function applyTheme() {
   setP("winery-labels", "text-color", P.wlabel); setP("winery-labels", "text-halo-color", P.night);
   deepStyleLayers();
   setP("relief", "hillshade-shadow-color", P.shade[0]); setP("relief", "hillshade-highlight-color", P.shade[1]); setP("relief", "hillshade-accent-color", P.shade[2]);
-  ["sat-eox", "sat-es", "sat-fr", "sat-ch"].forEach((id) => setVis(id, baseMap === "satellite"));
+  ["sat-eox", "sat-es", "sat-fr", "sat-ch"].forEach((id) => setVis(id, isSat()));
   setVis("topo", baseMap === "topo");
-  // the cadastre is drawn in dark ink: invert it on the dark map
-  setP("cadastre", "raster-brightness-min", baseMap === "dark" ? 1 : 0); setP("cadastre", "raster-brightness-max", baseMap === "dark" ? 0 : 1);
+  // the cadastre takes the ink of the map, with a soft dark casing on the photographs. The Parcels view always shows it
+  if (baseMap === "parcels") ensureCadastre();
+  const cadOn = baseMap === "parcels" || $("lg-cad").checked, cadInk = isSat() ? "#fff4dc" : P.parchment;
+  setP("cad-line", "line-color", cadInk); setP("cad-line", "line-opacity", baseMap === "parcels" ? 1 : isSat() ? 0.8 : 0.5);
+  setP("cad-num", "text-color", cadInk); setP("cad-num", "text-halo-color", P.halo);
+  if (!cadOn) cadSet(null);
+  CAD_LAYERS.forEach((id) => setVis(id, cadOn && (id !== "cad-case" || isSat())));
+  $("lg-cad").closest("label").hidden = baseMap === "parcels";
+  thinTints();
   document.documentElement.dataset.base = baseMap;
   geoPaint(); geoVis();
   applySky();
@@ -2139,6 +2176,7 @@ const SKY = {
   dark: { sky: "#121216", horizon: "#1d1d22", fog: "#0b0b0d", space: "#060607" },
   light: { sky: "#e7e1d5", horizon: "#f1ebdf", fog: "#f1ebdf", space: "#e4ddd0" },
   satellite: { sky: "#0e131b", horizon: "#1d2633", fog: "#06080b", space: "#020203" },
+  parcels: { sky: "#0e131b", horizon: "#1d2633", fog: "#06080b", space: "#020203" },
   topo: { sky: "#e3e8ea", horizon: "#f2f4f4", fog: "#f2f4f4", space: "#dfe4e6" },
 };
 let isGlobe = startGlobe;
@@ -2216,7 +2254,7 @@ function flyToWorld(duration = 1600) {
 if (WEB) {
   document.querySelectorAll("#baseSeg button").forEach((b) => b.onclick = () => setBase(b.dataset.base));
   document.querySelectorAll("#ovSeg button").forEach((b) => b.onclick = () => setOverlay(b.dataset.ov));
-  $("lg-cad").onchange = () => { ensureCadastre(); applyTheme(); setVis("cadastre", $("lg-cad").checked); };
+  $("lg-cad").onchange = () => { ensureCadastre(); applyTheme(); };
 }
 
 // slope and exposure tiles are computed on the fly from the elevation tiles
@@ -2702,7 +2740,7 @@ function nextIdle() {
 // every outline fragment of the place in the loaded vector tiles (parcel-level files win over the overview)
 function geometryFor(id) {
   const detail = [], ov = [];
-  const srcs = Object.entries(map.getStyle().sources).filter(([k, v]) => v.type === "vector" && !["base", "poi", "ovlo", "geo", "osm"].includes(k)).map(([k]) => k);
+  const srcs = Object.entries(map.getStyle().sources).filter(([k, v]) => v.type === "vector" && !["base", "poi", "ovlo", "geo", "osm", "cadastre"].includes(k)).map(([k]) => k);
   for (const s of srcs) for (const sl of ["appellations", "crus", "grosslagen"]) {
     let fs = [];
     try { fs = map.querySourceFeatures(s, { sourceLayer: sl, filter: ["==", ["get", "id"], id] }); } catch (e) {}
@@ -3172,9 +3210,32 @@ function openWinery(f) {
   ACTIVE = null;
   if (home) { setActive(home); ACTIVE = null; renderMapCrumbs(home, p.name); }
 }
+// ---------- cadastre: the plot under the pointer lights up and gives its reference and size
+let cadHover = null, cadTap = false;
+function cadPick(pt) {
+  if (!map.getLayer("cad-fill") || map.getLayoutProperty("cad-fill", "visibility") !== "visible" || map.getZoom() < 13) return null;
+  const f = map.queryRenderedFeatures(pt, { layers: ["cad-fill"] })[0];
+  return f && f.id != null ? f : null;
+}
+function cadSet(f) {
+  if (cadHover && (!f || f.id !== cadHover.id)) { try { map.setFeatureState(cadHover, { hover: false }); } catch (e) {} cadHover = null; }
+  if (f && !cadHover) { cadHover = { source: "cadastre", sourceLayer: "parcelles", id: f.id }; map.setFeatureState(cadHover, { hover: true }); }
+}
+function cadTag(f) {
+  if (!f) return "";
+  const p = f.properties, m2 = +p.contenance || 0;
+  const size = !m2 ? "" : m2 >= 100 ? fmtN(m2 / 1e4, 2) + " ha" : fmtN(m2) + " m²";
+  return "<small>" + esc(t_("Parcel")) + " " + esc(((p.section || "") + " " + (+p.numero || p.numero || "")).trim()) + (size ? " · " + size : "") + "</small>";
+}
+function cadShow(e, f) {
+  tag.innerHTML = cadTag(f).replace("<small>", '<small style="margin-left:0">');
+  tag.style.left = e.point.x + "px"; tag.style.top = e.point.y + "px"; tag.hidden = false;
+}
+map.on("move", () => { if (cadTap) { cadTap = false; tag.hidden = true; cadSet(null); } });
 map.on("mousemove", (e) => {
   if (QUIZ_ON) {
     // names would give the answer away: outlines light up, no label
+    cadSet(null);
     tag.hidden = true;
     const f = pick(e.point);
     if (hovered && (!f || f.id !== hovered.id)) { setState(hovered, "hover", false); hovered = null; }
@@ -3184,6 +3245,8 @@ map.on("mousemove", (e) => {
   }
   const w = pickWinery(e.point);
   setWHover(w);
+  const cp = w ? null : cadPick(e.point);
+  cadSet(cp); cadTap = false;
   if (w) {
     if (hovered) { setState(hovered, "hover", false); hovered = null; }
     map.getCanvas().style.cursor = "pointer";
@@ -3206,17 +3269,22 @@ map.on("mousemove", (e) => {
     if (!hovered) { hovered = f; setState(f, "hover", true); }
     map.getCanvas().style.cursor = "pointer";
     const p = f.properties;
-    tag.innerHTML = esc(p.name) + "<small>" + esc(RANK_LABEL[p.rank] || LEVEL_LABEL[p.level] || "") + "</small>";
+    tag.innerHTML = esc(p.name) + "<small>" + esc(RANK_LABEL[p.rank] || LEVEL_LABEL[p.level] || "") + "</small>" + cadTag(cp);
     tag.style.left = e.point.x + "px"; tag.style.top = e.point.y + "px"; tag.hidden = false;
-  } else { map.getCanvas().style.cursor = ""; tag.hidden = true; }
+  } else if (cp) { map.getCanvas().style.cursor = ""; cadShow(e, cp); }
+  else { map.getCanvas().style.cursor = ""; tag.hidden = true; }
 });
-map.on("mouseout", () => { tag.hidden = true; setWHover(null); });
+map.on("mouseout", () => { tag.hidden = true; setWHover(null); cadSet(null); });
 map.on("click", (e) => {
   if (QUIZ_ON) { if (window.OWA_QUIZ_CLICK) window.OWA_QUIZ_CLICK(e); return; }
   const w = pickWinery(e.point);
   if (w) { openWinery(w); return; }
   const gh = pickGeo(e.point);
   if (gh) { chooseGeoAt(gh, e.lngLat); return; }
+  // a tap names the plot too: touch screens have no pointer to hover with
+  const cp = cadPick(e.point);
+  cadSet(cp);
+  if (cp) { cadShow(e, cp); cadTap = true; }
   const f = pick(e.point);
   if (!f) { closeSheet(); clearHL(); return; }
   select(f.properties, f);
@@ -3231,7 +3299,7 @@ function clearSelected() {
 }
 function markSelected(id) {
   clearSelected();
-  const srcs = Object.entries(map.getStyle().sources).filter(([k, v]) => v.type === "vector" && !["base", "poi", "ovlo", "geo", "osm"].includes(k)).map(([k]) => k);
+  const srcs = Object.entries(map.getStyle().sources).filter(([k, v]) => v.type === "vector" && !["base", "poi", "ovlo", "geo", "osm", "cadastre"].includes(k)).map(([k]) => k);
   selected = [];
   srcs.forEach((s) => ["appellations", "crus", "grosslagen"].forEach((sl) => {
     const f = { source: s, sourceLayer: sl, id };
@@ -3701,6 +3769,7 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   if (d.cfr) rows.push([N_("Legal text"), d.cfr_url ? '<a href="' + esc(d.cfr_url) + '" target="_blank" rel="noopener">' + esc(d.cfr) + "</a>" : esc(d.cfr)]);
   if (rows.length) html += '<div class="sec"><h3>' + t_("Key facts") + '</h3><dl class="facts">' + rows.map(([k, v]) => "<dt>" + t_(k) + "</dt><dd>" + v + "</dd>").join("") + "</dl></div>";
   html += whereSection(p, d);
+  html += '<div class="sec" id="prod-sec" hidden></div>'; // producers come before terrain and weather
   if (WEB) html += '<div class="sec" id="rec-sec" hidden></div>';
   if (WEB) {
     const wait = (t) => '<div class="note terrain-wait"><i></i>' + t_(t) + "</div>";
@@ -3795,7 +3864,6 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   }
 
   // producers whose wines come from here (LWIN), filled once data/producers.json is in
-  html += '<div class="sec" id="prod-sec" hidden></div>';
 
   // registered inside, not yet mapped (Argentine parajes), and Australian GIs inside
   if (d.also_registered?.length) html += '<div class="sec"><h3>' + t_("Also registered inside · {n}", { n: d.also_registered.length }) + '</h3><div class="communes">' + d.also_registered.map(esc).join(", ") +
