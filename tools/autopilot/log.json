@@ -8351,5 +8351,277 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Rioja quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6181195627946292106",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "Rioja quiz: Cantabria, oak, rosado. Get all 4?",
+  "hook": "Cantabria, oak, rosado. Get all 4?",
+  "places": [
+   "Rioja",
+   "Navarra"
+  ],
+  "question_keys": [
+   "iberia-rioja-navarra#q3",
+   "iberia-rioja-navarra#q6",
+   "iberia-rioja-navarra#q2",
+   "iberia-rioja-navarra#q8"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-6833624259925227721",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "09:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Saint-Bris Sauvignon reel teaser (map crop of the cover behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "79570818159757993",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow Northern Burgundy, no sub, labels off (labels on showed PETIT CHABLIS on the Chablis gold, so re-rendered without), no_crus, no_vines, total false, maxzoom 12.5, hook 3.8 s, place 4.7 s, member 3.8 s, preset alpine seed 61, music: waltz",
+  "title": "Three Burgundy names. Only one is Sauvignon. (Irancy 306.1, Saint-Bris 924.2, Chablis 5,282.3 ha; total off)",
+  "hook": "Three Burgundy names. Only one is Sauvignon.",
+  "places": [
+   "Irancy",
+   "Saint-Bris",
+   "Chablis"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: 10:05 is a cluster instead of the daily vs game (first since 18 Nov); Yonne / Auxerrois, new area",
+  "metricool_uuid": "-1304274928238703950",
+  "voice": "am_michael"
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "11:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Mencía region (answer A, Bierzo, given on the 20:20 story), with the Sercial answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "iberia-duero-northwest#q7"
+  ],
+  "experiment": "",
+  "metricool_uuid": "468046419372557565",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first, no eyebrow, no sub, labels off, no_crus, total false, maxzoom 14, hook 3.0 s, place 4.0 s, member 3.5 s, preset japan seed 63, music: ambient",
+  "title": "Where the Côte d'Or ends. Guess the smallest. (Chassagne-Montrachet 354.9, Saint-Aubin 238.5, Santenay 406.1, Maranges 233.1 ha; total off)",
+  "hook": "Where the Côte d'Or ends. Guess the smallest.",
+  "places": [
+   "Chassagne-Montrachet",
+   "Saint-Aubin",
+   "Santenay",
+   "Maranges"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3528888101253828506",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4704404806560140960",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "13:05",
+  "type": "post",
+  "format": "cluster",
+  "style": "carousel, labels on",
+  "title": "Three villages near Meursault. Only one has no premier cru. (Auxey-Duresses 172.5, Monthélie 140.6, Saint-Romain 147.0 ha)",
+  "hook": "Three villages near Meursault. Only one has no premier cru.",
+  "places": [
+   "Auxey-Duresses",
+   "Monthélie",
+   "Saint-Romain"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "2865283709284272568",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "13:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Côte d'Or end reel teaser (map crop of the cover behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-1931472982122413951",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "15:00",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Saint-Romain post teaser (map crop of the cover behind)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8321453454124103625",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "17:20",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Condrieu deep dive teaser (plain; topic from the Puligny caption: Next deep dive: Condrieu)",
+  "hook": "",
+  "places": [
+   "Condrieu"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4830125239436164253",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "18:30",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, member card slide 7",
+  "title": "Mosel quiz: Saar, Elbling, Kabinett. Get all 4?",
+  "hook": "Saar, Elbling, Kabinett. Get all 4?",
+  "places": [
+   "Mosel"
+  ],
+  "question_keys": [
+   "germany-austria-mosel#q1",
+   "germany-austria-mosel#q5",
+   "germany-austria-mosel#q6",
+   "germany-austria-mosel#q8"
+  ],
+  "experiment": "",
+  "metricool_uuid": "618862120555071960",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "18:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "",
+  "title": "Mosel quiz teaser (plain, no image)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4152008675086676314",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: coolest Rías Baixas subzone (answer D, Val do Salnés, still to show), with the Bierzo answer (A) on top (label Earlier today in a temp copy)",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "iberia-duero-northwest#q6"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-4958800751429926780",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "21:45",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member, variant 'Claim your numbered badge' with 600 spots left (398 confirmed today)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-5050820645990415188",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 398 confirmed. Followers 7,202 on 2026-12-05.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "Val do Salnés answer (D) still to show. No stock drafts today, nothing scheduled before the run (deep dive not yet in Metricool at 06:00). Game reels this week: 30 Nov to 5 Dec (none today). Cinematic explainer not made this week (still no renderer). Last 7 days: Pouilly-Fumé deep dive 7,682 views (skip 58.3%), Rhône bubbles cluster 4,239 (58.1%), Doctor game 3,485, Nuits no-grand-cru cluster 2,097 (58.0%); recent vs games 1,077 to 1,468 (skip 61 to 72%). Only-one clusters keep the best skip rate. Rioja quiz questions now all used; Mosel has only q7 left. Famous quiz paths left: iberia-duero-northwest (q2 to q5, q8), germany-austria-rhine (q1, q3, q5 to q8), north-france-alsace (q5, q7, q8). Voices today: am_michael then bf_emma. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
