@@ -749,6 +749,25 @@
     "Burgundy Report village profile (water table)",
     "Open Wine Atlas INAO geodata, terrain, bedrock, rules"
    ]
+  },
+  {
+   "slug": "deep-condrieu",
+   "place": "Condrieu",
+   "slot": "2026-12-06T17:50+01:00",
+   "hook": "Just 8 hectares left in 1965.",
+   "classic": true,
+   "style": "2 s fly-in southward from Côte-Rôtie at zoom 10.7 to 11.55 (no globe, labels off) with Côte-Rôtie marker, hook on screen from frame 0; layers Place, Rescue, Terrain, Soil, Climate, Grapes (new Rescue layer answers the hook with a 1965/2010/2025 hectares compare chart; Sun dropped; Soil layer with a Bise wind card); rescue shot pitched 30-38 over Château-Grillet with the Aspect overlay; 3D shot terrain 2.2 from the east bank looking WSW to W at the terraced granite slopes, bearing 244 to 284, pitch 60 to 64, alt tint plus Slope; soil shot looking south pitched 40-46 with Slope overlay; climate shot pans north from Condrieu (12.0) to the Lyon-Bron station (9.5), heat range chart, rain two-station months chart vs Orange (north vs south Rhône); grapes shot pitched 46-50 with Aspect; quiz on a calm wide flat shot; voice lines span whole layers; music south seed 57 (ambient); voice af_heart (female, en-us), music ducked 6 dB under voice.",
+   "voice": "af_heart",
+   "music": "ambient",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=4232344280740087768",
+   "sources": [
+    "INAO cahier des charges Condrieu (PNO 2023)",
+    "EU OJ C/2025/3459 Condrieu PDO-FR-A0685-AM02",
+    "Inter Rhône (vins-rhone.com) Condrieu key figures 2025",
+    "Météo-France fiche 69029001 Lyon-Bron 1991-2020",
+    "Météo-France fiche 84087001 Orange 1991-2020",
+    "Open Wine Atlas details-fr fr-inao-a270"
+   ]
   }
  ]
 }

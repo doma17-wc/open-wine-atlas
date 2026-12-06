@@ -1,0 +1,271 @@
+{
+ "slug": "deep-condrieu",
+ "place": "Condrieu",
+ "atlas_id": "fr-inao-a270",
+ "made": "2026-12-06",
+ "hook": {
+  "text": "Just 8 hectares left in 1965.",
+  "sources": [
+   {
+    "name": "INAO cahier des charges (modification validated by the comité national 30 Nov 2023): 'En 1965, il ne reste en effet que quelques 8 hectares, dans la région et dans le monde, à partir desquels le repeuplement est effectué pour progressivement ressusciter le vignoble qui compte en 2010, plus de 140 hectares.'",
+    "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+   },
+   {
+    "name": "EU OJ C/2025/3459 (PDO-FR-A0685-AM02): 'In 1965, only some 8 hectares remained in the region and worldwide, and they were used to restock and gradually revive the vineyards, which in 2010 covered more than 140 hectares.'",
+    "url": "https://eur-lex.europa.eu/eli/C/2025/3459/oj"
+   }
+  ],
+  "note": "The texts do not say outright whether the 8 ha are Viognier or Condrieu vineyard; the video only says '8 hectares remained, in the region and worldwide', as the sources do."
+ },
+ "topical": "No dated event this week; plan 'why' is the Rhône study path (Northern Rhône lesson, section Côte-Rôtie, Condrieu and Château-Grillet). Kept.",
+ "station": {
+  "name": "Lyon-Bron",
+  "id": "69029001",
+  "height_m": 202,
+  "lat": 45.7211,
+  "lon": 4.9492,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_69029001.pdf",
+  "note": "Values reused from facts/deep-cote-rotie.json (same official fiche). Nearest station with full 1991-2020 normals; Reventin 38336001 covers only 2004-2020. 40.8 km from the Condrieu atlas centre, named on screen as 41 km north."
+ },
+ "comparison_station": {
+  "name": "Orange",
+  "id": "84087001",
+  "height_m": 57,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf",
+  "note": "Monthly precipitation reused from facts/deep-chateauneuf.json (same fiche)."
+ },
+ "monthly": {
+  "lyon_precip_mm": [
+   49.8,
+   41.6,
+   49.4,
+   68.9,
+   80.9,
+   74.1,
+   67.4,
+   65.5,
+   82.5,
+   99.8,
+   87.2,
+   53.7
+  ],
+  "lyon_tmax": [
+   7.1,
+   9,
+   13.8,
+   17.4,
+   21.5,
+   25.6,
+   28.2,
+   28,
+   23.1,
+   17.7,
+   11.4,
+   7.7
+  ],
+  "lyon_tmin": [
+   1.1,
+   1.4,
+   4.2,
+   7.2,
+   11.2,
+   15,
+   17,
+   16.6,
+   12.8,
+   9.6,
+   4.9,
+   2
+  ],
+  "orange_precip_mm": [
+   54.8,
+   36.6,
+   44.5,
+   63,
+   60.1,
+   37.4,
+   38.4,
+   40.2,
+   105.3,
+   94.5,
+   96.6,
+   48.2
+  ]
+ },
+ "derived": {
+  "precip_year_lyon": {
+   "value": 820.8,
+   "how": "sum of monthly"
+  },
+  "precip_year_orange": {
+   "value": 719.6,
+   "how": "sum of monthly"
+  },
+  "precip_apr_oct_lyon": {
+   "value": 539.1,
+   "how": "sum P[3:10]"
+  },
+  "tmean_apr_oct_lyon": {
+   "value": 17.92,
+   "how": "mean over Apr..Oct of (tx+tn)/2"
+  },
+  "km_lyonbron_to_condrieu": {
+   "value": 40.8,
+   "how": "haversine 45.7211,4.9492 to atlas centre 45.38639,4.7349"
+  },
+  "code": "work/deep-condrieu/derive.py (copied below)"
+ },
+ "derive_py": "import math, json\ntx=[7.1,9,13.8,17.4,21.5,25.6,28.2,28,23.1,17.7,11.4,7.7]\ntn=[1.1,1.4,4.2,7.2,11.2,15,17,16.6,12.8,9.6,4.9,2]\nP=[49.8,41.6,49.4,68.9,80.9,74.1,67.4,65.5,82.5,99.8,87.2,53.7]\nO=[54.8,36.6,44.5,63,60.1,37.4,38.4,40.2,105.3,94.5,96.6,48.2]\ndef hav(a,b,c,d):\n    R=6371;p1,p2=math.radians(a),math.radians(c);dp=p2-p1;dl=math.radians(d-b)\n    h=math.sin(dp/2)**2+math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2\n    return 2*R*math.asin(math.sqrt(h))\nd=dict(\n precip_year_lyon=round(sum(P),1), precip_year_orange=round(sum(O),1),\n precip_apr_oct_lyon=round(sum(P[3:10]),1),\n tmean_apr_oct_lyon=round(sum((tx[i]+tn[i])/2 for i in range(3,10))/7,2),\n km_lyonbron_to_condrieu=round(hav(45.7211,4.9492,45.38639,4.7349),1),\n growth_1965_2025=round(216/8,1))\nprint(json.dumps(d))\n",
+ "claims": [
+  {
+   "claim": "White wine only, Viognier only (100%)",
+   "source": "INAO: 'Les vins sont issus du cépage viognier B.'; Inter Rhône: 'Viognier is the only grape variety grown in Condrieu'; atlas wines: White, main Viognier B, secondary 0",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf ; https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-condrieu"
+  },
+  {
+   "claim": "Right bank of the Rhône",
+   "source": "INAO: 'surplombant abruptement la rive droite du Rhône'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "claim": "AOC since 1940 (27 April 1940)",
+   "source": "INAO: 'Le 27 avril 1940, l’appellation d’origine contrôlée « Condrieu » est reconnue'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "claim": "323 ha of appellation land (323.2), 7 communes",
+   "value": 323.2,
+   "source": "Open Wine Atlas (INAO geodata)",
+   "url": "web/data/details-fr.json (fr-inao-a270)"
+  },
+  {
+   "claim": "Château-Grillet is a separate AOC inside the Condrieu area",
+   "source": "Open Wine Atlas atlas_note and study lesson rhone-north",
+   "url": "web/data/details-fr.json (fr-inao-a270)"
+  },
+  {
+   "claim": "8 ha remained in 1965, in the region and worldwide; replanting started from them",
+   "source": "INAO / EU register, see hook",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf ; https://eur-lex.europa.eu/eli/C/2025/3459/oj"
+  },
+  {
+   "claim": "more than 140 ha in 2010 (chart row 140)",
+   "source": "INAO / EU register: 'which in 2010 covered more than 140 hectares'",
+   "url": "https://eur-lex.europa.eu/eli/C/2025/3459/oj"
+  },
+  {
+   "claim": "216 ha in production in 2025",
+   "value": 216,
+   "source": "Inter Rhône key figures: '216 HA' Production area in 2025",
+   "url": "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-condrieu"
+  },
+  {
+   "claim": "average slope 19.8°, 1 in 10 points steeper than 29.5° (p90)",
+   "value": [
+    19.8,
+    29.5
+   ],
+   "source": "Open Wine Atlas terrain (terrain.s = [mean slope, p90 slope])",
+   "url": "web/data/details-fr.json (fr-inao-a270)"
+  },
+  {
+   "claim": "land from 143 to 328 m",
+   "value": [
+    143,
+    328
+   ],
+   "source": "Open Wine Atlas terrain e min/max",
+   "url": "web/data/details-fr.json (fr-inao-a270)"
+  },
+  {
+   "claim": "narrow terraces called chaillées",
+   "source": "INAO: 'd’étroites terrasses, localement appelées « chaillées »'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "claim": "slopes face south and south-east",
+   "source": "INAO: 'orientation générale sud et sud-est des pentes'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "claim": "granite dominates, small lenses of ice-age wind-blown loess",
+   "source": "INAO: 'où dominent les granites'; 'quelques dépôts éoliens issus de l’ère glaciaire (loess) existent sous forme de « lentilles »'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "claim": "the Bise, cold dry north wind, most frequent, dries the leaves",
+   "source": "INAO: 'Le vent du nord localement dénommé « Bise » est le plus fréquent.' 'Froid et sec, il permet de sécher le feuillage'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "claim": "Viognier ripens late here, at the limit of its range (voiceover: 'Viognier ripens late here')",
+   "source": "EU register: 'Viognier B, a grape variety of the ‘second ripening period’ (mid- to-late ripening) is planted here at the limit of its growing range'",
+   "url": "https://eur-lex.europa.eu/eli/C/2025/3459/oj"
+  },
+  {
+   "claim": "Lyon-Bron Apr-Oct mean 17.9 °C; July 28.2 max, 17.0 min",
+   "source": "Météo-France 1991-2020, derived",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_69029001.pdf"
+  },
+  {
+   "claim": "Lyon-Bron 821 mm/yr, 539 mm Apr-Oct; Orange 720 mm",
+   "source": "Météo-France 1991-2020, derived",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_69029001.pdf ; https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf"
+  },
+  {
+   "claim": "maximum yield 46 hl/ha",
+   "source": "INAO rendement butoir 46 hl/ha; EU register 'Maximum yields 46 hectolitres per hectare'; atlas max_yield 46",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "claim": "all picked by hand",
+   "source": "INAO: 'Les vins sont issus de raisins récoltés manuellement.'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "claim": "2025 average yield 23 hl/ha",
+   "source": "Inter Rhône key figures: '23 HL/HA' Average yield in 2025",
+   "url": "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-condrieu"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which grape makes Condrieu?",
+   "options": [
+    "Marsanne",
+    "Viognier",
+    "Roussanne"
+   ],
+   "answer": "B Viognier",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "q": "What are the narrow terraces called?",
+   "options": [
+    "Chaillées",
+    "Climats",
+    "Clos"
+   ],
+   "answer": "A Chaillées",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  },
+  {
+   "q": "Which cold north wind is most frequent?",
+   "options": [
+    "Mistral",
+    "Bise",
+    "Tramontane"
+   ],
+   "answer": "B Bise",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCondrieu.pdf"
+  }
+ ],
+ "dropped": [
+  "Atlas bedrock shares (82% metamorphic, 18% granite) left out: they disagree with the INAO text 'où dominent les granites'.",
+  "Sunshine: Lyon-Bron sun exists but no Sun layer this time (Soil and Wind more relevant)."
+ ]
+}
