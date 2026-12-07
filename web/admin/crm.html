@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRM | Open Wine Atlas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0d'/%3E%3Cpath d='M7 22l6-9 4 5 3-4 5 8z' fill='none' stroke='%23e7c06a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* The owner's register of contacts and what happened with each. The page is public HTML; the data comes only from
+   admin_crm_* functions in the database, which answer nothing unless the signed-in email is in public.admins
+   (supabase/migrations/…_crm.sql). Sign-in happens on /admin; the session is shared. */
+:root {
+  --night: #0b0b0d; --panel: #121215; --panel2: #17171b; --line: #2a2a31; --parchment: #e6dccb; --text: #cfc6b6; --muted: #8d877c;
+  --gold: #e7c06a; --copper: #cf8f5f; --sage: #8fae86; --err: #e08a7a; --blue: #8fb0d6; --focus: #fff8ea;
+  --f-display: "Cormorant Garamond", Georgia, serif; --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --r: 12px; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--parchment); font: 400 15px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--gold); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 16px 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 26px; flex-wrap: wrap; }
+.wordmark { font: 600 26px/1 var(--f-display); color: var(--parchment); text-decoration: none; }
+.wordmark span { font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-left: 10px; vertical-align: middle; }
+.who { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.who b { color: var(--text); font-weight: 500; }
+button, .btn { font: 500 13px var(--f-body); color: var(--parchment); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; text-decoration: none; }
+button:hover, .btn:hover { border-color: #4a4a52; }
+button.gold { background: var(--gold); color: #17130b; border-color: transparent; font-weight: 600; }
+button.danger { color: var(--err); }
+.gate { max-width: 420px; margin: 8vh auto 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.gate h1 { font: 500 34px/1.1 var(--f-display); margin: 0 0 8px; }
+.gate p { color: var(--text); margin: 0 0 18px; }
+h2 { font: 500 26px/1.15 var(--f-display); margin: 0; }
+h3 { font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 24px; }
+.kpi { text-align: left; border-radius: var(--r); padding: 16px 18px; background: var(--panel); }
+.kpi[aria-pressed="true"] { border-color: var(--gold); }
+.kpi .n { display: block; font: 500 36px/1 var(--f-display); color: var(--parchment); font-variant-numeric: tabular-nums; }
+.kpi .l { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.kpi.due .n { color: var(--copper); }
+.sec-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; flex-wrap: wrap; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tools input, .tools select { padding: 8px 12px; background: var(--night); color: var(--parchment); border: 1px solid #3a3a42; border-radius: 999px; font: inherit; font-size: 13px; outline: none; }
+.tools input { min-width: 240px; }
+.tools input:focus, .tools select:focus { border-color: var(--gold); }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 1080px; }
+th { text-align: left; font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: pointer; user-select: none; }
+th[aria-sort] { color: var(--gold); }
+td { padding: 11px 12px; border-bottom: 1px solid #1f1f25; color: var(--text); vertical-align: top; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: #16161a; }
+tr:last-child td { border-bottom: 0; }
+td.mono { font-family: var(--f-mono); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td .em { color: var(--parchment); font-weight: 500; }
+td .sub, .sub { display: block; color: var(--muted); font-size: 12px; }
+td.empty { text-align: center; color: var(--muted); padding: 40px 12px; cursor: default; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 500 11.5px var(--f-mono); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill.s-contacted { color: var(--blue); border-color: #33465c; }
+.pill.s-replied, .pill.s-talking { color: var(--gold); border-color: #5a4b25; }
+.pill.s-trial { color: var(--sage); border-color: #3c5237; }
+.pill.s-customer { color: #17130b; background: var(--gold); border-color: transparent; }
+.pill.s-declined, .pill.s-no_contact { color: var(--err); border-color: #5a3330; }
+.late { color: var(--copper); }
+.note { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; }
+.msg { min-height: 18px; margin: 10px 0 0; font-size: 13px; color: var(--sage); }
+.msg.err { color: var(--err); }
+
+dialog { width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; background: var(--panel); color: var(--parchment); border: 1px solid var(--line); border-radius: 14px; }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.dlg-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.dlg-b { padding: 6px 22px 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
+.dlg-b.one { grid-template-columns: minmax(0, 1fr); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.fields .wide { grid-column: 1 / -1; }
+label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+label input, label select, label textarea { width: 100%; padding: 8px 10px; background: var(--night); color: var(--parchment); border: 1px solid #3a3a42; border-radius: 8px; font: 14px var(--f-body); outline: none; }
+label textarea { resize: vertical; min-height: 70px; }
+label input:focus, label select:focus, label textarea:focus { border-color: var(--gold); }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.acts .sp { flex: 1; }
+.tl { display: grid; gap: 0; }
+.ev { border-top: 1px solid var(--line); padding: 12px 0; display: grid; gap: 4px; font-size: 14px; }
+.ev:first-child { border-top: 0; }
+.ev-h { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ev-h .x { margin-left: auto; padding: 2px 8px; font-size: 11px; color: var(--muted); }
+.ev b { font-weight: 500; }
+.ev p { margin: 0; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
+.k-email_in { color: var(--gold); border-color: #5a4b25; } .k-email_out { color: var(--blue); border-color: #33465c; }
+.k-signup, .k-trial { color: var(--sage); border-color: #3c5237; }
+.acc { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.acc li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.acc li:last-child { border-bottom: 0; }
+footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+[hidden] { display: none !important; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dlg-b { grid-template-columns: minmax(0, 1fr); } .fields { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="wordmark" href="/admin">Open Wine Atlas<span>CRM</span></a>
+    <div class="who" id="who" hidden>
+      <b id="whoEmail"></b>
+      <a class="btn" href="/admin">Admin</a>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <section class="gate" id="gate" hidden>
+    <h1>CRM</h1>
+    <p id="gateText">Sign in on the admin page first, then come back here.</p>
+    <a class="btn" href="/admin">Open the admin page</a>
+  </section>
+
+  <main id="app" hidden>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="sec-h">
+      <h2>Contacts <span id="count" style="color:var(--muted)"></span></h2>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search name, person, email, city, notes…" aria-label="Search contacts">
+        <select id="fStatus" aria-label="Status"></select>
+        <select id="fKind" aria-label="Type"></select>
+        <select id="fCountry" aria-label="Country"></select>
+        <button id="csv" type="button">Download CSV</button>
+        <button id="add" class="gold" type="button">Add contact</button>
+      </div>
+    </div>
+    <div class="table"><table>
+      <thead><tr>
+        <th data-sort="name">Contact</th><th data-sort="kind">Type</th><th data-sort="country">Country</th><th data-sort="status">Status</th>
+        <th data-sort="last_out">We wrote</th><th data-sort="last_in">They wrote</th><th data-sort="accounts" title="Atlas accounts with this email, or with the organisation's own email domain">Signed up</th>
+        <th data-sort="next_action_at">Next step</th><th data-sort="last_at" aria-sort="descending">Last activity</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note">Signed up: atlas accounts with the contact's email, or with the same email domain when the domain is the organisation's own (not Gmail and the like). They wrote: replies written down as an activity, by hand or by the daily outreach job.</p>
+    <footer>Only the atlas owner sees this page.</footer>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-h"><h2 id="dlgTitle">Contact</h2><button id="close" type="button">Close</button></div>
+  <div class="dlg-b" id="dlgBody">
+    <form id="form" novalidate>
+      <h3>Details</h3>
+      <div class="fields">
+        <label class="wide">Name<input name="name" required maxlength="200"></label>
+        <label>Type<select name="kind"></select></label>
+        <label>Status<select name="status"></select></label>
+        <label>Contact person<input name="contact_person" maxlength="160"></label>
+        <label>Role<input name="role" maxlength="160"></label>
+        <label>Email<input name="email" type="email" maxlength="254"></label>
+        <label>Website<input name="website" maxlength="300"></label>
+        <label>Country<input name="country" maxlength="80" list="countries"></label>
+        <label>City<input name="city" maxlength="120"></label>
+        <label>Language<input name="language" maxlength="40" placeholder="English, German…"></label>
+        <label>What they teach or do<input name="programmes" maxlength="300" placeholder="WSET 1 to 3"></label>
+        <label>Instagram<input name="instagram" maxlength="120"></label>
+        <label>LinkedIn<input name="linkedin" maxlength="300"></label>
+        <label>Next step<input name="next_action" maxlength="300" placeholder="Follow up, call…"></label>
+        <label>Next step on<input name="next_action_at" type="date"></label>
+        <label class="wide">Where the contact came from<input name="source" maxlength="200"></label>
+        <label class="wide">Notes<textarea name="notes" maxlength="8000" rows="4"></textarea></label>
+      </div>
+      <div class="acts"><button class="gold" type="submit">Save</button><span class="sp"></span><button id="del" class="danger" type="button" hidden>Delete contact</button></div>
+      <p class="msg" id="formMsg" role="status"></p>
+      <div id="accBox" hidden><h3>Atlas accounts</h3><ul class="acc" id="acc"></ul></div>
+    </form>
+    <div id="side">
+      <h3>Write down an activity</h3>
+      <form id="actForm" novalidate>
+        <div class="fields">
+          <label>What<select name="kind"></select></label>
+          <label>When<input name="at" type="datetime-local"></label>
+          <label class="wide">Subject<input name="subject" maxlength="300"></label>
+          <label class="wide">Details<textarea name="body" rows="3" maxlength="20000"></textarea></label>
+        </div>
+        <div class="acts"><button type="submit">Add activity</button></div>
+        <p class="msg" id="actMsg" role="status"></p>
+      </form>
+      <h3>What happened</h3>
+      <div class="tl" id="tl"></div>
+    </div>
+  </div>
+  <datalist id="countries"></datalist>
+</dialog>
+
+<script src="/config.js"></script>
+<script>
+(() => {
+  const C = window.OWA_CONFIG || {};
+  const SB_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const day = (d) => d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Zurich" }) : "";
+  const stamp = (d) => d ? new Date(d).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Zurich" }) : "";
+  const ago = (d) => {
+    if (!d) return "";
+    const s = (Date.now() - new Date(d).getTime()) / 1000;
+    if (s < 0) return day(d);
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + " min ago";
+    if (s < 86400) return Math.round(s / 3600) + " h ago";
+    if (s < 86400 * 2) return "1 day ago";
+    if (s < 86400 * 30) return Math.floor(s / 86400) + " days ago";
+    return day(d);
+  };
+  const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Zurich" });
+  const STATUS = { prospect: "To contact", contacted: "Contacted", replied: "Replied", talking: "In talks", trial: "Trial", customer: "Customer", declined: "Declined", no_contact: "Do not contact" };
+  const KIND = { school: "School", body: "Wine body", winery: "Winery", press: "Press", trade: "Trade", person: "Person", other: "Other" };
+  const ACT = { email_out: "Email sent", email_in: "Email received", call: "Call", meeting: "Meeting", message: "Message (Instagram, LinkedIn…)", note: "Note", signup: "Signed up", trial: "Trial", status: "Status" };
+  const show = (id) => ["gate", "app"].forEach((x) => { $(x).hidden = x !== id; });
+  const opts = (map, first) => (first ? '<option value="">' + esc(first) + "</option>" : "") + Object.entries(map).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("");
+  let sb = null, LIST = [], sortKey = "last_at", sortDir = -1, kpiFilter = "", current = null, delArmed = false;
+
+  function client() {
+    if (sb) return Promise.resolve(sb);
+    return new Promise((ok, fail) => {
+      if (window.supabase) return ok();
+      const sc = document.createElement("script"); sc.src = SB_JS; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc);
+    }).then(() => {
+      sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, {
+        auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "owa.auth" } });
+      return sb;
+    });
+  }
+
+  async function start() {
+    try { await client(); } catch (e) { show("gate"); $("gateText").textContent = "The page could not load. Check the connection and reload."; return; }
+    const { data } = await sb.auth.getSession();
+    const user = data.session?.user;
+    if (!user) { show("gate"); return; }
+    const { data: ok, error } = await sb.rpc("is_admin");
+    if (error || !ok) { show("gate"); $("gateText").textContent = "This page is for the owner of the atlas. You are signed in as " + user.email + "."; return; }
+    $("whoEmail").textContent = user.email; $("who").hidden = false;
+    $("fStatus").innerHTML = opts(STATUS, "All statuses"); $("fKind").innerHTML = opts(KIND, "All types");
+    $("form").elements.kind.innerHTML = opts(KIND); $("form").elements.status.innerHTML = opts(STATUS);
+    const A = Object.assign({}, ACT); delete A.status;
+    $("actForm").elements.kind.innerHTML = opts(A);
+    show("app");
+    await load();
+    const open = new URLSearchParams(location.search).get("c");
+    if (open) openContact(open);
+  }
+
+  async function load() {
+    const { data, error } = await sb.rpc("admin_crm_list");
+    if (error) { $("rows").innerHTML = '<tr><td class="empty" colspan="9">The contacts could not be loaded: ' + esc(error.message) + "</td></tr>"; return; }
+    LIST = data || [];
+    const countries = [...new Set(LIST.map((c) => c.country).filter(Boolean))].sort();
+    const keep = $("fCountry").value;
+    $("fCountry").innerHTML = '<option value="">All countries</option>' + countries.map((c) => "<option>" + esc(c) + "</option>").join("");
+    $("fCountry").value = countries.includes(keep) ? keep : "";
+    $("countries").innerHTML = countries.map((c) => '<option value="' + esc(c) + '">').join("");
+    renderKpis(); render();
+  }
+
+  const isDue = (c) => c.next_action_at && c.next_action_at <= today() && !["declined", "no_contact"].includes(c.status);
+  const KPIS = [
+    ["", "Contacts", () => true],
+    ["prospect", "To contact", (c) => c.status === "prospect"],
+    ["contacted", "Contacted, no reply yet", (c) => c.status === "contacted"],
+    ["warm", "Replied or in talks", (c) => c.status === "replied" || c.status === "talking"],
+    ["won", "Trial or customer", (c) => c.status === "trial" || c.status === "customer"],
+    ["due", "Next steps due", isDue],
+  ];
+  function renderKpis() {
+    $("kpis").innerHTML = KPIS.map(([k, l, f]) => '<button type="button" class="kpi' + (k === "due" ? " due" : "") + '" data-k="' + k + '" aria-pressed="' + (kpiFilter === k) + '"><span class="n">' +
+      LIST.filter(f).length + '</span><span class="l">' + esc(l) + "</span></button>").join("");
+  }
+  $("kpis").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    kpiFilter = b.dataset.k; $("fStatus").value = ""; renderKpis(); render();
+  });
+
+  function filtered() {
+    const q = $("q").value.trim().toLowerCase(), st = $("fStatus").value, kd = $("fKind").value, co = $("fCountry").value;
+    const kf = (KPIS.find((k) => k[0] === kpiFilter) || KPIS[0])[2];
+    const out = LIST.filter((c) => kf(c) && (!st || c.status === st) && (!kd || c.kind === kd) && (!co || c.country === co) &&
+      (!q || [c.name, c.contact_person, c.email, c.city, c.country, c.notes, c.programmes, c.website].some((v) => String(v || "").toLowerCase().includes(q))));
+    const val = (c) => { const v = c[sortKey]; return v == null || v === "" ? null : typeof v === "number" ? v : String(v).toLowerCase(); };
+    return out.sort((a, b) => {
+      const x = val(a), y = val(b);
+      if (x === y) return 0; if (x === null) return 1; if (y === null) return -1;   // empty always last
+      return (x < y ? -1 : 1) * sortDir;
+    });
+  }
+
+  function render() {
+    const rows = filtered();
+    $("count").textContent = rows.length === LIST.length ? LIST.length : rows.length + " of " + LIST.length;
+    document.querySelectorAll("th[data-sort]").forEach((th) => {
+      if (th.dataset.sort === sortKey) th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+    });
+    if (!rows.length) {
+      $("rows").innerHTML = '<tr><td class="empty" colspan="9">' + (LIST.length ? "No contact matches these filters." : "No contacts yet. Add the first one with the button above.") + "</td></tr>";
+      return;
+    }
+    $("rows").innerHTML = rows.map((c) => '<tr data-id="' + c.id + '" tabindex="0">' +
+      '<td><span class="em">' + esc(c.name) + '</span><span class="sub">' + esc([c.contact_person, c.email].filter(Boolean).join(" · ")) + "</span></td>" +
+      "<td>" + esc(KIND[c.kind] || c.kind) + "</td>" +
+      "<td>" + esc(c.country || "") + '<span class="sub">' + esc([c.city, c.language].filter(Boolean).join(" · ")) + "</span></td>" +
+      '<td><span class="pill s-' + esc(c.status) + '">' + esc(STATUS[c.status] || c.status) + "</span></td>" +
+      '<td class="mono">' + esc(ago(c.last_out)) + "</td>" +
+      '<td class="mono">' + esc(ago(c.last_in)) + "</td>" +
+      '<td class="mono">' + (c.accounts ? c.accounts : "") + "</td>" +
+      "<td" + (isDue(c) ? ' class="late"' : "") + ">" + esc(c.next_action || "") + '<span class="sub">' + esc(day(c.next_action_at)) + "</span></td>" +
+      '<td class="mono">' + esc(ago(c.last_at)) + '<span class="sub">' + esc(c.last_kind ? ACT[c.last_kind] || c.last_kind : "") + "</span></td></tr>").join("");
+  }
+  ["q", "fStatus", "fKind", "fCountry"].forEach((id) => $(id).addEventListener("input", render));
+  document.querySelector("thead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-sort]"); if (!th) return;
+    if (sortKey === th.dataset.sort) sortDir = -sortDir; else { sortKey = th.dataset.sort; sortDir = ["name", "kind", "country", "status", "next_action_at"].includes(sortKey) ? 1 : -1; }
+    render();
+  });
+  const rowOpen = (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openContact(tr.dataset.id); };
+  $("rows").addEventListener("click", rowOpen);
+  $("rows").addEventListener("keydown", (e) => { if (e.key === "Enter") rowOpen(e); });
+  $("refresh").onclick = () => load();
+
+  // ---------- one contact
+  const say = (id, t, err) => { $(id).textContent = t; $(id).className = "msg" + (err ? " err" : ""); };
+  function fill(c) {
+    const f = $("form").elements;
+    ["name", "contact_person", "role", "email", "website", "country", "city", "language", "programmes", "instagram", "linkedin", "next_action", "next_action_at", "source", "notes"]
+      .forEach((k) => { f[k].value = c[k] || ""; });
+    f.kind.value = c.kind || "school"; f.status.value = c.status || "prospect";
+  }
+  function localNow() { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); }
+  function openNew() {
+    current = null; delArmed = false;
+    $("dlgTitle").textContent = "New contact"; fill({}); $("side").hidden = true; $("dlgBody").classList.add("one");
+    $("del").hidden = true; $("accBox").hidden = true; say("formMsg", "");
+    if (!$("dlg").open) $("dlg").showModal();
+    $("form").elements.name.focus();
+  }
+  async function openContact(id) {
+    const { data, error } = await sb.rpc("admin_crm_get", { p_id: id });
+    if (error) return;
+    current = data.contact; delArmed = false;
+    $("dlgTitle").textContent = current.name; fill(current);
+    $("side").hidden = false; $("dlgBody").classList.remove("one");
+    $("del").hidden = false; $("del").textContent = "Delete contact"; say("formMsg", ""); say("actMsg", "");
+    $("actForm").reset(); $("actForm").elements.at.value = localNow();
+    $("accBox").hidden = !data.accounts.length;
+    $("acc").innerHTML = data.accounts.map((a) => "<li><span>" + esc(a.email) + (a.founding ? ' <span class="pill s-customer">Founding</span>' : "") +
+      '</span><span class="sub">joined ' + esc(day(a.created_at)) + (a.last_sign_in_at ? ", last sign-in " + esc(ago(a.last_sign_in_at)) : "") + "</span></li>").join("");
+    $("tl").innerHTML = data.activities.length ? data.activities.map((a) => '<div class="ev"><div class="ev-h"><span class="pill k-' + esc(a.kind) + '">' + esc(ACT[a.kind] || a.kind) +
+      '</span><span class="sub">' + esc(stamp(a.at)) + " · " + esc(a.by) + '</span><button class="x" type="button" data-del="' + a.id + '" title="Remove this entry">Remove</button></div>' +
+      (a.subject ? "<b>" + esc(a.subject) + "</b>" : "") + (a.body ? "<p>" + esc(a.body) + "</p>" : "") + "</div>").join("") : '<p class="note" style="margin:0">Nothing written down yet.</p>';
+    if (!$("dlg").open) $("dlg").showModal();
+  }
+  $("add").onclick = openNew;
+  $("close").onclick = () => $("dlg").close();
+  $("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close(); });
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const p = Object.fromEntries(new FormData($("form")).entries());
+    if (!p.name.trim()) return say("formMsg", "A name is needed.", true);
+    if (p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email.trim())) return say("formMsg", "That email address does not look right.", true);
+    if (current) p.id = current.id;
+    const { data, error } = await sb.rpc("admin_crm_save", { p });
+    if (error) return say("formMsg", /crm_contacts_email/.test(error.message) ? "Another contact already has this email." : "Not saved: " + error.message, true);
+    await load(); await openContact(data); say("formMsg", "Saved.");
+  });
+  $("del").onclick = async () => {
+    if (!current) return;
+    if (!delArmed) { delArmed = true; $("del").textContent = "Click again to delete, with all its activities"; return; }
+    const { error } = await sb.rpc("admin_crm_delete", { p_id: current.id });
+    if (error) return say("formMsg", "Not deleted: " + error.message, true);
+    $("dlg").close(); load();
+  };
+  $("actForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!current) return;
+    const f = $("actForm").elements;
+    if (!f.subject.value.trim() && !f.body.value.trim()) return say("actMsg", "Write a subject or some details.", true);
+    const { error } = await sb.rpc("admin_crm_activity_add", { p_contact: current.id, p_kind: f.kind.value, p_subject: f.subject.value, p_body: f.body.value,
+      p_at: f.at.value ? new Date(f.at.value).toISOString() : null });
+    if (error) return say("actMsg", "Not added: " + error.message, true);
+    await load(); await openContact(current.id); say("actMsg", "Added.");
+  });
+  $("tl").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-del]"); if (!b) return;
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Click again"; return; }
+    const { error } = await sb.rpc("admin_crm_activity_delete", { p_id: b.dataset.del });
+    if (!error) { await load(); openContact(current.id); }
+  });
+
+  // ---------- CSV of what is on screen
+  $("csv").onclick = () => {
+    const cols = ["name", "kind", "status", "contact_person", "role", "email", "website", "country", "city", "language", "programmes", "instagram", "linkedin",
+      "last_out", "last_in", "accounts", "next_action", "next_action_at", "source", "notes"];
+    const cell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const csv = [cols.join(",")].concat(filtered().map((c) => cols.map((k) => cell(c[k])).join(","))).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" })); a.download = "atlas-crm-" + today() + ".csv"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  start();
+})();
+</script>
+</body>
+</html>
