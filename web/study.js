@@ -288,12 +288,55 @@ const lessonQ = (l, q) => ({ key: "l:" + l.id + ":" + q.id, kind: "mc", q: q.q, 
 let QZ = null;
 // the place of a question: the strong quiz outline and pin of the atlas (index), or its plain selection
 const mark = (id) => { if (O.quizMark) { const d = det(id); O.quizMark(id, d.lat != null && d.lon != null ? [d.lon, d.lat] : null); } else O.markSelected(id); };
-const unmark = () => { if (O.quizMark) O.quizMark(null); O.clearSelected(); };
+const unmark = () => { if (O.quizMark) O.quizMark(null); if (O.quizPins) O.quizPins(null); O.clearSelected(); };
 // questions about a place that is not their answer: the place can be on the map while the question is read
 function subjectQ(q) {
   const k = String(q.key || "").split(":");
   return (k[0] === "g" && ["grape", "rank", "parent", "commune", "state"].includes(k[1])) || k[0] === "t" || k[0] === "h";
 }
+const pinsOff = () => { if (O.quizPins) O.quizPins(null); };
+const ctrOf = (id) => { const d = det(id), r = O.byId.get(id); return d.lat != null && d.lon != null ? [d.lon, d.lat] : r && r[6] ? [(r[6][0] + r[6][2]) / 2, (r[6][1] + r[6][3]) / 2] : null; };
+// the options of a question as numbered pins on the map, and the map framed on all of them
+function showOptions(q) {
+  if (!O.quizPins || !q.optIds) return;
+  const pts = q.optIds.map((id, i) => ({ n: i + 1, at: ctrOf(id) })).filter((x) => x.at);
+  O.quizPins(pts);
+  const bs = q.optIds.map((id) => (O.byId.get(id) || [])[6]).filter(Boolean);
+  if (bs.length) {
+    const b = [Math.min(...bs.map((x) => x[0])), Math.min(...bs.map((x) => x[1])), Math.max(...bs.map((x) => x[2])), Math.max(...bs.map((x) => x[3]))];
+    const w = Math.max(b[2] - b[0], 0.04) * 0.25, h = Math.max(b[3] - b[1], 0.03) * 0.25;
+    O.fitTo([b[0] - w, b[1] - h, b[2] + w, b[3] + h], "appellation");
+  }
+}
+// the area a question is about, on a banner over the map: high enough in the tree never to be one of the answers
+function areaKeyOf(q) {
+  const ids = q.optIds || (q.place ? [q.place] : []);
+  if (q.kind === "order" && q.frame) return q.frame;
+  if (!ids.length) return null;
+  const paths = ids.map((id) => O.pathOf(id) || []);
+  let common = paths[0].filter((k) => paths.every((p) => p.includes(k)));
+  // the place itself and its parent can be the answer: start two levels up for a single place
+  if (ids.length === 1) common = common.slice(0, Math.max(1, common.length - (q.kind === "find" ? 1 : 2)));
+  else common = common.filter((k) => !ids.includes(k));
+  const opts = new Set((q.options || []).map((o) => plain(o)));
+  for (let i = common.length - 1; i >= 0; i--) { const k = common[i], n = nameOf(k); if (n && !opts.has(plain(n)) && !ids.includes(k)) return k; }
+  return null;
+}
+function hud(q) {
+  let el = $("qz-hud");
+  if (!q) { if (el) el.remove(); return; }
+  const k = areaKeyOf(q);
+  // a whole country tells nothing: no banner then
+  if (!k || /^g:[A-Z]{2}$/.test(k)) { if (el) el.hidden = true; return; }
+  if (!el) { el = document.createElement("div"); el.id = "qz-hud"; el.className = "qz-hud"; document.body.appendChild(el); }
+  el.hidden = false;
+  el.innerHTML = '<span class="qz-hud-k">' + t_("Area") + "</span><b>" + esc(nameOf(k)) + '</b><button type="button" data-qz-hud="' + esc(k) + '">' + t_("Show it") + "</button>";
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-qz-hud]"); if (!b) return;
+  const k = b.dataset.qzHud, n = O.tnode(k), r = O.byId.get(k), bb = (n && n[2]) || (r && r[6]);
+  if (bb) O.fitTo(bb, "appellation");
+});
 const BASES = [["dark", N_("Atlas")], ["light", N_("Paper")], ["satellite", N_("Satellite")], ["topo", N_("Topo")]];
 function stylesHtml() {
   const cur = O.baseMap;
@@ -330,6 +373,7 @@ async function start(title, qs, back, opts) {
 function stop(toStudy) {
   clearInterval(ticker);
   if (O.quizMark) O.quizMark(null);
+  pinsOff(); hud(null);
   O.quizMode(false);
   window.OWA_QUIZ_CLICK = null;
   const el = $("quiz"); if (el) el.hidden = true;
@@ -362,7 +406,8 @@ function show() {
     '<button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' + (QZ.styles ? stylesHtml() : "") +
     (fast ? '<div class="qz-bar"></div>' : '<div class="qz-bar"><i style="width:' + (100 * QZ.i / QZ.qs.length).toFixed(1) + '%"></i></div>');
   let body = '<p class="qz-q' + (q.two === "tf" ? " qz-tf" : "") + '">' + esc(q.q) + "</p>";
-  if (q.kind === "mc") body += '<div class="qz-o' + (q.two ? " two" : "") + '">' + q.options.map((o, i) => '<button data-opt="' + i + '">' + esc(o) + "</button>").join("") + "</div>" +
+  const optBtn = (o, i) => '<button data-opt="' + i + '">' + (q.optIds ? '<span class="qz-num">' + (i + 1) + "</span>" : "") + esc(o) + "</button>";
+  if (q.kind === "mc") body += '<div class="qz-o' + (q.two ? " two" : "") + '">' + q.options.map(optBtn).join("") + "</div>" +
     (q.two === "tf" ? '<p class="qz-hint">' + t_("Swipe or use the arrow keys: → true, ← false.") + "</p>" : "");
   else if (q.kind === "order") {
     QZ.ord = [];
@@ -372,7 +417,7 @@ function show() {
   else if (q.kind === "clues") {
     QZ.cl = q.start || 1;
     body += '<ol class="qz-cl" id="qz-cl">' + cluesHtml(q) + "</ol>" + '<div class="qz-row"><button class="ghost" data-qz="clue">' + t_("Another clue") + "</button></div>" +
-      '<div class="qz-o">' + q.options.map((o, i) => '<button data-opt="' + i + '">' + esc(o) + "</button>").join("") + "</div>";
+      '<div class="qz-o">' + q.options.map(optBtn).join("") + "</div>";
   }
   else if (q.kind === "flash") {
     body = '<div class="fc"><p class="fc-f">' + esc(q.q) + "</p>" + (QZ.flip ? '<p class="fc-b">' + esc(q.back) + "</p>" : "") + "</div>" +
@@ -383,11 +428,14 @@ function show() {
   el.innerHTML = head + body + '<div class="qz-f" id="qz-f" hidden></div>';
   if (q.kind === "flash" && QZ.flip && q.place) { const r = O.byId.get(q.place); mark(q.place); if (r && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
   if (q.kind === "order" && q.frame) { const n = O.tnode(q.frame), b = n && n[2]; if (b) O.fitTo(b, "appellation"); }
+  hud(q);
   // the map: an outlined place for "identify", the area around for "find", the place itself for other questions about a place
   if (q.map) {
     const b = frameFor(q); if (b) O.fitTo(b, "appellation");
     if (q.map === "identify") setTimeout(() => mark(q.place), 50);
   }
+  // the options of a question on the map, numbered like the buttons
+  else if (q.optIds) setTimeout(() => showOptions(q), 30);
   // a question about a place: show the place while the question is read, in its surroundings
   else if (q.place && subjectQ(q)) {
     const r = O.byId.get(q.place), b = r && frameFor(q);
@@ -418,6 +466,7 @@ function answer(ok, chosen, pts, note) {
     return;
   }
   O.quizMode(true);
+  if (q.optIds) pinsOff();
   if (q.place) { mark(q.place); const r = O.byId.get(q.place); if (r && q.map !== "identify" && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
   const name = q.place ? (O.byId.get(q.place) || [""])[0] : "";
   const f = $("qz-f");
@@ -457,6 +506,7 @@ function finish() {
   if (QZ.ended) return;
   QZ.ended = true; clearInterval(ticker);
   O.quizMode(true); unmark();
+  hud(null);
   if (QZ.game) return gameEnd();
   const el = card(), n = QZ.qs.length, pct = Math.round(100 * QZ.right / n);
   // a practice test: questions left unanswered count as missed, and the result is kept with the study plan
@@ -773,8 +823,8 @@ function oddQs(recs, n = 10) {
     const odds = by.get(P2).filter((r) => clean(r) && r[3] === uniq[0][3] && !uniq.some((x) => nm(x) === nm(r)));
     if (!odds.length) continue;
     const odd = pick1(odds), sig = P + odd[1]; if (seen.has(sig)) continue; seen.add(sig);
-    const options = shuffle(uniq.map(nm).concat([nm(odd)]));
-    out.push({ key: "x:" + odd[1], kind: "mc", q: t_("Which one does not lie in {parent}?", { parent: nP }), options, answer: options.indexOf(nm(odd)), place: odd[1],
+    const recs4 = shuffle(uniq.concat([odd])), options = recs4.map(nm);
+    out.push({ key: "x:" + odd[1], kind: "mc", q: t_("Which one does not lie in {parent}?", { parent: nP }), options, optIds: diff() === "hard" ? null : recs4.map((x) => x[1]), answer: options.indexOf(nm(odd)), place: odd[1],
       explain: t_("{name} lies in {parent}.", { name: nm(odd), parent: nP2 }) + " " + t_("The others lie in {parent}.", { parent: nP }) });
   }
   return out;
@@ -803,11 +853,11 @@ function cluesQs(recs, n = 5, focus) {
     const cl = cluesOf(r); if (cl.length < 4) continue;
     const like = (x) => x[1] !== r[1] && x[3] === r[3] && x[2] === r[2] && nm(x) !== nm(r) && overlap(x[6], r[6]) < 0.5;
     const par = parentKey(r[1]), near = diff() === "hard" ? pool.filter((x) => like(x) && parentKey(x[1]) === par) : [];
-    const wrong = (near.length >= 3 ? shuffle(near) : shuffle(pool.filter(like))).slice(0, 3).map(nm);
+    const wrong = (near.length >= 3 ? shuffle(near) : shuffle(pool.filter(like))).slice(0, 3);
     if (wrong.length < 3) continue;
     seen.add(nm(r));
-    const options = shuffle([nm(r)].concat(wrong));
-    out.push({ key: "c:" + r[1], kind: "clues", q: t_("Which place is this?"), clues: cl.slice(0, 6), start: diff() === "easy" ? 2 : 1, options, answer: options.indexOf(nm(r)), place: r[1], explain: lies(r) });
+    const recs4 = shuffle([r].concat(wrong)), options = recs4.map(nm);
+    out.push({ key: "c:" + r[1], kind: "clues", q: t_("Which place is this?"), clues: cl.slice(0, 6), start: diff() === "easy" ? 2 : 1, options, optIds: recs4.map((x) => x[1]), answer: options.indexOf(nm(r)), place: r[1], explain: lies(r) });
   }
   return out;
 }
@@ -1301,6 +1351,14 @@ css.textContent = `
 .fc-f { margin: 0; font: 500 20px/1.3 var(--f-display); } .fc-b { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text2); line-height: 1.55; }
 .fc-row kbd { font: 11px var(--f-mono); opacity: .6; margin-left: 4px; }
 .gm-rec { color: var(--gold); font-weight: 600; }
+.qz-num { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 9px; border-radius: 50%; border: 1.5px solid #3fd8ff; color: var(--parchment); font: 700 11px var(--f-mono); vertical-align: -3px; }
+.qz-hud { position: fixed; z-index: 29; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 16px; border-radius: 999px; background: rgba(4,12,18,.86); border: 1px solid rgba(63,216,255,.55); box-shadow: 0 0 22px rgba(63,216,255,.25), 0 8px 28px rgba(0,0,0,.5);
+  color: #eafcff; font: 14px var(--f-body, sans-serif); backdrop-filter: blur(8px); max-width: calc(100vw - 24px); }
+.qz-hud-k { font: 600 10.5px var(--f-mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: #3fd8ff; }
+.qz-hud b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.qz-hud button { border: 0; border-radius: 999px; background: #3fd8ff; color: #04121a; font: 600 12.5px var(--f-body, sans-serif); padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+@media (max-width: 760px) { .qz-hud { bottom: auto; top: calc(12px + env(safe-area-inset-top, 0px)); } }
 .qz-styles { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0 0; }
 .qz-styles button { flex: 1; border: 1px solid var(--line); background: var(--bg3); color: var(--muted); border-radius: 8px; padding: 5px 8px; font: 12px var(--f-body); cursor: pointer; }
 .qz-styles button[aria-checked="true"] { border-color: var(--gold); color: var(--parchment); }
@@ -1391,6 +1449,6 @@ window.addEventListener("owa:auth", () => {
   VIEW = Object.assign({}, VIEW, { pay: false });
   if (O.tab === "study") O.renderDash();
 });
-window.OWA_STUDY = { render, wire, loadData, member };
+window.OWA_STUDY = { render, wire, loadData, member, get quiz() { return QZ; } };
 loadData().catch(() => {});
 })();
