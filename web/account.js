@@ -161,10 +161,11 @@ function touchSeen() {
 // ---------- profile
 async function loadProfile() {
   const cols = "display_name,level,studying,location,bio,favourite_places,handle,is_public,onboarded_at";
-  let { data, error } = await S.sb.from("profiles").select(cols + ",newsletter,newsletter_at").eq("id", S.user.id).maybeSingle();
-  // a database without the newsletter columns yet still loads the profile
+  let { data, error } = await S.sb.from("profiles").select(cols + ",newsletter,newsletter_at,purposes,work_role,purposes_at").eq("id", S.user.id).maybeSingle();
+  // a database without the newer columns (why you are here, the newsletter) still loads the profile
+  if (error) ({ data, error } = await S.sb.from("profiles").select(cols + ",newsletter,newsletter_at").eq("id", S.user.id).maybeSingle());
   if (error) ({ data, error } = await S.sb.from("profiles").select(cols).eq("id", S.user.id).maybeSingle());
-  if (!error) { S.profile = data || {}; S.fav = [...(S.profile.favourite_places || [])]; }
+  if (!error) { S.profile = data || {}; S.fav = [...(S.profile.favourite_places || [])]; S.why = null; S.pfPur = null; }
 }
 async function loadFounding() {
   const { data } = await S.sb.rpc("my_founding");
@@ -274,6 +275,20 @@ document.addEventListener("visibilitychange", () => { touchSeen(); if (document.
 // ---------- views
 const LEVELS = [["", N("Choose")], ["enthusiast", N("Wine lover")], ["student", N("Wine student")], ["sommelier", N("Sommelier")],
   ["trade", N("Wine trade")], ["winemaker", N("Winemaker")], ["other", N("Other")]];
+// why a member is here: more than one can be true (a sommelier preparing a diploma). Private: the Passport shows
+// `level`, which the page keeps in step with these answers, never the answers themselves.
+const PURPOSES = [["study", N("Studying for a wine exam")], ["work", N("Working in wine")], ["passion", N("Passion for wine")]];
+const WORK_ROLES = [["sommelier", N("Sommelier")], ["buyer", N("Buyer or importer")], ["retail", N("Wine shop")], ["winemaker", N("Winemaker")],
+  ["educator", N("Educator")], ["writer", N("Writer or critic")], ["other", N("Other")]];
+const WORK_LEVELS = ["sommelier", "trade", "winemaker"];
+const levelFrom = (pur, role, old) => pur.includes("work") ? (role === "sommelier" || role === "winemaker" ? role : role ? "trade" : WORK_LEVELS.includes(old) ? old : "trade")
+  : pur.includes("study") ? "student" : pur.includes("passion") ? "enthusiast" : old || null;
+// what a member who answered the older question ("I am") most likely means: offered as a start, saved only when confirmed
+const purposesFrom = (level) => ({ student: ["study"], sommelier: ["work"], trade: ["work"], winemaker: ["work"], enthusiast: ["passion"] }[level] || []);
+const roleFrom = (level) => ({ sommelier: "sommelier", winemaker: "winemaker" }[level] || "");
+const hasWhy = () => "purposes" in (S.profile || {});
+const purOrder = (list) => PURPOSES.map(([v]) => v).filter((v) => list.includes(v));
+const whyChips = (list, sel, attr) => list.map(([v, l]) => '<button type="button" class="onb-chip' + ((Array.isArray(sel) ? sel.includes(v) : sel === v) ? " on" : "") + '" ' + attr + '="' + esc(v) + '">' + esc(t_(l)) + "</button>").join("");
 const STUDY = ["WSET Level 1", "WSET Level 2", "WSET Level 3", "WSET Diploma", "Court of Master Sommeliers", "Master of Wine", "AIS", "ASI", "Self-taught"];
 function N(s) { return s; }
 const initial = () => ((S.profile?.display_name || S.user?.email || "?").trim()[0] || "?").toUpperCase();
@@ -288,6 +303,37 @@ function line() {
     '<button class="mini-btn" data-dash="account">' + t_("Account") + "</button></div>";
   return '<div class="acct-line"><button class="mini-btn" data-dash="account">' + t_("Sign in to keep your atlas on every device") + " →</button></div>";
 }
+
+// the reasons as the profile form shows them: what is saved, then what is ticked and not saved yet. Nothing is ticked
+// ahead here, because Save profile also saves a name or a bio and must not record an answer nobody gave.
+function pfPur() { return S.pfPur || (S.pfPur = [...(S.profile?.purposes || [])]); }
+
+// ---------- "What brings you here?" on Today, once, for members who joined before the question existed. Answering or
+// putting it aside both write purposes_at, so it does not come back on another device.
+function why() {
+  const p = S.profile;
+  if (!S.user || !p || !hasWhy() || !p.onboarded_at || p.purposes_at || (p.purposes || []).length) return "";
+  const w = S.why || (S.why = { pur: purposesFrom(p.level), role: roleFrom(p.level) });
+  return '<div class="why-card" id="why-card"><b>' + t_("What brings you here?") + "</b><span>" + t_("Choose all that fit. It puts the right tools first in My atlas. Only you see it.") + "</span>" +
+    '<div class="onb-chips">' + whyChips(PURPOSES, w.pur, "data-why-pur") + "</div>" +
+    (w.pur.includes("work") ? '<div class="onb-chips why-roles">' + whyChips(WORK_ROLES, w.role, "data-why-role") + "</div>" : "") +
+    '<div class="row"><button class="primary" data-why="save"' + (w.pur.length ? "" : " disabled") + ">" + t_("Save") + '</button><button class="link-btn" data-why="later">' + t_("Not now") + "</button></div></div>";
+}
+document.addEventListener("click", async (e) => {
+  const card = e.target.closest("#why-card"); if (!card || !S.why || !S.user) return;
+  const pc = e.target.closest("[data-why-pur]"), rc = e.target.closest("[data-why-role]"), a = e.target.closest("[data-why]"), w = S.why;
+  if (pc) { const v = pc.dataset.whyPur; w.pur = w.pur.includes(v) ? w.pur.filter((x) => x !== v) : [...w.pur, v]; return rerender(); }
+  if (rc) { w.role = w.role === rc.dataset.whyRole ? "" : rc.dataset.whyRole; return rerender(); }
+  if (!a) return;
+  const pur = a.dataset.why === "save" ? purOrder(w.pur) : [], role = pur.includes("work") ? w.role || null : null;
+  const row = { purposes_at: new Date().toISOString() };
+  if (pur.length) Object.assign(row, { purposes: pur, work_role: role, level: levelFrom(pur, role, S.profile.level) });
+  a.disabled = true;
+  const { error } = await S.sb.from("profiles").update(row).eq("id", S.user.id);
+  if (error) { a.disabled = false; return O.toast(t_("Could not save. Please try again.")); }
+  S.profile = { ...S.profile, ...row }; S.why = null; S.pfPur = null; rerender();
+  if (pur.length) O.toast(t_("Profile saved."));
+});
 
 function render() {
   if (S.unavailable) return '<div class="acct"><div class="empty">' + t_("Accounts are not open yet. Everything in My atlas keeps working on this device.") + "</div></div>";
@@ -337,7 +383,10 @@ function signedIn() {
     passportCard() +
     '<div><h3>' + t_("Profile") + '</h3><form class="jform acct-card" id="acct-profile" autocomplete="off">' +
     '<label>' + t_("Name") + '<input id="pf-name" maxlength="60" value="' + esc(p.display_name || "") + '" placeholder="' + esc(t_("How you want to be called")) + '"></label>' +
-    '<label>' + t_("I am") + '<select id="pf-level">' + LEVELS.map(([v, l]) => '<option value="' + v + '"' + (v === (p.level || "") ? " selected" : "") + ">" + esc(t_(l)) + "</option>").join("") + "</select></label>" +
+    (hasWhy()
+      ? '<div class="wide pf-why"><span>' + t_("What brings you here?") + " <small>" + t_("Choose all that fit.") + '</small></span><div class="onb-chips">' + whyChips(PURPOSES, pfPur(), "data-pf-pur") + "</div></div>" +
+        (pfPur().includes("work") ? '<label>' + t_("Your role") + '<select id="pf-role"><option value="">' + esc(t_("Choose")) + "</option>" + WORK_ROLES.map(([v, l]) => '<option value="' + v + '"' + (v === (p.work_role || "") ? " selected" : "") + ">" + esc(t_(l)) + "</option>").join("") + "</select></label>" : "")
+      : '<label>' + t_("I am") + '<select id="pf-level">' + LEVELS.map(([v, l]) => '<option value="' + v + '"' + (v === (p.level || "") ? " selected" : "") + ">" + esc(t_(l)) + "</option>").join("") + "</select></label>") +
     '<label>' + t_("Studying or certified") + '<input id="pf-study" maxlength="60" list="pf-study-list" value="' + esc(p.studying || "") + '" placeholder="WSET Level 3"><datalist id="pf-study-list">' + STUDY.map((s) => '<option value="' + esc(s) + '">').join("") + "</datalist></label>" +
     '<label>' + t_("Where you live") + '<input id="pf-loc" maxlength="60" value="' + esc(p.location || "") + '" placeholder="Zurich, Switzerland"></label>' +
     '<label class="wide">' + t_("About you") + '<textarea id="pf-bio" maxlength="500" placeholder="' + esc(t_("What you taste, what you study, where you love to go")) + '">' + esc(p.bio || "") + "</textarea></label>" +
@@ -430,15 +479,26 @@ function wire() {
   const pf = $("acct-profile");
   pf.onsubmit = async (e) => {
     e.preventDefault();
-    const row = { display_name: $("pf-name").value.trim() || null, level: $("pf-level").value || null, studying: $("pf-study").value.trim() || null,
+    const row = { display_name: $("pf-name").value.trim() || null, studying: $("pf-study").value.trim() || null,
       location: $("pf-loc").value.trim() || null, bio: $("pf-bio").value.trim() || null, favourite_places: S.fav.slice(0, 12) };
+    if ($("pf-level")) row.level = $("pf-level").value || null;
+    else {
+      const pur = purOrder(pfPur()), role = pur.includes("work") ? ($("pf-role")?.value || null) : null;
+      // the time is kept when the answer changes or is first given, so an untouched form does not count as an answer
+      if (pur.join() !== (S.profile.purposes || []).join() || role !== (S.profile.work_role || null)) Object.assign(row, { purposes: pur, work_role: role, purposes_at: new Date().toISOString() });
+      if (pur.length) row.level = levelFrom(pur, role, S.profile.level);
+    }
     const news = $("pf-news");
     if (news && news.checked !== !!S.profile.newsletter) { row.newsletter = news.checked; row.newsletter_at = new Date().toISOString(); }
     $("pf-msg").textContent = t_("Saving…");
     const { error } = await S.sb.from("profiles").update(row).eq("id", S.user.id);
     if (error) { $("pf-msg").textContent = t_("Could not save. Please try again."); return; }
-    S.profile = { ...S.profile, ...row }; rerender(); O.toast(t_("Profile saved."));
+    S.profile = { ...S.profile, ...row }; S.pfPur = null; S.why = null; rerender(); O.toast(t_("Profile saved."));
   };
+  document.querySelectorAll("[data-pf-pur]").forEach((b) => b.onclick = () => {
+    const v = b.dataset.pfPur, cur = pfPur();
+    S.pfPur = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]; keepFormAndRender();
+  });
   document.querySelectorAll("[data-unfav]").forEach((b) => b.onclick = () => { S.fav = S.fav.filter((x) => x !== b.dataset.unfav); keepFormAndRender(); });
   const inp = $("pf-fav-add"), sg = $("pf-fav-sugg");
   if (inp) {
@@ -453,7 +513,7 @@ function wire() {
 }
 // re-render the account view without losing what is typed in the profile form
 function keepFormAndRender() {
-  const keep = ["pf-name", "pf-level", "pf-study", "pf-loc", "pf-bio"].map((id) => [id, $(id)?.value]);
+  const keep = ["pf-name", "pf-level", "pf-role", "pf-study", "pf-loc", "pf-bio"].map((id) => [id, $(id)?.value]);
   O.renderDash();
   keep.forEach(([id, v]) => { if ($(id) && v != null) $(id).value = v; });
 }
@@ -540,16 +600,23 @@ const COURSES = ["WSET Level 1", "WSET Level 2", "WSET Level 3", "WSET Diploma",
 function onboard() {
   if (!S.user || document.getElementById("onb") || (S.profile && S.profile.onboarded_at)) return;
   const p = S.profile || {};
-  const st = { step: 1, level: p.level || "", studying: p.studying || "", name: p.display_name || "", handle: p.handle || "", pub: !!p.is_public };
+  const st = { step: 1, level: p.level || "", pur: (p.purposes || []).length ? [...p.purposes] : purposesFrom(p.level), role: p.work_role || roleFrom(p.level), studying: p.studying || "", name: p.display_name || "", handle: p.handle || "", pub: !!p.is_public };
   const box = document.createElement("div");
   box.id = "onb"; box.className = "onb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
   document.body.appendChild(box);
   const chips = (list, key) => list.map(([v, l]) => '<button type="button" class="onb-chip' + (st[key] === v ? " on" : "") + '" data-k="' + key + '" data-v="' + esc(v) + '">' + esc(t_(l)) + "</button>").join("");
   const draw = () => {
-    if (st.step === 1) box.innerHTML = '<div class="onb-card"><span class="ey">' + t_("Welcome to the atlas") + "</span><h3>" + t_("What brings you here?") + "</h3>" +
+    if (st.step === 1 && !hasWhy()) box.innerHTML = '<div class="onb-card"><span class="ey">' + t_("Welcome to the atlas") + "</span><h3>" + t_("What brings you here?") + "</h3>" +
       '<p class="onb-q">' + t_("I am") + '</p><div class="onb-chips">' + chips(ROLES, "level") + "</div>" +
       '<p class="onb-q">' + t_("Studying or certified") + '</p><div class="onb-chips">' + chips(COURSES.map((c) => [c, c]), "studying") + "</div>" +
       '<div class="onb-acts"><button type="button" class="onb-skip" data-onb="skip">' + t_("Skip") + '</button><button type="button" class="primary" data-onb="next"' + (st.level ? "" : " disabled") + ">" + t_("Next") + "</button></div></div>";
+    // one tap answers it; the exam and the role follow only for those they concern
+    else if (st.step === 1) box.innerHTML = '<div class="onb-card"><span class="ey">' + t_("Welcome to the atlas") + "</span><h3>" + t_("What brings you here?") + "</h3>" +
+      '<p class="onb-lead">' + t_("Choose all that fit.") + '</p><div class="onb-chips">' + whyChips(PURPOSES, st.pur, 'data-k="pur" data-v') + "</div>" +
+      (st.pur.includes("work") ? '<p class="onb-q">' + t_("Your role") + '</p><div class="onb-chips">' + chips(WORK_ROLES, "role") + "</div>" : "") +
+      (st.pur.includes("study") || st.pur.includes("work") ? '<p class="onb-q">' + (st.pur.includes("study") ? t_("Which exam or course") : t_("Studying or certified")) + '</p><div class="onb-chips">' +
+        chips(COURSES.filter((c) => c !== "No course" || !st.pur.includes("study")).map((c) => [c, c]), "studying") + "</div>" : "") +
+      '<div class="onb-acts"><button type="button" class="onb-skip" data-onb="skip">' + t_("Skip") + '</button><button type="button" class="primary" data-onb="next"' + (st.pur.length ? "" : " disabled") + ">" + t_("Next") + "</button></div></div>";
     else box.innerHTML = '<div class="onb-card"><span class="ey">' + t_("Wine Passport") + "</span><h3>" + t_("Your page as a taster") + "</h3>" +
       '<p class="onb-lead">' + t_("A Passport shows what you study, the origins you have tasted on a map and the tasting notes you choose to share. It stays private until you turn it on.") + "</p>" +
       '<label class="onb-lab">' + t_("Your name") + '<input id="onb-name" maxlength="60" value="' + esc(st.name) + '" placeholder="' + esc(t_("How you want to be called")) + '"></label>' +
@@ -570,10 +637,11 @@ function onboard() {
   };
   box.addEventListener("click", async (e) => {
     const c = e.target.closest(".onb-chip");
+    if (c && c.dataset.k === "pur") { st.pur = st.pur.includes(c.dataset.v) ? st.pur.filter((x) => x !== c.dataset.v) : [...st.pur, c.dataset.v]; return draw(); }
     if (c) { st[c.dataset.k] = st[c.dataset.k] === c.dataset.v ? "" : c.dataset.v; return draw(); }
     const a = e.target.closest("[data-onb]"); if (!a) return;
     const act = a.dataset.onb;
-    if (act === "skip") { await save({}); close(); return; }
+    if (act === "skip") { await save(hasWhy() ? { purposes_at: new Date().toISOString() } : {}); close(); return; }
     if (act === "next") { st.step = 2; return draw(); }
     if (act === "back") { st.name = $("onb-name").value; st.handle = $("onb-handle").value; st.pub = $("onb-pub").checked; st.step = 1; return draw(); }
     if (act === "save") {
@@ -583,7 +651,10 @@ function onboard() {
       const { data: free } = await S.sb.rpc("handle_free", { p_handle: handle });
       if (free === false) { a.disabled = false; m.textContent = t_("This address is taken. Try another one."); return; }
       const studying = st.studying === "No course" ? null : st.studying || null;
-      const err = await save({ level: st.level || null, studying, display_name: name || null, handle, is_public: pub });
+      const pur = purOrder(st.pur), role = pur.includes("work") ? st.role || null : null;
+      const err = await save(hasWhy()
+        ? { purposes: pur, work_role: role, purposes_at: new Date().toISOString(), level: levelFrom(pur, role, st.level) || null, studying, display_name: name || null, handle, is_public: pub }
+        : { level: st.level || null, studying, display_name: name || null, handle, is_public: pub });
       a.disabled = false;
       if (err) { m.textContent = /handle not allowed/.test(err.message) ? t_("This address is reserved. Try another one.") : t_("Could not save. Please try again."); return; }
       close();
@@ -613,7 +684,7 @@ async function quickVerify(code) {
 }
 
 window.OWA_ACCOUNT = { render, wire, line, sync: fullSync, signedIn: () => !!S.user, quickSend, quickVerify,
-  profile: () => (S.user ? { ...(S.profile || {}) } : null), sharePassport, onboard,
+  profile: () => (S.user ? { ...(S.profile || {}) } : null), sharePassport, onboard, why,
   // a database function called as the signed-in member (forum.js)
   rpc: async (name, args) => { const sb = await client(); const { data, error } = await sb.rpc(name, args || {}); if (error) throw error; return data; } };
 

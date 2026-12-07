@@ -46,6 +46,13 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   `admin_study_thread()`, `admin_study_reply()`). Both tables are closed to the browser. Until it is applied,
   `web/account.js` falls back to `is_admin()`, so only the team sees the dashboard.
 
+* `migrations/20261207000000_purposes.sql`: why a member is here. `profiles.purposes` holds one or more of `study`,
+  `work`, `passion`; `profiles.work_role` the role of a member who works in wine; `purposes_at` when the question was
+  answered or put aside. Asked in the first step of onboarding, once on Today to members who joined before
+  (`OWA_ACCOUNT.why()`), and editable in the profile. Private: the Passport keeps showing `level`, which the page
+  derives from the answers. Today puts tastings, notes and compare before Study for a member who is here for work and
+  not for an exam. The admin page reads the totals from `admin_purposes()`.
+
 **Preview features (3 December 2026).** The study plan (exam, exam date, daily plan), practice tests, levels,
 study progress on the map, the event and structured part of a tasting note, notebook folders and question reports
 show only while `OWA.preview` is on. `web/account.js` turns it on after sign-in when `study_preview()` answers

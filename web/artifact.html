@@ -628,6 +628,14 @@ body.maponly .deep-key { display: none !important; }
 .badge-f { font: 500 10.5px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--night); background: var(--gold); border-radius: 999px; padding: 3px 9px; }
 .acct-sync { font: 400 12px var(--f-mono); color: var(--muted); }
 .acct-sync.err { color: var(--err); }
+.why-card { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--gold-line); border-radius: 10px; background: var(--bg1); }
+.why-card > b { font: 500 18px/1.2 var(--f-display); color: var(--parchment); }
+.why-card > span { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.why-card .row { align-items: center; gap: 12px; }
+.why-card .primary { padding: 10px 16px; border-radius: 10px; border: 0; background: var(--gold); color: var(--on-gold); font: 600 14px var(--f-body); cursor: pointer; }
+.why-card .primary:disabled { opacity: .45; cursor: default; }
+.pf-why { display: grid; gap: 6px; font-size: 13px; color: var(--text2); }
+.pf-why small { color: var(--muted); }
 .acct-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--text2); }
 .acct .code { font: 500 22px var(--f-mono); letter-spacing: .3em; text-align: center; }
 .jform label.acct-agree { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text2); line-height: 1.45; }
@@ -5371,15 +5379,20 @@ function dashToday() {
   const recent = MY.recent.map(recOf).filter(Boolean), last = recent[0];
   const st = TOOLS.find((t) => t.id === "study"), pl = (MY.study && MY.study.plan) || {};
   const days = pl.date ? Math.ceil((Date.parse(pl.date + "T23:59:59") - Date.now()) / 864e5) : null;
+  // a member who is here for work and not for an exam gets the working tools first and Study after them
+  const pur = (window.OWA_ACCOUNT && window.OWA_ACCOUNT.profile() || {}).purposes || [], workFirst = pur.includes("work") && !pur.includes("study");
+  const WORK_ORDER = ["journal", "notebook", "compare", "saved"], rank = (t) => { const i = WORK_ORDER.indexOf(t.id); return i < 0 ? 9 : i; };
   const tools = TOOLS.filter((t) => t.id !== "study" && toolOn(t));
-  return (window.OWA_ACCOUNT ? window.OWA_ACCOUNT.line() : "") +
+  if (workFirst) tools.sort((a, b) => rank(a) - rank(b));
+  const studyTile = st && toolOn(st) ? '<button class="ttile" data-dtab="study" style="grid-template-columns:auto 1fr;align-items:center;column-gap:12px">' + icon("study", 22) +
+      "<div><b>" + (days != null && days >= 0 ? t_("Your exam in {n} days", { n: days }) : t_("Study")) + "</b><br><span>" +
+      (days != null && days >= 0 ? t_("Today's plan is ready.") : t_("Study paths, quizzes and flashcards.")) + "</span></div></button>" : "";
+  const toolTiles = tools.length ? '<div class="ttiles">' + tools.map((t) => '<button class="ttile" data-dtab="' + t.id + '">' + icon(t.id, 20) + "<b>" + esc(t_(t.name)) + "</b><span>" + esc(toolLine(t)) + "</span></button>").join("") + "</div>" : "";
+  return (window.OWA_ACCOUNT ? window.OWA_ACCOUNT.line() + (window.OWA_ACCOUNT.why ? window.OWA_ACCOUNT.why() : "") : "") +
     (last ? '<button class="today-go" data-go="' + esc(last[1]) + '"><span class="k">' + t_("Continue where you left off") + "</span><b>" + esc(last[0]) + "</b><span>" +
         esc(kindOf({ rank: last[4], level: last[3], country: last[2] }) + " · " + cname(last[2])) + "</span></button>"
       : '<button class="today-go" data-rand="any"><span class="k">' + t_("Start here") + "</span><b>" + t_("Surprise me") + "</b><span>" + t_("A great wine place, picked for you.") + "</span></button>") +
-    (st && toolOn(st) ? '<button class="ttile" data-dtab="study" style="grid-template-columns:auto 1fr;align-items:center;column-gap:12px">' + icon("study", 22) +
-      "<div><b>" + (days != null && days >= 0 ? t_("Your exam in {n} days", { n: days }) : t_("Study")) + "</b><br><span>" +
-      (days != null && days >= 0 ? t_("Today's plan is ready.") : t_("Study paths, quizzes and flashcards.")) + "</span></div></button>" : "") +
-    (tools.length ? '<div class="ttiles">' + tools.map((t) => '<button class="ttile" data-dtab="' + t.id + '">' + icon(t.id, 20) + "<b>" + esc(t_(t.name)) + "</b><span>" + esc(toolLine(t)) + "</span></button>").join("") + "</div>" : "") +
+    (workFirst ? toolTiles + studyTile : studyTile + toolTiles) +
     (recent.length > 1 ? '<div><h3>' + t_("Recently viewed") + '</h3><div class="row">' + recent.slice(1, 9).map((r) => '<button class="mini-btn" data-go="' + esc(r[1]) + '">' + esc(r[0]) + "</button>").join("") + "</div></div>" : "") +
     (WEB ? '<a class="fm-card" href="/founding?from=my-atlas"><b>' + (fmShow() ? t_("{n} Founding Members", { n: fmt(FM_N) }) : t_("Become a Founding Member")) + '</b><span>' +
       t_("Free for the first 1,000: a numbered Founding badge and first access to every new tool.") + '</span><i>' + (fmShow() ? t_("Become one too") : t_("Reserve a spot")) + ' →</i></a>' : "") +
