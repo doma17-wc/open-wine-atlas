@@ -201,6 +201,12 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       <div class="card"><div class="sec-h"><h2>What they study</h2></div><ul class="rows" id="studying"></ul></div>
     </section>
 
+    <section class="sec grid three">
+      <div class="card"><div class="sec-h"><h2>What brings them here</h2><p>Asked since 7 December 2026. A member can give more than one reason</p></div><ul class="rows" id="purposes"></ul></div>
+      <div class="card"><div class="sec-h"><h2>Study, work or both</h2><p>The same answers as groups that do not overlap</p></div><ul class="rows" id="purGroups"></ul></div>
+      <div class="card"><div class="sec-h"><h2>Roles of those working in wine</h2></div><ul class="rows" id="workRoles"></ul></div>
+    </section>
+
     <section class="sec grid two">
       <div class="card"><div class="sec-h"><h2>Most saved places</h2></div><ul class="rows" id="topSaved"></ul></div>
       <div class="card"><div class="sec-h"><h2>In their atlas</h2></div><ul class="rows" id="items"></ul></div>
@@ -350,6 +356,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     USERS = users || [];
     renderKpis(o); renderChart(o); renderActive(o); renderFunnel(o); renderLists(o, await names()); renderUsers();
     loadReports(); loadPosts(); loadQuestionReports(); loadTesters(); loadThreads();
+    sb.rpc("admin_purposes").then(({ data, error }) => renderPurposes(error ? null : data), () => renderPurposes(null));
     $("updated").textContent = "updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
 
@@ -616,11 +623,22 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   function rows(el, pairs, label = (k) => k) {
     $(el).innerHTML = pairs.length ? pairs.map(([k, v]) => "<li><span>" + esc(label(k)) + "</span><span>" + n(v) + "</span></li>").join("") : '<li class="empty">Nothing yet</li>';
   }
+  const PURPOSES = { study: "Studying for a wine exam", work: "Working in wine", passion: "Passion for wine", answered: "Answered", not_answered: "Not answered yet" };
+  const PUR_GROUPS = { study: "Study only", work: "Work only", study_work: "Study and work", passion: "Passion only" };
+  const WORK_ROLES = { sommelier: "Sommelier", buyer: "Buyer or importer", retail: "Wine shop", winemaker: "Winemaker", educator: "Educator", writer: "Writer or critic", other: "Other", "not set": "Not set" };
+  // why members are here (admin_purposes): empty until the migration of 7 December 2026 is in the database
+  function renderPurposes(w) {
+    const srt = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+    rows("purposes", w ? [...srt(w.purposes), ["answered", w.answered], ["not_answered", w.not_answered]] : [], (k) => PURPOSES[k] || k);
+    rows("purGroups", w ? srt(w.groups) : [], (k) => PUR_GROUPS[k] || k);
+    rows("workRoles", w ? srt(w.roles) : [], (k) => WORK_ROLES[k] || k);
+  }
   function renderLists(o, NM) {
     const srt = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
     rows("sources", srt(o.signup_sources), (k) => SOURCES[k] || k);
     rows("levels", srt(o.levels), (k) => LEVELS[k] || k);
     rows("studying", (o.studying || []).map((x) => [x.s, x.n]));
+
     rows("topSaved", (o.top_saved || []).map((x) => [x.id, x.n]), (k) => NM.get(k) || k);
     const it = o.items || {};
     rows("items", [["saved", it.saved], ["tasting", it.tasting], ["note", it.note], ["study", it.study], ["state", it.state]].filter((x) => x[1]),
