@@ -1,0 +1,580 @@
+{
+ "slug": "deep-nuits-saint-georges",
+ "id": "fr-inao-a212",
+ "duration": 56.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "warm",
+  74
+ ],
+ "markers": [
+  {
+   "lng": 4.9374,
+   "lat": 47.1217,
+   "label": "Les Saint-Georges",
+   "shots": [
+    2,
+    5
+   ]
+  },
+  {
+   "lng": 4.9485,
+   "lat": 47.1562,
+   "label": "Aux Boudots",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": 4.8367,
+   "lat": 47.0561,
+   "label": "Savigny-lès-Beaune · 246 m",
+   "shots": [
+    4
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.86,
+     47.02,
+     10.8,
+     0,
+     0
+    ],
+    [
+     2.0,
+     4.94,
+     47.132,
+     12.05,
+     0,
+     8
+    ]
+   ],
+   "layers": {},
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.5,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.94,
+     47.132,
+     12.05,
+     0,
+     8
+    ],
+    [
+     7.5,
+     4.94,
+     47.132,
+     12.25,
+     10,
+     22
+    ]
+   ],
+   "layers": {},
+   "labels": false
+  },
+  {
+   "name": "crus",
+   "dur": 8.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     4.934,
+     47.129,
+     12.75,
+     -16,
+     34
+    ],
+    [
+     8.0,
+     4.934,
+     47.129,
+     12.95,
+     -26,
+     42
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 7.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     4.937,
+     47.124,
+     13.6,
+     300,
+     62
+    ],
+    [
+     7.0,
+     4.937,
+     47.124,
+     13.75,
+     338,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.2
+  },
+  {
+   "name": "climate",
+   "dur": 13.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 490
+   },
+   "cam": [
+    [
+     0,
+     4.94,
+     47.132,
+     12.3,
+     0,
+     18
+    ],
+    [
+     5.0,
+     4.87,
+     47.06,
+     9.9,
+     0,
+     4
+    ],
+    [
+     13.0,
+     4.87,
+     47.06,
+     9.85,
+     -3,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 7.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 380
+   },
+   "cam": [
+    [
+     0,
+     4.9365,
+     47.1205,
+     14.1,
+     200,
+     44
+    ],
+    [
+     7.5,
+     4.9365,
+     47.1205,
+     14.3,
+     212,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.94,
+     47.132,
+     12.1,
+     0,
+     0
+    ],
+    [
+     14.5,
+     4.94,
+     47.132,
+     12.25,
+     6,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.4,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Nuits-Saint-Georges",
+   "sub": "41 premiers crus.<br>Zero grands crus."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.5,
+   "t1": 41.9,
+   "items": [
+    "Place",
+    "Crus",
+    "Terrain",
+    "Heat",
+    "Rain",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.5,
+     9.0
+    ],
+    [
+     9.0,
+     16.4
+    ],
+    [
+     16.4,
+     22.9
+    ],
+    [
+     22.9,
+     29.2
+    ],
+    [
+     29.2,
+     35.4
+    ],
+    [
+     35.4,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 6.2,
+   "kicker": "Layer 1 · The place",
+   "src": "Open Wine Atlas (INAO geodata) · INAO",
+   "n": "323",
+   "u": "ha",
+   "c": "of appellation land in two communes: Nuits-Saint-Georges and Premeaux-Prissey.",
+   "count": {
+    "v": 323,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 6.3,
+   "t1": 8.9,
+   "kicker": "Layer 1 · The place",
+   "src": "INAO",
+   "n": "1892",
+   "u": "",
+   "c": "the year Nuits added the name of its most prestigious cru, Saint-Georges."
+  },
+  {
+   "kind": "card",
+   "t0": 9.1,
+   "t1": 12.7,
+   "kicker": "Layer 2 · Crus",
+   "src": "INAO · Open Wine Atlas study path",
+   "n": "41",
+   "u": "premiers crus",
+   "c": "and no grand cru. Les Saint-Georges, south of the town, is the most famous.",
+   "count": {
+    "v": 41,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 12.8,
+   "t1": 16.3,
+   "kicker": "Layer 2 · Crus",
+   "src": "Open Wine Atlas (INAO geodata)",
+   "n": "147",
+   "u": "ha",
+   "c": "of premier cru land: 46% of the appellation.",
+   "count": {
+    "v": 147,
+    "d": 0
+   },
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Premier cru",
+      "v": 46
+     },
+     {
+      "label": "Village",
+      "v": 54
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 16.5,
+   "t1": 22.8,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Open Wine Atlas terrain",
+   "n": "260",
+   "u": "m",
+   "c": "average height, from 219 to 354&nbsp;m. The slope faces east.",
+   "count": {
+    "v": 260,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 23.0,
+   "t1": 29.1,
+   "kicker": "Layer 4 · Heat",
+   "src": "Météo-France normals 1991–2020",
+   "n": "16.7",
+   "u": "°C",
+   "c": "mean from April to October at Savigny-lès-Beaune, 12&nbsp;km south-west. July: 26.8 by day, 15.6 at night.",
+   "count": {
+    "v": 16.7,
+    "d": 1
+   },
+   "chart": {
+    "type": "range",
+    "max": [
+     5.9,
+     7.9,
+     12.8,
+     16.5,
+     20.5,
+     24.5,
+     26.8,
+     26.5,
+     21.9,
+     16.4,
+     10,
+     6.4
+    ],
+    "min": [
+     0.3,
+     0.6,
+     3.6,
+     6.4,
+     10.4,
+     13.8,
+     15.6,
+     15.3,
+     11.7,
+     8.1,
+     3.7,
+     1
+    ],
+    "hl": 6,
+    "lo": -5,
+    "hi": 30,
+    "grid": [
+     0,
+     20,
+     30
+    ],
+    "legend": "Daily low to high, °C · July: 26.8 to 15.6",
+    "lblPos": "tb"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 29.3,
+   "t1": 35.3,
+   "kicker": "Layer 5 · Rain",
+   "src": "Météo-France normals 1991–2020",
+   "n": "753",
+   "u": "mm",
+   "c": "of rain a year, 444&nbsp;mm of it from April to October. Bordeaux-Mérignac: 925&nbsp;mm.",
+   "count": {
+    "v": 752.9,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     58.9,
+     49.2,
+     52,
+     57.3,
+     69.2,
+     62.1,
+     67.4,
+     56.3,
+     55.3,
+     76,
+     80.3,
+     68.9
+    ],
+    "b": [
+     86.9,
+     66.9,
+     63.3,
+     75.6,
+     71.1,
+     70.4,
+     48.6,
+     56.7,
+     81.2,
+     83.3,
+     114.5,
+     106.4
+    ],
+    "max": 120,
+    "bands": [],
+    "hot": [
+     4
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Savigny 246&nbsp;m &nbsp; ▢ Bordeaux-Mérignac 47&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 35.5,
+   "t1": 38.9,
+   "kicker": "Layer 6 · Grapes",
+   "src": "INAO",
+   "n": "Pinot Noir",
+   "u": "",
+   "c": "for the reds. White Nuits, from Chardonnay and Pinot Blanc, is rare."
+  },
+  {
+   "kind": "card",
+   "t0": 39.0,
+   "t1": 41.9,
+   "kicker": "Layer 6 · Grapes",
+   "src": "INAO rules (Open Wine Atlas)",
+   "n": "58",
+   "u": "hl/ha",
+   "c": "maximum yield for red village Nuits. Premier cru: 56. At least 9,000 vines/ha."
+  },
+  {
+   "kind": "card",
+   "t0": 42.1,
+   "t1": 45.3,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "When did Nuits add Saint-Georges to its name?<br>A&nbsp;&nbsp;1878<br>B&nbsp;&nbsp;1892<br>C&nbsp;&nbsp;1936"
+  },
+  {
+   "kind": "card",
+   "t0": 45.4,
+   "t1": 48.6,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "How many grands crus does Nuits-Saint-Georges have?<br>A&nbsp;&nbsp;None<br>B&nbsp;&nbsp;Two<br>C&nbsp;&nbsp;Forty-one"
+  },
+  {
+   "kind": "card",
+   "t0": 48.7,
+   "t1": 51.9,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "Which grapes make white Nuits-Saint-Georges?<br>A&nbsp;&nbsp;Aligoté and Gamay<br>B&nbsp;&nbsp;Chardonnay and Pinot Blanc<br>C&nbsp;&nbsp;Sauvignon and Pinot Gris"
+  },
+  {
+   "kind": "outro",
+   "t0": 52.0,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Nuits-Saint-Georges",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Chinon",
+   "srcs": "Sources: INAO · Météo-France normals · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 2,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Nuits-Saint-Georges",
+  "sub": "41 premiers crus.<br>Zero grands crus."
+ }
+}

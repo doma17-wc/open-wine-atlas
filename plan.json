@@ -610,8 +610,9 @@
    "series": "",
    "not_before": "2026-12-07",
    "why": "Burgundy study path: Côte de Nuits village with many premiers crus and no grand cru",
-   "status": "planned",
-   "note": "Added 2026-11-30 to keep 4+ classics planned. Slot 17:50. verify premier cru count in INAO data."
+   "status": "posted",
+   "note": "Added 2026-11-30 to keep 4+ classics planned. Slot 17:50. verify premier cru count in INAO data. Made 2026-12-07. Hook '41 premiers crus. Zero grands crus.' (INAO product sheet: 41 climats premier cru; atlas study lesson: no grand cru). Climate reused: Météo-France Savigny-lès-Beaune 1991-2020 (12 km SW) vs Bordeaux-Mérignac. 1892 name change from INAO sheet. No soils (no INAO soil text).",
+   "slot": "2026-12-07T17:50+01:00"
   },
   {
    "slug": "deep-chinon",
@@ -652,6 +653,16 @@
    "why": "Bordeaux study path: Graves gravel south of the city, the only Graves commune with a first growth (Haut-Brion), red and dry white",
    "status": "planned",
    "note": "Added 2026-12-06 to keep 4+ classics planned. Slot 17:50. Look up the atlas id; Bordeaux-Mérignac station sits right next to the appellation."
+  },
+  {
+   "slug": "deep-vosne-romanee",
+   "place": "Vosne-Romanée",
+   "atlas_id": "fr-inao-a241",
+   "series": "",
+   "not_before": "2026-12-14",
+   "why": "Burgundy study path: the Côte de Nuits village of La Romanée, La Tâche and Richebourg, the grands crus neighbour just north of Nuits-Saint-Georges",
+   "status": "planned",
+   "note": "Added 2026-12-07 to keep 6+ planned and 4+ classics. Slot 17:50. Verify the grand cru list (Échezeaux and Grands-Échezeaux lie in Flagey) in INAO data; Savigny-lès-Beaune or Dijon-Longvic station for Météo-France normals."
   }
  ]
 }

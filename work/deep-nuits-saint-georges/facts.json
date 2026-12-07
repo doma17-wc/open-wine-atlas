@@ -1,0 +1,232 @@
+{
+ "slug": "deep-nuits-saint-georges",
+ "place": "Nuits-Saint-Georges",
+ "atlas_id": "fr-inao-a212",
+ "made": "2026-12-07",
+ "hook": {
+  "text": "41 premiers crus. Zero grands crus.",
+  "answer": "INAO: 41 climats classified premier cru; no grand cru exists in the appellation (Open Wine Atlas study lesson Côte de Nuits: 'The appellation has no grands crus but many premiers crus'; quiz q6 answer 'None'; INAO data in the atlas lists no grand cru for the communes).",
+  "sources": [
+   {
+    "name": "INAO product sheet (Nuits-Saint-Georges premier cru Les Saints-Georges blanc, appellation text): 'L'AOP Nuits-Saint-Georges englobe 41 lieux-dits (appelés \"climats\" en Bourgogne) classés en premiers crus.'",
+    "url": "https://www.inao.gouv.fr/node/33676/printable/pdf"
+   },
+   {
+    "name": "Open Wine Atlas study lesson bourgogne-cote-de-nuits",
+    "url": "web/data/study.json"
+   },
+   {
+    "name": "Open Wine Atlas INAO geodata: 41 premier cru vineyard rows (fr-inao-d975..d1015)",
+    "url": "web/data/search.json"
+   }
+  ]
+ },
+ "topical": "No dated event this week (Hospices de Nuits sale is in spring); plan 'why' is the Burgundy study path. Kept, no event hook.",
+ "station": {
+  "name": "Savigny-lès-Beaune",
+  "id": "21590001",
+  "height_m": 246,
+  "lat": 47.0561,
+  "lon": 4.8367,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf",
+  "note": "values reused from facts/deep-puligny-montrachet.json, deep-meursault.json and deep-pommard.json (same fiche). Sunshine not measured at this station."
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "precip_year_printed": 924.9
+ },
+ "monthly": {
+  "precip_mm": [
+   58.9,
+   49.2,
+   52,
+   57.3,
+   69.2,
+   62.1,
+   67.4,
+   56.3,
+   55.3,
+   76,
+   80.3,
+   68.9
+  ],
+  "precip_year_printed": 752.9,
+  "tx": [
+   5.9,
+   7.9,
+   12.8,
+   16.5,
+   20.5,
+   24.5,
+   26.8,
+   26.5,
+   21.9,
+   16.4,
+   10,
+   6.4
+  ],
+  "tn": [
+   0.3,
+   0.6,
+   3.6,
+   6.4,
+   10.4,
+   13.8,
+   15.6,
+   15.3,
+   11.7,
+   8.1,
+   3.7,
+   1
+  ]
+ },
+ "derived": {
+  "precip_apr_oct_mm": {
+   "value": 443.6,
+   "how": "sum(P[3:10]) Savigny, Python"
+  },
+  "tmean_apr_oct_C": {
+   "value": 16.74,
+   "how": "mean over Apr..Oct of (tx+tn)/2, Savigny, Python"
+  },
+  "station_to_aoc_centre_km": {
+   "value": 11.7,
+   "shown": "12 km south-west",
+   "how": "haversine 47.0561,4.8367 to atlas centre 47.13237,4.94308"
+  },
+  "premier_cru_share_pct": {
+   "value": 45.6,
+   "shown": "46%",
+   "how": "147.2 ha (fr-inao-d1016 area_ha) / 323.0 ha (fr-inao-a212 area_ha) *100"
+  }
+ },
+ "claims": [
+  {
+   "claim": "323 ha appellation area in 2 communes: Nuits-Saint-Georges and Premeaux-Prissey",
+   "value": 323.0,
+   "source": "Open Wine Atlas INAO geodata fr-inao-a212 area_ha; INAO cahier des charges IV.1 'communes ... Nuits-Saint-Georges et Premeaux-Prissey'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCNuitsSaintGeorges.pdf"
+  },
+  {
+   "claim": "In 1892 Nuits added the name of its most prestigious cru, becoming Nuits-Saint-Georges",
+   "value": 1892,
+   "source": "INAO product sheet: 'En 1892, la commune de Nuits adjoint à son nom celui de son cru le plus prestigieux devenant ainsi Nuits-Saint-Georges.'",
+   "url": "https://www.inao.gouv.fr/node/33676/printable/pdf"
+  },
+  {
+   "claim": "41 premiers crus",
+   "value": 41,
+   "source": "INAO product sheet; atlas 41 rows",
+   "url": "https://www.inao.gouv.fr/node/33676/printable/pdf"
+  },
+  {
+   "claim": "No grand cru",
+   "source": "Open Wine Atlas study lesson (Côte de Nuits)",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "Les Saint-Georges is the most famous premier cru, south of the town",
+   "source": "Open Wine Atlas study lesson: 'The most famous, Les Saint-Georges, Les Vaucrains and Les Cailles, lie south of the town'; INAO 'son cru le plus prestigieux'",
+   "url": "web/data/study.json"
+  },
+  {
+   "claim": "Premier cru land 147 ha = 46% of the appellation",
+   "value": [
+    147.2,
+    45.6
+   ],
+   "source": "Open Wine Atlas INAO geodata fr-inao-d1016 / fr-inao-a212, derived",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Terrain 219 to 354 m, mean 260 m; dominant aspect E",
+   "value": [
+    219,
+    260,
+    354
+   ],
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Apr-Oct mean 16.7 °C at Savigny-lès-Beaune (246 m), 12 km south-west; July 26.8 by day, 15.6 at night",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf"
+  },
+  {
+   "claim": "Rain 753 mm/yr at Savigny, 444 mm Apr-Oct; Bordeaux-Mérignac 925 mm",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf"
+  },
+  {
+   "claim": "Reds: Pinot Noir main grape; whites from Chardonnay and Pinot Blanc, and whites are rare ('plus anecdotiques')",
+   "source": "INAO cahier des charges V.1; INAO product sheet 'Les vins blancs sont plus anecdotiques'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCNuitsSaintGeorges.pdf"
+  },
+  {
+   "claim": "Max yield 58 hl/ha red village, 56 red premier cru; min 9,000 vines/ha",
+   "source": "INAO rules in the atlas (details-fr.json fr-inao-a212 wines); cahier VIII.2 and VI.1",
+   "url": "web/data/details-fr.json"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "When did Nuits add Saint-Georges to its name?",
+   "options": [
+    "1878",
+    "1892",
+    "1936"
+   ],
+   "answer": "B, 1892",
+   "source": "https://www.inao.gouv.fr/node/33676/printable/pdf"
+  },
+  {
+   "q": "How many grands crus does Nuits-Saint-Georges have?",
+   "options": [
+    "None",
+    "Two",
+    "Forty-one"
+   ],
+   "answer": "A, none",
+   "source": "web/data/study.json (lesson question q6)"
+  },
+  {
+   "q": "Which grapes make white Nuits-Saint-Georges?",
+   "options": [
+    "Aligoté and Gamay",
+    "Chardonnay and Pinot Blanc",
+    "Sauvignon and Pinot Gris"
+   ],
+   "answer": "B, Chardonnay and Pinot Blanc",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNOCDCNuitsSaintGeorges.pdf"
+  }
+ ],
+ "dropped": [
+  "Soils and geology: no INAO text on soils; atlas bedrock 62% carbonate not shown (kept out for time)",
+  "'Nuits gives its name to the Côte de Nuits' only in the atlas study lesson, not in INAO text: not used on screen",
+  "Accessory-grape 15% rule: 2010 draft text, not certain it is current",
+  "Les Saint-Georges planted since the year 1000: INAO says 'seraient' (alleged), not used",
+  "Sunshine: not measured at Savigny"
+ ]
+}

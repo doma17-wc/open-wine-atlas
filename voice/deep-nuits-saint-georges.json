@@ -1,0 +1,87 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "lines": [
+  {
+   "t0": 0.15,
+   "t_end_max": 3.1,
+   "text": "Forty-one premiers crus. Zero grands crus.",
+   "phonemes": "fˈɔːɹɾiwˈʌn pɹəmjˈeɪ kɹˈuː. zˈiəɹoʊ ɡɹˈɑ̃ kɹˈuː.",
+   "speed": 1.05,
+   "dur": 2.5,
+   "end": 2.65
+  },
+  {
+   "t0": 3.75,
+   "t_end_max": 8.6,
+   "text": "Two communes. Saint-Georges joined the name in eighteen ninety-two.",
+   "phonemes": "tˈuː kˈɑːmjuːnz. sæ̃ʒˈɔɹʒ dʒˈɔɪnd ðə nˈeɪm ɪn ˈeɪtiːn nˈaɪntitˈuː.",
+   "speed": 1.0,
+   "dur": 3.58,
+   "end": 7.33
+  },
+  {
+   "t0": 9.25,
+   "t_end_max": 16.0,
+   "text": "Forty-one premiers crus, no grand cru. Almost half the land is premier cru.",
+   "phonemes": "fˈɔːɹɾiwˈʌn pɹəmjˈeɪ kɹˈuː, nˈoʊ ɡɹˈɑ̃ kɹˈuː. ˈɔːlmoʊst hˈæf ðə lˈænd ɪz pɹəmjˈeɪ kɹˈuː.",
+   "speed": 1.0,
+   "dur": 4.69,
+   "end": 13.94
+  },
+  {
+   "t0": 16.65,
+   "t_end_max": 22.5,
+   "text": "The slope faces east, from two hundred and nineteen to three hundred and fifty-four metres.",
+   "phonemes": "ðə slˈoʊp fˈeɪsᵻz ˈiːst, fɹʌm tˈuː hˈʌndɹɪd ænd nˈaɪntiːn tə θɹˈiː hˈʌndɹɪd ænd fˈɪftifˈɔːɹ mˈiːɾɚz.",
+   "speed": 1.0,
+   "dur": 5.25,
+   "end": 21.9
+  },
+  {
+   "t0": 23.15,
+   "t_end_max": 28.8,
+   "text": "From April to October, it averages sixteen point seven degrees.",
+   "phonemes": "fɹʌm ˈeɪpɹəl tʊ ɑːktˈoʊbɚ, ɪɾ ˈævɹɪdʒᵻz sˈɪkstiːn pˈɔɪnt sˈɛvən dᵻɡɹˈiːz.",
+   "speed": 1.0,
+   "dur": 3.93,
+   "end": 27.08
+  },
+  {
+   "t0": 29.45,
+   "t_end_max": 35.0,
+   "text": "Seven hundred fifty-three millimetres of rain. Less than Bordeaux.",
+   "phonemes": "sˈɛvən hˈʌndɹɪd fˈɪftiθɹˈiː mˈɪlɪmˌiːɾɚz ʌv ɹˈeɪn. lˈɛs ðɐn bˈɔːɹdoʊ.",
+   "speed": 1.0,
+   "dur": 3.75,
+   "end": 33.2
+  },
+  {
+   "t0": 35.65,
+   "t_end_max": 41.6,
+   "text": "Reds are Pinot Noir. White Nuits, from Chardonnay and Pinot Blanc, is rare.",
+   "phonemes": "ɹˈɛdz ɑːɹ pˈiːnoʊ nwˈɑːɹ. wˈaɪt nwˈiː, fɹʌm ʃˌɑːɹdənˈeɪ ænd pˈiːnoʊ blˈɑ̃, ɪz ɹˈɛɹ.",
+   "speed": 1.0,
+   "dur": 4.59,
+   "end": 40.24
+  },
+  {
+   "t0": 42.25,
+   "t_end_max": 51.6,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt.",
+   "speed": 1.0,
+   "dur": 3.41,
+   "end": 45.66
+  },
+  {
+   "t0": 52.15,
+   "t_end_max": 56.2,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː æɾ ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm.",
+   "speed": 1.0,
+   "dur": 2.71,
+   "end": 54.86
+  }
+ ]
+}

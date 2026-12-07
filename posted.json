@@ -768,6 +768,25 @@
     "Météo-France fiche 84087001 Orange 1991-2020",
     "Open Wine Atlas details-fr fr-inao-a270"
    ]
+  },
+  {
+   "slug": "deep-nuits-saint-georges",
+   "place": "Nuits-Saint-Georges",
+   "slot": "2026-12-07T17:50+01:00",
+   "hook": "41 premiers crus. Zero grands crus.",
+   "classic": true,
+   "style": "2 s fly-in northward from Beaune at zoom 10.8 to 12.05 (no globe, labels off), hook on screen from frame 0; layers Place, Crus, Terrain, Heat, Rain, Grapes (new Crus layer second answers the hook with a premier cru vs village shares chart; Sun dropped: not measured at Savigny); crus shot looking NNW (bearing -16 to -26) pitched 34-42 with the Aspect overlay and Les Saint-Georges and Aux Boudots markers; 3D shot terrain 2.2 slow orbit from the plain looking WNW to NNW along the slope, bearing 300 to 338, pitch 62 to 66, alt tint plus Slope; climate shot pans south-west from Nuits (12.3) to the Savigny-lès-Beaune station (9.85), heat as range chart, rain two-station months chart vs Bordeaux-Mérignac; grapes shot looking SSW (bearing 200-212) pitched 44-50 with Slope overlay over Les Saint-Georges; quiz on a calm wide flat shot; music warm seed 74 (waltz); voice am_fenrir (male, en-us), music at -6 dB base, ducked 6 dB under voice.",
+   "voice": "am_fenrir",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=5339292608722848156",
+   "sources": [
+    "INAO product sheet Nuits-Saint-Georges (node 33676)",
+    "INAO cahier des charges Nuits-Saint-Georges (PNO 2010)",
+    "Météo-France fiche 21590001 Savigny-lès-Beaune 1991-2020",
+    "Météo-France fiche 33281001 Bordeaux-Mérignac 1991-2020",
+    "Open Wine Atlas details-fr fr-inao-a212, fr-inao-d1016",
+    "Open Wine Atlas study lesson bourgogne-cote-de-nuits"
+   ]
   }
  ]
 }
