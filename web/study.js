@@ -286,6 +286,19 @@ const lessonQ = (l, q) => ({ key: "l:" + l.id + ":" + q.id, kind: "mc", q: q.q, 
 
 // ---------- the quiz card over the map
 let QZ = null;
+// the place of a question: the strong quiz outline and pin of the atlas (index), or its plain selection
+const mark = (id) => { if (O.quizMark) { const d = det(id); O.quizMark(id, d.lat != null && d.lon != null ? [d.lon, d.lat] : null); } else O.markSelected(id); };
+const unmark = () => { if (O.quizMark) O.quizMark(null); O.clearSelected(); };
+// questions about a place that is not their answer: the place can be on the map while the question is read
+function subjectQ(q) {
+  const k = String(q.key || "").split(":");
+  return (k[0] === "g" && ["grape", "rank", "parent", "commune", "state"].includes(k[1])) || k[0] === "t" || k[0] === "h";
+}
+const BASES = [["dark", N_("Atlas")], ["light", N_("Paper")], ["satellite", N_("Satellite")], ["topo", N_("Topo")]];
+function stylesHtml() {
+  const cur = O.baseMap;
+  return '<div class="qz-styles" role="radiogroup" aria-label="' + esc(t_("Map style")) + '">' + BASES.map(([b, l]) => '<button type="button" role="radio" data-qz-base="' + b + '" aria-checked="' + (cur === b) + '">' + t_(l) + "</button>").join("") + "</div>";
+}
 function card() {
   let el = $("quiz");
   if (!el) { el = document.createElement("section"); el.id = "quiz"; el.className = "quiz"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", t_("Quiz")); document.body.appendChild(el); }
@@ -316,6 +329,7 @@ async function start(title, qs, back, opts) {
 }
 function stop(toStudy) {
   clearInterval(ticker);
+  if (O.quizMark) O.quizMark(null);
   O.quizMode(false);
   window.OWA_QUIZ_CLICK = null;
   const el = $("quiz"); if (el) el.hidden = true;
@@ -337,13 +351,15 @@ function show() {
   const q = QZ.qs[QZ.i], el = card();
   QZ.answered = false;
   O.quizMode(q.map === "find" ? "find" : true);
-  O.clearSelected();
+  unmark();
   const G = QZ.game, fast = G && (G.id === "blitz" || G.id === "chain"), ends = QZ.test ? QZ.test.ends : G && G.ends;
   QZ.qStart = Date.now();
   const head = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + "</span>" +
     (G ? '<span class="qz-n qz-score">' + t_("Score {n}", { n: O.fmtN(G.score) }) + "</span>" + (G.streak >= 3 ? '<span class="qz-n qz-streak">×' + G.streak + "</span>" : "") : "") +
     (fast ? "" : '<span class="qz-n">' + (QZ.i + 1) + " / " + QZ.qs.length + "</span>") +
-    (ends ? '<span class="qz-n qz-clock" id="qz-clock">' + clockTxt(ends - Date.now()) + "</span>" : "") + '<button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' +
+    (ends ? '<span class="qz-n qz-clock" id="qz-clock">' + clockTxt(ends - Date.now()) + "</span>" : "") +
+    '<button class="qz-x qz-mapbtn" data-qz="mapstyle" aria-expanded="' + !!QZ.styles + '" aria-label="' + esc(t_("Map style")) + '" title="' + esc(t_("Map style")) + '"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2 1.5 5.5 8 9l6.5-3.5L8 2zM1.5 8.5 8 12l6.5-3.5M1.5 11.5 8 15l6.5-3.5"/></svg></button>' +
+    '<button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' + (QZ.styles ? stylesHtml() : "") +
     (fast ? '<div class="qz-bar"></div>' : '<div class="qz-bar"><i style="width:' + (100 * QZ.i / QZ.qs.length).toFixed(1) + '%"></i></div>');
   let body = '<p class="qz-q' + (q.two === "tf" ? " qz-tf" : "") + '">' + esc(q.q) + "</p>";
   if (q.kind === "mc") body += '<div class="qz-o' + (q.two ? " two" : "") + '">' + q.options.map((o, i) => '<button data-opt="' + i + '">' + esc(o) + "</button>").join("") + "</div>" +
@@ -354,7 +370,7 @@ function show() {
       '<div class="qz-row"><button class="primary" data-qz="check" disabled>' + t_("Check") + "</button></div>";
   }
   else if (q.kind === "clues") {
-    QZ.cl = 1;
+    QZ.cl = q.start || 1;
     body += '<ol class="qz-cl" id="qz-cl">' + cluesHtml(q) + "</ol>" + '<div class="qz-row"><button class="ghost" data-qz="clue">' + t_("Another clue") + "</button></div>" +
       '<div class="qz-o">' + q.options.map((o, i) => '<button data-opt="' + i + '">' + esc(o) + "</button>").join("") + "</div>";
   }
@@ -365,12 +381,18 @@ function show() {
   }
   else body += '<p class="qz-hint">' + t_("Tap the place on the map.") + '</p><div class="qz-o"><button data-qz="giveup" class="ghost">' + t_("Show me") + "</button></div>";
   el.innerHTML = head + body + '<div class="qz-f" id="qz-f" hidden></div>';
-  if (q.kind === "flash" && QZ.flip && q.place) { const r = O.byId.get(q.place); O.markSelected(q.place); if (r && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
+  if (q.kind === "flash" && QZ.flip && q.place) { const r = O.byId.get(q.place); mark(q.place); if (r && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
   if (q.kind === "order" && q.frame) { const n = O.tnode(q.frame), b = n && n[2]; if (b) O.fitTo(b, "appellation"); }
   // the map: an outlined place for "identify", the area around for "find", the place itself for other questions about a place
   if (q.map) {
     const b = frameFor(q); if (b) O.fitTo(b, "appellation");
-    if (q.map === "identify") setTimeout(() => O.markSelected(q.place), 50);
+    if (q.map === "identify") setTimeout(() => mark(q.place), 50);
+  }
+  // a question about a place: show the place while the question is read, in its surroundings
+  else if (q.place && subjectQ(q)) {
+    const r = O.byId.get(q.place), b = r && frameFor(q);
+    if (b) O.fitTo(b, r[3]);
+    if (r) setTimeout(() => mark(q.place), 50);
   }
 }
 function answer(ok, chosen, pts, note) {
@@ -396,7 +418,7 @@ function answer(ok, chosen, pts, note) {
     return;
   }
   O.quizMode(true);
-  if (q.place) { O.markSelected(q.place); const r = O.byId.get(q.place); if (r && q.map !== "identify" && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
+  if (q.place) { mark(q.place); const r = O.byId.get(q.place); if (r && q.map !== "identify" && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
   const name = q.place ? (O.byId.get(q.place) || [""])[0] : "";
   const f = $("qz-f");
   f.hidden = false;
@@ -421,8 +443,8 @@ function cluesHtml(q) { return q.clues.slice(0, QZ.cl).map((c) => "<li>" + esc(c
 function gameEnd() {
   const G = QZ.game, el = card(), pl = ST().plan, def = GAMES.find((g) => g.id === G.id) || {};
   pl.best = pl.best && typeof pl.best === "object" ? pl.best : {};
-  const prev = pl.best[G.id] || 0, rec = G.score > prev;
-  if (rec) pl.best[G.id] = G.score;
+  const bk = G.id + ":" + (G.diff || "medium"), prev = pl.best[bk] || 0, rec = G.score > prev;
+  if (rec) pl.best[bk] = G.score;
   save();
   const unit = G.id === "odd" ? t_("right out of {n}", { n: QZ.qs.length }) : t_(def.unit || "points");
   el.innerHTML = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + '</span><button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' +
@@ -434,7 +456,7 @@ function gameEnd() {
 function finish() {
   if (QZ.ended) return;
   QZ.ended = true; clearInterval(ticker);
-  O.quizMode(true); O.clearSelected();
+  O.quizMode(true); unmark();
   if (QZ.game) return gameEnd();
   const el = card(), n = QZ.qs.length, pct = Math.round(100 * QZ.right / n);
   // a practice test: questions left unanswered count as missed, and the result is kept with the study plan
@@ -449,7 +471,7 @@ function finish() {
     '<button class="ghost" data-qz="study">' + t_("Back to Study") + "</button></div>";
 }
 function paywall() {
-  O.quizMode(true); O.clearSelected();
+  O.quizMode(true); unmark();
   const el = card();
   el.innerHTML = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + '</span><button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' + paywallHtml();
 }
@@ -485,6 +507,8 @@ function onMapClick(e) {
   answer(ok, -1);
 }
 document.addEventListener("click", (e) => {
+  const sb = e.target.closest("#quiz [data-qz-base]");
+  if (sb && O.setBase) { O.setBase(sb.dataset.qzBase); card().querySelectorAll("[data-qz-base]").forEach((x) => x.setAttribute("aria-checked", String(x === sb))); return; }
   const o = e.target.closest("#quiz [data-opt]");
   if (o && QZ && !QZ.answered) { const i = +o.dataset.opt, q = QZ.qs[QZ.i], ok = i === q.answer; return answer(ok, i, q.kind === "clues" ? (ok ? Math.max(1, q.clues.length + 1 - QZ.cl) : 0) : undefined); }
   const od = e.target.closest("#quiz [data-ord]");
@@ -502,6 +526,11 @@ document.addEventListener("click", (e) => {
   else if (a === "next") next();
   else if (a === "giveup") answer(false, -1);
   else if (a === "missed") missedAgain();
+  else if (a === "mapstyle") {
+    QZ.styles = !QZ.styles; b.setAttribute("aria-expanded", String(QZ.styles));
+    const row = card().querySelector(".qz-styles");
+    if (row) row.remove(); else card().querySelector(".qz-h").insertAdjacentHTML("afterend", stylesHtml());
+  }
   else if (a === "again" && QZ.game) { const G = QZ.game; stop(false); startGame(G.id, G.path); }
   else if (a === "clue") { const q = QZ.qs[QZ.i]; if (QZ.cl < q.clues.length) { QZ.cl++; $("qz-cl").innerHTML = cluesHtml(q); } if (QZ.cl >= q.clues.length) b.disabled = true; }
   else if (a === "check") {
@@ -566,7 +595,8 @@ async function begin(title, make, back, opts) {
 async function drillQs(path, kinds, n = SESSION) {
   const recs = placesIn(path.scope);
   await detailsFor(recs);
-  return buildDrill(recs, kinds, n, focusOf(path));
+  FOCUS = focusOf(path);
+  return buildDrill(levelPool(recs, 30), kinds, n, FOCUS);
 }
 async function reviewQs() {
   const keys = dueKeys().slice(0, 20);
@@ -608,10 +638,21 @@ function km(a, b) {
 }
 const fmtKm = (d) => d < 10 ? O.fmtN(d, 1) : O.fmtN(d);
 const topKey = (k) => !k || /^g:[A-Z]{2}$/.test(k);
-// appellations, grands crus, DOCG and the like: the places a student is asked about. Premier cru climats and single
-// vineyards only when a region has nothing else.
-const notable = (r) => weightOf(r) >= 1.5;
-const prefer = (recs, min) => { const n = recs.filter(notable); return n.length >= min ? n : recs; };
+// difficulty, one setting for the games and the drills:
+// easy = the places the lessons talk about, the grands crus and the DOCG; medium = every appellation and subzone;
+// hard = premier cru climats and single vineyards too, closer values to compare, options from the same area.
+// Each level falls back to the next when a region has too few places for it.
+const DIFFS = [["easy", N_("Easy")], ["medium", N_("Medium")], ["hard", N_("Hard")]];
+const diff = () => { const d = ST().plan.diff; return d === "easy" || d === "hard" ? d : "medium"; };
+const SEP = () => ({ easy: 2, medium: 1, hard: 0.6 })[diff()];
+let FOCUS = new Set();
+function levelPool(recs, min) {
+  const d = diff();
+  if (d === "hard") return recs;
+  const mid = recs.filter((r) => weightOf(r) >= 1.5);
+  if (d === "easy") { const e = recs.filter((r) => FOCUS.has(r[1]) || ["grand_cru", "docg", "doca"].includes(r[4])); if (e.length >= min) return e; }
+  return mid.length >= min ? mid : recs;
+}
 // grouping nodes of the tree that are not a place ("Regional appellations")
 const groupNode = (k) => /appellations$/i.test(nameOf(k) || "");
 
@@ -648,20 +689,20 @@ function tfQs(recs, n, focus) {
 
 // higher or lower: one measure, a chain of places, each compared with the one before
 const CHAIN = {
-  elev: { val: elevOf, ok: (a, b) => Math.abs(a - b) >= 25,
+  elev: { val: elevOf, ok: (a, b) => Math.abs(a - b) >= 25 * SEP(),
     q: (A, B, va) => t_("{a} lies at {v} m on average. Does {b} lie higher or lower?", { a: nm(A), b: nm(B), v: O.fmtN(va) }),
     opts: () => [t_("Higher"), t_("Lower")], up: true, fmt: (v) => O.fmtN(v) + " m" },
-  area: { val: areaOf, ok: (a, b) => Math.max(a, b) / Math.min(a, b) >= 1.3,
+  area: { val: areaOf, ok: (a, b) => Math.max(a, b) / Math.min(a, b) >= 1 + 0.3 * SEP(),
     q: (A, B, va) => t_("{a} covers {v} ha. Is {b} larger or smaller?", { a: nm(A), b: nm(B), v: O.fmtN(va, va < 100 ? 1 : 0) }),
     opts: () => [t_("Larger"), t_("Smaller")], up: true, fmt: (v) => O.fmtN(v, v < 100 ? 1 : 0) + " ha" },
-  lat: { val: latOf, ok: (a, b) => Math.abs(a - b) >= 0.02,
+  lat: { val: latOf, ok: (a, b) => Math.abs(a - b) >= 0.02 * SEP(),
     q: (A, B) => t_("Does {b} lie north or south of {a}?", { a: nm(A), b: nm(B) }),
     opts: () => [t_("North"), t_("South")], up: true, fmt: (v) => O.fmtN(Math.abs(v), 2) + "°" + (v >= 0 ? "N" : "S") },
 };
 function chainQs(recs) {
   const ms = shuffle(Object.keys(CHAIN));
   for (const m of ms) {
-    const M = CHAIN[m], pool = prefer(recs.filter((r) => isArea(r) && M.val(r) != null), 12);
+    const M = CHAIN[m], pool = levelPool(recs.filter((r) => isArea(r) && M.val(r) != null), 12);
     if (pool.length < 12) continue;
     const out = [], used = [];
     let A = pick1(pool);
@@ -680,10 +721,10 @@ function chainQs(recs) {
 
 // put them in order: four places that share a parent, sorted by one measure, far enough apart to leave no doubt
 const ORDER = {
-  ns: { label: N_("From north to south"), val: latOf, desc: true, ok: (a, b) => Math.abs(a - b) >= 0.012, fmt: null },
-  we: { label: N_("From west to east"), val: lonOf, desc: false, ok: (a, b) => Math.abs(a - b) >= 0.015, fmt: null },
-  elev: { label: N_("From lowest to highest, by average elevation"), val: elevOf, desc: false, ok: (a, b) => Math.abs(a - b) >= 20, fmt: (v) => O.fmtN(v) + " m" },
-  area: { label: N_("From largest to smallest, by area"), val: areaOf, desc: true, ok: (a, b) => Math.max(a, b) / Math.min(a, b) >= 1.25, fmt: (v) => O.fmtN(v, v < 100 ? 1 : 0) + " ha" },
+  ns: { label: N_("From north to south"), val: latOf, desc: true, ok: (a, b) => Math.abs(a - b) >= 0.012 * SEP(), fmt: null },
+  we: { label: N_("From west to east"), val: lonOf, desc: false, ok: (a, b) => Math.abs(a - b) >= 0.015 * SEP(), fmt: null },
+  elev: { label: N_("From lowest to highest, by average elevation"), val: elevOf, desc: false, ok: (a, b) => Math.abs(a - b) >= 20 * SEP(), fmt: (v) => O.fmtN(v) + " m" },
+  area: { label: N_("From largest to smallest, by area"), val: areaOf, desc: true, ok: (a, b) => Math.max(a, b) / Math.min(a, b) >= 1 + 0.25 * SEP(), fmt: (v) => O.fmtN(v, v < 100 ? 1 : 0) + " ha" },
 };
 function groupsOf(recs) {
   const by = new Map();
@@ -691,7 +732,7 @@ function groupsOf(recs) {
   return by;
 }
 function orderQs(recs, n = 6) {
-  const by = groupsOf(prefer(recs, 20)), out = [], seen = new Set();
+  const by = groupsOf(levelPool(recs, 20)), out = [], seen = new Set();
   const groups = shuffle([...by.entries()].filter(([, a]) => a.length >= 4));
   for (let guard = 0; out.length < n && guard < 80; guard++) {
     const g = groups.length ? groups[guard % groups.length] : null; if (!g) break;
@@ -710,7 +751,7 @@ function orderQs(recs, n = 6) {
 // odd one out: three places of one parent, one of a neighbouring parent of the same kind
 function oddQs(recs, n = 10) {
   const by = new Map(), out = [], seen = new Set();
-  prefer(recs, 20).forEach((r) => {
+  levelPool(recs, 20).forEach((r) => {
     if (r[2] === "FR" && r[4] === "grand_cru") return; // a grand cru can cross village lines
     if ((det(r[1]).states || []).length > 1) return;
     const p = parentKey(r[1]); if (topKey(p) || groupNode(p)) return;
@@ -754,17 +795,19 @@ function cluesOf(r) {
   return out;
 }
 function cluesQs(recs, n = 5, focus) {
-  const pool = prefer(recs.filter(isArea), 20), out = [], seen = new Set();
+  const pool = levelPool(recs.filter(isArea), 20), out = [], seen = new Set();
   const order = shuffle(pool.slice()).sort((a, b) => (focus.has(b[1]) ? 1 : 0) - (focus.has(a[1]) ? 1 : 0) || weightOf(b) - weightOf(a) + (Math.random() - 0.5) * 4);
   for (const r of order) {
     if (out.length >= n) break;
     if (seen.has(nm(r))) continue;
     const cl = cluesOf(r); if (cl.length < 4) continue;
-    const wrong = shuffle(pool.filter((x) => x[1] !== r[1] && x[3] === r[3] && x[2] === r[2] && nm(x) !== nm(r) && overlap(x[6], r[6]) < 0.5)).slice(0, 3).map(nm);
+    const like = (x) => x[1] !== r[1] && x[3] === r[3] && x[2] === r[2] && nm(x) !== nm(r) && overlap(x[6], r[6]) < 0.5;
+    const par = parentKey(r[1]), near = diff() === "hard" ? pool.filter((x) => like(x) && parentKey(x[1]) === par) : [];
+    const wrong = (near.length >= 3 ? shuffle(near) : shuffle(pool.filter(like))).slice(0, 3).map(nm);
     if (wrong.length < 3) continue;
     seen.add(nm(r));
     const options = shuffle([nm(r)].concat(wrong));
-    out.push({ key: "c:" + r[1], kind: "clues", q: t_("Which place is this?"), clues: cl.slice(0, 6), options, answer: options.indexOf(nm(r)), place: r[1], explain: lies(r) });
+    out.push({ key: "c:" + r[1], kind: "clues", q: t_("Which place is this?"), clues: cl.slice(0, 6), start: diff() === "easy" ? 2 : 1, options, answer: options.indexOf(nm(r)), place: r[1], explain: lies(r) });
   }
   return out;
 }
@@ -772,10 +815,10 @@ function cluesQs(recs, n = 5, focus) {
 async function gameQs(id, path) {
   const recs = placesIn(path.scope || []);
   await detailsFor(recs);
-  const focus = focusOf(path);
-  if (id === "blitz") return tfQs(recs, 80, focus);
+  const focus = focusOf(path); FOCUS = focus;
+  if (id === "blitz") return tfQs(levelPool(recs, 30), 80, focus);
   if (id === "chain") return chainQs(recs);
-  if (id === "sprint") return buildDrill(recs, ["find"], 10, focus);
+  if (id === "sprint") return buildDrill(levelPool(recs.filter(isArea), 12), ["find"], 10, focus);
   if (id === "order") return orderQs(recs, 6);
   if (id === "odd") return oddQs(recs, 10);
   if (id === "clues") return cluesQs(recs, 5, focus);
@@ -791,7 +834,7 @@ async function startGame(id, pid) {
   try {
     const qs = await gameQs(id, p);
     if (qs.length < (id === "order" || id === "clues" ? 3 : 5)) { O.toast(t_("Not enough data here for this game yet. Try another region.")); return; }
-    start(t_(def.title) + " · " + p.title, qs, back, { game: { id, path: p.id } });
+    start(t_(def.title) + " · " + p.title + " · " + diffName(), qs, back, { game: { id, path: p.id, diff: diff() } });
     // the games without a map question still show the region they are about
     const n = O.tnode((p.scope || [])[0]); if (n && n[2] && id !== "sprint" && id !== "order") O.fitTo(n[2], "appellation");
   } catch (e) { console.warn("study game", e); O.toast(t_("The questions could not be loaded right now.")); }
@@ -802,11 +845,16 @@ function gameCount(ok) {
   s.stats.answered++; if (ok) s.stats.right++;
   if (s.stats.days[s.stats.days.length - 1] !== today) { s.stats.days.push(today); if (s.stats.days.length > 400) s.stats.days = s.stats.days.slice(-400); }
 }
-const bestOf = (id) => { const b = ST().plan.best; return b && b[id] || 0; };
+const bestKey = (id) => id + ":" + diff();
+const bestOf = (id) => { const b = ST().plan.best; return b && b[bestKey(id)] || 0; };
+const diffName = () => t_((DIFFS.find((d) => d[0] === diff()) || DIFFS[1])[1]);
+function diffHtml() {
+  return '<div class="seg gm-diff" role="radiogroup" aria-label="' + esc(t_("Difficulty")) + '">' + DIFFS.map(([k, l]) => '<button type="button" role="radio" data-gm-diff="' + k + '" aria-checked="' + (diff() === k) + '">' + t_(l) + "</button>").join("") + "</div>";
+}
 function gamesHtml(p, compact) {
   const ps = gamePaths(), cur = p || gameScope();
-  return (compact ? "" : '<div class="gm-head"><h3>' + t_("Games") + '</h3><label>' + t_("Region") + ' <select id="gm-scope">' +
-      ps.map((x) => '<option value="' + esc(x.id) + '"' + (cur && x.id === cur.id ? " selected" : "") + ">" + esc(x.title) + "</option>").join("") + "</select></label></div>") +
+  return (compact ? '<div class="gm-head compact">' + diffHtml() + "</div>" : '<div class="gm-head"><h3>' + t_("Games") + '</h3><div class="gm-ctl">' + diffHtml() + '<label>' + t_("Region") + ' <select id="gm-scope">' +
+      ps.map((x) => '<option value="' + esc(x.id) + '"' + (cur && x.id === cur.id ? " selected" : "") + ">" + esc(x.title) + "</option>").join("") + "</select></label></div></div>") +
     '<div class="gm-grid' + (compact ? " compact" : "") + '">' + GAMES.map((g) => {
       const b = bestOf(g.id);
       return '<button class="gm" data-gm="' + g.id + '" data-gm-path="' + esc(cur ? cur.id : "") + '"><b>' + t_(g.title) + "</b>" + (compact ? "" : "<small>" + t_(g.sub) + "</small>") +
@@ -834,6 +882,34 @@ function certs() {
 }
 const chapter = (pl) => (pl.chapter === "am" ? "am" : "eu");
 // the exam as chosen: its level, with the chapter's own rows, test and sources where it has chapters
+// a member can prepare for several exams: plan.exams holds them all, plan.act the one shown; plan.exam, .date and
+// .chapter mirror the one shown, so the practice test and the exam card read it as before
+function examsOf(pl) {
+  if (!Array.isArray(pl.exams)) pl.exams = pl.exam || pl.date ? [{ exam: pl.exam, date: pl.date, chapter: pl.chapter }] : [];
+  return pl.exams;
+}
+function syncExam(pl) {
+  const ex = examsOf(pl);
+  pl.act = ex.length ? Math.min(Math.max(0, pl.act | 0), ex.length - 1) : 0;
+  const e = ex[pl.act] || {};
+  pl.exam = e.exam || undefined; pl.date = e.date || undefined; pl.chapter = e.chapter || undefined;
+}
+function examName(id) {
+  const c = certs(), e = c && c.by.get(id);
+  if (e) { const sh = e.body.short || e.body.name; return e.level.name.indexOf(sh) === 0 ? e.level.name : sh + " · " + e.level.name; }
+  const o = EXAM_OTHER.find((x) => x[0] === id);
+  return o ? t_(o[1]) : t_("New exam");
+}
+const daysTo = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date || "") ? Math.round((new Date(date + "T00:00:00") - new Date(dayStr() + "T00:00:00")) / 864e5) : null;
+function examsHtml(pl) {
+  const ex = examsOf(pl);
+  return '<div class="sd-exams">' + ex.map((e, i) => {
+    const d = daysTo(e.date);
+    return '<button type="button" class="sd-chip' + (i === pl.act ? " on" : "") + '" data-ex="' + i + '">' + esc(examName(e.exam)) +
+      (d == null ? "" : "<small>" + (d < 0 ? t_("done") : d === 1 ? t_("1 day") : t_("{n} days", { n: d })) + "</small>") + "</button>";
+  }).join("") + '<button type="button" class="sd-chip add" data-ex-add>+ ' + t_("Add an exam") + "</button>" +
+    (ex.length > 1 ? '<button type="button" class="sd-chip del" data-ex-del>' + t_("Remove this exam") + "</button>" : "") + "</div>";
+}
 function examOf(pl) {
   const c = certs(), e = c && c.by.get(pl.exam);
   if (!e) return null;
@@ -977,10 +1053,11 @@ function feedbackRow() {
     '<button class="mini-btn' + (n ? " on" : "") + '" data-fb="open">' + (n === 1 ? t_("1 new answer") : n ? t_("{n} new answers", { n }) : t_("Write to us")) + "</button></div>";
 }
 function todayHtml() {
-  const s = ST(), pl = s.plan, cfg = testCfg(), due = dueKeys().length, weak = weakPath(), tests = Array.isArray(pl.tests) ? pl.tests : [], last = tests[tests.length - 1];
+  const s = ST(), pl = s.plan; syncExam(pl);
+  const cfg = testCfg(), due = dueKeys().length, weak = weakPath(), tests = Array.isArray(pl.tests) ? pl.tests : [], last = tests[tests.length - 1];
   const days = /^\d{4}-\d{2}-\d{2}$/.test(pl.date || "") ? Math.round((new Date(pl.date + "T00:00:00") - new Date(dayStr() + "T00:00:00")) / 864e5) : null;
   const step = (n, title, sub, btn) => '<li><span class="sd-n">' + n + '</span><div><b>' + title + "</b><small>" + sub + "</small></div>" + btn + "</li>";
-  return '<section class="sd">' + feedbackRow() + '<div class="sd-exam">' +
+  return '<section class="sd">' + feedbackRow() + (examsOf(pl).length ? examsHtml(pl) : "") + '<div class="sd-exam">' +
     '<label>' + t_("I am preparing for") + '<select id="sd-exam"><option value="">' + t_("Choose…") + "</option>" + examOptions(pl) + "</select></label>" +
     '<label>' + t_("Exam date") + '<input type="date" id="sd-date" value="' + esc(pl.date || "") + '"></label>' +
     '<div class="sd-count"><b>' + (days == null ? "–" : Math.max(0, days)) + "</b><span>" + (days == null ? t_("add your exam date") : days < 0 ? t_("the exam date has passed") : days === 1 ? t_("day to your exam") : t_("days to your exam")) + "</span></div></div>" +
@@ -1101,9 +1178,17 @@ function wire() {
   body.dataset.stWired = "1";
   body.addEventListener("click", (e) => {
     if (!body.querySelector(".st-paths, .st-lessons, .st-lesson, .st-review, .gm-grid")) return;
-    const b = e.target.closest("[data-st], [data-st-path], [data-st-lesson], [data-st-quiz], [data-st-done], [data-st-drill], [data-st-map], [data-gm], [data-st-fc], [data-st-fcl]");
+    const b = e.target.closest("[data-st], [data-st-path], [data-st-lesson], [data-st-quiz], [data-st-done], [data-st-drill], [data-st-map], [data-gm], [data-st-fc], [data-st-fcl], [data-gm-diff], [data-ex], [data-ex-add], [data-ex-del]");
     if (!b) return;
     const d = b.dataset;
+    if (d.gmDiff) { ST().plan.diff = d.gmDiff; save(); O.renderDash(); return; }
+    if (d.ex != null || d.exAdd != null || d.exDel != null) {
+      const pl = ST().plan, ex = examsOf(pl);
+      if (d.ex != null) pl.act = +d.ex;
+      else if (d.exAdd != null) { ex.push({}); pl.act = ex.length - 1; }
+      else { ex.splice(pl.act || 0, 1); pl.act = 0; }
+      syncExam(pl); save(); O.renderDash(); return;
+    }
     if (d.gm) return startGame(d.gm, d.gmPath);
     if (d.stFc || d.stFcl) {
       const back = Object.assign({}, VIEW), P = d.stFc && DATA.byPath.get(d.stFc), L = d.stFcl && DATA.byLesson.get(d.stFcl);
@@ -1146,11 +1231,13 @@ function wire() {
   body.addEventListener("change", (e) => {
     if (e.target.id === "gm-scope") { ST().plan.gscope = e.target.value; save(); O.renderDash(); return; }
     if (e.target.id !== "sd-exam" && e.target.id !== "sd-date" && e.target.id !== "sd-chap") return;
-    const pl = ST().plan;
-    if (e.target.id === "sd-exam") pl.exam = e.target.value || undefined;
-    else if (e.target.id === "sd-chap") pl.chapter = e.target.value === "am" ? "am" : undefined;
-    else pl.date = e.target.value || undefined;
-    save(); O.renderDash();
+    const pl = ST().plan, ex = examsOf(pl);
+    if (!ex.length) { ex.push({}); pl.act = 0; }
+    const cur = ex[pl.act] || (ex[pl.act = 0]);
+    if (e.target.id === "sd-exam") cur.exam = e.target.value || undefined;
+    else if (e.target.id === "sd-chap") cur.chapter = e.target.value === "am" ? "am" : undefined;
+    else cur.date = e.target.value || undefined;
+    syncExam(pl); save(); O.renderDash();
   });
 }
 
@@ -1173,8 +1260,9 @@ css.textContent = `
 .qz-o button, .qz-row button, .qz-row a, .qz-pay a, .st-drills .primary, .st-review .primary { text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line, #2a2a31);
   background: var(--bg3); color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
 .qz-o button:hover:not(:disabled) { border-color: var(--gold-line); }
-.qz-o button.right { border-color: #6f9d5a; background: #1d2a18; }
-.qz-o button.wrong { border-color: #b45f4f; background: #2c1a17; }
+.qz-o button.right { border-color: var(--vine); background: color-mix(in srgb, var(--vine) 26%, var(--bg3)); font-weight: 600; }
+.qz-o button.wrong { border-color: var(--err); background: color-mix(in srgb, var(--err) 22%, var(--bg3)); }
+.qz-o button.right::after { content: " ✓"; color: var(--vine); } .qz-o button.wrong::after { content: " ✕"; color: var(--err); }
 .qz-o button.ghost, .qz-row .ghost { background: none; color: var(--muted, #8d877c); }
 .qz-f { margin-top: 12px; padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--line, #2a2a31); background: var(--bg2); font-size: 13.5px; }
 .qz-f.ok { border-left-color: #6f9d5a; } .qz-f.no { border-left-color: #b45f4f; }
@@ -1213,6 +1301,17 @@ css.textContent = `
 .fc-f { margin: 0; font: 500 20px/1.3 var(--f-display); } .fc-b { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text2); line-height: 1.55; }
 .fc-row kbd { font: 11px var(--f-mono); opacity: .6; margin-left: 4px; }
 .gm-rec { color: var(--gold); font-weight: 600; }
+.qz-styles { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0 0; }
+.qz-styles button { flex: 1; border: 1px solid var(--line); background: var(--bg3); color: var(--muted); border-radius: 8px; padding: 5px 8px; font: 12px var(--f-body); cursor: pointer; }
+.qz-styles button[aria-checked="true"] { border-color: var(--gold); color: var(--parchment); }
+.qz-mapbtn[aria-expanded="true"] { color: var(--gold); }
+.gm-ctl { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.gm-head.compact { margin: 0 0 8px; }
+.gm-diff { display: inline-flex; } .gm-diff button { padding: 5px 10px; font-size: 12px; }
+.sd-exams { display: flex; gap: 6px; flex-wrap: wrap; }
+.sd-chip { display: inline-flex; gap: 6px; align-items: baseline; border: 1px solid var(--line); background: var(--bg2); color: var(--parchment); border-radius: 999px; padding: 6px 12px; font: 13px var(--f-body); cursor: pointer; }
+.sd-chip small { color: var(--muted); font: 11.5px var(--f-mono); }
+.sd-chip.on { border-color: var(--gold); background: var(--gold-bg); } .sd-chip.add, .sd-chip.del { color: var(--muted); border-style: dashed; } .sd-chip.del { border-style: solid; }
 .gm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 18px; } .gm-head h3 { margin: 0; }
 .gm-head label { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
 .gm-head select { background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; color: var(--parchment); font: 12.5px var(--f-body); max-width: 220px; }

@@ -860,6 +860,11 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
 .terrain-wait { display: flex; align-items: center; gap: 8px; }
 .terrain-wait i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); border-top-color: transparent; animation: spin .9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.qz-pin { width: 18px; height: 18px; pointer-events: none; }
+.qz-pin i { position: absolute; inset: 0; border-radius: 50%; background: #ffd76a; border: 2px solid #1a1408; box-shadow: 0 0 0 2px rgba(255,215,106,.35); }
+.qz-pin::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 2px solid #ffd76a; animation: qzpulse 1.6s ease-out infinite; }
+@keyframes qzpulse { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .qz-pin::before { animation: none; opacity: .6; } }
 
 @media (max-width: 760px) {
   .viewbar { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: 16px; }
@@ -1350,6 +1355,13 @@ function addTreeHl(src, sourceLayers, zoom, before) {
         "fill-opacity": ["case", ["==", ["coalesce", ["feature-state", "sp"], 0], 2], 0.55, ["==", ["coalesce", ["feature-state", "sp"], 0], 1], 0.42, 0] } }, before);
     map.addLayer({ id, type: "line", source: src, "source-layer": sl, ...zoom,
       paint: { "line-color": "#f2d48a", "line-opacity": ["case", THL, 1, 0], "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 12, 2.6] } }, before);
+    // the place of a quiz question: a gold fill, a dark halo and a thick bright line, readable on every base map
+    const QZS = ["boolean", ["feature-state", "qz"], false];
+    map.addLayer({ id: id + "-qzf", type: "fill", source: src, "source-layer": sl, ...zoom, paint: { "fill-color": "#f2c75c", "fill-opacity": ["case", QZS, 0.38, 0] } }, before);
+    map.addLayer({ id: id + "-qzh", type: "line", source: src, "source-layer": sl, ...zoom,
+      paint: { "line-color": "#1a1408", "line-opacity": ["case", QZS, 0.55, 0], "line-width": ["interpolate", ["linear"], ["zoom"], 4, 5, 12, 8], "line-blur": 2 } }, before);
+    map.addLayer({ id: id + "-qzl", type: "line", source: src, "source-layer": sl, ...zoom,
+      paint: { "line-color": "#ffd76a", "line-opacity": ["case", QZS, 1, 0], "line-width": ["interpolate", ["linear"], ["zoom"], 4, 2.2, 12, 3.6] } }, before);
   });
 }
 
@@ -4228,6 +4240,30 @@ function applyStudyProgress() {
   featureRefs([...SP.keys()]).forEach((f) => { try { map.setFeatureState(f, { sp: SP.get(f.id) }); spMarks.push(f); } catch (e) {} });
 }
 function studyProgress(m) { SP = m && m.size ? m : null; if (map.getStyle && map.getStyle()) applyStudyProgress(); }
+// the place a quiz question is about: the strong outline above, and a pulsing ring at its centre so a small place is
+// found at once even when the map is zoomed out
+let QZID = null, qzMarks = [], qzSrcN = 0, qzPin = null;
+function applyQuizMark() {
+  qzMarks.forEach((f) => { try { map.removeFeatureState(f, "qz"); } catch (e) {} });
+  qzMarks = []; qzSrcN = Object.keys(map.getStyle().sources).length;
+  if (!QZID) return;
+  featureRefs([QZID]).forEach((f) => { try { map.setFeatureState(f, { qz: true }); qzMarks.push(f); } catch (e) {} });
+}
+function quizMark(id, at) {
+  QZID = id && byId.has(id) ? id : null;
+  if (qzPin) { qzPin.remove(); qzPin = null; }
+  if (map.getStyle && map.getStyle()) applyQuizMark();
+  if (!QZID) return;
+  // the pin goes on the centre of the outline (at, from the details) and only on places small enough to need it:
+  // a regional appellation spread over a whole region is plain to see, and its centre can fall outside it
+  const r = byId.get(QZID), b = r[6];
+  if (b && (b[2] - b[0] > 0.25 || b[3] - b[1] > 0.2)) return;
+  const c = at || (b ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : null);
+  if (!c) return;
+  const el = document.createElement("div"); el.className = "qz-pin"; el.innerHTML = "<i></i>";
+  qzPin = new maplibregl.Marker({ element: el }).setLngLat(c).addTo(map);
+}
+map.on("idle", () => { if (QZID && Object.keys(map.getStyle().sources).length !== qzSrcN) applyQuizMark(); });
 // tiles of a region load as the reader moves: colour what has just arrived
 map.on("idle", () => { if (SP && Object.keys(map.getStyle().sources).length !== spSrcN) applyStudyProgress(); });
 
@@ -5864,7 +5900,7 @@ if (WEB) {
     renderDash: () => { if (!$("dash").hidden) renderDash(); }, toast, esc, t_, search, placeOf, recOf, kindOf, cname, store, LOCALE,
     // for study.js
     get INDEX() { return INDEX; }, byId, getDetails, fitTo, markSelected, clearSelected, quizMode, placesAt, closeDash, goTo,
-    tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; },
+    tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; }, quizMark, setBase, get baseMap() { return baseMap; },
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
     get preview() { return PREVIEW; }, setPreview, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for forum.js
