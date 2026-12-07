@@ -127,6 +127,8 @@ h2{font:600 26px/1.2 var(--f-display);margin:36px 0 10px}
 .note{color:var(--muted);font-size:14px}
 .badge{display:inline-block;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font:500 12px var(--f-mono);margin-right:6px}
 .badge.top{border-color:var(--gold);color:var(--gold)}.badge.pc{border-color:var(--copper);color:var(--copper)}
+figure.map{margin:22px 0 4px;max-width:440px}figure.map img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figure.map figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
 .cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 6px;padding:11px 18px;border-radius:999px;background:var(--parchment);color:var(--night);
 font-weight:600;text-decoration:none}.cta:hover{background:#fff8ea}
 .cta.ghost{background:transparent;color:var(--parchment);border:1px solid var(--line)}.cta.ghost:hover{background:transparent;border-color:var(--parchment)}
@@ -477,6 +479,14 @@ def main():
             b.append(f'<div class="atlas-note">{esc(d["atlas_note"])}</div>')
         b.append(f'<a class="cta" href="/#{esc(pid)}">Open {esc(name)} on the map →</a>'
                  '<p class="note">The map shows the official outline with relief, 3D terrain, slope and exposure, climate and soil.</p>')
+        # A page that answers "<place> map" should show one. First step: appellations and regions only (about 1,700 pages),
+        # to measure what the image function costs before the vineyard sites get it too. Same image as og:image.
+        has_map = level in ("appellation", "region")
+        if has_map:
+            kind = (LEVEL.get(level, "place")).lower()
+            b.append(f'<figure class="map"><a href="/#{esc(pid)}"><img src="/api/story?id={esc(pid)}&amp;format=square" width="1080" height="1080" '
+                     f'loading="lazy" decoding="async" alt="Map of {esc(name)}: outline of the {esc(kind)} in {esc(cname(cc))}"></a>'
+                     f'<figcaption>Map of {esc(name)}. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
 
         facts = []
         add = lambda k, v: v not in (None, "", "na", []) and facts.append((k, v))
@@ -651,6 +661,8 @@ def main():
                "containedInPlace": {"@type": "Country", "name": cname(cc)}}, crumbs_ld(pid, name, path)]
         if d.get("lat") is not None:
             ld[0]["geo"] = {"@type": "GeoCoordinates", "latitude": d["lat"], "longitude": d["lon"]}
+        if has_map:
+            ld[0]["image"] = f"{SITE}/api/story?id={pid}&format=square"
         if d.get("official_name") and d["official_name"] != name:
             ld[0]["alternateName"] = d["official_name"]
         if prec and prec[1] in url_of:
