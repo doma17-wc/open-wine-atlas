@@ -1185,19 +1185,24 @@ function statusLine() {
     '<div class="tile"><b>' + st + "</b><span>" + (st === 1 ? t_("day in a row") : t_("days in a row")) + "</span></div>" +
     '<div class="tile"><b>' + (member() ? "∞" : leftToday()) + "</b><span>" + (member() ? t_("questions today, no limit") : t_("free questions left today")) + "</span></div></div>";
 }
+// the regions first: each opens its study space. A compact card with how far the member is.
+function regionsHtml() {
+  return '<div class="st-head2"><h3>' + t_("Your regions") + '</h3><span class="note">' + t_("Open a region for its study space: the checklist of every place, your notes, your own flashcards, your sources and the map.") + "</span></div>" +
+    '<div class="st-regions">' + DATA.paths.map((p) => {
+      const done = p.lessons.filter((l) => ST().done[l.id]).length;
+      const recs = p.scope && p.scope.length ? regionPlaces(p) : [], sp = spaceGet(p.id), kn = recs.filter((r) => statusOf(sp, r[1]) === 2).length;
+      const pct = recs.length ? Math.round(100 * kn / recs.length) : Math.round(100 * done / p.lessons.length);
+      const extra = sp.cards.length + sp.src.length + regionNotes(p).length;
+      return '<button class="st-region" data-st-path="' + esc(p.id) + '"><span class="rs-ring sm" style="--p:' + pct + '"><b>' + pct + "%</b></span><span><b>" + esc(p.title) + "</b><small>" +
+        (recs.length ? t_("{k} of {n} places known", { k: kn, n: recs.length }) + " · " : "") + t_("{r} of {n} lessons", { r: done, n: p.lessons.length }) + (extra ? " · " + t_("{n} of your own", { n: extra }) : "") + "</small></span><i>→</i></button>";
+    }).join("") + "</div>";
+}
 function hub() {
   const due = dueKeys().length, cards = Object.keys(ST().cards).length;
   return '<p class="lead">' + t_("Learn the wine regions of the world on the map. Read a lesson, then test yourself: where a place is, its grapes, its rank, its neighbours. What you miss comes back until you know it.") + "</p>" +
-    (preview() ? todayHtml() : "") + gamesHtml(null, false) + (preview() ? "" : soonHtml()) + statusLine() + (VIEW.pay ? paywallHtml() : "") +
+    regionsHtml() + gamesHtml(null, false) + (preview() ? todayHtml() : soonHtml()) + statusLine() + (VIEW.pay ? paywallHtml() : "") +
     (preview() ? "" : '<div class="st-review"><div><b>' + t_("Review") + "</b><span>" + (cards ? t_("{n} cards due today, out of {all}", { n: due, all: cards }) : t_("Every question you answer becomes a card here.")) + "</span></div>" +
     '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button></div>") +
-    "<h3>" + t_("Study paths") + '</h3><p class="note">' + t_("Open a path for its study space: the checklist of every place, your notes, your own flashcards, your sources and the map.") + '</p><div class="st-paths">' + DATA.paths.map((p) => {
-      const done = p.lessons.filter((l) => ST().done[l.id]).length;
-      const recs = p.scope && p.scope.length ? regionPlaces(p) : [], sp = spaceGet(p.id), kn = recs.filter((r) => statusOf(sp, r[1]) === 2).length;
-      return '<button class="st-path" data-st-path="' + esc(p.id) + '"><b>' + esc(p.title) + "</b><span>" + esc(t_(p.level)) + " · " + t_("{n} lessons", { n: p.lessons.length }) +
-        (recs.length ? " · " + t_("{k} of {n} places known", { k: kn, n: recs.length }) : "") + "</span>" +
-        '<span class="st-prog"><i style="width:' + (100 * done / p.lessons.length).toFixed(0) + '%"></i></span><small>' + esc(p.summary) + "</small></button>";
-    }).join("") + "</div>" +
     '<p class="note">' + t_("Lessons are written by the atlas editors and checked against the official rules. Drills are built from the atlas data.") + "</p>" +
     '<p class="note">' + t_("The levels are our own. As a guide, Intermediate suits students between WSET Level 2 and 3, Advanced suits Level 3 to Diploma. Open Wine Atlas is independent and is not affiliated with or endorsed by WSET, the Court of Master Sommeliers or the Institute of Masters of Wine.") + "</p>";
 }
@@ -1420,7 +1425,7 @@ function wire() {
   body.dataset.stWired = "1";
   wireSpace(body);
   body.addEventListener("click", (e) => {
-    if (!body.querySelector(".st-paths, .st-lessons, .st-lesson, .st-review, .gm-grid, .rs")) return;
+    if (!body.querySelector(".st-paths, .st-regions, .st-lessons, .st-lesson, .st-review, .gm-grid, .rs")) return;
     const b = e.target.closest("[data-st], [data-st-path], [data-st-lesson], [data-st-quiz], [data-st-done], [data-st-drill], [data-st-map], [data-gm], [data-st-fc], [data-st-fcl], [data-gm-diff], [data-ex], [data-ex-add], [data-ex-del]");
     if (!b) return;
     const d = b.dataset;
@@ -1553,6 +1558,11 @@ css.textContent = `
 .qz-hud button { border: 0; border-radius: 999px; background: #3fd8ff; color: #04121a; font: 600 12.5px var(--f-body, sans-serif); padding: 6px 12px; cursor: pointer; white-space: nowrap; }
 @media (max-width: 760px) { .qz-hud { bottom: auto; top: calc(12px + env(safe-area-inset-top, 0px)); } }
 .rs-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.st-head2 { display: grid; gap: 2px; margin: 6px 0 10px; } .st-head2 h3 { margin: 0; }
+.st-regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-bottom: 18px; }
+.st-region { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg2); color: inherit; font: inherit; cursor: pointer; }
+.st-region:hover { border-color: var(--gold-line); } .st-region b { display: block; font: 600 16px/1.2 var(--f-display); } .st-region small { color: var(--muted); font-size: 12px; } .st-region i { color: var(--muted); font-style: normal; }
+.rs-ring.sm { width: 42px; height: 42px; } .rs-ring.sm b { width: 33px; height: 33px; font-size: 10.5px; }
 .rs-head .st-title { font: 600 28px/1.15 var(--f-display); text-transform: none; letter-spacing: 0; color: var(--parchment); margin: 0 0 4px; }
 .rs-sum { margin: 0; color: var(--muted); font-size: 13px; }
 .rs-ring { --p: 0; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--line) 0); }
