@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import unicodedata
+from collections import Counter
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,6 +64,11 @@ def fmt_n(v, d=0):
     except (TypeError, ValueError):
         return esc(v)
     return f"{n:,.{d}f}".rstrip("0").rstrip(".") if d else f"{n:,.0f}"
+
+
+def cap(s):
+    s = str(s)
+    return s[:1].upper() + s[1:]
 
 
 def fmt_list(a):
@@ -285,7 +291,7 @@ def main():
         lvl = "vineyard_DE" if level == "vineyard" and cc == "DE" else level
         what = ("a " + wt) if wt else WHAT.get(f"{rank} {level}") or WHAT.get(lvl) or "a place"
         area = d.get("area_ha")
-        towns = d.get("gemarkungen") or d.get("communes") or []
+        towns = [cap(x) for x in d.get("gemarkungen") or d.get("communes") or []]
         t = f"{name} is {what}{' of ' + parent if parent else ''} in {cname_run(cc)}"
         if area:
             t += f", covering {fmt_n(area, 1)} ha"
@@ -310,6 +316,76 @@ def main():
         if at:
             t += " " + at
         return t
+
+    SPARK = {"Sparkling Wine", "Quality Sparkling Wine", "Quality Aromatic Sparkling Wine", "Semi-Sparkling Wine"}
+
+    def wine_style(wines, cat):
+        """What the place is known for, in the words a searcher uses: fortified, sparkling, or its colours."""
+        cats = {w.get("category") for w in wines if w.get("category")}
+        cols = list(dict.fromkeys(w["colour"].lower() for w in wines if w.get("colour")))
+        if cats and cats <= {"Liqueur Wine"}:
+            return "fortified sweet wine (vin doux naturel)" if "vin doux naturel" in (cat or "").lower() else "fortified wine"
+        if not cols:
+            return ""
+        if cats and cats <= SPARK:
+            return f"{fmt_list(cols)} {'semi-sparkling' if cats == {'Semi-Sparkling Wine'} else 'sparkling'} wine"
+        return f"{fmt_list(cols)} wine" + (" and sparkling wine" if cats & (SPARK - {"Semi-Sparkling Wine"}) else "")
+
+    def first_sentence(t):
+        m = re.match(r"(.+?[.!?])(?:\s|$)", " ".join(str(t).split()))
+        return m.group(1) if m else " ".join(str(t).split())
+
+    def meta_desc(r, d, pd, tn):
+        """The line under the title in search results. It leads with what the place is known for (the atlas note,
+        or the wine style and grapes), then where it is, then what the page holds. The lead on the page keeps the full facts."""
+        name, cc, level, rank, parent = r[0], r[2], r[3], r[4], r[5]
+        note = first_sentence(d["atlas_note"]) if d.get("atlas_note") else ""
+        if 40 <= len(note) <= 135:
+            own = norm(note).startswith(norm(name)) or ":" in note[:45]
+            t = note if own else f"{tn}: {note}"
+            for tail in (" Official map, grape rules, terrain and soil.", " Map, rules and terrain."):
+                if len(t) + len(tail) <= 155:
+                    return t + tail
+            return clip(t)
+        wines = d.get("wines") or pd.get("wines") or []
+        hint = {"blanc": "White", "bianco": "White", "rouge": "Red", "rosso": "Red", "rose": "Rosé", "rosato": "Rosé"}
+        named = {hint[w] for w in norm(name).split() if w in hint}
+        if named and any(w.get("colour") in named for w in wines):
+            wines = [w for w in wines if w.get("colour") in named]  # "Mâcon Villages (Blanc)" is white, whatever the parent allows
+        style = wine_style(wines, d.get("category") or pd.get("category"))
+        # a grape counts once per wine, its colours together (Grenache, not Grenache Noir, Gris and Blanc)
+        allg = {grape_name(g) for w in wines for g in w.get("main") or []}
+        base = lambda g: min((m for m in allg if g == m or g.startswith(m + " ")), key=len)
+        cnt = Counter(b for w in wines for b in dict.fromkeys(base(grape_name(g)) for g in w.get("main") or []))
+        # name grapes only when that is the whole truth (three or fewer), or when one or two carry most of the wines;
+        # a long list cut short would put a minor grape forward (Carmenère for Saint-Julien)
+        if len(cnt) <= 3:
+            mains, frm = [g for g, _ in cnt.most_common()], "from"
+        else:
+            lead = [g for g, n in cnt.most_common() if n >= 0.6 * len(wines)]
+            mains, frm = (lead if len(lead) <= 2 else []), "mainly from"
+        wt = world_type(r, d)
+        lvl = "vineyard_DE" if level == "vineyard" and cc == "DE" else level
+        if wt and tn.lower().endswith(" " + wt.lower()):
+            wt = ""  # "Rivadavia IG: IG of Mendoza" says it twice
+        what = re.sub(r"^an? ", "", ("a " + wt) if wt else WHAT.get(f"{rank} {level}") or WHAT.get(lvl) or "a place")
+        city = d.get("near_city")
+        near = f"near {city[0]}" if city and city[1] < 60 and norm(city[0]) not in norm(name) else ""
+        if style:
+            t = f"{tn}: {style}" + (f" {frm} {fmt_list(mains)}" if mains else "") + ", " + ", ".join(x for x in (near, parent, cname(cc)) if x) + "."
+        else:
+            t = f"{tn}: {what}{' of ' + parent if parent else ''} in {cname_run(cc)}{', ' + near if near else ''}."
+        tr, area = d.get("terrain") or {}, d.get("area_ha")
+        slope = tr.get("s", [0])[0] if isinstance(tr.get("s"), list) else 0
+        rules = "grape rules, " if wines else ""
+        for tail in ((f" {fmt_n(area)} ha on the official map, with {rules}terrain and soil." if area else ""),
+                     f" Official map, {rules}terrain and soil.", " Map and terrain."):
+            if tail and len(t) + len(tail) <= 155:
+                t += tail
+                break
+        if slope >= 15 and len(t) + 17 <= 155:
+            t += f" Mean slope {round(slope)}°."
+        return clip(t)
 
     SECT16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
     SECT8 = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"]
@@ -376,10 +452,13 @@ def main():
         typ = d.get("type") or LEVEL.get(level, "")
         st = short_type(r, d)
         summ = summary(r, d, pd)
-        tn = f"{name}{' ' + st if st and st.lower() not in name.lower() and st not in ('Appellation', 'Sub-zone', 'Vineyard site', 'Wine region') else ''}"
+        tn = f"{name}{' ' + st if st and st.lower() not in name.lower() and st not in ('Appellation', 'Sub-zone', 'Vineyard site', 'Wine region', 'Vineyard', 'Wine') else ''}"
+        gem = d.get("gemarkungen") or []
+        if level == "vineyard" and cc == "DE" and gem and norm(gem[0]) not in norm(name):
+            tn = f"{name}, {cap(gem[0])}"  # many German sites share a name: the village tells them apart
         title = fit_title(f"{tn}: wine map, rules and terrain | Open Wine Atlas", f"{tn}: wine map, rules and terrain",
                           f"{tn}: wine map and terrain", f"{tn}: wine map", tn)
-        desc = clip(summ)
+        desc = meta_desc(r, d, pd, tn)
 
         badges = ""
         if rank in RANK:
@@ -585,6 +664,21 @@ def main():
                 out.append(f"<li>{link(c)}<span class=\"k\">{nodes[c][4] if len(nodes[c]) > 4 else ''} places</span></li>")
         return "<ul class=\"cols\">" + "".join(out) + "</ul>"
 
+    def node_desc(k, head, tail):
+        """Search line for a region or country: the names inside it, which is what people look for, then what the map shows."""
+        kids = [node_name(c) for c in nodes[k][3] or [] if c in by_id or c in nodes]
+        t = head
+        if kids:
+            shown = []
+            for n in kids:
+                if len(t) + len(", ".join(shown + [n])) + len(tail) + 14 > 155:
+                    break
+                shown.append(n)
+            if shown:
+                t += ": " + ", ".join(shown)
+                return clip(f"{t}{' and more' if len(shown) < len(kids) else ''}. {tail}")
+        return clip(f"{t}. {tail}")
+
     for k, v in nodes.items():
         if not (k.startswith("g:") and "/" in k):
             continue
@@ -593,7 +687,7 @@ def main():
         lead = f"{name} is a wine region of {cname_run(cc)} with {count} wine places in the atlas: appellations, sub-zones, crus and vineyard sites from the official registers."
         body = (crumbs_html(k) + f'<div class="eyebrow">{esc(cname(cc))} · Wine region</div><h1>{esc(name)}</h1><p class="lead">{esc(lead)}</p>'
                 f'<a class="cta" href="/">Explore {esc(name)} on the map →</a><h2>Places in {esc(name)}</h2>' + list_node_children(k))
-        write(path, page(fit_title(f"{name} wine region: appellations map | Open Wine Atlas", f"{name} wine region: appellations map", f"{name} wine map"), clip(lead), path, body, [crumbs_ld(k, name, path)]))
+        write(path, page(fit_title(f"{name} wine region: appellations map | Open Wine Atlas", f"{name} wine region: appellations map", f"{name} wine map"), node_desc(k, f"{name} wine map", f"{count} wine places of {cname_run(cc)} with official outlines, grape rules and terrain."), path, body, [crumbs_ld(k, name, path)]))
         urls.append((path, "monthly", "0.8"))
 
     # ---------- country pages
@@ -610,7 +704,7 @@ def main():
                     f"from the official registers, with outlines, rules, grapes, terrain and climate on the map.")
             body = (crumbs_html(g) + f'<div class="eyebrow">{esc(root_name)}</div><h1>Wine map of {esc(cname(cc))}</h1><p class="lead">{esc(lead)}</p>'
                     f'<a class="cta" href="/">Open the map →</a><h2>Regions and places</h2>' + list_node_children(g))
-            write(path, page(fit_title(f"{cname(cc)} wine map: {count} appellations and wine regions | Open Wine Atlas", f"{cname(cc)} wine map: {count} appellations and wine regions", f"{cname(cc)} wine map: {count} appellations"), clip(lead), path, body, [crumbs_ld(g, cname(cc), path)]))
+            write(path, page(fit_title(f"{cname(cc)} wine map: {count} appellations and wine regions | Open Wine Atlas", f"{cname(cc)} wine map: {count} appellations and wine regions", f"{cname(cc)} wine map: {count} appellations"), node_desc(g, f"{cname(cc)} wine map", f"{count} wine places with official outlines, grapes, terrain and climate."), path, body, [crumbs_ld(g, cname(cc), path)]))
             urls.append((path, "monthly", "0.9"))
             countries.append((root_name, cc, count))
 
