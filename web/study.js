@@ -1203,6 +1203,7 @@ function hub() {
     regionsHtml() + gamesHtml(null, false) + (preview() ? todayHtml() : soonHtml()) + statusLine() + (VIEW.pay ? paywallHtml() : "") +
     (preview() ? "" : '<div class="st-review"><div><b>' + t_("Review") + "</b><span>" + (cards ? t_("{n} cards due today, out of {all}", { n: due, all: cards }) : t_("Every question you answer becomes a card here.")) + "</span></div>" +
     '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button></div>") +
+    dataHtml() +
     '<p class="note">' + t_("Lessons are written by the atlas editors and checked against the official rules. Drills are built from the atlas data.") + "</p>" +
     '<p class="note">' + t_("The levels are our own. As a guide, Intermediate suits students between WSET Level 2 and 3, Advanced suits Level 3 to Diploma. Open Wine Atlas is independent and is not affiliated with or endorsed by WSET, the Court of Master Sommeliers or the Institute of Masters of Wine.") + "</p>";
 }
@@ -1241,7 +1242,8 @@ function spaceHead(p) {
     '<p class="rs-sum">' + (scope ? t_("{k} of {n} places known", { k: known, n: recs.length }) + " · " + t_("{s} studying", { s: studying }) + " · " : "") +
       t_("{r} of {n} lessons read", { r: read, n: p.lessons.length }) + "</p></div>" +
     (scope ? '<div class="rs-ring" style="--p:' + pct + '"><b>' + pct + "%</b></div>" : "") + "</div>" +
-    (scope ? '<div class="row rs-maps"><button class="mini-btn" data-rs-map="' + esc(p.id) + '">' + t_("Open the map of this region") + '</button><button class="mini-btn" data-rs-png="' + esc(p.id) + '">' + t_("Save the map as an image") + "</button></div>" : "") +
+    '<div class="row rs-maps">' + (scope ? '<button class="mini-btn" data-rs-map="' + esc(p.id) + '">' + t_("Open the map of this region") + '</button><button class="mini-btn" data-rs-png="' + esc(p.id) + '">' + t_("Save the map as an image") + "</button>" : "") +
+      '<span class="rs-sep"></span><button class="mini-btn" data-rs-print>' + t_("Print or save as PDF") + '</button><button class="mini-btn" data-rs-md>' + t_("Download as text") + '</button><button class="mini-btn" data-rs-anki>' + t_("Flashcards for Anki") + "</button></div>" +
     '<nav class="rs-tabs" role="tablist">' + RS_TABS.filter(([k]) => scope || k === "learn" || k === "notes" || k === "cards" || k === "sources").map(([k, l]) => {
       const n = k === "notes" ? regionNotes(p).length : k === "cards" ? sp.cards.length : k === "sources" ? sp.src.length : k === "places" ? recs.length : 0;
       return '<button role="tab" aria-selected="' + (tab === k) + '" data-rs-tab="' + k + '">' + t_(l) + (n ? " <small>" + n + "</small>" : "") + "</button>";
@@ -1305,6 +1307,7 @@ function notesTab(p) {
     '<label>' + t_("Place (optional)") + placeSelect(p, "rs-np", n.placeId) + "</label>" +
     '<label>' + t_("Note") + '<textarea id="rs-nb" maxlength="20000" rows="12" placeholder="' + esc(t_("Write as you study. Soils, exposures, rules, producers, what you want to taste.")) + '">' + esc(n.body || "") + "</textarea></label>" +
     '<div class="row"><button class="primary" type="submit">' + t_("Save note") + "</button>" +
+    (cur ? '<button class="mini-btn" type="button" data-rs-printnote="' + esc(cur.id) + '">' + t_("Print") + "</button>" : "") +
     (cur ? '<button class="mini-btn warn" type="button" data-rs-delnote="' + esc(cur.id) + '">' + (RS.del === cur.id ? t_("Click again to delete") : t_("Delete")) + "</button>" : "") +
     '<span class="note">' + t_("Also in your Notebook.") + "</span></div></form></div>";
 }
@@ -1349,10 +1352,16 @@ function downloadMap(p) {
 }
 function wireSpace(body) {
   body.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-rs-tab], [data-rs-filter], [data-rs-st], [data-rs-fav], [data-rs-note], [data-rs-newnote], [data-rs-opennote], [data-rs-delnote], [data-rs-study], [data-rs-opencard], [data-rs-newcard], [data-rs-delcard], [data-rs-delsrc], [data-rs-map], [data-rs-png]");
+    const b = e.target.closest("[data-rs-tab], [data-rs-filter], [data-rs-st], [data-rs-fav], [data-rs-note], [data-rs-newnote], [data-rs-opennote], [data-rs-delnote], [data-rs-study], [data-rs-opencard], [data-rs-newcard], [data-rs-delcard], [data-rs-delsrc], [data-rs-map], [data-rs-png], [data-rs-print], [data-rs-md], [data-rs-anki], [data-rs-printnote], [data-rs-backup]");
     if (!b || !DATA) return;
-    const d = b.dataset, p = DATA.byPath.get(VIEW.path);
+    const d = b.dataset;
+    if (d.rsBackup != null) return backupAll();
+    const p = DATA.byPath.get(VIEW.path);
     if (!p) return;
+    if (d.rsPrint != null) return printPage(p.title, regionSheet(p));
+    if (d.rsMd != null) return dl(fileName(p.title) + ".md", regionMarkdown(p), "text/markdown;charset=utf-8");
+    if (d.rsAnki != null) return dl(fileName(p.title) + " flashcards.txt", ankiText(p));
+    if (d.rsPrintnote) { const n = MY.notes.find((x) => x.id === d.rsPrintnote); if (n) notePrint(n); return; }
     if (d.rsTab) { VIEW = Object.assign({}, VIEW, { tab: d.rsTab }); RS.del = null; }
     else if (d.rsFilter) RS.filter = d.rsFilter;
     else if (d.rsSt) { const sp = spaceOf(p.id), s = statusOf(sp, d.rsSt); sp.st[d.rsSt] = (s + 1) % 3; save(); }
@@ -1370,6 +1379,12 @@ function wireSpace(body) {
     else if (d.rsPng) return downloadMap(p);
     KNOWN = null;
     O.renderDash();
+  });
+  body.addEventListener("change", (e) => {
+    if (e.target.id !== "rs-restore" || !e.target.files || !e.target.files[0]) return;
+    const f = e.target.files[0];
+    if (f.size > 20 * 1024 * 1024) { O.toast(t_("This file is too large for a backup.")); return; }
+    f.text().then(restoreFrom).catch(() => O.toast(t_("This file is not an Open Wine Atlas backup.")));
   });
   // remember which groups of the checklist are folded
   body.addEventListener("toggle", (e) => { const g = e.target.closest && e.target.closest("[data-rs-grp]"); if (g) RS.open[g.dataset.rsGrp] = g.open; }, true);
@@ -1402,6 +1417,97 @@ function wireSpace(body) {
     O.renderDash();
   });
 }
+// ---------- export and print: a region as a study sheet (print or PDF from the print dialog), the notes as text,
+// the own cards for Anki, a single note; and the whole of My atlas as a backup file that can be restored.
+function dl(name, text, type) {
+  const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+const fileName = (s) => String(s).replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/\s+/g, " ").trim();
+const STMARK = ["☐", "◐", "☑"];
+function regionData(p) {
+  const sp = spaceGet(p.id), recs = regionPlaces(p), groups = new Map();
+  recs.forEach((r) => { const pk = parentKey(r[1]) || ""; (groups.get(pk) || groups.set(pk, []).get(pk)).push(r); });
+  return { sp, recs, groups, notes: regionNotes(p) };
+}
+// a printable page: white, serif, in a new window that opens the print dialog (print or "Save as PDF")
+function printPage(title, html) {
+  const w = window.open("", "_blank");
+  if (!w) { O.toast(t_("Allow pop-ups for openwineatlas.com to print.")); return; }
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + "</title><style>" +
+    "body{font:11.5pt/1.55 Georgia,'Times New Roman',serif;color:#1a1a1c;margin:18mm 16mm;max-width:180mm}h1{font-size:22pt;margin:0 0 4px}h2{font-size:14pt;margin:22px 0 8px;border-bottom:1px solid #ccc;padding-bottom:3px}" +
+    "h3{font-size:11.5pt;margin:14px 0 4px}.meta{color:#666;font:9.5pt sans-serif;margin:0 0 14px}ul{padding-left:18px;margin:4px 0}li{margin:2px 0}.cols{list-style:none;padding-left:0}.cols{columns:2;column-gap:10mm}.cols li{break-inside:avoid}" +
+    ".note{break-inside:avoid;margin:0 0 12px}.note p{white-space:pre-wrap;margin:2px 0}.small{color:#666;font:9pt sans-serif}.card{break-inside:avoid;margin:0 0 8px}.q{font-weight:bold}a{color:#1a1a1c}" +
+    "footer{margin-top:24px;color:#888;font:8.5pt sans-serif}@page{margin:14mm}</style></head><body>" + html +
+    "<footer>Open Wine Atlas · openwineatlas.com · " + esc(new Date().toLocaleDateString(O.LOCALE, { day: "numeric", month: "long", year: "numeric" })) + "</footer>" +
+    "<script>window.onload=function(){setTimeout(function(){window.print()},250)}<\/script></body></html>");
+  w.document.close();
+}
+function regionSheet(p) {
+  const d = regionData(p), known = d.recs.filter((r) => statusOf(d.sp, r[1]) === 2).length;
+  let h = "<h1>" + esc(p.title) + '</h1><p class="meta">' + esc(t_("{k} of {n} places known", { k: known, n: d.recs.length })) + " · " + esc(t_("Study sheet")) + "</p>";
+  if (d.recs.length) {
+    h += "<h2>" + esc(t_("Places")) + "</h2>";
+    d.groups.forEach((rs, pk) => { h += "<h3>" + esc(pk ? nameOf(pk) : p.title) + '</h3><ul class="cols">' + rs.map((r) => "<li>" + STMARK[statusOf(d.sp, r[1])] + " " + esc(nm(r)) + (MY.saved[r[1]] ? " ★" : "") + ' <span class="small">' + esc(O.kindOf({ rank: r[4], level: r[3], country: r[2] }) || "") + "</span></li>").join("") + "</ul>"; });
+  }
+  if (d.notes.length) h += "<h2>" + esc(t_("Notes")) + "</h2>" + d.notes.map((n) => '<div class="note"><h3>' + esc(n.title || t_("Untitled")) + "</h3>" + (n.place ? '<div class="small">' + esc(n.place) + "</div>" : "") + "<p>" + esc(n.body || "") + "</p></div>").join("");
+  if (d.sp.cards.length) h += "<h2>" + esc(t_("My cards")) + "</h2>" + d.sp.cards.map((c) => '<div class="card"><div class="q">' + esc(c.f) + "</div><div>" + esc(c.b) + "</div></div>").join("");
+  if (d.sp.src.length) h += "<h2>" + esc(t_("Sources")) + "</h2><ul>" + d.sp.src.map((s) => "<li>" + (s.u ? '<a href="' + esc(s.u) + '">' + esc(s.t || s.u) + "</a>" : esc(s.t)) + (s.n ? ' <span class="small">' + esc(s.n) + "</span>" : "") + (s.u ? '<div class="small">' + esc(s.u) + "</div>" : "") + "</li>").join("") + "</ul>";
+  return h;
+}
+function regionMarkdown(p) {
+  const d = regionData(p);
+  let m = "# " + p.title + "\n\n";
+  if (d.recs.length) { m += "## " + t_("Places") + "\n\n"; d.groups.forEach((rs, pk) => { m += "### " + (pk ? nameOf(pk) : p.title) + "\n\n" + rs.map((r) => "- [" + (statusOf(d.sp, r[1]) === 2 ? "x" : statusOf(d.sp, r[1]) === 1 ? "~" : " ") + "] " + nm(r) + (MY.saved[r[1]] ? " ★" : "")).join("\n") + "\n\n"; }); }
+  if (d.notes.length) m += "## " + t_("Notes") + "\n\n" + d.notes.map((n) => "### " + (n.title || t_("Untitled")) + "\n" + (n.place ? "_" + n.place + "_\n" : "") + "\n" + (n.body || "") + "\n").join("\n") + "\n";
+  if (d.sp.cards.length) m += "## " + t_("My cards") + "\n\n" + d.sp.cards.map((c) => "**" + c.f + "**  \n" + c.b).join("\n\n") + "\n\n";
+  if (d.sp.src.length) m += "## " + t_("Sources") + "\n\n" + d.sp.src.map((s) => "- " + (s.u ? "[" + (s.t || s.u) + "](" + s.u + ")" : s.t) + (s.n ? " · " + s.n : "")).join("\n") + "\n";
+  return m + "\n---\nOpen Wine Atlas · openwineatlas.com\n";
+}
+// Anki imports a text file with one card per line, front and back separated by a tab
+function ankiText(p) {
+  const clean = (x) => String(x || "").replace(/\t/g, " ").replace(/\r?\n/g, "<br>");
+  const own = spaceGet(p.id).cards.map((c) => clean(c.f) + "\t" + clean(c.b) + "\t" + "openwineatlas " + p.id);
+  const atlas = p.lessons.filter(lessonFree).flatMap((l) => (l.cards || []).map((c) => clean(c.f) + "\t" + clean(c.b) + "\t" + "openwineatlas " + p.id + " atlas"));
+  return "#separator:tab\n#html:true\n#tags column:3\n" + own.concat(atlas).join("\n") + "\n";
+}
+function notePrint(n) {
+  printPage(n.title || t_("Note"), "<h1>" + esc(n.title || t_("Untitled")) + '</h1><p class="meta">' + (n.place ? esc(n.place) + " · " : "") + esc(fmtDay(n.up || n.at)) + '</p><div class="note"><p>' + esc(n.body || "") + "</p></div>");
+}
+// the whole of My atlas in one file, and back
+function backupAll() {
+  const data = { app: "Open Wine Atlas", kind: "backup", version: 1, exported: new Date().toISOString(), saved: MY.saved, journal: MY.journal, notes: MY.notes, compare: MY.compare, study: MY.study, tools: MY.tools };
+  dl("Open Wine Atlas backup " + dayStr() + ".json", JSON.stringify(data, null, 1), "application/json");
+}
+// a restore adds what the file has and keeps what is here: the newer note wins, nothing is deleted
+function restoreFrom(text) {
+  let d; try { d = JSON.parse(text); } catch (e) { O.toast(t_("This file is not an Open Wine Atlas backup.")); return; }
+  if (!d || d.app !== "Open Wine Atlas") { O.toast(t_("This file is not an Open Wine Atlas backup.")); return; }
+  let n = 0;
+  if (d.saved && typeof d.saved === "object") Object.entries(d.saved).forEach(([k, v]) => { if (!MY.saved[k]) { MY.saved[k] = v; n++; } });
+  if (Array.isArray(d.notes)) d.notes.forEach((x) => { const cur = MY.notes.find((y) => y.id === x.id); if (!cur) { MY.notes.push(x); n++; } else if (String(x.up || "") > String(cur.up || "")) { Object.assign(cur, x); n++; } });
+  if (Array.isArray(d.journal)) d.journal.forEach((x) => { if (!MY.journal.some((y) => y.at === x.at)) { MY.journal.push(x); n++; } });
+  if (d.study && typeof d.study === "object") {
+    const s = ST(), o = d.study;
+    Object.entries(o.cards || {}).forEach(([k, v]) => { const c = s.cards[k]; if (!c || (v.n || 0) > (c.n || 0)) { s.cards[k] = v; n++; } });
+    Object.entries(o.done || {}).forEach(([k, v]) => { if (!s.done[k]) { s.done[k] = v; n++; } });
+    Object.entries(o.spaces || {}).forEach(([pid, v]) => {
+      const sp = spaceOf(pid);
+      Object.entries(v.st || {}).forEach(([k, x]) => { if (sp.st[k] == null) { sp.st[k] = x; n++; } });
+      (v.cards || []).forEach((c) => { if (!sp.cards.some((y) => y.id === c.id)) { sp.cards.push(c); n++; } });
+      (v.src || []).forEach((c) => { if (!sp.src.some((y) => y.id === c.id)) { sp.src.push(c); n++; } });
+    });
+    if (o.plan && !Object.keys(s.plan || {}).length) s.plan = o.plan;
+  }
+  ["saved", "notes", "journal", "study"].forEach((k) => O.saveMY(k));
+  KNOWN = null;
+  O.toast(n ? t_("Restored: {n} items added from the backup.", { n }) : t_("Everything in the backup is already here."));
+  O.renderDash();
+}
+function dataHtml() {
+  return '<div class="st-data"><div><b>' + t_("Your study data") + "</b><small>" + t_("Everything you write and tick here is yours. Download it at any time, or bring it back from a backup.") + "</small></div>" +
+    '<div class="row"><button class="mini-btn" data-rs-backup>' + t_("Download everything") + '</button><label class="mini-btn rs-restore">' + t_("Restore from a backup") + '<input type="file" accept=".json,application/json" id="rs-restore" hidden></label></div></div>';
+}
 function lessonView(l) {
   const p = l.path, lock = !lessonFree(l);
   const chips = (ids) => (ids || []).filter((id) => O.byId.has(id)).map((id) => '<button class="mini-btn" data-go="' + esc(id) + '">' + esc(O.byId.get(id)[0]) + " ↗</button>").join("");
@@ -1425,7 +1531,7 @@ function wire() {
   body.dataset.stWired = "1";
   wireSpace(body);
   body.addEventListener("click", (e) => {
-    if (!body.querySelector(".st-paths, .st-regions, .st-lessons, .st-lesson, .st-review, .gm-grid, .rs")) return;
+    if (!body.querySelector(".st-paths, .st-regions, .st-lessons, .st-lesson, .st-review, .gm-grid, .rs, .st-data")) return;
     const b = e.target.closest("[data-st], [data-st-path], [data-st-lesson], [data-st-quiz], [data-st-done], [data-st-drill], [data-st-map], [data-gm], [data-st-fc], [data-st-fcl], [data-gm-diff], [data-ex], [data-ex-add], [data-ex-del]");
     if (!b) return;
     const d = b.dataset;
@@ -1567,7 +1673,9 @@ css.textContent = `
 .rs-sum { margin: 0; color: var(--muted); font-size: 13px; }
 .rs-ring { --p: 0; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--line) 0); }
 .rs-ring b { width: 46px; height: 46px; border-radius: 50%; background: var(--bg1); display: grid; place-items: center; font: 600 13px var(--f-mono); }
-.rs-maps { margin: 10px 0 4px; gap: 6px; }
+.rs-maps { margin: 10px 0 4px; gap: 6px; } .rs-sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 4px; }
+.st-data { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px; border: 1px solid var(--line); border-radius: 12px; margin: 18px 0; }
+.st-data div:first-child { display: grid; gap: 2px; flex: 1 1 280px; } .st-data small { color: var(--muted); font-size: 12.5px; } .rs-restore { cursor: pointer; }
 .rs-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 14px 0 14px; overflow-x: auto; }
 .rs-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: 500 14px var(--f-body); padding: 9px 12px; cursor: pointer; white-space: nowrap; }
 .rs-tabs button[aria-selected="true"] { color: var(--parchment); border-bottom-color: var(--gold); } .rs-tabs small { font: 11px var(--f-mono); color: var(--dim); }
