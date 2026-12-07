@@ -451,6 +451,78 @@ def main():
         with open(fp, "w", encoding="utf-8") as f:
             f.write(text)
 
+    # ---------- siblings: other places under the same node of the tree
+    # A place linked only from its region page is one click from being an orphan: a crawler that reads the sitemap but
+    # not that one region page finds no link to it at all. Each place therefore links to a few places of the same region:
+    # the nearest ones for the reader, plus the next ones in a fixed ring, which guarantees every place is linked back.
+    sibs_of = {}
+    for k, v in nodes.items():
+        kids = sorted(c for c in (v[3] or []) if c in by_id)
+        if len(kids) < 2:
+            continue
+        for i, c in enumerate(kids):
+            ring = [kids[(i + j) % len(kids)] for j in (1, 2, -1) if kids[(i + j) % len(kids)] != c]
+            sibs_of.setdefault(c, (k, kids, ring))
+
+    # A place that is the only one under its node (Wien under Austria, Dons in Denmark) has no siblings. It pairs with
+    # the three nearest places of the country, or of the whole atlas when the country has no other, and they link back.
+    def places_under(k, seen=None):
+        seen = seen if seen is not None else set()
+        out = []
+        for c in (nodes.get(k, [None, None, None, []])[3] or []):
+            if c in seen:
+                continue
+            seen.add(c)
+            if c in by_id:
+                out.append(c)
+            if c in nodes:
+                out += places_under(c, seen)
+        return out
+
+    def geo_dist(a, b):
+        da, db = details.get(a, {}), details.get(b, {})
+        if da.get("lat") is None or db.get("lat") is None:
+            return 1e9
+        return math.hypot(db["lat"] - da["lat"], (db["lon"] - da["lon"]) * math.cos(math.radians(da["lat"])))
+
+    def siblings(pid, skip, n=8):
+        if pid not in sibs_of:
+            return None, []
+        k, kids, ring = sibs_of[pid]
+        d0 = details.get(pid, {})
+        near = []
+        if d0.get("lat") is not None:
+            def dist(c):
+                d1 = details.get(c, {})
+                if d1.get("lat") is None:
+                    return 1e9
+                return math.hypot(d1["lat"] - d0["lat"], (d1["lon"] - d0["lon"]) * math.cos(math.radians(d0["lat"])))
+            near = sorted((c for c in kids if c != pid), key=lambda c: (dist(c), c))
+        out = []
+        for c in ring + near + [c for c in kids if c != pid]:
+            if c not in out and c not in skip:
+                out.append(c)
+            if len(out) >= n:
+                break
+        return k, out
+
+    nearby_of = {}
+    reached = set()
+    for r in idx:
+        reached.update(siblings(r[1], ())[1])
+    for r in idx:
+        pid = r[1]
+        if pid in sibs_of and pid in reached:
+            continue
+        pool = [c for c in places_under("g:" + r[2]) if c != pid]
+        if not pool:
+            pool = [x[1] for x in idx if x[1] != pid]
+        pick = sorted(pool, key=lambda c: (geo_dist(pid, c), c))[:3]
+        for c in pick:
+            nearby_of.setdefault(pid, []).append(c)
+            nearby_of.setdefault(c, []).append(pid)
+
+
     # ---------- one page per place
     for r in idx:
         pid, name, cc, level, rank, parent = r[1], r[0], r[2], r[3], r[4], r[5]
@@ -617,6 +689,10 @@ def main():
             kids.sort(key=lambda k: (0 if k[4] in ("grand_cru", "docg", "doca", "pago") else 1 if k[4] == "premier_cru" else 2, k[0]))
             b.append(f"<h2>Inside {esc(name)} · {len(kids)}</h2><ul class=\"cols\">" +
                      "".join(f"<li>{link(k[1])}<span class=\"k\">{esc(RANK.get(k[4]) or LEVEL.get(k[3], ''))}</span></li>" for k in kids) + "</ul>")
+        areas = [c for c in (nodes.get(pid, [None, None, None, []])[3] or []) if c not in by_id and c in nodes and c in url_of]
+        if areas:  # the Bereiche of a German region and the like: pages of their own, which only their own places linked to
+            b.append(f"<h2>Areas of {esc(name)} · {len(areas)}</h2><ul class=\"cols\">" +
+                     "".join(f"<li>{link(c)}<span class=\"k\">{nodes[c][4] if len(nodes[c]) > 4 else ''} places</span></li>" for c in areas) + "</ul>")
         for key, label in (("within", "Within"), ("contains", "Contains")):
             if d.get(key):
                 items = [by_name.get(norm(x)) for x in d[key]]
@@ -624,6 +700,18 @@ def main():
         nb = [n for n in d.get("neighbours", []) if n in by_id]
         if nb:
             b.append("<h2>Neighbours</h2><ul class=\"cols\">" + "".join(f"<li>{link(n)}</li>" for n in nb) + "</ul>")
+        near = [c for c in dict.fromkeys(nearby_of.get(pid, [])) if c not in nb]
+        if near:
+            b.append("<h2>Also nearby</h2><ul class=\"cols\">" +
+                     "".join(f"<li>{link(c)}<span class=\"k\">{esc(cname(by_id[c][2]))}</span></li>" for c in near) + "</ul>")
+        sk, sib = siblings(pid, set(nb) | set(near) | {k[1] for k in kids})
+        if sib:
+            up = sk
+            while up and node_name(up) == "Regional appellations":  # a bucket of the tree, not a name anyone knows
+                up = parent_of.get(up)
+            sname = cname(cc) if not up or (up.startswith("g:") and "/" not in up) else EN_NAME.get(node_name(up), node_name(up))
+            b.append(f"<h2>More wine places in {link(up, sname) if up else esc(sname)}</h2><ul class=\"cols\">" +
+                     "".join(f"<li>{link(c)}<span class=\"k\">{esc(RANK.get(by_id[c][4]) or LEVEL.get(by_id[c][3], ''))}</span></li>" for c in sib) + "</ul>")
 
         if d.get("wineries"):
             b.append(f"<h2>Wineries · {d.get('wineries_count', len(d['wineries']))}</h2><ul class=\"cols\">" +
@@ -864,6 +952,9 @@ def main():
     urls.append((build_certifications.build(), "monthly", "0.8"))
 
     # ---------- sitemap, robots
+    # Countries and regions first: they carry the links to every place, and a crawler with a page budget reads the
+    # sitemap from the top. At the end of the file they were the pages most likely to be left out.
+    urls.sort(key=lambda x: -float(x[2]))
     today = date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{SITE}{esc(u)}</loc><lastmod>{today}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>" for u, f, p in urls]
