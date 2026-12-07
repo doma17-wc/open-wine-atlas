@@ -184,6 +184,7 @@ def page(title, desc, path, body, jsonld=None, image=None):
 <link rel="stylesheet" href="/places/style.css">
 <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="rXkZp8W4D5j5frpklopUxg" async></script>
 {ld}
 </head>
 <body>
