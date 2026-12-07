@@ -35,6 +35,7 @@ HEAD = """<!doctype html>
 <!-- Vercel Web Analytics -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="rXkZp8W4D5j5frpklopUxg" async></script>
 """
 
 # the web page takes its title and description from HEAD; the artifact keeps the ones in index.src.html

@@ -91,6 +91,7 @@ def build():
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="rXkZp8W4D5j5frpklopUxg" async></script>
 <style>
 :root {{ --night: #0b0b0d; --panel: #131317; --line: #2a2a31; --parchment: #e6dccb; --muted: #8d877c; --gold: #e7c06a;
   --f-display: "Cormorant Garamond", Georgia, serif; --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; color-scheme: dark; }}
