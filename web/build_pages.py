@@ -91,6 +91,12 @@ WHAT = {"region": "a wine region", "appellation": "an appellation", "subzone": "
         "premier_cru appellation": "a premier cru appellation", "premier_cru subzone": "a premier cru sub-zone", "premier_cru vineyard": "a premier cru climat",
         "docg appellation": "a DOCG appellation", "doca appellation": "a DOCa appellation", "pago appellation": "a Vino de Pago appellation",
         "docg subzone": "a DOCG sub-zone", "doca subzone": "a DOCa sub-zone"}
+# The name English speakers search for, where it differs from the local name the registers use.
+EN_NAME = {"Bourgogne": "Burgundy", "Vallée de la Loire": "Loire Valley", "Vallée du Rhône": "Rhône Valley", "Sud-Ouest": "South West France",
+           "Corse": "Corsica", "Piemonte": "Piedmont", "Toscana": "Tuscany", "Lombardia": "Lombardy", "Sicilia": "Sicily", "Sardegna": "Sardinia",
+           "Catalunya": "Catalonia", "Andalucía": "Andalusia", "Castilla y León": "Castile and León", "País Vasco": "Basque Country",
+           "Illes Balears": "Balearic Islands", "Canarias": "Canary Islands", "Niederösterreich": "Lower Austria", "Steiermark": "Styria",
+           "Wien": "Vienna", "Kärnten": "Carinthia", "Genève": "Geneva", "Deutschschweiz": "German-speaking Switzerland"}
 COLOUR = {"Red": "#8e3040", "White": "#d9c88a", "Rosé": "#d39aa0", "Rose": "#d39aa0"}
 SCORE_BG = {1: "#4a3e2c", 2: "#75603a", 3: "#a2803f", 4: "#cfa04a", 5: "#f2c665"}
 SCORE_FG = {1: "#e6dccb", 2: "#f3ead9", 3: "#0b0b0d", 4: "#0b0b0d", 5: "#0b0b0d"}
@@ -667,6 +673,7 @@ def main():
     def node_desc(k, head, tail):
         """Search line for a region or country: the names inside it, which is what people look for, then what the map shows."""
         kids = [node_name(c) for c in nodes[k][3] or [] if c in by_id or c in nodes]
+        kids = [n for n in kids if n != "Regional appellations"] or kids  # a bucket, not a name anyone searches
         t = head
         if kids:
             shown = []
@@ -684,10 +691,12 @@ def main():
             continue
         cc = k[2:].split("/")[0]
         name, path, count = v[0], url_of[k], v[4] if len(v) > 4 else len(v[3] or [])
-        lead = f"{name} is a wine region of {cname_run(cc)} with {count} wine places in the atlas: appellations, sub-zones, crus and vineyard sites from the official registers."
-        body = (crumbs_html(k) + f'<div class="eyebrow">{esc(cname(cc))} · Wine region</div><h1>{esc(name)}</h1><p class="lead">{esc(lead)}</p>'
-                f'<a class="cta" href="/">Explore {esc(name)} on the map →</a><h2>Places in {esc(name)}</h2>' + list_node_children(k))
-        write(path, page(fit_title(f"{name} wine region: appellations map | Open Wine Atlas", f"{name} wine region: appellations map", f"{name} wine map"), node_desc(k, f"{name} wine map", f"{count} wine places of {cname_run(cc)} with official outlines, grape rules and terrain."), path, body, [crumbs_ld(k, name, path)]))
+        en = EN_NAME.get(name, name)  # people search "burgundy wine map", the registers say Bourgogne
+        both = f"{en} ({name})" if en != name else name
+        lead = f"{both} is a wine region of {cname_run(cc)} with {count} wine places in the atlas: appellations, sub-zones, crus and vineyard sites from the official registers."
+        body = (crumbs_html(k) + f'<div class="eyebrow">{esc(cname(cc))} · Wine region</div><h1>{esc(en)} wine map</h1><p class="lead">{esc(lead)}</p>'
+                f'<a class="cta" href="/">Explore {esc(en)} on the map →</a><h2>Places in {esc(en)}</h2>' + list_node_children(k))
+        write(path, page(fit_title(f"{en} wine map: appellations and vineyards | Open Wine Atlas", f"{en} wine map: appellations and vineyards", f"{en} wine map: appellations", f"{en} wine map"), node_desc(k, f"{both} wine map", f"{count} wine places of {cname_run(cc)} with official outlines, grape rules and terrain."), path, body, [crumbs_ld(k, name, path)]))
         urls.append((path, "monthly", "0.8"))
 
     # ---------- country pages
