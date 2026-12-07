@@ -5084,6 +5084,27 @@ function snapshot(p, d = {}, rec = null) {
   return { id: p.id, name: p.name, country: p.country, level: p.level, rank: p.rank || "", parent: p.parent || "", at: new Date().toISOString(),
     lat: pt[0], lon: pt[1], area: d.area_ha ?? d.outline_area_ha ?? null, type: d.type || "", ...snapFacts(p.id) };
 }
+// for the study space (study.js): a star on a place adds it to the saved places, or takes it away
+function toggleSaved(id, d) {
+  const p = placeOf(id); if (!p) return;
+  if (MY.saved[id]) delete MY.saved[id]; else MY.saved[id] = snapshot(p, d || {}, recOf(id));
+  saveMY("saved"); refreshActs();
+}
+// the map of an area as a PNG, with its title and the sources written on it
+async function mapImage(b, title) {
+  closeDash(); fitTo(b, "appellation");
+  toast(t_("Preparing the image…"));
+  await new Promise((res) => { let done = false; const go = () => { if (!done) { done = true; res(); } }; map.once("idle", go); setTimeout(go, 12000); });
+  const shot = await new Promise((res) => { map.once("render", () => { try { const c = map.getCanvas(), o = document.createElement("canvas"); o.width = c.width; o.height = c.height;
+    const g = o.getContext("2d"); g.drawImage(c, 0, 0); const k = window.devicePixelRatio || 1, cs = getComputedStyle(document.documentElement);
+    g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(0, o.height - 30 * k, o.width, 30 * k); g.fillRect(0, 0, o.width, 44 * k);
+    g.fillStyle = "#f2e8d8"; g.font = "600 " + Math.round(20 * k) + "px Georgia, serif"; g.fillText(title, 16 * k, 29 * k);
+    g.font = Math.round(11 * k) + "px sans-serif"; g.fillText("openwineatlas.com · " + (document.querySelector(".maplibregl-ctrl-attrib-inner")?.textContent || "").replace(/\s+/g, " ").slice(0, 220), 12 * k, o.height - 11 * k);
+    res(o.toDataURL("image/png")); } catch (e) { res(null); } }); map.triggerRepaint(); });
+  if (!shot) { toast(t_("The map could not be saved as an image here. Try a screenshot.")); return; }
+  const a = document.createElement("a"); a.href = shot; a.download = title.replace(/[^\p{L}\p{N} ._-]/gu, "").trim() + ".png"; document.body.appendChild(a); a.click(); a.remove();
+  toast(t_("Map saved as an image."));
+}
 function pushRecent(p) {
   MY.recent = [p.id, ...MY.recent.filter((x) => x !== p.id)].slice(0, 12);
   saveMY("recent");
@@ -5975,7 +5996,7 @@ if (WEB) {
     renderDash: () => { if (!$("dash").hidden) renderDash(); }, toast, esc, t_, search, placeOf, recOf, kindOf, cname, store, LOCALE,
     // for study.js
     get INDEX() { return INDEX; }, byId, getDetails, fitTo, markSelected, clearSelected, quizMode, placesAt, closeDash, goTo,
-    tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; }, quizMark, quizPins, setBase, get baseMap() { return baseMap; },
+    tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; }, quizMark, quizPins, toggleSaved, mapImage, setBase, get baseMap() { return baseMap; },
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
     get preview() { return PREVIEW; }, setPreview, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for forum.js

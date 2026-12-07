@@ -33,11 +33,15 @@ KINDS.study = { keys: ["study"], keep: true,
   items: () => { const s = MY.study || {};
     return [...Object.entries(s.cards || {}).map(([k, v]) => ["c:" + k, v]), ["done", { v: s.done || {} }], ["stats", { v: s.stats || {}, today: s.today || {} }],
       // the study plan (exam, exam date, practice test results): written only once there is one
-      ...(s.plan && Object.keys(s.plan).length ? [["plan", { v: s.plan }]] : [])]; },
+      ...(s.plan && Object.keys(s.plan).length ? [["plan", { v: s.plan }]] : []),
+      // the study space of each region (checklist, own cards, sources): one row per region
+      ...Object.entries(s.spaces || {}).filter(([, v]) => v && (Object.keys(v.st || {}).length || (v.cards || []).length || (v.src || []).length)).map(([k, v]) => ["sp:" + k, { v }])]; },
   apply: (m) => { const s = MY.study && typeof MY.study === "object" ? MY.study : (MY.study = {});
     s.cards = {}; for (const [id, v] of m) if (id.startsWith("c:")) s.cards[id.slice(2)] = v;
     if (m.get("done")) s.done = m.get("done").v || {};
     if (m.get("plan")) s.plan = m.get("plan").v || {};
+    s.spaces = s.spaces && typeof s.spaces === "object" ? s.spaces : {};
+    for (const [id, v] of m) if (id.startsWith("sp:")) s.spaces[id.slice(3)] = v.v || {};
     if (m.get("stats")) { s.stats = m.get("stats").v || s.stats; s.today = m.get("stats").today || s.today; } } };
 const KIND_OF = { saved: "saved", journal: "tasting", notes: "note", recent: "state", compare: "state", tools: "state", study: "study" };
 
