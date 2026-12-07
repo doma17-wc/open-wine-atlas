@@ -8623,5 +8623,173 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "map crop of the reel cover behind",
+  "title": "Vosne monopoles reel teaser",
+  "hook": "",
+  "places": [
+   "Vosne-Romanée"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4491205398653455910",
+  "voice": false
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6",
+  "title": "Rhine quiz: Slopes, Haardt, slate. Get all 4?",
+  "hook": "Slopes, Haardt, slate. Get all 4?",
+  "places": [
+   "Rheingau",
+   "Pfalz"
+  ],
+  "question_keys": [
+   "germany-austria-rhine#q1",
+   "germany-austria-rhine#q5",
+   "germany-austria-rhine#q6",
+   "germany-austria-rhine#q8"
+  ],
+  "experiment": "",
+  "metricool_uuid": "4146465171556814508",
+  "voice": false
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow Vosne-Romanée, no sub, labels off (labels on put the VOSNE-ROMANEE village label inside La Tâche), no_vines, maxzoom 17, 6 places, total on, hook 3.3 s, place 2.8 s, total 3.4 s, member 3.9 s, preset south seed 64, music: waltz",
+  "title": "Six grand crus. Four have one owner each. (Romanée-Conti 1.8, La Romanée 0.8, La Tâche 6.1, La Grande Rue 1.6, Richebourg 8.0, Romanée-Saint-Vivant 9.4; total 27.7 ha; monopoles: RC, La Romanée, La Tâche, La Grande Rue)",
+  "hook": "Six grand crus. Four have one owner each.",
+  "places": [
+   "Romanée-Conti",
+   "La Romanée",
+   "La Tâche",
+   "La Grande Rue",
+   "Richebourg",
+   "Romanée-Saint-Vivant"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: ownership hook (monopoles) instead of size or grape",
+  "metricool_uuid": "-8349148338497958303",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow Loire Valley, no sub, labels off, no_vines, total false (Saint-Nicolas sits inside the Bourgueil bbox), maxzoom 12.5, 3 places, hook 3.8 s, place 4.1 s, member 3.9 s, preset dusk seed 66, music: ambient. Second map reel in the Inside slot (7 Dec only, per programme)",
+  "title": "Three Loire reds. Only one also makes white. (Bourgueil 3,436, Saint-Nicolas-de-Bourgueil 1,249, Chinon 6,782 ha; Chinon makes white from Chenin)",
+  "hook": "Three Loire reds. Only one also makes white.",
+  "places": [
+   "Bourgueil",
+   "Saint-Nicolas-de-Bourgueil",
+   "Chinon"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-210192705054227348",
+  "voice": "bm_fable"
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6842013707227480061",
+  "voice": false
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "15:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Klevener de Heiligenstein grape (answer B, Savagnin Rose, given on the 20:20 story), with yesterday's Val do Salnés answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-alsace#q8"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1475609344215829752",
+  "voice": false
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "own PIL layout: kicker, caption, phone screen in a rounded card (story-teaser with a full-bleed screen made the screen text clash with the title)",
+  "title": "Inside the Atlas story: compare (Romanée-Conti vs La Tâche side by side, shots.py scene compare)",
+  "hook": "Compare two places, side by side.",
+  "places": [
+   "Romanée-Conti",
+   "La Tâche"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-5968702727973941845",
+  "voice": false
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Monbazillac (answer D, still to show), with the Klevener answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-south-west#q4"
+  ],
+  "experiment": "",
+  "metricool_uuid": "4464227263121409515",
+  "voice": false
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 403 confirmed (345 on 30 Nov, +58 in the week). Followers 7,299 on 2026-12-06 (6,671 on 29 Nov, +628, 90 a day; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "First day of the new programme (3 reels, 1 post, 5 stories). No stock drafts today. Monbazillac answer (D) still to show. Inside reels start 8 Dec: inside-study, inside-burgundy, inside-producer (specs in the task prompt); inside.py committed today. Week 30 Nov to 6 Dec: median reel 2,334 views (target 3,000), avg skip 62.5% (week before 63.2%). Deep dives median 2,431, only-one clusters 2,380 (skip 59.2%, best), vs games 1,547 (skip 64.0%). Best reel Pouilly-Fumé deep dive 9,235; best post Loire quiz 3,378. Voices today: af_bella then bm_fable. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Unused quiz questions: germany-austria-rhine q3 q7, iberia-duero-northwest q2-q5 q8, north-france-alsace q5 q7, bordeaux-south-west (all but q4). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
