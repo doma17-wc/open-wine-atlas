@@ -1187,7 +1187,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "958ea5b804";
+const DATA_V = "c061dd1cdc";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -5042,10 +5042,43 @@ function setPreview(on, unread) {
 const FACTS = new Map(); // id -> measured terrain / climate / soil from this visit
 let CURRENT = null;      // the place open in the sheet
 const CMP_COLORS = ["#3987e5", "#d95926", "#199e70", "#c98500"]; // validated categorical slots (dark surface)
-function saveMY(k) { store.set(k, JSON.stringify(MY[k])); refreshMine(); updateDashBadge(); SAVE_HOOKS.forEach((f) => { try { f(k); } catch (e) { console.error(e); } }); }
+// ---------- a second, much larger copy of My atlas on this device (IndexedDB). localStorage holds about 5 MB per
+// site, and a student with hundreds of long notes runs out of it. Every save goes to both, with the time it was
+// written; at start the newer copy wins, so nothing is lost when localStorage is full or was cleared.
+const MY_KEYS = ["saved", "journal", "recent", "compare", "notes", "study", "tools"];
+let idbOpen = null;
+const IDB = () => idbOpen || (idbOpen = new Promise((ok) => {
+  try { const r = indexedDB.open("owa", 1); r.onupgradeneeded = () => r.result.createObjectStore("my"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); r.onblocked = () => ok(null); }
+  catch (e) { ok(null); }
+}));
+async function idbPut(k, v, t) { const db = await IDB(); if (!db) return; try { db.transaction("my", "readwrite").objectStore("my").put({ t, v }, k); } catch (e) {} }
+async function idbAll() {
+  const db = await IDB(); if (!db) return {};
+  return new Promise((ok) => { const out = {};
+    try { const rq = db.transaction("my").objectStore("my").openCursor(); rq.onsuccess = () => { const c = rq.result; if (c) { out[c.key] = c.value; c.continue(); } else ok(out); }; rq.onerror = () => ok(out); }
+    catch (e) { ok(out); } });
+}
+function persistMY(k) {
+  const t = Date.now(), json = JSON.stringify(MY[k]);
+  try { localStorage.setItem("owa." + k, json); localStorage.setItem("owa.t." + k, String(t)); }
+  // full: drop the small copy, the large one below is the one that counts from now on
+  catch (e) { try { localStorage.removeItem("owa." + k); localStorage.setItem("owa.t." + k, "0"); } catch (e2) {} }
+  idbPut(k, MY[k], t);
+}
+// at start: whatever is newer in IndexedDB replaces what localStorage had
+idbAll().then((all) => {
+  const changed = [];
+  MY_KEYS.forEach((k) => {
+    const r = all[k], lt = +(store.get("t." + k) || 0), has = store.get(k) != null;
+    if (!r) { if (has) idbPut(k, MY[k], lt || Date.now()); return; }
+    if (r.t > lt || !has) { MY[k] = r.v; changed.push(k); }
+  });
+  if (changed.length) myChanged(changed);
+}).catch(() => {});
+function saveMY(k) { persistMY(k); refreshMine(); updateDashBadge(); SAVE_HOOKS.forEach((f) => { try { f(k); } catch (e) { console.error(e); } }); }
 // changes that arrived from another device: keep them on this one, redraw, but do not send them back
 function myChanged(keys) {
-  keys.forEach((k) => store.set(k, JSON.stringify(MY[k])));
+  keys.forEach((k) => persistMY(k));
   if (keys.includes("tools") && typeof applyAppTheme === "function") applyAppTheme(true);
   refreshMine(); updateDashBadge(); refreshActs();
   if (!$("dash").hidden && dashTab !== "account" && !(dashTab === "notebook" && NB.dirty)) renderDash();

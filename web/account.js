@@ -412,7 +412,7 @@ function wire() {
   const cc = $("acct-clear-cancel");
   if (cc) cc.onclick = () => { S.confirmClear = false; rerender(); };
   $("acct-export").onclick = () => {
-    const blob = new Blob([JSON.stringify({ app: "Open Wine Atlas", exported: new Date().toISOString(), profile: S.profile, saved: MY.saved, journal: MY.journal, notes: MY.notes }, null, 1)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ app: "Open Wine Atlas", exported: new Date().toISOString(), kind: "backup", version: 1, profile: S.profile, saved: MY.saved, journal: MY.journal, notes: MY.notes, compare: MY.compare, study: MY.study, tools: MY.tools }, null, 1)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "open-wine-atlas.json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   };
   const del = $("acct-delete"), delEmail = $("acct-del-email");
