@@ -65,6 +65,13 @@ for name in sorted(os.listdir(data_dir)):
         with open(fp, "rb") as f:
             for chunk in iter(lambda: f.read(1 << 20), b""):
                 h.update(chunk)
+# the scripts loaded on demand (study, account, forum, passport) count too: a release that changes them gets a new
+# address, so a browser never keeps an old study.js next to a new page
+for name in sorted(os.listdir(here)):
+    if name.endswith(".js"):
+        h.update(name.encode())
+        with open(os.path.join(here, name), "rb") as f:
+            h.update(f.read())
 data_v = h.hexdigest()[:10]
 web2 = web.replace('const DATA_V = "dev";', 'const DATA_V = "' + data_v + '";', 1)
 assert web2 != web, "DATA_V marker not found"

@@ -1191,9 +1191,11 @@ function hub() {
     (preview() ? todayHtml() : "") + gamesHtml(null, false) + (preview() ? "" : soonHtml()) + statusLine() + (VIEW.pay ? paywallHtml() : "") +
     (preview() ? "" : '<div class="st-review"><div><b>' + t_("Review") + "</b><span>" + (cards ? t_("{n} cards due today, out of {all}", { n: due, all: cards }) : t_("Every question you answer becomes a card here.")) + "</span></div>" +
     '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button></div>") +
-    "<h3>" + t_("Study paths") + '</h3><div class="st-paths">' + DATA.paths.map((p) => {
+    "<h3>" + t_("Study paths") + '</h3><p class="note">' + t_("Open a path for its study space: the checklist of every place, your notes, your own flashcards, your sources and the map.") + '</p><div class="st-paths">' + DATA.paths.map((p) => {
       const done = p.lessons.filter((l) => ST().done[l.id]).length;
-      return '<button class="st-path" data-st-path="' + esc(p.id) + '"><b>' + esc(p.title) + "</b><span>" + esc(t_(p.level)) + " · " + t_("{n} lessons", { n: p.lessons.length }) + "</span>" +
+      const recs = p.scope && p.scope.length ? regionPlaces(p) : [], sp = spaceGet(p.id), kn = recs.filter((r) => statusOf(sp, r[1]) === 2).length;
+      return '<button class="st-path" data-st-path="' + esc(p.id) + '"><b>' + esc(p.title) + "</b><span>" + esc(t_(p.level)) + " · " + t_("{n} lessons", { n: p.lessons.length }) +
+        (recs.length ? " · " + t_("{k} of {n} places known", { k: kn, n: recs.length }) : "") + "</span>" +
         '<span class="st-prog"><i style="width:' + (100 * done / p.lessons.length).toFixed(0) + '%"></i></span><small>' + esc(p.summary) + "</small></button>";
     }).join("") + "</div>" +
     '<p class="note">' + t_("Lessons are written by the atlas editors and checked against the official rules. Drills are built from the atlas data.") + "</p>" +

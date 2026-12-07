@@ -1169,6 +1169,8 @@ const WEB = MODE === "web";
 const DATA_V = "dev";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
+// scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
+const jsUrl = (u) => DATA_V === "dev" ? u : u + "?v=" + DATA_V;
 const QS = new URLSearchParams(location.search);
 const REPO = "https://github.com/doma17-wc/open-wine-atlas";
 // Terrain: Mapterhorn terrarium tiles (national lidar models where open, Copernicus GLO-30 elsewhere)
@@ -3311,7 +3313,7 @@ function owaTrack(name) {
       headers: { apikey: C.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ p_name: name }) }).catch(() => {});
   };
   if (window.OWA_CONFIG) return go();
-  cfgLoading = cfgLoading || new Promise((ok) => { const sc = document.createElement("script"); sc.src = "/config.js"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+  cfgLoading = cfgLoading || new Promise((ok) => { const sc = document.createElement("script"); sc.src = jsUrl("/config.js"); sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
   cfgLoading.then(go);
 }
 // the number of Founding Members, next to the Founding links, from 100 members until the 1,000 spots are gone
@@ -3339,7 +3341,7 @@ function foundingCount() {
     }).catch(() => {});
   };
   if (window.OWA_CONFIG) return go();
-  cfgLoading = cfgLoading || new Promise((ok) => { const sc = document.createElement("script"); sc.src = "/config.js"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+  cfgLoading = cfgLoading || new Promise((ok) => { const sc = document.createElement("script"); sc.src = jsUrl("/config.js"); sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
   cfgLoading.then(go);
 }
 setTimeout(foundingCount, 2500);
@@ -5914,7 +5916,7 @@ let acctLoading = null;
 function loadAccount() {
   if (!WEB) return Promise.resolve();
   return acctLoading || (acctLoading = new Promise((ok) => {
-    const sc = document.createElement("script"); sc.src = "/account.js"; sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = jsUrl("/account.js"); sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
   }));
 }
 // Wine Passport and members' tasting notes live in /passport.js, loaded when a place or a Passport opens
@@ -5923,7 +5925,7 @@ function loadPassport() {
   if (!WEB) return Promise.resolve();
   if (window.OWA_PASSPORT) return Promise.resolve();
   return ppLoading || (ppLoading = new Promise((ok) => {
-    const sc = document.createElement("script"); sc.src = "/passport.js"; sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = jsUrl("/passport.js"); sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
   }));
 }
 function openPassport(h) { loadPassport().then(() => window.OWA_PASSPORT && window.OWA_PASSPORT.open(h)); }
@@ -5933,7 +5935,7 @@ function loadForum() {
   if (!WEB) return Promise.resolve();
   if (window.OWA_FORUM) return Promise.resolve();
   return foLoading || (foLoading = new Promise((ok) => {
-    const sc = document.createElement("script"); sc.src = "/forum.js"; sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = jsUrl("/forum.js"); sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
   }));
 }
 function openCommunity(opts) { loadForum().then(() => window.OWA_FORUM && window.OWA_FORUM.openFeed(opts || {})); }
@@ -5956,7 +5958,7 @@ let studyLoading = null;
 function loadStudy() {
   if (window.OWA_STUDY) return Promise.resolve();
   if (!studyLoading) studyLoading = new Promise((ok) => {
-    const sc = document.createElement("script"); sc.src = "/study.js"; sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
+    const sc = document.createElement("script"); sc.src = jsUrl("/study.js"); sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
   });
   return studyLoading;
 }
