@@ -23,20 +23,20 @@ const BOX_DAYS = [0, 1, 3, 7, 16, 35];
 const SESSION = 10;
 
 // ---------- state
-function blank() { return { cards: {}, done: {}, stats: { answered: 0, right: 0, days: [] }, today: { d: "", n: 0 }, plan: {} }; }
+function blank() { return { cards: {}, done: {}, stats: { answered: 0, right: 0, days: [] }, today: { d: "", n: 0 }, plan: {}, spaces: {} }; }
 const planOf = (s) => s && s.plan && typeof s.plan === "object" && !Array.isArray(s.plan) ? s.plan : {};
 function loadState() {
   let s = null;
   try { s = JSON.parse(store.get("study") || "null"); } catch (e) {}
   const b = blank();
   if (!s || typeof s !== "object") return b;
-  return { cards: s.cards || {}, done: s.done || {}, stats: Object.assign(b.stats, s.stats || {}), today: Object.assign(b.today, s.today || {}), plan: planOf(s) };
+  return { cards: s.cards || {}, done: s.done || {}, stats: Object.assign(b.stats, s.stats || {}), today: Object.assign(b.today, s.today || {}), plan: planOf(s), spaces: s.spaces && typeof s.spaces === "object" ? s.spaces : {} };
 }
 // MY.study can be replaced by a sync from another device: fill in whatever is missing each time
 function norm(s) {
   const b = blank();
   if (!s || typeof s !== "object") return b;
-  return { cards: s.cards || {}, done: s.done || {}, stats: Object.assign(b.stats, s.stats || {}), today: Object.assign(b.today, s.today || {}), plan: planOf(s) };
+  return { cards: s.cards || {}, done: s.done || {}, stats: Object.assign(b.stats, s.stats || {}), today: Object.assign(b.today, s.today || {}), plan: planOf(s), spaces: s.spaces && typeof s.spaces === "object" ? s.spaces : {} };
 }
 MY.study = norm(MY.study && Object.keys(MY.study).length ? MY.study : loadState());
 const ST = () => { const s = MY.study; if (!s || !s.cards || !s.done || !s.stats || !s.today || !s.plan) MY.study = norm(s); return MY.study; };
@@ -53,6 +53,7 @@ const member = () => {
 function usedToday() { const t = ST().today; return t.d === dayStr() ? t.n : 0; }
 const leftToday = () => member() ? Infinity : Math.max(0, FREE_PER_DAY - usedToday());
 function countAnswer(key, ok) {
+  if (typeof KNOWN !== "undefined") KNOWN = null;
   const s = ST(), today = dayStr();
   if (s.today.d !== today) s.today = { d: today, n: 0 };
   s.today.n++;
@@ -267,6 +268,11 @@ async function fromKey(key) {
     await loadData();
     const l = DATA.byLesson.get(p[1]); const q = l && l.questions.find((x) => x.id === p.slice(2).join(":"));
     return q ? lessonQ(l, q) : null;
+  }
+  if (p[0] === "u") {
+    await loadData();
+    const c = spaceGet(p[1]).cards.find((x) => x.id === p.slice(2).join(":"));
+    return c ? userQ(p[1], c) : null;
   }
   if (p[0] === "f") {
     await loadData();
@@ -1021,6 +1027,7 @@ function pathOfCard(key) {
   if (PATH_OF.has(key)) return PATH_OF.get(key);
   const p = key.split(":"); let pid = null;
   if (p[0] === "l" || p[0] === "f") { const l = DATA.byLesson.get(p[1]); pid = l ? l.path.id : null; }
+  else if (p[0] === "u") pid = DATA.byPath.has(p[1]) ? p[1] : null;
   else if (p[0] === "g") {
     const id = p.slice(2).join(":"), chain = O.byId.has(id) ? O.pathOf(id) || [] : [];
     const hit = DATA.paths.find((P) => (P.scope || []).some((k) => chain.includes(k)));
@@ -1060,6 +1067,7 @@ function progressPlaces() {
     if (p[0] === "g") add(p.slice(2).join(":"), c.b);
     else if (p[0] === "l") { const l = DATA && DATA.byLesson.get(p[1]); const q = l && l.questions.find((x) => x.id === p.slice(2).join(":")); if (q && q.place) add(q.place, c.b); }
     else if (p[0] === "f") { const l = DATA && DATA.byLesson.get(p[1]); const fc = l && (l.cards || [])[+p[2]]; if (fc && fc.place) add(fc.place, c.b); }
+    else if (p[0] === "u") { const uc = spaceGet(p[1]).cards.find((x) => x.id === p.slice(2).join(":")); if (uc && uc.place) add(uc.place, c.b); }
   }
   const m = new Map();
   by.forEach((bs, id) => m.set(id, bs.every((b) => b >= 3) ? 2 : 1));
@@ -1191,10 +1199,55 @@ function hub() {
     '<p class="note">' + t_("Lessons are written by the atlas editors and checked against the official rules. Drills are built from the atlas data.") + "</p>" +
     '<p class="note">' + t_("The levels are our own. As a guide, Intermediate suits students between WSET Level 2 and 3, Advanced suits Level 3 to Diploma. Open Wine Atlas is independent and is not affiliated with or endorsed by WSET, the Court of Master Sommeliers or the Institute of Masters of Wine.") + "</p>";
 }
-function pathView(p) {
-  const scope = p.scope && p.scope.length, fcN = p.lessons.filter(lessonFree).reduce((n, l) => n + (l.cards || []).length, 0);
+// ---------- the study space of a region: one place for everything a student needs on a region.
+// Learn (lessons, drills, games, flashcards), Places (a checklist of every appellation and cru, favourites from the
+// saved places), Notes (the Notebook notes of the region), My cards (the member's own flashcards, in the same
+// review), Sources (what the member read). Private to the member; kept in MY.study.spaces and MY.notes, synced
+// with the account like the rest of the study.
+const RS_TABS = [["learn", N_("Learn")], ["places", N_("Places")], ["notes", N_("Notes")], ["cards", N_("My cards")], ["sources", N_("Sources")]];
+const ST_LABEL = [N_("Not started"), N_("Studying"), N_("Known")];
+function spaceOf(pid) { const s = ST(); s.spaces = s.spaces && typeof s.spaces === "object" ? s.spaces : {}; return s.spaces[pid] || (s.spaces[pid] = { st: {}, cards: [], src: [] }); }
+const spaceGet = (pid) => { const s = ST().spaces; const x = s && s[pid]; return x ? { st: x.st || {}, cards: x.cards || [], src: x.src || [] } : { st: {}, cards: [], src: [] }; };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+// the places of a region worth a line in the checklist: appellations, subzones and crus (not every single vineyard)
+function regionPlaces(p) {
+  if (!p._places) p._places = placesIn(p.scope || []).filter((r) => weightOf(r) >= 1.5 && O.byId.has(r[1]));
+  return p._places;
+}
+function inRegion(p, id) { const ch = O.byId.has(id) ? O.pathOf(id) || [] : []; return (p.scope || []).some((k) => ch.includes(k)); }
+const regionNotes = (p) => MY.notes.filter((n) => n.folder === p.title || (n.tags || []).includes(p.id) || (n.placeId && inRegion(p, n.placeId)))
+  .sort((a, b) => String(b.up || b.at).localeCompare(String(a.up || a.at)));
+// what the review boxes say: 2 = known (every card of the place in box 3 or higher), 1 = learning
+let KNOWN = null;
+function knownMap() { if (!KNOWN) KNOWN = progressPlaces(); return KNOWN; }
+// a place's status: what the member set, or else what the review says
+const statusOf = (sp, id) => sp.st[id] != null ? sp.st[id] : (knownMap().get(id) || 0);
+let RS = { filter: "all", note: null, card: null, del: null, open: {} };
+
+function spaceHead(p) {
+  const recs = regionPlaces(p), sp = spaceGet(p.id);
+  const known = recs.filter((r) => statusOf(sp, r[1]) === 2).length, studying = recs.filter((r) => statusOf(sp, r[1]) === 1).length;
+  const read = p.lessons.filter((l) => ST().done[l.id]).length, tab = VIEW.tab || "learn", scope = p.scope && p.scope.length;
+  const pct = recs.length ? Math.round(100 * (known + studying / 2) / recs.length) : 0;
   return '<div class="st-nav"><button class="mini-btn" data-st="hub">← ' + t_("All paths") + "</button></div>" +
-    "<h3 class=\"st-title\">" + esc(p.title) + '</h3><p class="lead">' + esc(p.summary) + "</p>" +
+    '<div class="rs-head"><div><h3 class="st-title">' + esc(p.title) + "</h3>" +
+    '<p class="rs-sum">' + (scope ? t_("{k} of {n} places known", { k: known, n: recs.length }) + " · " + t_("{s} studying", { s: studying }) + " · " : "") +
+      t_("{r} of {n} lessons read", { r: read, n: p.lessons.length }) + "</p></div>" +
+    (scope ? '<div class="rs-ring" style="--p:' + pct + '"><b>' + pct + "%</b></div>" : "") + "</div>" +
+    (scope ? '<div class="row rs-maps"><button class="mini-btn" data-rs-map="' + esc(p.id) + '">' + t_("Open the map of this region") + '</button><button class="mini-btn" data-rs-png="' + esc(p.id) + '">' + t_("Save the map as an image") + "</button></div>" : "") +
+    '<nav class="rs-tabs" role="tablist">' + RS_TABS.filter(([k]) => scope || k === "learn" || k === "notes" || k === "cards" || k === "sources").map(([k, l]) => {
+      const n = k === "notes" ? regionNotes(p).length : k === "cards" ? sp.cards.length : k === "sources" ? sp.src.length : k === "places" ? recs.length : 0;
+      return '<button role="tab" aria-selected="' + (tab === k) + '" data-rs-tab="' + k + '">' + t_(l) + (n ? " <small>" + n + "</small>" : "") + "</button>";
+    }).join("") + "</nav>";
+}
+function pathView(p) {
+  const tab = VIEW.tab || "learn";
+  const body = tab === "places" ? placesTab(p) : tab === "notes" ? notesTab(p) : tab === "cards" ? cardsTab(p) : tab === "sources" ? sourcesTab(p) : learnTab(p);
+  return '<div class="rs">' + spaceHead(p) + '<div class="rs-body">' + body + "</div></div>";
+}
+function learnTab(p) {
+  const scope = p.scope && p.scope.length, fcN = p.lessons.filter(lessonFree).reduce((n, l) => n + (l.cards || []).length, 0);
+  return '<p class="lead">' + esc(p.summary) + "</p>" +
     (scope ? '<div class="st-drills"><button class="primary" data-st-drill="' + esc(p.id) + '">' + t_("Region drill") + '</button><button class="mini-btn" data-st-map="' + esc(p.id) + '">' + t_("Map quiz") + "</button>" +
       '<span class="note">' + t_("Ten questions built from the atlas data of this path.") + "</span></div>" : "") +
     (fcN ? '<div class="st-drills"><button class="mini-btn" data-st-fc="' + esc(p.id) + '">' + t_("Flashcards · {n}", { n: fcN }) + "</button></div>" : "") +
@@ -1204,6 +1257,143 @@ function pathView(p) {
       return '<li><button data-st-lesson="' + esc(l.id) + '"' + (done ? ' class="done"' : "") + "><span>" + esc(l.title) + "</span><small>" +
         (done ? "✓ " + t_("done") : t_("{n} min", { n: l.minutes || 5 })) + " · " + t_("{n} questions", { n: l.questions.length }) + (lock ? " · " + t_("free account") : "") + "</small></button></li>";
     }).join("") + "</ol>";
+}
+function placesTab(p) {
+  const recs = regionPlaces(p), sp = spaceGet(p.id), f = RS.filter;
+  if (!p._det) { p._det = true; detailsFor(recs).catch(() => {}); }
+  const keep = (r) => { const s = statusOf(sp, r[1]); return f === "all" || (f === "todo" && s === 0) || (f === "studying" && s === 1) || (f === "known" && s === 2) || (f === "fav" && MY.saved[r[1]]); };
+  const groups = new Map();
+  recs.forEach((r) => { if (!keep(r)) return; const pk = parentKey(r[1]) || ""; (groups.get(pk) || groups.set(pk, []).get(pk)).push(r); });
+  const cnt = (k) => recs.filter((r) => { const s = statusOf(sp, r[1]); return k === "todo" ? s === 0 : k === "studying" ? s === 1 : k === "known" ? s === 2 : !!MY.saved[r[1]]; }).length;
+  const noteN = new Map(); MY.notes.forEach((n) => { if (n.placeId) noteN.set(n.placeId, (noteN.get(n.placeId) || 0) + 1); });
+  const row = (r) => {
+    const s = statusOf(sp, r[1]), auto = sp.st[r[1]] == null && s > 0;
+    return '<div class="rs-row"><button class="rs-st s' + s + '" data-rs-st="' + esc(r[1]) + '" title="' + esc(t_(ST_LABEL[s])) + (auto ? " · " + esc(t_("from your review")) : "") + '" aria-label="' + esc(t_(ST_LABEL[s])) + '"><i></i></button>' +
+      '<span class="rs-n"><b>' + esc(nm(r)) + "</b><small>" + esc(O.kindOf({ rank: r[4], level: r[3], country: r[2] }) || "") + (noteN.get(r[1]) ? " · " + (noteN.get(r[1]) === 1 ? t_("1 note") : t_("{n} notes", { n: noteN.get(r[1]) })) : "") + "</small></span>" +
+      '<button class="rs-fav' + (MY.saved[r[1]] ? " on" : "") + '" data-rs-fav="' + esc(r[1]) + '" aria-label="' + esc(t_("Favourite")) + '" title="' + esc(t_("Favourite")) + '">★</button>' +
+      '<button class="mini-btn" data-rs-note="' + esc(r[1]) + '">' + t_("Note") + '</button><button class="mini-btn" data-go="' + esc(r[1]) + '">' + t_("Map") + "</button></div>";
+  };
+  return '<p class="note">' + t_("Tick off the places as you study them. The circle cycles: not started, studying, known. What you answer right in the review marks a place on its own.") + "</p>" +
+    '<div class="seg rs-filter" role="radiogroup">' + [["all", N_("All")], ["todo", N_("To study")], ["studying", N_("Studying")], ["known", N_("Known")], ["fav", N_("Favourites")]].map(([k, l]) =>
+      '<button type="button" role="radio" aria-checked="' + (f === k) + '" data-rs-filter="' + k + '">' + t_(l) + (k === "all" ? "" : " <small>" + cnt(k) + "</small>") + "</button>").join("") + "</div>" +
+    ([...groups.keys()].length ? [...groups.entries()].map(([pk, rs]) => {
+      const open = RS.open[pk] !== false;
+      return '<details class="rs-group"' + (open ? " open" : "") + ' data-rs-grp="' + esc(pk) + '"><summary>' + esc(pk ? nameOf(pk) : p.title) + " <small>" + rs.length + "</small></summary>" + rs.map(row).join("") + "</details>";
+    }).join("") : '<p class="note">' + t_("Nothing here yet.") + "</p>");
+}
+function placeSelect(p, id, cur) {
+  return '<select id="' + id + '"><option value="">' + t_("No place") + "</option>" + regionPlaces(p).map((r) => '<option value="' + esc(r[1]) + '"' + (r[1] === cur ? " selected" : "") + ">" + esc(nm(r)) + "</option>").join("") + "</select>";
+}
+const fmtDay = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(O.LOCALE, { day: "numeric", month: "short", year: "numeric" }); };
+function notesTab(p) {
+  const list = regionNotes(p), cur = RS.note && RS.note !== "new" ? MY.notes.find((n) => n.id === RS.note) : null;
+  const n = cur || { title: "", body: "", placeId: RS.notePlace || "" };
+  return '<div class="rs-split"><div class="rs-list">' +
+    '<button class="primary" data-rs-newnote>' + t_("New note") + "</button>" +
+    (list.length ? list.map((x) => '<button class="rs-item' + (x.id === RS.note ? " on" : "") + '" data-rs-opennote="' + esc(x.id) + '"><b>' + esc(x.title || t_("Untitled")) + "</b><small>" +
+      (x.place ? esc(x.place) + " · " : "") + esc(fmtDay(x.up || x.at)) + "</small><span>" + esc((x.body || "").slice(0, 110)) + "</span></button>").join("")
+      : '<p class="note">' + t_("Your notes on this region come here: what you read, what to remember, what to taste. Pin a note to a place and it shows in the checklist.") + "</p>") + "</div>" +
+    '<form class="rs-form" id="rs-note-form" autocomplete="off">' +
+    '<label>' + t_("Title") + '<input id="rs-nt" maxlength="140" value="' + esc(n.title || "") + '" placeholder="' + esc(t_("Côte de Nuits: the grands crus from north to south")) + '"></label>' +
+    '<label>' + t_("Place (optional)") + placeSelect(p, "rs-np", n.placeId) + "</label>" +
+    '<label>' + t_("Note") + '<textarea id="rs-nb" maxlength="20000" rows="12" placeholder="' + esc(t_("Write as you study. Soils, exposures, rules, producers, what you want to taste.")) + '">' + esc(n.body || "") + "</textarea></label>" +
+    '<div class="row"><button class="primary" type="submit">' + t_("Save note") + "</button>" +
+    (cur ? '<button class="mini-btn warn" type="button" data-rs-delnote="' + esc(cur.id) + '">' + (RS.del === cur.id ? t_("Click again to delete") : t_("Delete")) + "</button>" : "") +
+    '<span class="note">' + t_("Also in your Notebook.") + "</span></div></form></div>";
+}
+function cardsTab(p) {
+  const sp = spaceGet(p.id), cur = RS.card ? sp.cards.find((c) => c.id === RS.card) : null, c = cur || { f: "", b: "", place: "" };
+  return '<div class="rs-split"><div class="rs-list">' +
+    (sp.cards.length ? '<button class="primary" data-rs-study="' + esc(p.id) + '">' + t_("Study my cards · {n}", { n: sp.cards.length }) + "</button>" +
+      sp.cards.map((x) => '<button class="rs-item' + (x.id === RS.card ? " on" : "") + '" data-rs-opencard="' + esc(x.id) + '"><b>' + esc(x.f) + "</b><span>" + esc(x.b.slice(0, 110)) + "</span></button>").join("")
+      : '<p class="note">' + t_("Write your own flashcards: a question or a name on the front, the answer on the back. They come back in your review with the others.") + "</p>") + "</div>" +
+    '<form class="rs-form" id="rs-card-form" autocomplete="off">' +
+    '<label>' + t_("Front") + '<input id="rs-cf" maxlength="200" value="' + esc(c.f) + '" placeholder="' + esc(t_("Which grand cru lies above Montrachet?")) + '"></label>' +
+    '<label>' + t_("Back") + '<textarea id="rs-cb" maxlength="1000" rows="5" placeholder="' + esc(t_("Chevalier-Montrachet, on the upper slope, with thinner, stonier soil.")) + '">' + esc(c.b) + "</textarea></label>" +
+    '<label>' + t_("Place (optional)") + placeSelect(p, "rs-cp", c.place) + "</label>" +
+    '<div class="row"><button class="primary" type="submit">' + (cur ? t_("Save card") : t_("Add card")) + "</button>" +
+    (cur ? '<button class="mini-btn" type="button" data-rs-newcard>' + t_("New card") + '</button><button class="mini-btn warn" type="button" data-rs-delcard="' + esc(cur.id) + '">' + (RS.del === cur.id ? t_("Click again to delete") : t_("Delete")) + "</button>" : "") + "</div></form></div>";
+}
+function sourcesTab(p) {
+  const sp = spaceGet(p.id);
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+  return '<p class="note">' + t_("Keep what you read for this region: books, specifications, articles, videos. With the page or the minute, so you find it again before the exam.") + "</p>" +
+    '<form class="rs-form rs-src-form" id="rs-src-form" autocomplete="off">' +
+    '<label>' + t_("Title") + '<input id="rs-st" maxlength="200" placeholder="' + esc(t_("Cahier des charges, AOC Chablis grand cru")) + '"></label>' +
+    '<label>' + t_("Link (optional)") + '<input id="rs-su" maxlength="500" type="url" placeholder="https://"></label>' +
+    '<label>' + t_("What it covers (optional)") + '<input id="rs-sn" maxlength="300" placeholder="' + esc(t_("The seven climats, yields, p. 4")) + '"></label>' +
+    '<div class="row"><button class="primary" type="submit">' + t_("Add source") + "</button></div></form>" +
+    (sp.src.length ? '<ul class="rs-src">' + sp.src.map((s) => "<li><div>" + (s.u ? '<a href="' + esc(s.u) + '" target="_blank" rel="noopener nofollow">' + esc(s.t || s.u) + "</a>" : "<b>" + esc(s.t) + "</b>") +
+      "<small>" + (s.u ? esc(host(s.u)) + " · " : "") + esc(fmtDay(s.at)) + "</small>" + (s.n ? "<p>" + esc(s.n) + "</p>" : "") + '</div><button class="mini-btn warn" data-rs-delsrc="' + esc(s.id) + '">' + (RS.del === s.id ? t_("Click again to delete") : t_("Delete")) + "</button></li>").join("") + "</ul>" : "");
+}
+// own cards as review questions: "u:<path>:<card>"
+const userQ = (pid, c) => ({ key: "u:" + pid + ":" + c.id, kind: "flash", q: c.f, back: c.b, place: c.place && O.byId.has(c.place) ? c.place : null, from: t_("My cards") });
+function userDeck(pid) {
+  const now = Date.now(), cards = ST().cards, all = spaceGet(pid).cards.map((c) => userQ(pid, c));
+  const due = [], fresh = [], rest = [];
+  shuffle(all).forEach((q) => { const c = cards[q.key]; (!c ? fresh : c.due <= now ? due : rest).push(q); });
+  const out = due.concat(fresh); return (out.length ? out : rest).slice(0, 30);
+}
+// the region map as an image, for a printout or a study sheet
+function downloadMap(p) {
+  const n = O.tnode((p.scope || [])[0]), b = n && n[2];
+  if (!b || !O.mapImage) return;
+  O.mapImage(b, "Open Wine Atlas - " + p.title);
+}
+function wireSpace(body) {
+  body.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rs-tab], [data-rs-filter], [data-rs-st], [data-rs-fav], [data-rs-note], [data-rs-newnote], [data-rs-opennote], [data-rs-delnote], [data-rs-study], [data-rs-opencard], [data-rs-newcard], [data-rs-delcard], [data-rs-delsrc], [data-rs-map], [data-rs-png]");
+    if (!b || !DATA) return;
+    const d = b.dataset, p = DATA.byPath.get(VIEW.path);
+    if (!p) return;
+    if (d.rsTab) { VIEW = Object.assign({}, VIEW, { tab: d.rsTab }); RS.del = null; }
+    else if (d.rsFilter) RS.filter = d.rsFilter;
+    else if (d.rsSt) { const sp = spaceOf(p.id), s = statusOf(sp, d.rsSt); sp.st[d.rsSt] = (s + 1) % 3; save(); }
+    else if (d.rsFav) { if (O.toggleSaved) O.toggleSaved(d.rsFav, det(d.rsFav)); }
+    else if (d.rsNote) { VIEW = Object.assign({}, VIEW, { tab: "notes" }); RS.note = "new"; RS.notePlace = d.rsNote; }
+    else if (d.rsNewnote != null) { RS.note = "new"; RS.notePlace = ""; }
+    else if (d.rsOpennote) { RS.note = d.rsOpennote; RS.del = null; }
+    else if (d.rsDelnote) { if (RS.del !== d.rsDelnote) RS.del = d.rsDelnote; else { MY.notes = MY.notes.filter((x) => x.id !== d.rsDelnote); O.saveMY("notes"); RS.note = null; RS.del = null; O.toast(t_("Note deleted.")); } }
+    else if (d.rsStudy) { const back = Object.assign({}, VIEW); return begin(t_("My cards") + " · " + p.title, async () => userDeck(p.id), back); }
+    else if (d.rsOpencard) { RS.card = d.rsOpencard; RS.del = null; }
+    else if (d.rsNewcard != null) { RS.card = null; }
+    else if (d.rsDelcard) { if (RS.del !== d.rsDelcard) RS.del = d.rsDelcard; else { const sp = spaceOf(p.id); sp.cards = sp.cards.filter((c) => c.id !== d.rsDelcard); delete ST().cards["u:" + p.id + ":" + d.rsDelcard]; save(); RS.card = null; RS.del = null; } }
+    else if (d.rsDelsrc) { if (RS.del !== d.rsDelsrc) RS.del = d.rsDelsrc; else { const sp = spaceOf(p.id); sp.src = sp.src.filter((s) => s.id !== d.rsDelsrc); save(); RS.del = null; } }
+    else if (d.rsMap) { const n = O.tnode((p.scope || [])[0]); O.closeDash(); if (n && n[2]) O.fitTo(n[2], "appellation"); return; }
+    else if (d.rsPng) return downloadMap(p);
+    KNOWN = null;
+    O.renderDash();
+  });
+  // remember which groups of the checklist are folded
+  body.addEventListener("toggle", (e) => { const g = e.target.closest && e.target.closest("[data-rs-grp]"); if (g) RS.open[g.dataset.rsGrp] = g.open; }, true);
+  body.addEventListener("submit", (e) => {
+    const id = e.target.id; if (!/^rs-(note|card|src)-form$/.test(id) || !DATA) return;
+    e.preventDefault();
+    const p = DATA.byPath.get(VIEW.path); if (!p) return;
+    const now = new Date().toISOString(), v = (x) => ($(x) ? $(x).value.trim() : "");
+    if (id === "rs-note-form") {
+      const title = v("rs-nt"), body = v("rs-nb"), pid = v("rs-np"), r = pid ? O.byId.get(pid) : null, c = pid ? ctrOf(pid) : null;
+      if (!title && !body) { O.toast(t_("Write a title or a note first.")); return; }
+      const place = r ? { placeId: r[1], place: r[0], country: r[2], lat: c ? c[1] : null, lon: c ? c[0] : null } : { placeId: "", place: "", country: "", lat: null, lon: null };
+      const cur = RS.note && RS.note !== "new" ? MY.notes.find((n) => n.id === RS.note) : null;
+      if (cur) Object.assign(cur, { title, body, up: now }, place);
+      else { const n = { id: "n" + newId(), at: now, up: now, title, body, tags: [p.id], folder: p.title, ...place }; MY.notes.push(n); RS.note = n.id; }
+      O.saveMY("notes"); O.toast(t_("Note saved."));
+    } else if (id === "rs-card-form") {
+      const f = v("rs-cf"), b = v("rs-cb"), place = v("rs-cp");
+      if (!f || !b) { O.toast(t_("A card needs a front and a back.")); return; }
+      const sp = spaceOf(p.id), cur = RS.card ? sp.cards.find((c) => c.id === RS.card) : null;
+      if (cur) Object.assign(cur, { f, b, place: place || undefined });
+      else sp.cards.push({ id: newId(), f, b, place: place || undefined, at: now });
+      RS.card = null; save(); O.toast(t_("Card saved."));
+    } else {
+      const t = v("rs-st"), u = v("rs-su"), n = v("rs-sn");
+      if (!t && !u) { O.toast(t_("Add a title or a link.")); return; }
+      if (u && !/^https?:\/\//i.test(u)) { O.toast(t_("A link starts with https://")); return; }
+      spaceOf(p.id).src.unshift({ id: newId(), t, u: u || undefined, n: n || undefined, at: now }); save();
+    }
+    O.renderDash();
+  });
 }
 function lessonView(l) {
   const p = l.path, lock = !lessonFree(l);
@@ -1226,8 +1416,9 @@ function lessonView(l) {
 function wire() {
   const body = $("dashBody"); if (!body || body.dataset.stWired) return;
   body.dataset.stWired = "1";
+  wireSpace(body);
   body.addEventListener("click", (e) => {
-    if (!body.querySelector(".st-paths, .st-lessons, .st-lesson, .st-review, .gm-grid")) return;
+    if (!body.querySelector(".st-paths, .st-lessons, .st-lesson, .st-review, .gm-grid, .rs")) return;
     const b = e.target.closest("[data-st], [data-st-path], [data-st-lesson], [data-st-quiz], [data-st-done], [data-st-drill], [data-st-map], [data-gm], [data-st-fc], [data-st-fcl], [data-gm-diff], [data-ex], [data-ex-add], [data-ex-del]");
     if (!b) return;
     const d = b.dataset;
@@ -1359,6 +1550,37 @@ css.textContent = `
 .qz-hud b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .qz-hud button { border: 0; border-radius: 999px; background: #3fd8ff; color: #04121a; font: 600 12.5px var(--f-body, sans-serif); padding: 6px 12px; cursor: pointer; white-space: nowrap; }
 @media (max-width: 760px) { .qz-hud { bottom: auto; top: calc(12px + env(safe-area-inset-top, 0px)); } }
+.rs-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.rs-head .st-title { font: 600 28px/1.15 var(--f-display); text-transform: none; letter-spacing: 0; color: var(--parchment); margin: 0 0 4px; }
+.rs-sum { margin: 0; color: var(--muted); font-size: 13px; }
+.rs-ring { --p: 0; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--line) 0); }
+.rs-ring b { width: 46px; height: 46px; border-radius: 50%; background: var(--bg1); display: grid; place-items: center; font: 600 13px var(--f-mono); }
+.rs-maps { margin: 10px 0 4px; gap: 6px; }
+.rs-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 14px 0 14px; overflow-x: auto; }
+.rs-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: 500 14px var(--f-body); padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+.rs-tabs button[aria-selected="true"] { color: var(--parchment); border-bottom-color: var(--gold); } .rs-tabs small { font: 11px var(--f-mono); color: var(--dim); }
+.rs-filter { margin: 10px 0 12px; } .rs-filter small { font: 10.5px var(--f-mono); opacity: .7; }
+.rs-group { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: var(--bg2); }
+.rs-group summary { cursor: pointer; padding: 10px 12px; font-weight: 600; } .rs-group summary small { color: var(--muted); font: 11px var(--f-mono); margin-left: 6px; }
+.rs-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; padding: 7px 12px; border-top: 1px solid var(--line); }
+.rs-n { display: grid; min-width: 0; } .rs-n b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rs-n small { color: var(--muted); font-size: 11.5px; }
+.rs-st { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line2); background: none; cursor: pointer; padding: 0; display: grid; place-items: center; }
+.rs-st i { width: 12px; height: 12px; border-radius: 50%; } .rs-st.s1 { border-color: var(--gold); } .rs-st.s1 i { background: linear-gradient(90deg, var(--gold) 50%, transparent 50%); }
+.rs-st.s2 { border-color: var(--vine); background: var(--vine); } .rs-st.s2 i { background: none; } .rs-st.s2::after { content: "✓"; color: var(--bg1); font: 700 13px var(--f-body); position: absolute; }
+.rs-st { position: relative; }
+.rs-fav { background: none; border: 0; color: var(--line2); font-size: 17px; cursor: pointer; padding: 2px 4px; } .rs-fav.on { color: var(--gold); }
+.rs-split { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 1.6fr); gap: 16px; align-items: start; }
+.rs-list { display: grid; gap: 6px; max-height: 62vh; overflow: auto; } .rs-list .primary { background: var(--gold); color: var(--on-gold); border: 0; border-radius: 10px; padding: 9px 12px; font: 600 14px var(--f-body); cursor: pointer; }
+.rs-item { text-align: left; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); color: inherit; font: inherit; cursor: pointer; }
+.rs-item.on { border-color: var(--gold); } .rs-item small { color: var(--muted); font-size: 11.5px; } .rs-item span { color: var(--text2); font-size: 12.5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.rs-form { display: grid; gap: 10px; } .rs-form label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.rs-form input, .rs-form select, .rs-form textarea { width: 100%; box-sizing: border-box; background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; color: var(--parchment); font: 14px/1.5 var(--f-body); }
+.rs-form textarea { resize: vertical; } .rs-form .primary { background: var(--gold); color: var(--on-gold); border: 0; border-radius: 10px; padding: 9px 14px; font: 600 14px var(--f-body); cursor: pointer; }
+.rs-src-form { grid-template-columns: 1fr 1fr; } .rs-src-form label:nth-child(3), .rs-src-form .row { grid-column: 1 / -1; }
+.rs-src { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; }
+.rs-src li { display: flex; justify-content: space-between; gap: 12px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+.rs-src li div { display: grid; gap: 2px; min-width: 0; } .rs-src a { color: var(--parchment); font-weight: 500; } .rs-src small { color: var(--muted); font-size: 11.5px; } .rs-src p { margin: 2px 0 0; color: var(--text2); font-size: 13px; }
+@media (max-width: 760px) { .rs-split { grid-template-columns: minmax(0, 1fr); } .rs-list { max-height: none; } .rs-row { grid-template-columns: 28px minmax(0, 1fr) auto auto; } .rs-row [data-rs-note] { display: none; } .rs-src-form { grid-template-columns: 1fr; } }
 .qz-styles { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0 0; }
 .qz-styles button { flex: 1; border: 1px solid var(--line); background: var(--bg3); color: var(--muted); border-radius: 8px; padding: 5px 8px; font: 12px var(--f-body); cursor: pointer; }
 .qz-styles button[aria-checked="true"] { border-color: var(--gold); color: var(--parchment); }
