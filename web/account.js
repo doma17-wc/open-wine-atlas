@@ -148,7 +148,7 @@ function nudge() {
   const k = kinds.find((x) => x !== n.k) || kinds[0];
   try { localStorage.setItem(NUDGE_KEY, JSON.stringify({ t: Date.now(), k })); } catch (e) {}
   O.toast(k === "founding"
-    ? t_("Founding spots are still open: free, for the first 1,000.") + ' <button data-dash="account">' + t_("Reserve my spot") + "</button>"
+    ? t_("Founding spots are still open, for the first 1,000.") + ' <button data-dash="account">' + t_("Reserve my spot") + "</button>"
     : t_("Studying for an exam? Add it to your profile. It shapes what we build next.") + ' <button data-dash="account">' + t_("Add it") + "</button>", 12000);
 }
 
@@ -353,7 +353,7 @@ function signedOut() {
   const c = counts(), have = c.saved + c.tastings + c.notes;
   const intro = '<h3>' + t_("Your atlas on every device") + '</h3><p class="lead">' + t_("Sign in with your email. We send you a code, no password needed.") + " " +
     (have ? t_("What is on this device comes with you: {list}.", { list: countList(c) }) : t_("Your saved places, tastings and notes follow you from phone to laptop.")) + " " +
-    t_("It is free, and it opens Burgundy, Champagne, Bordeaux and Switzerland in full depth.") + "</p>";
+    t_("It opens Burgundy, Champagne, Bordeaux and Switzerland in full depth.") + "</p>";
   if (S.step === "code") return '<div class="acct-card">' + intro +
     '<form class="jform" id="acct-code-form" autocomplete="off"><label class="wide">' + t_("We sent a code to {email}. Enter it here.", { email: "<b>" + esc(S.email) + "</b>" }) +
     '<input id="acct-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••" required></label>' +
@@ -376,7 +376,7 @@ function signedIn() {
   return '<div class="acct-card"><div class="acct-who"><span class="acct-av">' + esc(initial()) + "</span><div><b>" + esc(p.display_name || t_("Your profile")) + "</b><span>" + esc(S.user.email) + "</span></div>" +
     (S.founding ? '<span class="badge-f">' + (S.founding.founding ? t_("Founding Member · spot {n}", { n: S.founding.spot }) : t_("On the list")) + "</span>" : "") + "</div>" +
     (S.founding ? "" : '<div class="fm-reserve"><div><b>' + t_("Become a Founding Member") + "</b><span>" +
-      t_("Free for the first 1,000. Reserve your spot with this account: a numbered Founding badge and first access to every new tool. We email you about them, and you can leave the list at any time.") +
+      t_("For the first 1,000. Reserve your spot with this account: a numbered Founding badge and first access to every new tool. We email you about them, and you can leave the list at any time.") +
       '</span></div><button class="primary" id="acct-founding">' + t_("Reserve my spot") + "</button></div>") +
     '<div class="row"><span class="acct-sync' + (S.sync === "error" ? " err" : "") + '" id="acct-sync">' + esc(syncText()) + '</span><button class="mini-btn" id="acct-syncnow">' + t_("Sync now") + "</button>" +
     '<button class="mini-btn" id="acct-out">' + t_("Sign out") + "</button></div></div>" +
@@ -530,7 +530,7 @@ async function sendCode() {
   busy(false);
   if (error && (error.code === "otp_disabled" || /signups not allowed/i.test(error.message))) {
     // no account with this email yet: ask for the Terms once, then the same button creates it
-    S.isNew = true; S.msg = t_("Welcome. Tick the box to create your free account."); return rerender();
+    S.isNew = true; S.msg = t_("Welcome. Tick the box to create your account."); return rerender();
   }
   if (error) {
     S.msg = /rate|seconds|too many/i.test(error.message) ? t_("Please wait a minute before asking for another code.") : t_("Could not send the code. Please try again.");

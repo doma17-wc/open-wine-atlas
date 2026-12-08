@@ -630,7 +630,7 @@ function gameEnd() {
     '<div class="qz-end"><b>' + O.fmtN(G.score) + "</b><span>" + esc(unit) + "</span>" +
     (rec && prev ? '<span class="gm-rec">' + t_("New personal best. The last one was {n}.", { n: O.fmtN(prev) }) + "</span>" : prev ? '<span class="note">' + t_("Your best: {n}", { n: O.fmtN(prev) }) + "</span>" : "") + "</div>" +
     '<div class="qz-row"><button class="primary" data-qz="again">' + t_("Play again") + '</button><button class="ghost" data-qz="study">' + t_("Back to Study") + "</button></div>" +
-    (member() ? "" : joinHtml(t_("Keep your scores"), t_("A free account keeps your scores on every device and opens every lesson, quiz and flashcard."), "study_game"));
+    (member() ? "" : joinHtml(t_("Keep your scores"), t_("An account keeps your scores on every device and opens every lesson, quiz and flashcard."), "study_game"));
 }
 function finish() {
   if (QZ.ended) return;
@@ -658,13 +658,13 @@ function paywall() {
 // the wall for visitors without an account: a free account opens the full study
 function joinHtml(head, body, src) {
   return '<div class="qz-pay"><b>' + head + "</b><p>" + body + "</p>" +
-    '<div class="qz-row"><button type="button" class="primary" data-st-join="' + src + '">' + t_("Create my free account") + " →</button>" +
+    '<div class="qz-row"><button type="button" class="primary" data-st-join="' + src + '">' + t_("Create my account") + " →</button>" +
     '<button type="button" class="ghost" data-st-join="' + src + '">' + t_("I already have an account") + "</button></div>" +
-    '<p class="fine">' + t_("No card, no password: we email you a code.") + "</p></div>";
+    '<p class="fine">' + t_("No password: we email you a code.") + "</p></div>";
 }
 function paywallHtml() {
-  return joinHtml(t_("That was today's {n} free questions.", { n: FREE_PER_DAY }),
-    t_("A free account opens the full study: every lesson, every quiz and the full review, without a daily limit."), "study_limit");
+  return joinHtml(t_("That was today's {n} questions.", { n: FREE_PER_DAY }),
+    t_("An account opens the full study: every lesson, every quiz and the full review, without a daily limit."), "study_limit");
 }
 async function missedAgain() {
   const keys = QZ.missed.slice(), title = QZ.title, back = QZ.back;
@@ -1360,7 +1360,7 @@ function statusLine() {
     '<div class="tile"><b>' + O.fmtN(s.answered) + "</b><span>" + t_("questions answered") + "</span></div>" +
     '<div class="tile"><b>' + (acc == null ? "–" : acc + " %") + "</b><span>" + t_("right") + "</span></div>" +
     '<div class="tile"><b>' + st + "</b><span>" + (st === 1 ? t_("day in a row") : t_("days in a row")) + "</span></div>" +
-    '<div class="tile"><b>' + (member() ? "∞" : leftToday()) + "</b><span>" + (member() ? t_("questions today, no limit") : t_("free questions left today")) + "</span></div></div>";
+    '<div class="tile"><b>' + (member() ? "∞" : leftToday()) + "</b><span>" + (member() ? t_("questions today, no limit") : t_("questions left today")) + "</span></div></div>";
 }
 // the regions first: each opens its study space. A compact card with how far the member is.
 function regionsHtml() {
@@ -1441,7 +1441,7 @@ function learnTab(p) {
     '<ol class="st-lessons">' + p.lessons.map((l) => {
       const lock = !lessonFree(l), done = ST().done[l.id];
       return '<li><button data-st-lesson="' + esc(l.id) + '"' + (done ? ' class="done"' : "") + "><span>" + esc(l.title) + "</span><small>" +
-        (done ? "✓ " + t_("done") : t_("{n} min", { n: l.minutes || 5 })) + " · " + t_("{n} questions", { n: l.questions.length }) + (lock ? " · " + t_("free account") : "") + "</small></button></li>";
+        (done ? "✓ " + t_("done") : t_("{n} min", { n: l.minutes || 5 })) + " · " + t_("{n} questions", { n: l.questions.length }) + (lock ? " · " + t_("account needed") : "") + "</small></button></li>";
     }).join("") + "</ol>";
 }
 function placesTab(p) {
@@ -1693,8 +1693,8 @@ function lessonView(l) {
   return '<div class="st-nav"><button class="mini-btn" data-st-path="' + esc(p.id) + '">← ' + esc(p.title) + "</button></div>" +
     '<article class="st-lesson"><div class="eyebrow">' + esc(p.title) + " · " + t_("Lesson {n}", { n: i + 1 }) + "</div><h3 class=\"st-title\">" + esc(l.title) + "</h3>" +
     '<p class="lead">' + esc(l.intro || "") + "</p>" +
-    (lock ? (l.sections[0] ? sec(l.sections[0]) : "") + joinHtml(t_("Create a free account to read the rest of this lesson."),
-        t_("The first lesson of every path is open to everyone. A free account opens every lesson and the full study, without a daily limit."), "study_lesson")
+    (lock ? (l.sections[0] ? sec(l.sections[0]) : "") + joinHtml(t_("Create an account to read the rest of this lesson."),
+        t_("The first lesson of every path is open to everyone. An account opens every lesson and the full study, without a daily limit."), "study_lesson")
       : l.sections.map(sec).join("") +
         (l.key && l.key.length ? '<div class="st-key"><b>' + t_("Remember") + "</b><ul>" + l.key.map((k) => "<li>" + esc(k) + "</li>").join("") + "</ul></div>" : "") +
         '<div class="st-drills"><button class="primary" data-st-quiz="' + esc(l.id) + '">' + t_("Quiz on this lesson") + " · " + l.questions.length + "</button>" +

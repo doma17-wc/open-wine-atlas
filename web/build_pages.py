@@ -742,9 +742,8 @@ def main():
         b.append(f'<a class="cta" href="/#{esc(pid)}">Open {esc(name)} on the map →</a>')
         # the way from a search landing to an account: without it a reader of this page never learns the study tools exist
         b.append(f'<div class="join"><h2>Studying {esc(name)}?</h2>'
-                 '<p>A free atlas account keeps your places and notes on the map and opens the quizzes, flashcards and study paths. '
-                 'No payment, no card.</p>'
-                 '<a class="cta ghost" href="/founding?from=place">Create a free account →</a></div>')
+                 '<p>An atlas account keeps your places and notes on the map and opens the quizzes, flashcards and study paths.</p>'
+                 '<a class="cta ghost" href="/founding?from=place">Create an account →</a></div>')
 
         ld = [{"@context": "https://schema.org", "@type": "Place", "name": name, "description": summ, "url": SITE + path,
                "containedInPlace": {"@type": "Country", "name": cname(cc)}}, crumbs_ld(pid, name, path)]
@@ -835,7 +834,7 @@ def main():
                                "description": (f"Official outlines, grape rules, terrain, bedrock, climate and vintages for {len(idx):,} wine appellations, "
                                                f"protected origins, crus and vineyard sites in {len(countries)} countries. Built only from official registers "
                                                "and open data, with the source and its licence named on every place page."),
-                               "url": SITE + "/places/", "isAccessibleForFree": True,
+                               "url": SITE + "/places/",
                                "creator": {"@type": "Organization", "name": "Open Wine Atlas", "url": SITE + "/"},
                                "license": "https://github.com/doma17-wc/open-wine-atlas/blob/main/DATA_LICENSE.md",
                                "spatialCoverage": f"Worldwide, {len(countries)} countries",
