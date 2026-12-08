@@ -1043,7 +1043,7 @@
         "Non-vintage Champagne: at least 15 months after bottling, 12 on the lees. Cava: at least 9 months on the lees.",
         "The tank method keeps primary fruit. Prosecco is made from Glera.",
         "Sauternes and Tokaji Aszú rely on noble rot. Eiswein uses grapes frozen on the vine.",
-        "Port is fortified during fermentation and is sweet, at 19 to 22% abv. Sherry is fortified after fermentation from a dry base.",
+        "Port is fortified during fermentation and is sweet, at 19 to 22% abv. Sherry starts from a dry base wine: any spirit is added after fermentation, and since the latest rules some Fino and Manzanilla are not fortified at all.",
         "Fino ages under flor at about 15%. Oloroso ages with oxygen at about 17%."
       ],
       "questions": [
@@ -1084,7 +1084,7 @@
           "q": "When is grape spirit added in Port making?",
           "options": ["After fermentation is complete", "During fermentation, leaving natural grape sugar", "Before fermentation begins", "Only once the wine reaches the solera"],
           "answer": 1,
-          "explain": "Port is fortified part way through fermentation, which keeps natural sugar. Sherry is fortified after fermentation.",
+          "explain": "Port is fortified part way through fermentation, which keeps natural sugar. In Sherry any spirit is added after the wine has fermented dry.",
           "place": "pt-eupdo-PDO-PT-A1540"
         },
         {
@@ -1138,7 +1138,7 @@
         {
           "id": "q12",
           "q": "How does the making of Sherry differ from Port?",
-          "options": ["Sherry is fortified before fermentation starts", "Sherry is made only from black grapes", "Sherry is aged under flor in the bottle", "Sherry's base wine is fermented to dryness before it is fortified"],
+          "options": ["Sherry is fortified before fermentation starts", "Sherry is made only from black grapes", "Sherry is aged under flor in the bottle", "Sherry's base wine is fermented to dryness, and any spirit is added afterwards"],
           "answer": 3,
           "explain": "Port is fortified part way through fermentation and stays sweet. Sherry's base wine is fermented dry first."
         },
