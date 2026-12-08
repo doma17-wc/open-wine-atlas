@@ -155,7 +155,7 @@ footer p {{ margin: 0 0 10px; }} footer nav {{ display: flex; gap: 16px; flex-wr
   <h2 class="t">At a glance</h2>
   {table}
   {"".join(secs)}
-  <div class="cta"><h2>Studying for one of these?</h2><p>The atlas trains the theory on the map: regions, appellations, grapes and rules, with quizzes, flashcards and spaced review. Free.</p>
+  <div class="cta"><h2>Studying for one of these?</h2><p>The atlas trains the theory on the map: regions, appellations, grapes and rules, with quizzes, flashcards and spaced review.</p>
   <a class="btn" href="/?study=1&amp;from=certifications">Start studying on the map &rarr;</a></div>
   <footer><p>{esc(d["note"])}</p>
   <p>WSET, Court of Master Sommeliers, Master of Wine, Wine Scholar Guild, Society of Wine Educators, ASI and the other names on this page are trademarks of their owners. Open Wine Atlas is independent and is not affiliated with or endorsed by any of them. Found something out of date? Write to <a href="mailto:hello@openwineatlas.com">hello@openwineatlas.com</a>.</p>

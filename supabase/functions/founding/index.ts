@@ -63,8 +63,6 @@ function mailFor(token: string) {
     "Thanks for reserving a spot at Open Wine Atlas. Open this link to confirm your email:",
     confirm,
     "",
-    "Founding price: CHF 19 for the first year, then CHF 39 a year for as long as you stay. Nothing to pay now.",
-    "",
     "If you did not ask for this, ignore this email and nothing happens.",
     "",
     "Open Wine Atlas, openwineatlas.com",
@@ -78,7 +76,6 @@ function mailFor(token: string) {
 <tr><td style="padding:8px 28px 0;font-family:Georgia,serif;font-size:30px;line-height:1.15;color:#e7c06a">Confirm your Founding Member spot</td></tr>
 <tr><td style="padding:18px 28px 0;font-size:15px;line-height:1.6;color:#cfc6b6">Thanks for reserving a spot. Confirm your email to hold it.</td></tr>
 <tr><td style="padding:24px 28px"><a href="${confirm}" style="display:inline-block;background:#e7c06a;color:#0b0b0d;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 22px;border-radius:8px">Confirm my spot</a></td></tr>
-<tr><td style="padding:0 28px;font-size:14px;line-height:1.6;color:#cfc6b6">Founding price: CHF 19 for the first year, then CHF 39 a year for as long as you stay. Nothing to pay now.</td></tr>
 <tr><td style="padding:16px 28px 28px;font-size:13px;line-height:1.6;color:#8d877c">If you did not ask for this, ignore this email and nothing happens.</td></tr>
 </table>
 <p style="max-width:520px;font-size:12px;line-height:1.6;color:#8d877c;margin:16px auto 0">Open Wine Atlas &middot; <a href="${SITE}" style="color:#8d877c">openwineatlas.com</a> &middot; <a href="${SITE}/privacy" style="color:#8d877c">Privacy</a> &middot; <a href="${unsub}" style="color:#8d877c">Leave the list</a></p>

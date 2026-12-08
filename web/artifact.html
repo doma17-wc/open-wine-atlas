@@ -3281,18 +3281,18 @@ function shortName(name, parent) {
 const DEEP = { free: 3, gated: null };
 const deepOn = () => WEB && !QUIZ_ON && !(window.OWA_CONFIG && window.OWA_CONFIG.accountsOpen === false);
 const DEEP_TXT = {
-  bourgogne: { free: N_("Free preview: Burgundy place {n} of {free}. A free account opens all {total}."), title: N_("Burgundy in full depth"),
-    wall: N_("You have explored {n} Burgundy places for free. A free account opens all {total}: every village, premier cru and climat, with terrain, soils, rules and producers.") },
-  suisse: { free: N_("Free preview: Swiss place {n} of {free}. A free account opens all {total}."), title: N_("Switzerland in full depth"),
-    wall: N_("You have explored {n} Swiss places for free. A free account opens all {total}: every regional AOC, wine area, commune and lieu de production, with planted hectares, grapes, label rules and producers.") },
-  champagne: { free: N_("Free preview: Champagne place {n} of {free}. A free account opens all {total}."), title: N_("Champagne in full depth"),
-    wall: N_("You have explored {n} Champagne places for free. A free account opens all {total}: every premier cru and village of every zone, with its cru rating, hectares, terrain, soils and producers.") },
-  bordeaux: { free: N_("Free preview: Bordeaux place {n} of {free}. A free account opens all {total}."), title: N_("Bordeaux in full depth"),
-    wall: N_("You have explored {n} Bordeaux places for free. A free account opens all {total}: every communal appellation and classified estate, with hectares, classifications, terrain, soils and producers.") },
-  piemonte: { free: N_("Free preview: Piedmont place {n} of {free}. A free account opens all {total}."), title: N_("Piedmont in full depth"),
-    wall: N_("You have explored {n} Piedmont places for free. A free account opens all {total}: every DOC and every commune of Barolo, Barbaresco and Roero, with hectares, MGA, rules, terrain, soils and producers.") },
-  toscana: { free: N_("Free preview: Tuscany place {n} of {free}. A free account opens all {total}."), title: N_("Tuscany in full depth"),
-    wall: N_("You have explored {n} Tuscan places for free. A free account opens all {total}: every DOC, Chianti sub-zone, Chianti Classico UGA and Montepulciano Pieve, with hectares, rules, terrain, soils and producers.") },
+  bourgogne: { free: N_("Preview: Burgundy place {n} of {free}. An account opens all {total}."), title: N_("Burgundy in full depth"),
+    wall: N_("You have explored {n} Burgundy places. An account opens all {total}: every village, premier cru and climat, with terrain, soils, rules and producers.") },
+  suisse: { free: N_("Preview: Swiss place {n} of {free}. An account opens all {total}."), title: N_("Switzerland in full depth"),
+    wall: N_("You have explored {n} Swiss places. An account opens all {total}: every regional AOC, wine area, commune and lieu de production, with planted hectares, grapes, label rules and producers.") },
+  champagne: { free: N_("Preview: Champagne place {n} of {free}. An account opens all {total}."), title: N_("Champagne in full depth"),
+    wall: N_("You have explored {n} Champagne places. An account opens all {total}: every premier cru and village of every zone, with its cru rating, hectares, terrain, soils and producers.") },
+  bordeaux: { free: N_("Preview: Bordeaux place {n} of {free}. An account opens all {total}."), title: N_("Bordeaux in full depth"),
+    wall: N_("You have explored {n} Bordeaux places. An account opens all {total}: every communal appellation and classified estate, with hectares, classifications, terrain, soils and producers.") },
+  piemonte: { free: N_("Preview: Piedmont place {n} of {free}. An account opens all {total}."), title: N_("Piedmont in full depth"),
+    wall: N_("You have explored {n} Piedmont places. An account opens all {total}: every DOC and every commune of Barolo, Barbaresco and Roero, with hectares, MGA, rules, terrain, soils and producers.") },
+  toscana: { free: N_("Preview: Tuscany place {n} of {free}. An account opens all {total}."), title: N_("Tuscany in full depth"),
+    wall: N_("You have explored {n} Tuscan places. An account opens all {total}: every DOC, Chianti sub-zone, Chianti Classico UGA and Montepulciano Pieve, with hectares, rules, terrain, soils and producers.") },
 };
 function deepSignedIn() {
   if (window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn()) return true;
@@ -3361,7 +3361,7 @@ function deepGate(p, d) {
   const lede = body.querySelector("p.lede");
   if (!st.wall) {
     const note = '<p class="deep-note">' + t_(T.free, { n: "<b>" + st.n + "</b>", free: DEEP.free, total: fmt(total) }) +
-      ' <button type="button" data-deep-join>' + t_("Create my free account") + "</button></p>";
+      ' <button type="button" data-deep-join>' + t_("Create my account") + "</button></p>";
     if (lede) lede.insertAdjacentHTML("afterend", note); else body.insertAdjacentHTML("afterbegin", note);
     return;
   }
@@ -3376,8 +3376,8 @@ function deepGate(p, d) {
     t_(T.wall, { n: DEEP.free, total: fmt(total) }) + "</p>" +
     // sign up right here: email and the Terms in one step, then the code, then this place opens by itself
     (WEB ? '<form class="deep-form" data-deep-form novalidate>' + deepFormStep(R) + "</form>"
-      : '<div class="acts"><button type="button" class="primary" data-deep-join>' + t_("Create my free account") + "</button></div>") +
-    '<p class="fine">' + t_("No card, no password: we email you a code. Grand crus stay open for everyone.") +
+      : '<div class="acts"><button type="button" class="primary" data-deep-join>' + t_("Create my account") + "</button></div>") +
+    '<p class="fine">' + t_("No password: we email you a code. Grand crus are open to everyone.") +
     ' <button type="button" class="deep-have" data-deep-join>' + t_("I already have an account") + "</button></p>";
   body.appendChild(wall);
   body.appendChild(lock);
@@ -3398,7 +3398,7 @@ function deepFormStep(R) {
   return '<input name="email" class="deep-in" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@example.com" value="' + esc(DEEP_FORM.email) + '" aria-label="' + esc(t_("Email")) + '">' +
     '<label class="deep-agree"><input name="agree" type="checkbox" required><span>' +
     t_("I am 18 or older and accept the {terms}.", { terms: '<a href="/terms" target="_blank" rel="noopener">' + t_("Terms of Use") + "</a>" }) + "</span></label>" +
-    '<button type="submit" class="primary">' + t_("Unlock {region} free", { region: esc(deepShort(R)) }) + "</button>" + msg;
+    '<button type="submit" class="primary">' + t_("Unlock {region}", { region: esc(deepShort(R)) }) + "</button>" + msg;
 }
 function deepFormRedraw(form) {
   const R = DEEP.gated && deepRegionOf(DEEP.gated.id);
@@ -5395,7 +5395,7 @@ function dashToday() {
     (workFirst ? toolTiles + studyTile : studyTile + toolTiles) +
     (recent.length > 1 ? '<div><h3>' + t_("Recently viewed") + '</h3><div class="row">' + recent.slice(1, 9).map((r) => '<button class="mini-btn" data-go="' + esc(r[1]) + '">' + esc(r[0]) + "</button>").join("") + "</div></div>" : "") +
     (WEB ? '<a class="fm-card" href="/founding?from=my-atlas"><b>' + (fmShow() ? t_("{n} Founding Members", { n: fmt(FM_N) }) : t_("Become a Founding Member")) + '</b><span>' +
-      t_("Free for the first 1,000: a numbered Founding badge and first access to every new tool.") + '</span><i>' + (fmShow() ? t_("Become one too") : t_("Reserve a spot")) + ' →</i></a>' : "") +
+      t_("For the first 1,000: a numbered Founding badge and first access to every new tool.") + '</span><i>' + (fmShow() ? t_("Become one too") : t_("Reserve a spot")) + ' →</i></a>' : "") +
     '<p class="note" style="margin:0"><button class="link-btn" data-dtab="tools">' + t_("Choose your tools") + "</button></p>";
 }
 // the tool picker: switch a tool off and it leaves the menus; whatever is in it stays
