@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* The owner's register of contacts and what happened with each. The page is public HTML; the data comes only from
+/* The owner's register of contacts and what happened with each, and (Members view) every atlas account with what it did. The page is public HTML; the data comes only from
    admin_crm_* functions in the database, which answer nothing unless the signed-in email is in public.admins
    (supabase/migrations/…_crm.sql). Sign-in happens on /admin; the session is shared. */
 :root {
@@ -70,6 +70,20 @@ td.empty { text-align: center; color: var(--muted); padding: 40px 12px; cursor: 
 .pill.s-customer { color: #17130b; background: var(--gold); border-color: transparent; }
 .pill.s-declined, .pill.s-no_contact { color: var(--err); border-color: #5a3330; }
 .late { color: var(--copper); }
+.tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+.tabs button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.pill.p-founding { color: var(--gold); border-color: #5a4b25; }
+.pill.p-paying { color: #17130b; background: var(--gold); border-color: transparent; }
+.pill.p-unconfirmed { color: var(--err); border-color: #5a3330; }
+.pill.tag { margin-left: 6px; color: var(--sage); border-color: #3c5237; }
+.facts { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.facts li:last-child { border-bottom: 0; }
+.facts li span:first-child { color: var(--muted); white-space: nowrap; }
+.facts li span:last-child { text-align: right; overflow-wrap: anywhere; }
+.k-thread, .k-comment, .k-vote, .k-tasting, .k-feedback { color: var(--gold); border-color: #5a4b25; }
+.k-letter, .k-team_reply { color: var(--blue); border-color: #33465c; }
+.k-founding, .k-confirm, .k-tester, .k-newsletter { color: var(--sage); border-color: #3c5237; }
 .note { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; }
 .msg { min-height: 18px; margin: 10px 0 0; font-size: 13px; color: var(--sage); }
 .msg.err { color: var(--err); }
@@ -123,8 +137,13 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   </section>
 
   <main id="app" hidden>
+    <div class="tabs" role="group" aria-label="View">
+      <button type="button" data-view="contacts" aria-pressed="true">Contacts</button>
+      <button type="button" data-view="members" aria-pressed="false">Members</button>
+    </div>
     <div class="kpis" id="kpis"></div>
 
+    <div id="vContacts">
     <div class="sec-h">
       <h2>Contacts <span id="count" style="color:var(--muted)"></span></h2>
       <div class="tools">
@@ -145,6 +164,34 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       <tbody id="rows"></tbody>
     </table></div>
     <p class="note">Signed up: atlas accounts with the contact's email, or with the same email domain when the domain is the organisation's own (not Gmail and the like). They wrote: replies written down as an activity, by hand or by the daily outreach job.</p>
+    </div>
+
+    <div id="vMembers" hidden>
+    <div class="sec-h">
+      <h2>Members <span id="mCount" style="color:var(--muted)"></span></h2>
+      <div class="tools">
+        <input id="mq" type="search" placeholder="Search name, email, place, studies…" aria-label="Search members">
+        <select id="mPlan" aria-label="Plan"></select>
+        <select id="mSeen" aria-label="Last seen"></select>
+        <select id="mDid" aria-label="What they did"></select>
+        <button id="mCsv" type="button">Download CSV</button>
+      </div>
+    </div>
+    <div class="table"><table>
+      <thead id="mHead"><tr>
+        <th data-sort="name">Member</th><th data-sort="plan">Plan</th><th data-sort="paid_total">Paid</th><th data-sort="joined">Joined</th>
+        <th data-sort="last_seen">Last seen</th><th data-sort="days_active" title="Days with a visit, and times the atlas was opened. Counted since 29 Nov 2026.">Visits</th>
+        <th data-sort="study_cards" title="Study cards answered at least once">Study</th>
+        <th data-sort="own" title="Tasting notes, notes and saved places">Own content</th>
+        <th data-sort="forum" title="Forum posts and replies">Forum</th>
+        <th data-sort="emails_in" title="Newsletters we sent them, and emails they wrote to us">Emails</th>
+        <th data-sort="interactions" title="Posts, replies, votes, public tastings, feedback and emails to us">Interactions</th>
+        <th data-sort="last_activity" aria-sort="descending">Last activity</th>
+      </tr></thead>
+      <tbody id="mRows"></tbody>
+    </table></div>
+    <p class="note">Every atlas account, read live. Interactions: forum posts, replies and votes, public tastings, feedback in the study chat and emails they wrote to us. Emails they wrote count once they are written down on the member. Visits are counted since 29 Nov 2026. Paid stays empty until payments start. Private notes, tastings and saved places show as numbers only.</p>
+    </div>
     <footer>Only the atlas owner sees this page.</footer>
   </main>
 </div>
@@ -196,6 +243,33 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   <datalist id="countries"></datalist>
 </dialog>
 
+<dialog id="mdlg" aria-labelledby="mTitle">
+  <div class="dlg-h"><h2 id="mTitle">Member</h2><button id="mClose" type="button">Close</button></div>
+  <div class="dlg-b">
+    <div>
+      <h3>Member</h3>
+      <ul class="facts" id="mFacts"></ul>
+      <h3>Numbers</h3>
+      <ul class="facts" id="mNums"></ul>
+    </div>
+    <div>
+      <h3>Write down an activity</h3>
+      <form id="mActForm" novalidate>
+        <div class="fields">
+          <label>What<select name="kind"></select></label>
+          <label>When<input name="at" type="datetime-local"></label>
+          <label class="wide">Subject<input name="subject" maxlength="300"></label>
+          <label class="wide">Details<textarea name="body" rows="3" maxlength="20000"></textarea></label>
+        </div>
+        <div class="acts"><button type="submit">Add activity</button></div>
+        <p class="msg" id="mActMsg" role="status"></p>
+      </form>
+      <h3>What happened</h3>
+      <div class="tl" id="mTl"></div>
+    </div>
+  </div>
+</dialog>
+
 <script src="/config.js"></script>
 <script>
 (() => {
@@ -221,7 +295,12 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   const ACT = { email_out: "Email sent", email_in: "Email received", call: "Call", meeting: "Meeting", message: "Message (Instagram, LinkedIn…)", note: "Note", signup: "Signed up", trial: "Trial", status: "Status" };
   const show = (id) => ["gate", "app"].forEach((x) => { $(x).hidden = x !== id; });
   const opts = (map, first) => (first ? '<option value="">' + esc(first) + "</option>" : "") + Object.entries(map).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("");
+  const PLAN = { paying: "Paying", founding: "Founding", free: "Free", unconfirmed: "Not confirmed" };
+  const TL = { signup: "Joined", confirm: "Confirmed", founding: "Founding", profile: "Profile", newsletter: "Newsletter", letter: "Newsletter sent",
+    thread: "Forum post", comment: "Forum reply", vote: "Vote", tasting: "Public tasting", own: "Own content", study: "Study", feedback: "Feedback",
+    team_reply: "Our reply", tester: "Tester", report: "Report" };
   let sb = null, LIST = [], sortKey = "last_at", sortDir = -1, kpiFilter = "", current = null, delArmed = false;
+  let view = "contacts", MEM = null, mSort = "last_activity", mDir = -1, mKpi = "", mCur = null;
 
   function client() {
     if (sb) return Promise.resolve(sb);
@@ -247,22 +326,31 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     $("form").elements.kind.innerHTML = opts(KIND); $("form").elements.status.innerHTML = opts(STATUS);
     const A = Object.assign({}, ACT); delete A.status;
     $("actForm").elements.kind.innerHTML = opts(A);
+    const B = Object.assign({}, A); delete B.signup; delete B.trial;
+    $("mActForm").elements.kind.innerHTML = opts(B);
+    $("mPlan").innerHTML = opts(PLAN, "All plans");
+    $("mSeen").innerHTML = opts({ d7: "Seen in the last 7 days", d30: "Seen in the last 30 days", quiet: "Not seen for 30 days or more" }, "Any time");
+    $("mDid").innerHTML = opts({ forum: "Posted or replied in the forum", wrote: "Wrote to us", feedback: "Sent feedback", tastings: "Has tasting notes",
+      study: "Uses the study cards", saved: "Saved places", tester: "Tester", newsletter: "Opted in to the newsletter", profile: "Said what they study or do" }, "Anything");
     show("app");
+    const qs = new URLSearchParams(location.search);
+    if (qs.get("m") || qs.get("v") === "members") { await setView("members"); if (qs.get("m")) openMember(qs.get("m")); load(); return; }
     await load();
-    const open = new URLSearchParams(location.search).get("c");
+    const open = qs.get("c");
     if (open) openContact(open);
   }
 
   async function load() {
     const { data, error } = await sb.rpc("admin_crm_list");
     if (error) { $("rows").innerHTML = '<tr><td class="empty" colspan="9">The contacts could not be loaded: ' + esc(error.message) + "</td></tr>"; return; }
-    LIST = data || [];
+    LIST = (data || []).filter((c) => c.kind !== "member");   // members live in their own view
     const countries = [...new Set(LIST.map((c) => c.country).filter(Boolean))].sort();
     const keep = $("fCountry").value;
     $("fCountry").innerHTML = '<option value="">All countries</option>' + countries.map((c) => "<option>" + esc(c) + "</option>").join("");
     $("fCountry").value = countries.includes(keep) ? keep : "";
     $("countries").innerHTML = countries.map((c) => '<option value="' + esc(c) + '">').join("");
-    renderKpis(); render();
+    if (view === "contacts") renderKpis();
+    render();
   }
 
   const isDue = (c) => c.next_action_at && c.next_action_at <= today() && !["declined", "no_contact"].includes(c.status);
@@ -280,6 +368,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   }
   $("kpis").addEventListener("click", (e) => {
     const b = e.target.closest("[data-k]"); if (!b) return;
+    if (view === "members") { mKpi = b.dataset.k; renderMKpis(); renderMembers(); return; }
     kpiFilter = b.dataset.k; $("fStatus").value = ""; renderKpis(); render();
   });
 
@@ -318,7 +407,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       '<td class="mono">' + esc(ago(c.last_at)) + '<span class="sub">' + esc(c.last_kind ? ACT[c.last_kind] || c.last_kind : "") + "</span></td></tr>").join("");
   }
   ["q", "fStatus", "fKind", "fCountry"].forEach((id) => $(id).addEventListener("input", render));
-  document.querySelector("thead").addEventListener("click", (e) => {
+  document.querySelector("#vContacts thead").addEventListener("click", (e) => {
     const th = e.target.closest("th[data-sort]"); if (!th) return;
     if (sortKey === th.dataset.sort) sortDir = -sortDir; else { sortKey = th.dataset.sort; sortDir = ["name", "kind", "country", "status", "next_action_at"].includes(sortKey) ? 1 : -1; }
     render();
@@ -326,7 +415,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
   const rowOpen = (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openContact(tr.dataset.id); };
   $("rows").addEventListener("click", rowOpen);
   $("rows").addEventListener("keydown", (e) => { if (e.key === "Enter") rowOpen(e); });
-  $("refresh").onclick = () => load();
+  $("refresh").onclick = () => { if (view === "members") loadMembers(); else load(); };
 
   // ---------- one contact
   const say = (id, t, err) => { $(id).textContent = t; $(id).className = "msg" + (err ? " err" : ""); };
@@ -398,15 +487,145 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     if (!error) { await load(); openContact(current.id); }
   });
 
+  // ---------- members: every atlas account, read live
+  async function setView(v) {
+    view = v;
+    document.querySelectorAll(".tabs [data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+    $("vContacts").hidden = v !== "contacts"; $("vMembers").hidden = v !== "members";
+    if (v === "members") { if (MEM) { renderMKpis(); renderMembers(); } else await loadMembers(); } else renderKpis();
+  }
+  document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) setView(b.dataset.view); });
+
+  async function loadMembers() {
+    const { data, error } = await sb.rpc("admin_crm_members");
+    if (error) { MEM = null; $("mRows").innerHTML = '<tr><td class="empty" colspan="12">The members could not be loaded: ' + esc(error.message) + "</td></tr>"; return; }
+    MEM = (data || []).map((m) => Object.assign(m, { plan: m.paying ? "paying" : m.plan, own: m.tastings + m.notes + m.saved, forum: m.threads + m.comments }));
+    renderMKpis(); renderMembers();
+  }
+  const within = (d, days) => d && Date.now() - new Date(d).getTime() < days * 86400000;
+  const MKPIS = [
+    ["", "Members", () => true],
+    ["founding", "Founding spots", (m) => m.founding_spot != null],
+    ["paying", "Paying", (m) => m.paying],
+    ["d7", "Seen in the last 7 days", (m) => within(m.last_seen, 7)],
+    ["inter", "Posted, replied or wrote to us", (m) => m.interactions > 0],
+    ["once", "Came once, not back", (m) => m.days_active <= 1 && !within(m.joined, 7) && !within(m.last_seen, 7)],
+  ];
+  function renderMKpis() {
+    $("kpis").innerHTML = MKPIS.map(([k, l, f]) => '<button type="button" class="kpi" data-k="' + k + '" aria-pressed="' + (mKpi === k) + '"><span class="n">' +
+      (MEM || []).filter(f).length + '</span><span class="l">' + esc(l) + "</span></button>").join("");
+  }
+  const DID = { forum: (m) => m.forum > 0, wrote: (m) => m.emails_in > 0, feedback: (m) => m.feedback > 0, tastings: (m) => m.tastings > 0, study: (m) => m.study_cards > 0,
+    saved: (m) => m.saved > 0, tester: (m) => m.tester, newsletter: (m) => m.newsletter, profile: (m) => !!(m.studying || m.level || m.work_role || (m.purposes || []).length) };
+  function mFiltered() {
+    const q = $("mq").value.trim().toLowerCase(), pl = $("mPlan").value, sn = $("mSeen").value, did = DID[$("mDid").value];
+    const kf = (MKPIS.find((k) => k[0] === mKpi) || MKPIS[0])[2];
+    const out = (MEM || []).filter((m) => kf(m) && (!pl || m.plan === pl) && (!did || did(m)) &&
+      (!sn || (sn === "d7" ? within(m.last_seen, 7) : sn === "d30" ? within(m.last_seen, 30) : !within(m.last_seen, 30))) &&
+      (!q || [m.name, m.email, m.handle, m.location, m.studying, m.level, m.work_role, (m.purposes || []).join(" ")].some((v) => String(v || "").toLowerCase().includes(q))));
+    const val = (m) => { const v = mSort === "name" ? m.name || m.email : m[mSort]; return v == null || v === "" ? null : typeof v === "number" ? v : String(v).toLowerCase(); };
+    return out.sort((a, b) => {
+      const x = val(a), y = val(b);
+      if (x === y) return 0; if (x === null) return 1; if (y === null) return -1;
+      return (x < y ? -1 : 1) * mDir;
+    });
+  }
+  const money = (m) => m.paid_total == null ? "" : (m.paid_currency ? m.paid_currency + " " : "") + Number(m.paid_total).toFixed(2);
+  const nz = (n) => n ? String(n) : "";
+  const planPill = (m) => '<span class="pill p-' + esc(m.plan) + '">' + esc(PLAN[m.plan] || m.plan) + (m.founding_spot != null && m.plan !== "unconfirmed" ? " " + m.founding_spot : "") + "</span>";
+  function renderMembers() {
+    const rows = mFiltered(), all = (MEM || []).length;
+    $("mCount").textContent = rows.length === all ? all : rows.length + " of " + all;
+    document.querySelectorAll("#mHead th[data-sort]").forEach((th) => {
+      if (th.dataset.sort === mSort) th.setAttribute("aria-sort", mDir > 0 ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
+    });
+    if (!rows.length) { $("mRows").innerHTML = '<tr><td class="empty" colspan="12">' + (all ? "No member matches these filters." : "No members yet.") + "</td></tr>"; return; }
+    $("mRows").innerHTML = rows.map((m) => '<tr data-id="' + m.id + '" tabindex="0">' +
+      '<td><span class="em">' + esc(m.name || m.email) + "</span>" + (m.tester ? '<span class="pill tag">Tester</span>' : "") +
+        '<span class="sub">' + esc([m.name ? m.email : "", m.studying || m.level, m.location].filter(Boolean).join(" · ")) + "</span></td>" +
+      "<td>" + planPill(m) + "</td>" +
+      '<td class="mono">' + esc(money(m)) + "</td>" +
+      '<td class="mono">' + esc(day(m.joined)) + "</td>" +
+      '<td class="mono">' + esc(ago(m.last_seen)) + "</td>" +
+      '<td class="mono">' + (m.days_active ? m.days_active + " d · " + m.opens + "×" : "") + "</td>" +
+      '<td class="mono">' + nz(m.study_cards) + "</td>" +
+      '<td class="mono">' + nz(m.own) + (m.own ? '<span class="sub">' + esc([m.tastings && m.tastings + " tast.", m.notes && m.notes + " notes", m.saved && m.saved + " saved"].filter(Boolean).join(" · ")) + "</span>" : "") + "</td>" +
+      '<td class="mono">' + nz(m.forum) + (m.forum ? '<span class="sub">' + esc(m.threads + " posts · " + m.comments + " replies") + "</span>" : "") + "</td>" +
+      '<td class="mono">' + (m.letters || m.emails_in || m.emails_out ? esc((m.letters + m.emails_out) + " sent · " + m.emails_in + " received") : "") + "</td>" +
+      '<td class="mono">' + nz(m.interactions) + "</td>" +
+      '<td class="mono">' + esc(ago(m.last_activity)) + "</td></tr>").join("");
+  }
+  ["mq", "mPlan", "mSeen", "mDid"].forEach((id) => $(id).addEventListener("input", renderMembers));
+  $("mHead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-sort]"); if (!th) return;
+    if (mSort === th.dataset.sort) mDir = -mDir; else { mSort = th.dataset.sort; mDir = ["name", "plan"].includes(mSort) ? 1 : -1; }
+    renderMembers();
+  });
+  const mRowOpen = (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openMember(tr.dataset.id); };
+  $("mRows").addEventListener("click", mRowOpen);
+  $("mRows").addEventListener("keydown", (e) => { if (e.key === "Enter") mRowOpen(e); });
+
+  const fact = (l, v) => v == null || v === "" ? "" : "<li><span>" + esc(l) + "</span><span>" + v + "</span></li>";
+  async function openMember(id) {
+    const { data, error } = await sb.rpc("admin_crm_member", { p_user: id });
+    if (error) return;
+    const m = data.member; m.plan = m.paying ? "paying" : m.plan; mCur = m;
+    $("mTitle").textContent = m.name || m.email;
+    $("mFacts").innerHTML = fact("Email", '<a href="mailto:' + esc(m.email) + '">' + esc(m.email) + "</a>") +
+      fact("Plan", planPill(m)) + fact("Paid so far", esc(money(m)) || "Nothing yet, payments have not started") +
+      fact("Joined", esc(day(m.joined)) + " · " + esc(m.signup_source)) + fact("Last seen", esc(ago(m.last_seen))) +
+      fact("Passport", m.handle ? '<a href="/u/' + encodeURIComponent(m.handle) + '" target="_blank" rel="noopener">@' + esc(m.handle) + "</a>" + (m.is_public ? " · public" : " · private") : "") +
+      fact("Level", esc(m.level)) + fact("Studying", esc(m.studying)) + fact("Here for", esc((m.purposes || []).join(", "))) + fact("Work role", esc(m.work_role)) +
+      fact("Location", esc(m.location)) + fact("About", esc(m.bio)) +
+      fact("Newsletter", m.newsletter ? "Opted in" : "") + fact("Tester", m.tester ? "Has access to the study dashboard" : "");
+    $("mNums").innerHTML = fact("Days with a visit", String(m.days_active)) + fact("Times opened", String(m.opens)) + fact("Study cards answered", String(m.study_cards)) +
+      fact("Tasting notes", m.tastings + (m.public_tastings ? " (" + m.public_tastings + " public)" : "")) + fact("Notes", String(m.notes)) + fact("Saved places", String(m.saved)) +
+      fact("Forum posts", String(m.threads)) + fact("Forum replies", String(m.comments)) + fact("Votes", String(m.votes)) + fact("Feedback messages", String(m.feedback)) +
+      fact("Newsletters sent", String(m.letters)) + fact("Emails we wrote", String(m.emails_out)) + fact("Emails they wrote", String(m.emails_in));
+    $("mTl").innerHTML = data.timeline.length ? data.timeline.map((a) => '<div class="ev"><div class="ev-h"><span class="pill k-' + esc(a.kind) + '">' + esc(TL[a.kind] || ACT[a.kind] || a.kind) +
+      '</span><span class="sub">' + esc(stamp(a.at)) + (a.by ? " · " + esc(a.by) : "") + "</span>" +
+      (a.activity_id ? '<button class="x" type="button" data-del="' + a.activity_id + '" title="Remove this entry">Remove</button>' : "") + "</div>" +
+      (a.title ? "<b>" + esc(a.title) + "</b>" : "") + (a.detail ? "<p>" + esc(a.detail) + "</p>" : "") + "</div>").join("") : '<p class="note" style="margin:0">Nothing yet.</p>';
+    if (!$("mdlg").open) { $("mActForm").reset(); $("mActForm").elements.at.value = localNow(); say("mActMsg", ""); $("mdlg").showModal(); }
+  }
+  $("mClose").onclick = () => $("mdlg").close();
+  $("mdlg").addEventListener("click", (e) => { if (e.target === $("mdlg")) $("mdlg").close(); });
+  $("mActForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!mCur) return;
+    const f = $("mActForm").elements;
+    if (!f.subject.value.trim() && !f.body.value.trim()) return say("mActMsg", "Write a subject or some details.", true);
+    const { error } = await sb.rpc("admin_crm_member_activity_add", { p_user: mCur.id, p_kind: f.kind.value, p_subject: f.subject.value, p_body: f.body.value,
+      p_at: f.at.value ? new Date(f.at.value).toISOString() : null });
+    if (error) return say("mActMsg", "Not added: " + error.message, true);
+    f.subject.value = ""; f.body.value = "";
+    await openMember(mCur.id); say("mActMsg", "Added."); loadMembers();
+  });
+  $("mTl").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-del]"); if (!b) return;
+    if (b.dataset.armed !== "1") { b.dataset.armed = "1"; b.textContent = "Click again"; return; }
+    const { error } = await sb.rpc("admin_crm_activity_delete", { p_id: b.dataset.del });
+    if (!error) { await openMember(mCur.id); loadMembers(); }
+  });
+  $("mCsv").onclick = () => {
+    const cols = ["name", "email", "plan", "founding_spot", "paid_total", "paid_currency", "joined", "signup_source", "last_seen", "days_active", "opens", "study_cards",
+      "tastings", "public_tastings", "notes", "saved", "threads", "comments", "votes", "feedback", "letters", "emails_out", "emails_in", "interactions", "last_activity",
+      "level", "studying", "purposes", "work_role", "location", "newsletter", "tester", "handle"];
+    downloadCsv(cols, mFiltered(), "atlas-members-");
+  };
+
   // ---------- CSV of what is on screen
+  function downloadCsv(cols, rows, name) {
+    const cell = (v) => { let s = String(Array.isArray(v) ? v.join("; ") : v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const csv = [cols.join(",")].concat(rows.map((c) => cols.map((k) => cell(c[k])).join(","))).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" })); a.download = name + today() + ".csv"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
   $("csv").onclick = () => {
     const cols = ["name", "kind", "status", "contact_person", "role", "email", "website", "country", "city", "language", "programmes", "instagram", "linkedin",
       "last_out", "last_in", "accounts", "next_action", "next_action_at", "source", "notes"];
-    const cell = (v) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-    const csv = [cols.join(",")].concat(filtered().map((c) => cols.map((k) => cell(c[k])).join(","))).join("\r\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" })); a.download = "atlas-crm-" + today() + ".csv"; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    downloadCsv(cols, filtered(), "atlas-crm-");
   };
 
   start();
