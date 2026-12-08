@@ -1,0 +1,87 @@
+{
+ "voice": "af_bella",
+ "lang": "en-us",
+ "lines": [
+  {
+   "t0": 0.15,
+   "t_end_max": 3.1,
+   "text": "One grape. Two soils. Two styles.",
+   "phonemes": "wˈʌn ɡɹˈeɪp. tˈuː sˈɔɪlz. tˈuː stˈaɪlz.",
+   "speed": 1.0,
+   "dur": 2.41,
+   "end": 2.56
+  },
+  {
+   "t0": 3.75,
+   "t_end_max": 8.6,
+   "text": "Where the Vienne meets the Loire. An appellation since nineteen thirty-seven.",
+   "phonemes": "wˌɛɹ ðə viˈɛn mˈiːts ðə lwˈɑːɹ. ɐn ɐpɪlˈeɪʃən sˈɪns nˈaɪntiːn θˈɜːɾisˈɛvən.",
+   "speed": 1.0,
+   "dur": 4.29,
+   "end": 8.04
+  },
+  {
+   "t0": 9.25,
+   "t_end_max": 16.1,
+   "text": "Tuffeau chalk on the slopes gives reds with firm tannins. Sand and gravel by the river give fruitier wines.",
+   "phonemes": "tuːfˈoʊ tʃˈɔːk ɔnðə slˈoʊps ɡˈɪvz ɹˈɛdz wɪð fˈɜːm tˈænɪnz. sˈænd ænd ɡɹˈævəl baɪ ðə ɹˈɪvɚ ɡˈɪv fɹˈuːɾiɚ wˈaɪnz.",
+   "speed": 1.0,
+   "dur": 6.7,
+   "end": 15.95
+  },
+  {
+   "t0": 16.75,
+   "t_end_max": 22.6,
+   "text": "Vines sit low, fifty-eight metres on average. Old tuffeau quarries became cellars.",
+   "phonemes": "vˈaɪnz sˈɪt lˈoʊ, fˈɪftiˈeɪt mˈiːɾɚz ˌɔn ˈævɹɪdʒ. ˈoʊld tuːfˈoʊ kwˈɔːɹiz bɪkˌeɪm sˈɛlɚz.",
+   "speed": 1.0,
+   "dur": 5.42,
+   "end": 22.17
+  },
+  {
+   "t0": 23.25,
+   "t_end_max": 29.3,
+   "text": "April to October averages sixteen point two degrees. Bordeaux is almost two degrees warmer.",
+   "phonemes": "ˈeɪpɹəl tʊ ɑːktˈoʊbɚɹ ˈævɹɪdʒᵻz sˈɪkstiːn pˈɔɪnt tˈuː dᵻɡɹˈiːz. bˈɔːɹdoʊ ɪz ˈɔːlmoʊst tˈuː dᵻɡɹˈiːz wˈɔːɹmɚ.",
+   "speed": 1.05,
+   "dur": 5.85,
+   "end": 29.1
+  },
+  {
+   "t0": 29.95,
+   "t_end_max": 35.6,
+   "text": "Six hundred seventy-eight millimetres of rain a year. Far less than Bordeaux.",
+   "phonemes": "sˈɪks hˈʌndɹɪd sˈɛvəntiˈeɪt mˈɪlɪmˌiːɾɚz ʌv ɹˈeɪn ɐ jˈɪɹ. fˈɑːɹ lˈɛs ðɐn bˈɔːɹdoʊ.",
+   "speed": 1.0,
+   "dur": 4.48,
+   "end": 34.43
+  },
+  {
+   "t0": 36.25,
+   "t_end_max": 42.6,
+   "text": "Red and rosé are Cabernet Franc, with up to ten percent Cabernet Sauvignon.",
+   "phonemes": "ɹˈɛd ænd ɹoʊzˈeɪ ɑːɹ kˌæbɚnˈeɪ fɹˈɑ̃, wɪð ˌʌp tə tˈɛn pɚsˈɛnt kˌæbɚnˈeɪ sˈoʊvinjˌɑːn.",
+   "speed": 1.0,
+   "dur": 4.99,
+   "end": 41.24
+  },
+  {
+   "t0": 43.25,
+   "t_end_max": 52.6,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt.",
+   "speed": 1.0,
+   "dur": 3.75,
+   "end": 47.0
+  },
+  {
+   "t0": 53.15,
+   "t_end_max": 57.2,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː æɾ ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm.",
+   "speed": 1.0,
+   "dur": 2.92,
+   "end": 56.07
+  }
+ ]
+}

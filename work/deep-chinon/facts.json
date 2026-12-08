@@ -1,0 +1,287 @@
+{
+ "slug": "deep-chinon",
+ "place": "Chinon",
+ "atlas_id": "fr-inao-a85",
+ "made": "2026-12-08",
+ "hook": {
+  "text": "One grape. Two soils. Two styles.",
+  "answer": "Turonian chalk (tuffeau) soils favour reds with good tannic structure; sandy-gravelly soils of the Vienne flood plain favour fruity aromatic expression. Red is Cabernet Franc.",
+  "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) X.3 and V.1; Open Wine Atlas study lesson north-france-loire-centre (Chinon and Bourgueil)",
+  "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+ },
+ "station": {
+  "name": "Tours",
+  "id": "37179001",
+  "height_m": 108,
+  "lat": 47.4444,
+  "lon": 0.7272,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_37179001.pdf",
+  "note": "Météo-France fiche 37179001 Tours, 1991-2020 (values reused from facts/deep-vouvray.json, same fiche). 45 km north-east of the Chinon appellation centre."
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "note": "Values reused from facts/deep-margaux.json (same fiche). Chosen because Bordeaux is the other classic home of Cabernet Franc."
+ },
+ "monthly": {
+  "tours_tmax": [
+   7.7,
+   9,
+   12.9,
+   16,
+   19.6,
+   23.4,
+   25.9,
+   26,
+   22.1,
+   17,
+   11.4,
+   8.1
+  ],
+  "tours_tmin": [
+   2.5,
+   2.3,
+   4.3,
+   6,
+   9.4,
+   12.6,
+   14.4,
+   14.3,
+   11.4,
+   9,
+   5.3,
+   2.9
+  ],
+  "tours_tmean": [
+   5.1,
+   5.6,
+   8.6,
+   11,
+   14.5,
+   18,
+   20.2,
+   20.2,
+   16.8,
+   13,
+   8.3,
+   5.5
+  ],
+  "tours_precip_mm": [
+   63,
+   52.4,
+   48.7,
+   53,
+   57.7,
+   53.2,
+   46.6,
+   44,
+   51.8,
+   66,
+   69.3,
+   72.1
+  ],
+  "tours_precip_year": 677.8,
+  "tours_sun_year": 1884.8,
+  "merignac_tmean": [
+   7.1,
+   7.8,
+   10.7,
+   13,
+   16.6,
+   19.8,
+   21.7,
+   21.9,
+   18.8,
+   15.2,
+   10.4,
+   7.7
+  ],
+  "merignac_precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "merignac_precip_year": 924.9
+ },
+ "derived": {
+  "tours_aproct_tmean": 16.24,
+  "merignac_aproct_tmean": 18.14,
+  "diff": 1.9,
+  "tours_aproct_rain": 372.3,
+  "tours_rain_sum": 677.8,
+  "dist_centre_tours_km": 44.7
+ },
+ "derived_code": "import math\ntm=[5.1,5.6,8.6,11,14.5,18,20.2,20.2,16.8,13,8.3,5.5]\nmm=[7.1,7.8,10.7,13,16.6,19.8,21.7,21.9,18.8,15.2,10.4,7.7]\nrr=[63,52.4,48.7,53,57.7,53.2,46.6,44,51.8,66,69.3,72.1]\ndef hav(a,b,c,d):\n    R=6371;p1,p2=math.radians(a),math.radians(c);dl=math.radians(d-b);dp=p2-p1\n    return 2*R*math.asin(math.sqrt(math.sin(dp/2)**2+math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2))\nd=dict(tours_aproct_tmean=round(sum(tm[3:10])/7,2), merignac_aproct_tmean=round(sum(mm[3:10])/7,2),\n diff=round(sum(mm[3:10])/7-sum(tm[3:10])/7,2), tours_aproct_rain=round(sum(rr[3:10]),1), tours_rain_sum=round(sum(rr),1),\n dist_centre_tours_km=round(hav(47.15835,0.31122,47.4444,0.7272),1))",
+ "facts": [
+  {
+   "claim": "AOC Chinon first recognised by decree of 31 July 1937",
+   "value": 1937,
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) I and X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf",
+   "note": "The atlas field 'registered' says 1973-09-18 (EU register date); the INAO text is used on screen."
+  },
+  {
+   "claim": "Vineyard area 550 ha in 1937",
+   "value": 550,
+   "unit": "ha",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "Delimited appellation area 6,781.7 ha (shown 6,782)",
+   "value": 6781.7,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-fr.json area_ha (INAO geodata, 2026-08-31)",
+   "url": "https://openwineatlas.com/places/france/chinon"
+  },
+  {
+   "claim": "26 communes of Indre-et-Loire",
+   "value": 26,
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) IV.1 and X.1.a; atlas communes list (26)",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "On the Vienne, near its confluence with the Loire (Véron)",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) X.1.a, X.1.b, X.3; study.json q3",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "Soils: soft Turonian chalk (tuffeau) and Senonian clay-silica formations on the slopes; free-draining sand and gravel of the Vienne flood plain",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) X.1.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "Turonian soils give reds with good tannic structure; sandy-clay and sandy-gravel soils favour a fruity aromatic expression",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) X.3; study lesson: sand and gravel near the river give lighter fruity wines, tuffeau and clay-limestone slopes firmer wines that can age",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "Underground tuffeau quarries at the foot of the slopes later used for making and storing wine",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "Atlas terrain of the outline: min 31, mean 58, max 118 m",
+   "value": [
+    31,
+    58,
+    118
+   ],
+   "unit": "m",
+   "source": "Open Wine Atlas details-fr.json terrain.e",
+   "url": "https://openwineatlas.com/places/france/chinon"
+  },
+  {
+   "claim": "Tours (108 m) April-October mean temperature 16.2 °C",
+   "value": 16.24,
+   "unit": "°C",
+   "source": "Météo-France fiche 37179001, 1991-2020; computed",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_37179001.pdf"
+  },
+  {
+   "claim": "Bordeaux-Mérignac April-October mean temperature 18.1 °C",
+   "value": 18.14,
+   "unit": "°C",
+   "source": "Météo-France fiche 33281001, 1991-2020; computed",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf"
+  },
+  {
+   "claim": "Tours rain 677.8 mm a year (shown 678), 372.3 mm April-October (shown 372)",
+   "value": 677.8,
+   "unit": "mm",
+   "source": "Météo-France fiche 37179001, 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_37179001.pdf"
+  },
+  {
+   "claim": "Bordeaux-Mérignac rain 924.9 mm a year (shown 925)",
+   "value": 924.9,
+   "unit": "mm",
+   "source": "Météo-France fiche 33281001, 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf"
+  },
+  {
+   "claim": "Tours station 45 km north-east of the appellation centre",
+   "value": 44.7,
+   "unit": "km",
+   "source": "computed (haversine) from atlas centre and Météo-France station coordinates"
+  },
+  {
+   "claim": "Climate oceanic to semi-continental, warmer and drier than the rest of the region",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) X.1.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "Red and rosé: Cabernet Franc main grape, Cabernet Sauvignon accessory at most 10% of the planting; white: Chenin Blanc",
+   "value": 10,
+   "unit": "%",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) V.1, V.2",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "Volumes: red 90%, rosé 8%, white 2%",
+   "value": [
+    90,
+    8,
+    2
+   ],
+   "unit": "%",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) X.1.b (historical description, figures around 2009)",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  },
+  {
+   "claim": "Minimum planting density 4,500 vines/ha; rendement butoir 67 hl/ha red and rosé, 69 white",
+   "source": "INAO, cahier des charges AOC Chinon (modification adopted by the Comité national on 12 February 2026) VI.1.a, VIII.2; atlas details",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "On which river does Chinon lie?",
+   "options": [
+    "Loir",
+    "Vienne",
+    "Cher"
+   ],
+   "answer": "B Vienne",
+   "source": "INAO X.1.a; study.json north-france-loire-centre q3"
+  },
+  {
+   "q": "How much Cabernet Sauvignon can red Chinon include?",
+   "options": [
+    "Up to 10%",
+    "Up to 25%",
+    "Up to 50%"
+   ],
+   "answer": "A Up to 10%",
+   "source": "INAO V.2"
+  },
+  {
+   "q": "Which soil gives the fruitier Chinon?",
+   "options": [
+    "Tuffeau slopes",
+    "Granite",
+    "Sand and gravel by the river"
+   ],
+   "answer": "C Sand and gravel by the river",
+   "source": "INAO X.3; study lesson"
+  }
+ ],
+ "dropped": [
+  "Sunshine layer (Tours 1,885 h) dropped for time; no altitude range in the INAO text; 2009 area (2,400 ha) and production not used as current figures."
+ ]
+}

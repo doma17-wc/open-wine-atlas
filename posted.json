@@ -787,6 +787,23 @@
     "Open Wine Atlas details-fr fr-inao-a212, fr-inao-d1016",
     "Open Wine Atlas study lesson bourgogne-cote-de-nuits"
    ]
+  },
+  {
+   "slug": "deep-chinon",
+   "place": "Chinon",
+   "slot": "2026-12-08T17:50+01:00",
+   "hook": "One grape. Two soils. Two styles.",
+   "classic": true,
+   "style": "2 s fly-in westward from Tours at zoom 8.7 to 9.75 with Tours marker (no globe, labels off), hook on screen from frame 0; layers Place, Soil, Terrain, Heat, Rain, Grapes (new Soil layer second answers the hook: tuffeau vs Vienne sand and gravel; Sun dropped); soil shot low over Chinon town looking NW to the Véron (bearing -40 to -28, pitch 30-38) with Slope overlay and Chinon marker; 3D slow orbit terrain 2.6 from the south bank looking N to NNE at the Cravant slopes above the Vienne, bearing 345 to 22, pitch 62 to 66, alt tint plus Slope; climate shot zooms out from Chinon (10.6) to the Tours station (8.9); NEW heat as two-station months chart of mean temperature (Tours vs Bordeaux-Mérignac, Cabernet Franc's other home) with an APR-OCT band; rain two-station months chart vs Mérignac; grapes shot over Cravant slopes pitched 44-50 with the Aspect overlay and a red/rosé/white shares chart; quiz on wide calm flat shot; music dusk seed 83 (waltz); voice af_bella (female, en-us), music 7 dB lower base, ducked further 6 dB under voice.",
+   "voice": "af_bella",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-3774191653496797403",
+   "sources": [
+    "INAO cahier des charges AOC Chinon (CNAO modification 12 Feb 2026) https://extranet.inao.gouv.fr/fichier/3-CDC-Chinon-2026.pdf",
+    "Météo-France fiche 37179001 Tours 1991-2020",
+    "Météo-France fiche 33281001 Bordeaux-Mérignac 1991-2020",
+    "https://openwineatlas.com/places/france/chinon"
+   ]
   }
  ]
 }

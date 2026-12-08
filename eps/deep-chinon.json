@@ -1,0 +1,575 @@
+{
+ "slug": "deep-chinon",
+ "id": "fr-inao-a85",
+ "duration": 57.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "dusk",
+  83
+ ],
+ "markers": [
+  {
+   "lng": 0.242,
+   "lat": 47.1675,
+   "label": "Chinon",
+   "shots": [
+    1,
+    2
+   ]
+  },
+  {
+   "lng": 0.7272,
+   "lat": 47.4444,
+   "label": "Tours · 108 m",
+   "shots": [
+    0,
+    4
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     0.66,
+     47.36,
+     8.7,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0.27,
+     47.17,
+     9.75,
+     -8,
+     10
+    ]
+   ],
+   "layers": {
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.5,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     0.27,
+     47.17,
+     9.75,
+     -8,
+     10
+    ],
+    [
+     7.5,
+     0.27,
+     47.17,
+     9.95,
+     -14,
+     22
+    ]
+   ],
+   "layers": {
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "soil",
+   "dur": 8.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     0.235,
+     47.168,
+     11.9,
+     -40,
+     30
+    ],
+    [
+     8.5,
+     0.235,
+     47.168,
+     12.15,
+     -28,
+     38
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 7.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     0.338,
+     47.162,
+     12.7,
+     345,
+     62
+    ],
+    [
+     7.0,
+     0.338,
+     47.162,
+     12.85,
+     22,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.6
+  },
+  {
+   "name": "climate",
+   "dur": 13.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 490
+   },
+   "cam": [
+    [
+     0,
+     0.27,
+     47.17,
+     10.6,
+     0,
+     16
+    ],
+    [
+     5.0,
+     0.5,
+     47.31,
+     8.95,
+     0,
+     4
+    ],
+    [
+     13.5,
+     0.5,
+     47.31,
+     8.9,
+     4,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 7.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 380
+   },
+   "cam": [
+    [
+     0,
+     0.345,
+     47.158,
+     13.5,
+     340,
+     44
+    ],
+    [
+     7.5,
+     0.345,
+     47.158,
+     13.7,
+     352,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     0.27,
+     47.17,
+     9.7,
+     0,
+     0
+    ],
+    [
+     14.5,
+     0.27,
+     47.17,
+     9.85,
+     5,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.4,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Chinon",
+   "sub": "One grape. Two soils.<br>Two styles."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.5,
+   "t1": 42.9,
+   "items": [
+    "Place",
+    "Soil",
+    "Terrain",
+    "Heat",
+    "Rain",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.5,
+     9.0
+    ],
+    [
+     9.0,
+     16.5
+    ],
+    [
+     16.5,
+     23.0
+    ],
+    [
+     23.0,
+     29.7
+    ],
+    [
+     29.7,
+     36.0
+    ],
+    [
+     36.0,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 6.2,
+   "kicker": "Layer 1 · The place",
+   "src": "Open Wine Atlas (INAO geodata) · INAO",
+   "n": "6,782",
+   "u": "ha",
+   "c": "of appellation land in 26 communes, where the Vienne meets the Loire.",
+   "count": {
+    "v": 6782,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 6.3,
+   "t1": 8.9,
+   "kicker": "Layer 1 · The place",
+   "src": "INAO",
+   "n": "1937",
+   "u": "",
+   "c": "the year Chinon became an AOC. Vineyards then: 550&nbsp;ha."
+  },
+  {
+   "kind": "card",
+   "t0": 9.1,
+   "t1": 12.8,
+   "kicker": "Layer 2 · Soil",
+   "src": "INAO",
+   "n": "2",
+   "u": "soils",
+   "c": "Soft Turonian chalk, the tuffeau, on the slopes. Sand and gravel in the Vienne flood plain."
+  },
+  {
+   "kind": "card",
+   "t0": 12.9,
+   "t1": 16.4,
+   "kicker": "Layer 2 · Soil",
+   "src": "INAO",
+   "n": "Firm or fruity",
+   "u": "",
+   "c": "Tuffeau gives reds with good tannic structure. Sand and gravel give fruitier wines."
+  },
+  {
+   "kind": "card",
+   "t0": 16.6,
+   "t1": 22.9,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Open Wine Atlas terrain · INAO",
+   "n": "58",
+   "u": "m",
+   "c": "average height, from 31 to 118&nbsp;m. Old tuffeau quarries became wine cellars.",
+   "count": {
+    "v": 58,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 23.1,
+   "t1": 29.6,
+   "kicker": "Layer 4 · Heat",
+   "src": "Météo-France normals 1991–2020",
+   "n": "16.2",
+   "u": "°C",
+   "c": "mean from April to October at Tours, 45&nbsp;km north-east. Bordeaux-Mérignac: 18.1.",
+   "count": {
+    "v": 16.2,
+    "d": 1
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     5.1,
+     5.6,
+     8.6,
+     11,
+     14.5,
+     18,
+     20.2,
+     20.2,
+     16.8,
+     13,
+     8.3,
+     5.5
+    ],
+    "b": [
+     7.1,
+     7.8,
+     10.7,
+     13,
+     16.6,
+     19.8,
+     21.7,
+     21.9,
+     18.8,
+     15.2,
+     10.4,
+     7.7
+    ],
+    "max": 24,
+    "bands": [
+     {
+      "from": 3,
+      "to": 9,
+      "label": "APR–OCT"
+     }
+    ],
+    "hot": [],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Tours 108&nbsp;m &nbsp; ▢ Bordeaux-Mérignac 47&nbsp;m &nbsp;·&nbsp; mean °C"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 29.8,
+   "t1": 35.9,
+   "kicker": "Layer 5 · Rain",
+   "src": "Météo-France normals 1991–2020",
+   "n": "678",
+   "u": "mm",
+   "c": "of rain a year at Tours, 372&nbsp;mm of it from April to October. Bordeaux-Mérignac: 925&nbsp;mm.",
+   "count": {
+    "v": 677.8,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     63,
+     52.4,
+     48.7,
+     53,
+     57.7,
+     53.2,
+     46.6,
+     44,
+     51.8,
+     66,
+     69.3,
+     72.1
+    ],
+    "b": [
+     86.9,
+     66.9,
+     63.3,
+     75.6,
+     71.1,
+     70.4,
+     48.6,
+     56.7,
+     81.2,
+     83.3,
+     114.5,
+     106.4
+    ],
+    "max": 120,
+    "bands": [],
+    "hot": [],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Tours 108&nbsp;m &nbsp; ▢ Bordeaux-Mérignac 47&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 36.1,
+   "t1": 39.5,
+   "kicker": "Layer 6 · Grapes",
+   "src": "INAO",
+   "n": "Cabernet Franc",
+   "u": "",
+   "c": "for red and rosé, with up to 10% Cabernet Sauvignon. White Chinon is Chenin Blanc."
+  },
+  {
+   "kind": "card",
+   "t0": 39.6,
+   "t1": 42.9,
+   "kicker": "Layer 6 · Grapes",
+   "src": "INAO",
+   "n": "90",
+   "u": "% red",
+   "c": "of the volume. Rosé 8%, white 2%.",
+   "count": {
+    "v": 90,
+    "d": 0
+   },
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Red",
+      "v": 90
+     },
+     {
+      "label": "Rosé",
+      "v": 8
+     },
+     {
+      "label": "White",
+      "v": 2
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 43.1,
+   "t1": 46.3,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "On which river does Chinon lie?<br>A&nbsp;&nbsp;Loir<br>B&nbsp;&nbsp;Vienne<br>C&nbsp;&nbsp;Cher"
+  },
+  {
+   "kind": "card",
+   "t0": 46.4,
+   "t1": 49.6,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "How much Cabernet Sauvignon can red Chinon include?<br>A&nbsp;&nbsp;Up to 10%<br>B&nbsp;&nbsp;Up to 25%<br>C&nbsp;&nbsp;Up to 50%"
+  },
+  {
+   "kind": "card",
+   "t0": 49.7,
+   "t1": 52.9,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "Which soil gives the fruitier Chinon?<br>A&nbsp;&nbsp;Tuffeau slopes<br>B&nbsp;&nbsp;Granite<br>C&nbsp;&nbsp;Sand and gravel by the river"
+  },
+  {
+   "kind": "outro",
+   "t0": 53.0,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Chinon",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Valpolicella",
+   "srcs": "Sources: INAO · Météo-France normals · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 2,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Chinon",
+  "sub": "One grape. Two soils.<br>Two styles."
+ }
+}
