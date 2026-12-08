@@ -554,6 +554,17 @@ body.maponly .deep-key { display: none !important; }
 .fo-msg:empty { display: none; }
 .fo-rules { font-size: 12.5px; color: var(--muted); }
 .fo-cta { display: flex; flex-wrap: wrap; gap: 6px; }
+/* import of tasting notes (import.js) */
+.imp { display: grid; gap: 10px; }
+.imp .ey { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.imp h3 { margin: 0; font: 500 24px/1.15 var(--f-display); }
+.imp p { margin: 0; }
+.imp-sum { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.imp-sum b { font: 500 15px var(--f-mono); color: var(--gold); margin-right: 4px; }
+.imp-list { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.imp-list div { display: grid; gap: 1px; } .imp-list span { font-size: 12px; color: var(--text2); }
+.imp-share { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text2); line-height: 1.45; }
+.imp-share input { width: auto; flex: none; margin: 2px 0 0; accent-color: var(--gold); }
 /* Wine Passport (passport.js) and onboarding (account.js) */
 .pp-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .pp-badge { font: 500 11px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--parchment); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
@@ -5517,7 +5528,11 @@ function dashJournal() {
       (shareOk ? t_("Share this note on my Wine Passport. It shows only the town, never an exact location.") : t_("Sign in to share your notes on a Wine Passport.")) + "</span></label>" : "") +
     '<div class="row wide"><button class="primary" type="submit">' + t_("Add to journal") + '</button><span class="note" id="j-msg"></span></div></form></div>' +
     '<div><div class="fbar" style="justify-content:space-between"><h3 style="margin:0">Your journal · ' + list.length + (avg ? " · average " + fmtN(avg, 1) : "") + "</h3>" +
-    '<div class="row"><button class="mini-btn" id="j-csv">' + t_("Export CSV") + '</button><button class="mini-btn" id="j-json">' + t_("Export JSON") + '</button><label class="mini-btn" style="cursor:pointer">' + t_("Import JSON") + '<input id="j-imp" type="file" accept="application/json" hidden></label></div></div>' +
+    '<div class="row"><button class="mini-btn" id="j-csv">' + t_("Export CSV") + '</button><button class="mini-btn" id="j-json">' + t_("Export JSON") + '</button><label class="mini-btn" style="cursor:pointer">' + t_("Import JSON") + '<input id="j-imp" type="file" accept="application/json" hidden></label>' +
+      (PREVIEW && WEB ? '<button class="mini-btn" id="j-impnotes">' + t_("Import notes from another tool") + "</button>" : "") + "</div></div>" +
+    (PREVIEW && shareOk && list.length ? '<div class="row" style="margin-top:8px"><span class="note">' + t_("{n} of {m} notes are on your Passport.", { n: list.filter((j) => j.public).length, m: list.length }) + "</span>" +
+      (list.some((j) => !j.public) ? '<button class="mini-btn" data-jpuball="1">' + t_("Share all") + "</button>" : "") +
+      (list.some((j) => j.public) ? '<button class="mini-btn" data-jpuball="0">' + t_("Make all private") + "</button>" : "") + "</div>" : "") +
     (list.length ? '<div style="display:grid;gap:8px;margin-top:10px">' + (PREVIEW ? jGrouped(list, shareOk) : list.map((j) => jEntry(j, shareOk, false)).join("")) + "</div>"
       : '<div class="empty" style="margin-top:10px">' + t_("No tastings yet. Every note is pinned to its vineyard on the map in copper.") + '</div>') + "</div>";
 }
@@ -5585,6 +5600,7 @@ function wireJournal() {
     const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
     download("wine-journal.csv", "text/csv", ["date,place,place_id,country,wine,vintage,score,notes"].concat(MY.journal.map((j) => [j.date, j.place, j.placeId, j.country, j.wine, j.vintage, j.score, j.note].map(q).join(","))).join("\n"));
   };
+  if ($("j-impnotes")) $("j-impnotes").onclick = () => loadImport().then(() => window.OWA_IMPORT && window.OWA_IMPORT.open());
   $("j-json").onclick = () => download("wine-journal.json", "application/json", JSON.stringify({ app: "Open Wine Atlas", saved: MY.saved, journal: MY.journal, notes: MY.notes }, null, 1));
   $("j-imp").onchange = async (e) => {
     try {
@@ -5605,6 +5621,16 @@ document.addEventListener("click", (e) => {
   const j = MY.journal.find((x) => x.at === b.dataset.jpub); if (!j) return;
   if (j.public) delete j.public; else j.public = true;
   saveMY("journal"); renderDash(); toast(j.public ? t_("Shared on your Passport.") : t_("This note is private again."));
+});
+// share every note of the journal on the Passport, or take them all back. The first click asks, the second one does it.
+let jPubAllArmed = "";
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-jpuball]"); if (!b) { jPubAllArmed = ""; return; }
+  const on = b.dataset.jpuball === "1";
+  if (jPubAllArmed !== b.dataset.jpuball) { jPubAllArmed = b.dataset.jpuball; b.textContent = on ? t_("Share all {n} notes? Click again", { n: MY.journal.filter((j) => !j.public).length }) : t_("Make all private? Click again"); return; }
+  jPubAllArmed = "";
+  MY.journal.forEach((j) => { if (on) j.public = true; else delete j.public; });
+  saveMY("journal"); renderDash(); toast(on ? t_("All your notes are shared on your Passport.") : t_("All your notes are private again."));
 });
 // ---------- notebook: notes on regions, crus, producers and wines, pinned to a place when there is one
 const NB = { sel: null, q: "", tag: "", place: "", folder: "", dirty: false, confirmDel: false };
@@ -5975,6 +6001,14 @@ function loadPassport() {
   }));
 }
 function openPassport(h) { loadPassport().then(() => window.OWA_PASSPORT && window.OWA_PASSPORT.open(h)); }
+// importing tasting notes from another tool lives in /import.js, loaded when someone opens it
+let impLoading = null;
+function loadImport() {
+  if (!WEB || window.OWA_IMPORT) return Promise.resolve();
+  return impLoading || (impLoading = new Promise((ok) => {
+    const sc = document.createElement("script"); sc.src = jsUrl("/import.js"); sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
+  }));
+}
 // the forum (discussions on places, rooms and the feed) lives in /forum.js, loaded when a place or the feed opens
 let foLoading = null;
 function loadForum() {
@@ -6028,6 +6062,8 @@ if (WEB) {
     get preview() { return PREVIEW; }, setPreview, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for forum.js
     loadPassport, loadForum, openCommunity, openThread,
+    // for import.js
+    norm, openModal, closeModal, COUNTRY_EN,
     // the panel now shows something else: late answers for the place that was open are dropped
     sheetChanged: () => { sheetToken++; } };
   loadAccount();
