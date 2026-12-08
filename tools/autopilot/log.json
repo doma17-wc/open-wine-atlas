@@ -8791,5 +8791,162 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "map crop (Côte-Rôtie tile) behind",
+  "title": "Rhône white grapes reel teaser",
+  "hook": "",
+  "places": [
+   "Côte Rôtie",
+   "Hermitage"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-2596388038614236998",
+  "voice": false
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook map Clos de Vougeot",
+  "title": "Côte de Nuits quiz: Grands crus only. Get all 4?",
+  "hook": "Grands crus only. Get all 4?",
+  "places": [
+   "Gevrey-Chambertin"
+  ],
+  "question_keys": [
+   "bourgogne-cote-de-nuits#q9",
+   "bourgogne-cote-de-nuits#q16",
+   "bourgogne-cote-de-nuits#q8",
+   "bourgogne-cote-de-nuits#q11"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-7731175952313335361",
+  "voice": false
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "vs",
+  "style": "vs with story hook (not a size game), labels off, no_crus, maxzoom 14, rename Côte-Rôtie, hook 3.2 s, both 6.1 s, ratio 7.1 s, member 4.0 s, preset alpine seed 71, music: waltz",
+  "title": "Both Syrah. Both may add white grapes. (Côte-Rôtie 505.2 ha, up to 20% Viognier; Hermitage 145.5 ha, red up to 15% Marsanne and Roussanne; 3.5x)",
+  "hook": "Both Syrah. Both may add white grapes.",
+  "places": [
+   "Côte Rôtie",
+   "Hermitage"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: famous vs pair with a grape-rule hook instead of a size question",
+  "metricool_uuid": "7472640048201551363",
+  "voice": "bm_george"
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "inside",
+  "style": "inside.py, 7 scenes plus end card, 26.2 s, preset warm seed 4 (waltz), caption 2 changed to '13 study paths' (study.json has 13 paths, not ten)",
+  "title": "Inside the Atlas: study (lessons, quizzes, map quiz, review)",
+  "hook": "Study for your wine exam. On a map.",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "630034750013393696",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3047151597991185989",
+  "voice": false
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "15:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Condrieu 100% Viognier (answer D, given on the 20:20 story), with yesterday's Monbazillac answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "rhone-south-northern-rhone#q11"
+  ],
+  "experiment": "",
+  "metricool_uuid": "3063178319554824289",
+  "voice": false
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "frame of the inside-study reel (quiz-answered scene)",
+  "title": "Inside the Atlas story: study quiz, 'Each answer tells you why.'",
+  "hook": "Each answer tells you why.",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7613956862062708424",
+  "voice": false
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (render.py OWA_PREV_LABEL)",
+  "title": "Question story: commune between Pauillac and Margaux (answer D, Saint-Julien, still to show), with the Condrieu answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-left-bank#q13"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-4593350062025915098",
+  "voice": false
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 406 confirmed (403 on 7 Dec). Followers 7,368 on 2026-12-07 (+69).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Saint-Julien answer (D) still to show. Inside reels: inside-study out today; inside-burgundy (bm_george, dusk 5) on 9 Dec, inside-producer (af_bella, harpsi 7) on 10 Dec. Voices today: bm_george (10:05) then af_heart (12:10); tomorrow avoid af_heart first. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Vs games this week: none yet (Tue allowed, skipped for a hook vs). render.py story now takes OWA_PREV_LABEL (default Yesterday). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]

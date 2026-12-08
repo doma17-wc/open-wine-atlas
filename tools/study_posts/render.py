@@ -117,7 +117,7 @@ async def story(a, atlas, br, base):
     prev = ""
     if a.prev:
         pp, pl, pq = atlas.q(a.prev)
-        prev = (f'<div class="prev" data-fit="prev" style="max-height:170px;overflow:hidden">Yesterday: <b>{L[pq["answer"]]}. {esc(pq["options"][pq["answer"]])}</b>'
+        prev = (f'<div class="prev" data-fit="prev" style="max-height:170px;overflow:hidden">{os.environ.get("OWA_PREV_LABEL", "Yesterday")}: <b>{L[pq["answer"]]}. {esc(pq["options"][pq["answer"]])}</b>'
                 f' · {esc(pq["q"])}</div>')
     opts = "".join(f'<div class="opt"><b>{L[j]}</b><span>{esc(o)}</span></div>' for j, o in enumerate(q["options"]))
     body = f"""<div class="glow"></div>
