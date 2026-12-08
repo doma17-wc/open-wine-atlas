@@ -127,7 +127,7 @@ const US_STATE = (abbr) => /^[A-Z]{2}$/.test(abbr) ? nameOf("g:US/" + abbr) : ab
 // where a place lies, for the explanations: its parent in the tree, or for an AVA its states
 function lies(r) {
   const d = det(r[1]);
-  if (r[2] === "US" && d.states && d.states.length) return t_("{name} lies in {parent}.", { name: r[0], parent: d.states.map(US_STATE).join(", ") });
+  if (r[2] === "US" && d.states && d.states.length) return t_("{name} lies in {parent}.", { name: r[0], parent: (d.within || []).concat(d.states.map(US_STATE)).join(", ") });
   const par = parentKey(r[1]);
   return par && !/^g:[A-Z]{2}$/.test(par) ? t_("{name} lies in {parent}.", { name: nm(r), parent: nameOf(par) }) : "";
 }
@@ -135,12 +135,26 @@ const parentKey = (id) => { const p = O.pathOf(id); return p.length > 1 ? p[p.le
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick1 = (a) => a[Math.floor(Math.random() * a.length)];
 // a question with the right answer at a random position among distinct options
+// near: the wrong options come in order, the most plausible first (the nearest places): above the easy level three of
+// the first six are used, so that no option can be ruled out at a glance. why: what to say about a wrong option once chosen.
 function mc(key, q, right, wrong, extra = {}) {
-  const others = shuffle([...new Set(wrong.filter((w) => w && w !== right))]).slice(0, 3);
-  if (others.length < (extra.min || 3)) return null;
+  const { near, why, ...rest } = extra;
+  let uniq = [...new Set(wrong.filter((w) => w && w !== right))];
+  if (near && diff() !== "easy") uniq = uniq.slice(0, diff() === "hard" ? 4 : 6);
+  const others = shuffle(uniq).slice(0, 3);
+  if (others.length < (rest.min || 3)) return null;
   const options = shuffle([right, ...others]);
-  return Object.assign({ key, kind: "mc", q, options, answer: options.indexOf(right) }, extra);
+  const out = Object.assign({ key, kind: "mc", q, options, answer: options.indexOf(right) }, rest);
+  if (why) out.optWhy = options.map((o) => (o === right ? null : why(o) || null));
+  return out;
 }
+// the places of a pool, the nearest to a place first
+function byNear(r, pool) {
+  const c = ctr(r); if (!c) return pool;
+  return pool.map((x) => { const cx = x[1] === r[1] ? null : ctr(x); return [cx ? (cx[0] - c[0]) ** 2 * 0.5 + (cx[1] - c[1]) ** 2 : Infinity, x]; }).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+}
+// a rank word already in the name ("Chablis Grand Cru", "Alsace grand cru Rangen") answers a question about the rank
+const rankInName = (name) => /\b(grands?|premiers?|1er|1ers)\s+crus?\b|\bDOCG\b|\bDOC\b/i.test(name);
 // for "is the answer already in the name?": no accents, no case, no hyphens
 const plain = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-'’]/g, " ").replace(/\s+(premier|grand) cru\b.*$/, "").trim();
 const givesAway = (name, ans) => { const a = plain(ans); return a.length > 2 && plain(name).includes(a); };
@@ -163,7 +177,7 @@ const GEN = {
     let sib = par ? (O.kidsOf(par) || []).map((k) => O.byId.get(k)).filter((x) => x && x[1] !== r[1] && apart(x)) : [];
     if (sib.length < 3) sib = pool.filter((x) => x[1] !== r[1] && x[3] === r[3] && apart(x));
     const q = mc("g:identify:" + r[1], t_("Which place is outlined on the map?"), nm(r), sib.map(nm), { map: "identify", place: r[1] });
-    if (q) q.explain = lies(r);
+    if (q) { q.explain = lies(r); const ids = new Map(sib.map((x) => [nm(x), x[1]])); q.optRec = q.options.map((o) => ids.get(o) || null); }
     return q;
   },
   find(r) {
@@ -175,13 +189,16 @@ const GEN = {
     const g = mainGrapes(det(r[1]));
     if (!g.length || g.length > 2) return null;
     const right = g.join(" and ");
-    const wrong = pool.map((x) => mainGrapes(det(x[1]))).filter((x) => x.length && x.length <= 2 && !x.some((y) => g.includes(y))).map((x) => x.join(" and "));
-    const q = mc("g:grape:" + r[1], t_("What is the main grape of {name}?", { name: r[0] }), right, wrong, { place: r[1] });
+    const whose = new Map();
+    const wrong = byNear(r, pool).map((x) => [x, mainGrapes(det(x[1]))]).filter(([, x]) => x.length && x.length <= 2 && !x.some((y) => g.includes(y))).map(([x, gs]) => { const o = gs.join(" and "); if (!whose.has(o)) whose.set(o, x); return o; });
+    const q = mc("g:grape:" + r[1], t_("What is the main grape of {name}?", { name: r[0] }), right, wrong, { place: r[1], near: true,
+      why: (o) => !whose.has(o) ? "" : / and /.test(o) ? t_("{grape} are the main grapes of {name}.", { grape: o, name: nm(whose.get(o)) }) : t_("{grape} is the main grape of {name}.", { grape: o, name: nm(whose.get(o)) }) });
     if (q) q.explain = t_("The rules of {name} are built on {grape}.", { name: r[0], grape: right });
     return q;
   },
   rank(r) {
     const cc = r[2];
+    if (rankInName(r[0])) return null;
     if (cc === "FR" && (r[4] === "grand_cru" || r[4] === "premier_cru")) {
       const right = O.RANK_LABEL[r[4]];
       const q = mc("g:rank:" + r[1], t_("How is {name} classified?", { name: r[0] }), right, ["Grand cru", "Premier cru", t_("Village appellation"), t_("Regional appellation")], { place: r[1] });
@@ -201,9 +218,9 @@ const GEN = {
     // grands crus that cross village lines sit under one village in the atlas tree: no question there
     if (!par || /^g:[A-Z]{2}$/.test(par) || (r[2] === "FR" && r[4] === "grand_cru") || (det(r[1]).states || []).length > 1) return null;
     const right = nameOf(par), kind = (O.tnode(par) || [])[1];
-    const wrong = [...new Set(pool.map((x) => parentKey(x[1])).filter((k) => k && k !== par && !/^g:[A-Z]{2}$/.test(k) && (O.tnode(k) || [])[1] === kind))].map(nameOf);
+    const wrong = [...new Set(byNear(r, pool).map((x) => parentKey(x[1])).filter((k) => k && k !== par && !/^g:[A-Z]{2}$/.test(k) && !groupNode(k) && (O.tnode(k) || [])[1] === kind))].map(nameOf);
     if (givesAway(r[0], right)) return null;
-    const q = mc("g:parent:" + r[1], t_("{name} is part of…", { name: nm(r) }), right, wrong.filter((w) => w !== r[0] && !givesAway(r[0], w)), { place: r[1] });
+    const q = mc("g:parent:" + r[1], t_("{name} is part of…", { name: nm(r) }), right, wrong.filter((w) => w !== r[0] && !givesAway(r[0], w)), { place: r[1], near: true });
     if (q) q.explain = t_("{name} lies in {parent}.", { name: r[0], parent: right });
     return q;
   },
@@ -222,8 +239,9 @@ const GEN = {
     if (r[2] !== "US") return null;
     const s = US_STATE((det(r[1]).states || [])[0] || "");
     if (!s || (det(r[1]).states || []).length > 1) return null;
-    const wrong = [...new Set(pool.map((x) => US_STATE((det(x[1]).states || [])[0] || "")).filter(Boolean))].concat(["California", "Oregon", "Washington", "New York", "Virginia", "Texas"]);
-    const q = mc("g:state:" + r[1], t_("In which state is the {name} AVA?", { name: r[0] }), s, wrong, { place: r[1] });
+    if (givesAway(r[0], s)) return null;
+    const wrong = [...new Set(byNear(r, usAvas()).map((x) => US_STATE((det(x[1]).states || [])[0] || "")).filter(Boolean))].concat(["California", "Oregon", "Washington", "New York", "Virginia", "Texas"]);
+    const q = mc("g:state:" + r[1], t_("In which state is the {name} AVA?", { name: r[0] }), s, wrong, { place: r[1], near: true });
     if (q) q.explain = t_("{name} lies in {parent}.", { name: r[0], parent: s });
     return q;
   },
@@ -231,12 +249,93 @@ const GEN = {
     const c = det(r[1]).communes;
     if (r[2] !== "FR" || !c || c.length !== 1 || r[3] === "appellation" && !r[4] || givesAway(r[0], c[0])) return null;
     const right = prettyCommune(c[0]);
-    const wrong = [...new Set(pool.map((x) => det(x[1]).communes).filter((x) => x && x.length === 1).map((x) => prettyCommune(x[0])))];
-    const q = mc("g:commune:" + r[1], t_("In which commune does {name} lie?", { name: r[0] }), right, wrong, { place: r[1] });
+    const wrong = [...new Set(byNear(r, pool).map((x) => det(x[1]).communes).filter((x) => x && x.length === 1).map((x) => prettyCommune(x[0])))];
+    const q = mc("g:commune:" + r[1], t_("In which commune does {name} lie?", { name: r[0] }), right, wrong, { place: r[1], near: true });
     if (q) q.explain = t_("{name} lies in {parent}.", { name: r[0], parent: right });
     return q;
   },
+  // where a place lies among its neighbours: the Court of Master Sommeliers asks north or south, east or west
+  north(r, pool) { return compass(r, pool, 1); },
+  west(r, pool) { return compass(r, pool, 0); },
+  // American viticultural areas: the larger AVA around one, the AVAs inside one, and the county
+  within(r) {
+    const d = det(r[1]);
+    if (r[2] !== "US" || !d.within || !d.within.length) return null;
+    const ups = d.within.map(avaByName).filter(Boolean);
+    if (!ups.length) return null;
+    const up = ups.slice().sort((a, b) => (det(a[1]).area_ha || Infinity) - (det(b[1]).area_ha || Infinity))[0];
+    if (givesAway(r[0], up[0])) return null;
+    const mine = new Set(d.within.map(plain)), st = new Set(d.states || []);
+    const wrong = byNear(r, usAvas().filter((x) => x[1] !== r[1] && avaKids(x).length && !mine.has(plain(x[0])) && !(det(x[1]).within || []).some((w) => plain(w) === plain(r[0])) && (det(x[1]).states || []).some((s) => st.has(s)) && !givesAway(r[0], x[0]) && !(isArea(x) && isArea(r) && overlap(x[6], r[6]) > 0.2))).map((x) => x[0]);
+    const q = mc("g:within:" + r[1], t_("The {name} AVA lies within which larger AVA?", { name: r[0] }), up[0], wrong, { place: r[1], near: true });
+    if (q) q.explain = t_("{name} lies in {parent}.", { name: r[0], parent: d.within.join(", ") });
+    return q;
+  },
+  sub(r) {
+    if (r[2] !== "US") return null;
+    const kids = avaKids(r).filter((x) => !givesAway(x[0], r[0]));
+    if (!kids.length) return null;
+    const kid = pick1(kids), d = det(r[1]), st = new Set(d.states || []), up = new Set((d.within || []).map(plain));
+    const wrong = byNear(kid, usAvas().filter((x) => x[1] !== r[1] && !up.has(plain(x[0])) && !(det(x[1]).within || []).some((w) => plain(w) === plain(r[0])) && !avaKids(x).some((k) => avaKids(r).includes(k)) && (det(x[1]).states || []).some((s) => st.has(s)) && !givesAway(x[0], r[0]) && !(isArea(x) && isArea(r) && overlap(x[6], r[6]) > 0.2))).map((x) => x[0]);
+    const q = mc("g:sub:" + r[1], t_("Which of these AVAs lies within {name}?", { name: r[0] }), kid[0], wrong, { place: r[1], near: true,
+      why: (o) => { const x = avaByName(o); return x ? lies(x) : ""; } });
+    if (q) q.explain = t_("{name} lies in {parent}.", { name: kid[0], parent: r[0] });
+    return q;
+  },
+  county(r) {
+    const d = det(r[1]);
+    if (r[2] !== "US" || !d.counties || d.counties.length !== 1 || (d.states || []).length !== 1) return null;
+    const right = d.counties[0];
+    if (givesAway(r[0], right)) return null;
+    const wrong = [...new Set(byNear(r, usAvas().filter((x) => (det(x[1]).states || [])[0] === d.states[0] && (det(x[1]).states || []).length === 1)).flatMap((x) => det(x[1]).counties || []))].filter((c) => !givesAway(r[0], c));
+    const q = mc("g:county:" + r[1], t_("In which county does the {name} AVA lie?", { name: r[0] }), right, wrong, { place: r[1], near: true });
+    if (q) q.explain = t_("{name} lies in {parent}.", { name: r[0], parent: t_("{county} County, {state}", { county: right, state: US_STATE(d.states[0]) }) });
+    return q;
+  },
 };
+// every AVA of the atlas, by name, and the AVAs that lie inside another (from "within" in the federal register)
+let US_AVAS = null, US_BYNAME = null, US_KIDS = null;
+function usAvas() {
+  if (!US_AVAS) {
+    US_AVAS = O.INDEX.filter((r) => r[2] === "US" && det(r[1]).states);
+    US_BYNAME = new Map(US_AVAS.map((r) => [plain(r[0]), r]));
+    US_KIDS = new Map();
+    US_AVAS.forEach((r) => (det(r[1]).within || []).forEach((w) => { const k = plain(w); (US_KIDS.get(k) || US_KIDS.set(k, []).get(k)).push(r); }));
+    if (!US_AVAS.length) US_AVAS = null;
+  }
+  return US_AVAS || [];
+}
+const avaByName = (n) => { usAvas(); return US_BYNAME ? US_BYNAME.get(plain(n)) || null : null; };
+const avaKids = (r) => { usAvas(); return US_KIDS ? US_KIDS.get(plain(r[0])) || [] : []; };
+// "which lies furthest north?": the place against three of its neighbours under the same parent, far enough apart
+// to leave no doubt. axis 1 = latitude, 0 = longitude.
+function compass(r, pool, axis) {
+  const me = ctr(r); if (!me) return null;
+  const par = parentKey(r[1]); if (topKey(par) || groupNode(par)) return null;
+  const sibSet = new Set(O.kidsOf(par) || []);
+  // far enough apart for their size: the centres of two large areas side by side say little
+  const span = (x) => (isArea(x) ? x[6][axis + 2] - x[6][axis] : 0), gap = (axis ? 0.03 : 0.04) * SEP();
+  const far = (x) => Math.abs(ctr(x)[axis] - me[axis]) >= gap + 0.25 * (span(r) + span(x));
+  // an area and the smaller areas inside it (a region and its own appellations) are not neighbours
+  const apart = (x, y) => !(isArea(x) && isArea(y)) || overlap(x[6], y[6]) < 0.3;
+  const sib = pool.filter((x) => x[1] !== r[1] && sibSet.has(x[1]) && x[3] === r[3] && nm(x) !== nm(r) && ctr(x) && apart(x, r) && far(x));
+  const lower = sib.filter((x) => ctr(x)[axis] < me[axis]), higher = sib.filter((x) => ctr(x)[axis] > me[axis]);
+  const sides = shuffle([[lower, true], [higher, false]]).filter(([a]) => a.length >= 3);
+  if (!sides.length) return null;
+  const [cands, top] = sides[0];
+  // above the easy level the three nearest in that direction, so the answer is not a place far away from the rest
+  const three = (diff() === "easy" ? shuffle(cands.slice()) : cands.slice().sort((a, b) => Math.abs(ctr(a)[axis] - me[axis]) - Math.abs(ctr(b)[axis] - me[axis])).slice(0, 5)).filter((x, i, a) => a.findIndex((y) => nm(y) === nm(x)) === i);
+  const pick = [];
+  shuffle(three).forEach((x) => { if (pick.length < 3 && pick.every((y) => apart(x, y))) pick.push(x); });
+  if (pick.length < 3) return null;
+  const text = axis ? (top ? t_("Which of these lies furthest north?") : t_("Which of these lies furthest south?")) : (top ? t_("Which of these lies furthest east?") : t_("Which of these lies furthest west?"));
+  const q = mc("g:" + (axis ? "north" : "west") + ":" + r[1], text, nm(r), pick.map(nm), { place: r[1] });
+  if (q) {
+    const all = [r, ...pick].sort((a, b) => axis ? ctr(b)[1] - ctr(a)[1] : ctr(a)[0] - ctr(b)[0]);
+    q.explain = t_("In {parent}:", { parent: nameOf(par) }) + " " + (axis ? t_("From north to south") : t_("From west to east")) + ": " + all.map(nm).join(" → ");
+  }
+  return q;
+}
 const MAP_KINDS = ["identify", "find"], ALL_KINDS = Object.keys(GEN);
 
 // the famous places come up more often than the hundreds of premier cru climats or Einzellagen
@@ -252,10 +351,14 @@ function buildDrill(recs, kinds, n, focus = new Set()) {
   const pool = recs, cum = []; let tot = 0;
   pool.forEach((r) => { tot += weightOf(r) * (focus.has(r[1]) ? 8 : 1); cum.push(tot); });
   const pickW = () => { const x = Math.random() * tot; let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < x) lo = m + 1; else hi = m; } return pool[lo]; };
-  const out = [], tried = new Set();
+  const out = [], tried = new Set(), cards = ST().cards, now = Date.now();
   for (let guard = 0; out.length < n && guard < n * 40; guard++) {
     const r = pickW(), k = pick1(kinds), id = k + r[1];
-    if (tried.has(id)) continue; tried.add(id);
+    if (tried.has(id)) continue;
+    // a question already answered right and not yet due waits for its day in the review: the drill covers new ground first
+    const c = cards["g:" + k + ":" + r[1]];
+    if (c && c.b >= 2 && c.due > now && guard < n * 25 && Math.random() < 0.8) continue;
+    tried.add(id);
     const q = GEN[k](r, pool);
     if (q && !out.some((x) => x.key === q.key)) out.push(q);
   }
@@ -298,7 +401,7 @@ const unmark = () => { if (O.quizMark) O.quizMark(null); if (O.quizPins) O.quizP
 // questions about a place that is not their answer: the place can be on the map while the question is read
 function subjectQ(q) {
   const k = String(q.key || "").split(":");
-  return (k[0] === "g" && ["grape", "rank", "parent", "commune", "state"].includes(k[1])) || k[0] === "t" || k[0] === "h";
+  return (k[0] === "g" && ["grape", "rank", "parent", "commune", "state", "within", "sub", "county"].includes(k[1])) || k[0] === "t" || k[0] === "h";
 }
 const pinsOff = () => { if (O.quizPins) O.quizPins(null); };
 const ctrOf = (id) => { const d = det(id), r = O.byId.get(id); return d.lat != null && d.lon != null ? [d.lon, d.lat] : r && r[6] ? [(r[6][0] + r[6][2]) / 2, (r[6][1] + r[6][3]) / 2] : null; };
@@ -430,8 +533,11 @@ function show() {
       (QZ.flip ? '<div class="qz-row fc-row"><button class="ghost" data-qz="fc-no">' + t_("Again") + ' <kbd>1</kbd></button><button class="primary" data-qz="fc-ok">' + t_("Got it") + " <kbd>2</kbd></button></div>"
         : '<div class="qz-row fc-row"><button class="primary" data-qz="flip">' + t_("Turn the card") + " <kbd>Space</kbd></button></div>");
   }
+  else if (q.kind === "type") body += '<form class="qz-type" data-qz-type><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-label="' + esc(t_("Your answer")) + '" placeholder="' + esc(t_("Type your answer")) + '"><button class="primary" type="submit">' + t_("Check") + "</button></form>" +
+    '<div class="qz-row"><button data-qz="giveup" class="ghost">' + t_("Show the answer") + "</button></div>";
   else body += '<p class="qz-hint">' + t_("Tap the place on the map.") + '</p><div class="qz-o"><button data-qz="giveup" class="ghost">' + t_("Show me") + "</button></div>";
   el.innerHTML = head + body + '<div class="qz-f" id="qz-f" hidden></div>';
+  if (q.kind === "type") { const ti = el.querySelector(".qz-type input"); if (ti) try { ti.focus({ preventScroll: true }); } catch (e) {} }
   if (q.kind === "flash" && QZ.flip && q.place) { const r = O.byId.get(q.place); mark(q.place); if (r && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
   if (q.kind === "order" && q.frame) { const n = O.tnode(q.frame), b = n && n[2]; if (b) O.fitTo(b, "appellation"); }
   hud(q);
@@ -461,6 +567,8 @@ function answer(ok, chosen, pts, note) {
     if (i === q.answer) b.classList.add("right"); else if (i === chosen) b.classList.add("wrong");
   });
   const gu = el.querySelector('[data-qz="giveup"]'); if (gu) gu.remove();
+  el.querySelectorAll(".qz-type input, .qz-type button").forEach((x) => { x.disabled = true; });
+  if (q.kind === "type" && chosen === -1 && !note && !ok) note = t_("The answer: {answer}.", { answer: q.accept[0] });
   // the quick games move on by themselves: a short look at the answer, longer when it was wrong
   if (G && (G.id === "blitz" || G.id === "chain")) {
     const f = $("qz-f"), sc = el.querySelector(".qz-score");
@@ -474,14 +582,30 @@ function answer(ok, chosen, pts, note) {
   O.quizMode(true);
   if (q.optIds) pinsOff();
   if (q.place) { mark(q.place); const r = O.byId.get(q.place); if (r && q.map !== "identify" && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
+  // a wrong answer: say what the chosen option is, so the two can be told apart next time
+  let whyNot = "";
+  if (!ok && chosen >= 0) {
+    const pid = (q.optRec || (q.kind === "clues" ? q.optIds : null) || [])[chosen], pr = pid && pid !== q.place ? O.byId.get(pid) : null;
+    if (q.optWhy && q.optWhy[chosen]) whyNot = q.optWhy[chosen];
+    else if (pr && q.optRec) {
+      const at = ctrOf(pid), a = O.byId.get(q.place);
+      if (at && O.quizPins) {
+        O.quizPins([{ n: "✕", at }]);
+        if (a && a[6] && pr[6]) { const b = [Math.min(a[6][0], pr[6][0]), Math.min(a[6][1], pr[6][1]), Math.max(a[6][2], pr[6][2]), Math.max(a[6][3], pr[6][3])], w = Math.max(b[2] - b[0], 0.04) * 0.2, h = Math.max(b[3] - b[1], 0.03) * 0.2; O.fitTo([b[0] - w, b[1] - h, b[2] + w, b[3] + h], "appellation"); }
+        whyNot = t_("Your answer, {name}, is marked ✕ on the map.", { name: nm(pr) });
+      }
+    }
+    else if (pr) whyNot = t_("Your answer:") + " " + lies(pr);
+  }
   const name = q.place ? (O.byId.get(q.place) || [""])[0] : "";
   const f = $("qz-f");
   f.hidden = false;
   f.className = "qz-f " + (ok ? "ok" : "no");
   const last = QZ.i === QZ.qs.length - 1;
-  f.innerHTML = '<b>' + (ok ? t_("Right.") : q.kind === "find" ? t_("Here it is.") : t_("Not quite.")) + "</b> " + (G && pts != null ? '<span class="qz-pts">+' + O.fmtN(pts) + "</span> " : "") + (note ? esc(note) + " " : "") + (q.explain ? esc(q.explain) : "") +
+  f.innerHTML = '<b>' + (ok ? t_("Right.") : q.kind === "find" ? t_("Here it is.") : t_("Not quite.")) + "</b> " + (G && pts != null ? '<span class="qz-pts">+' + O.fmtN(pts) + "</span> " : "") + (note ? esc(note) + " " : "") + (q.explain ? esc(q.explain) : "") + (whyNot ? '<p class="qz-why">' + esc(whyNot) + "</p>" : "") +
     '<div class="qz-row"><button class="primary" data-qz="next">' + (last ? t_("See your score") : t_("Next")) + " →</button>" +
-    (name ? '<button class="ghost" data-qz="open" data-id="' + esc(q.place) + '">' + t_("Open {name}", { name: esc(name) }) + "</button>" : "") + "</div>" +
+    // in a new tab: the quiz stays where it is, and the places opened are there to read afterwards
+    (name ? '<a class="ghost" href="' + esc(location.pathname + location.search + "#" + encodeURIComponent(q.place)) + '" target="_blank" rel="noopener">' + t_("Open {name}", { name: esc(name) }) + " ↗</a>" : "") + "</div>" +
     (preview() && !G ? '<button type="button" class="qz-rep" data-qz="report">' + t_("Report an error in this question") + "</button>" : "");
   f.querySelector('[data-qz="next"]').focus();
 }
@@ -605,7 +729,37 @@ document.addEventListener("click", (e) => {
   }
 });
 // a report goes to the atlas team (admin page) with the question and what the member wrote
+// a typed answer: no accents, no case, "County" or "AVA" left out, and a slip of a letter or two forgiven
+const typedNorm = (x) => plain(x).replace(/[.,;:!?()"]/g, " ").replace(/\b(the|county|ava|aoc|aop|doc|docg|do)\b/g, " ").replace(/\s+/g, " ").trim();
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m || !n) return m + n;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
+}
+function typedOk(v, right) {
+  const one = (a, b) => { a = typedNorm(a); b = typedNorm(b); return !!a && (a === b || lev(a, b) <= (b.length < 5 ? 0 : b.length < 10 ? 1 : 2)); };
+  const parts = (x) => String(x).split(/\s+(?:and|&|e|et|y|und)\s+|\s*[,\/+]\s*/i).filter((p) => p.trim());
+  const R = parts(right), V = parts(v);
+  if (R.length > 1) return one(v, right) || (V.length === R.length && R.every((r) => V.some((x) => one(x, r))));
+  return one(v, right);
+}
+// some of the questions of a drill answered by typing: recall, without options to lean on
+function recall(qs) {
+  return qs.map((q) => q.kind === "mc" && !q.two && /^g:(grape|parent|state|commune|county|within):/.test(q.key) && Math.random() < 0.4
+    ? Object.assign({}, q, { kind: "type", accept: [q.options[q.answer]] }) : q);
+}
 document.addEventListener("submit", (e) => {
+  const tf = e.target.closest("[data-qz-type]");
+  if (tf) {
+    e.preventDefault();
+    if (!QZ || QZ.answered) return;
+    const q = QZ.qs[QZ.i], inp = tf.querySelector("input"), v = inp.value.trim();
+    if (!v) return;
+    const right = q.accept[0], ok = typedOk(v, right);
+    tf.classList.add(ok ? "right" : "wrong");
+    return answer(ok, -2, undefined, ok ? (typedNorm(v) === typedNorm(right) ? "" : t_("Spelled: {answer}.", { answer: right })) : t_("The answer: {answer}.", { answer: right }));
+  }
   const f = e.target.closest("[data-qz-rep]");
   if (!f || !QZ) return;
   e.preventDefault();
@@ -648,11 +802,12 @@ async function begin(title, make, back, opts) {
   try { const qs = await make(); start(title, qs.slice(0, member() ? qs.length : Math.min(qs.length, Math.max(leftToday(), 1))), back, opts); }
   catch (e) { console.warn("study", e); O.toast(t_("The questions could not be loaded right now.")); }
 }
-async function drillQs(path, kinds, n = SESSION) {
+async function drillQs(path, kinds, n = SESSION, typed = false) {
   const recs = placesIn(path.scope);
   await detailsFor(recs);
   FOCUS = focusOf(path);
-  return buildDrill(levelPool(recs, 30), kinds, n, FOCUS);
+  const qs = buildDrill(levelPool(recs, 30), kinds, n, FOCUS);
+  return typed ? recall(qs) : qs;
 }
 async function reviewQs() {
   const keys = dueKeys().slice(0, 20);
@@ -728,6 +883,8 @@ const SAY = {
   grape: (r, o) => (/ and /.test(o) ? t_("The main grapes of {name} are {grape}.", { name: r[0], grape: o }) : t_("The main grape of {name} is {grape}.", { name: r[0], grape: o })),
   commune: (r, o) => t_("{name} lies in the commune of {commune}.", { name: r[0], commune: o }),
   state: (r, o) => t_("The {name} AVA lies in {state}.", { name: r[0], state: o }),
+  within: (r, o) => t_("The {name} AVA lies within the {parent} AVA.", { name: r[0], parent: o }),
+  county: (r, o) => t_("The {name} AVA lies in {county} County.", { name: r[0], county: o }),
   rank: rankSay,
 };
 function tfQs(recs, n, focus) {
@@ -1046,17 +1203,37 @@ function weakPath() {
   const first = DATA.paths.find((P) => P.scope && P.scope.length);
   return first ? { path: first, started: false } : null;
 }
+// two questions that ask the same thing in other words: the same right answer among the same options
+const sigQ = (q) => q.options && q.answer != null && !q.two ? q.options.map(plain).sort().join("|") + "=" + plain(q.options[q.answer]) : q.key;
 async function testQs(N = TEST_N) {
   await loadData();
-  const all = [];
-  DATA.paths.forEach((P) => P.lessons.forEach((l) => l.questions.forEach((q) => all.push(lessonQ(l, q)))));
-  let qs = shuffle(all).slice(0, Math.round(N * 0.7));
+  const cards = ST().cards, now = Date.now();
+  // never seen first, then missed or due, then the ones known; among equals the one answered longest ago
+  const rankOf = (q) => { const c = cards[q.key]; return !c ? 0 : c.due <= now || c.b <= 1 ? 1 : 2; };
+  // one question from a lesson at a time, the lessons seen least first: test after test goes through the whole programme
+  const lessons = [];
+  DATA.paths.forEach((P) => P.lessons.forEach((l) => {
+    const qs = shuffle(l.questions.map((q) => lessonQ(l, q))).sort((a, b) => rankOf(a) - rankOf(b) || ((cards[a.key] || {}).last || 0) - ((cards[b.key] || {}).last || 0));
+    if (qs.length) lessons.push({ pid: P.id, qs, seen: qs.filter((q) => cards[q.key]).length / qs.length });
+  }));
+  shuffle(lessons).sort((a, b) => a.seen - b.seen);
+  const want = Math.round(N * 0.7), cap = Math.ceil(want / Math.max(1, DATA.paths.length)) + 1;
+  const out = [], sigs = new Set(), keys = new Set(), perPath = new Map();
+  const take = (q) => { const s = sigQ(q); if (keys.has(q.key) || sigs.has(s)) return false; keys.add(q.key); sigs.add(s); out.push(q); return true; };
+  for (let round = 0; out.length < want && round < 8; round++) {
+    for (const L of lessons) {
+      if (out.length >= want) break;
+      if (!round && (perPath.get(L.pid) || 0) >= cap) continue;
+      while (L.qs.length) { if (take(L.qs.shift())) { perPath.set(L.pid, (perPath.get(L.pid) || 0) + 1); break; } }
+    }
+  }
   // the rest from the atlas data of two paths, without the questions answered by a click on the map
   const kinds = ALL_KINDS.filter((k) => k !== "find");
+  const extra = Math.ceil(N * 0.15);
   for (const P of shuffle(DATA.paths.filter((x) => x.scope && x.scope.length)).slice(0, 2)) {
-    try { qs = qs.concat(await drillQs(P, kinds, Math.ceil(N * 0.15))); } catch (e) {}
+    try { let n = 0; for (const q of await drillQs(P, kinds, extra + 2)) { if (n < extra && take(q)) n++; } } catch (e) {}
   }
-  return shuffle(qs).slice(0, N);
+  return shuffle(out).slice(0, N);
 }
 // every place with at least one card: 2 when all its cards are in box 3 or higher, 1 otherwise
 function progressPlaces() {
@@ -1562,7 +1739,7 @@ function wire() {
     }
     else if (d.stDrill || d.stMap) {
       const p = DATA.byPath.get(d.stDrill || d.stMap), back = Object.assign({}, VIEW);
-      return begin(p.title + " · " + (d.stMap ? t_("Map quiz") : t_("Region drill")), () => drillQs(p, d.stMap ? MAP_KINDS : ALL_KINDS), back);
+      return begin(p.title + " · " + (d.stMap ? t_("Map quiz") : t_("Region drill")), () => drillQs(p, d.stMap ? MAP_KINDS : ALL_KINDS, SESSION, !d.stMap && diff() === "hard"), back);
     }
     O.renderDash();
     const db = $("dashBody"); if (db) db.scrollTop = 0;
@@ -1620,6 +1797,10 @@ css.textContent = `
 .qz-o button.ghost, .qz-row .ghost { background: none; color: var(--muted, #8d877c); }
 .qz-f { margin-top: 12px; padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--line, #2a2a31); background: var(--bg2); font-size: 13.5px; }
 .qz-f.ok { border-left-color: #6f9d5a; } .qz-f.no { border-left-color: #b45f4f; }
+.qz-why { margin: 6px 0 0; color: var(--muted, #8d877c); }
+.qz-type { display: flex; gap: 8px; } .qz-type input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line, #2a2a31); background: var(--bg3); color: inherit; font: inherit; }
+.qz-type input:focus { outline: none; border-color: var(--gold-line); } .qz-type.right input { border-color: var(--vine); } .qz-type.wrong input { border-color: var(--err); }
+.qz-type button { padding: 10px 14px; border-radius: 10px; }
 .qz-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .qz-row .primary, .qz-pay .primary, .st-drills .primary, .st-review .primary { background: var(--gold, #e7c06a); color: var(--on-gold); border-color: transparent; font-weight: 600; }
 .st-review .primary:disabled { opacity: .45; cursor: default; }
@@ -1791,6 +1972,8 @@ window.addEventListener("owa:auth", () => {
   VIEW = Object.assign({}, VIEW, { pay: false });
   if (O.tab === "study") O.renderDash();
 });
-window.OWA_STUDY = { render, wire, loadData, member, get quiz() { return QZ; } };
+window.OWA_STUDY = { render, wire, loadData, member, get quiz() { return QZ; },
+  // for the tests of the question builders
+  _test: { GEN, buildDrill, testQs, drillQs, typedOk, placesIn, detailsFor, tfQs, sigQ, get DATA() { return DATA; } } };
 loadData().catch(() => {});
 })();
