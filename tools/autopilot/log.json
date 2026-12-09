@@ -8948,5 +8948,167 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "map crop of the reel cover on a plain background (cover text removed, it ghosted behind the title)",
+  "title": "Montrachet grand crus reel teaser, sub 'Which one is in Chassagne only?'",
+  "hook": "",
+  "places": [
+   "Montrachet"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "8351745285478107186",
+  "voice": false
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "study buddy quiz carousel, 3 questions, answers slide 5, hook map Barolo, answers map Barbaresco",
+  "title": "Piedmont quiz: Tag a friend. Who gets 3 out of 3?",
+  "hook": "Tag the friend you study with. Who gets 3 out of 3?",
+  "places": [
+   "Barolo",
+   "Barbaresco",
+   "Roero"
+  ],
+  "question_keys": [
+   "italy-piemonte#q10",
+   "italy-piemonte#q11",
+   "italy-piemonte#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1141330351276772120",
+  "voice": false
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow Puligny and Chassagne, no sub, labels off, no_vines, maxzoom 16 (fit lands near 16 anyway), 5 places, total on, hook 3.1 s, place 4.1 s, total 5.1 s, member 3.4 s, preset japan seed 72, music: ambient, 32.5 s",
+  "title": "Five grand crus. All named Montrachet. (Chevalier 7.6, Bienvenues-Bâtard 3.7, Montrachet 8.0, Bâtard 11.8, Criots-Bâtard 1.6; total 32.7 ha; Montrachet and Bâtard in both villages, Chevalier and Bienvenues Puligny only, Criots Chassagne only)",
+  "hook": "Five grand crus. All named Montrachet.",
+  "places": [
+   "Chevalier-Montrachet",
+   "Bienvenues-Bâtard-Montrachet",
+   "Montrachet",
+   "Bâtard-Montrachet",
+   "Criots-Bâtard-Montrachet"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3742681851019084520",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "inside",
+  "style": "inside.py, 5 scenes plus end card, 25.1 s, preset dusk seed 5 (waltz), specs as in the task prompt; 838 checked on the deep-wall and deep-preview screens",
+  "title": "Inside the Atlas: Burgundy Deep (map, grand cru page, premier cru preview, compare, free-places wall)",
+  "hook": "838 Burgundy places. One map.",
+  "places": [
+   "Burgundy"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8068023446909073889",
+  "voice": "bm_george"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "5565826499103771018",
+  "voice": false
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "15:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Margaux dry white sold as (answer C, Bordeaux AOC, given on the 20:20 story), with yesterday's Saint-Julien answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-left-bank#q12"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-1879127329204779962",
+  "voice": false
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "frame of the inside-burgundy reel (deep-grandcru scene, 6.5 s)",
+  "title": "Inside the Atlas story: 'Every grand cru has its own page.' (Romanée-Conti sheet)",
+  "hook": "Every grand cru has its own page.",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6814068444193471153",
+  "voice": false
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: Northern Rhône appellation NOT on the west bank (answer C, Hermitage, still to show), with the Margaux white answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "rhone-south-northern-rhone#q9"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-3504189892505155325",
+  "voice": false
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 408 confirmed (406 on 8 Dec).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Hermitage answer (C) still to show. Inside reels: inside-burgundy out today; inside-producer (af_bella, harpsi 7) on 10 Dec. Voices today: bf_emma (10:05) then bm_george (12:10); tomorrow avoid bm_george first. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Vs games this week: none (Tue skipped). Early data: inside-study reel 549 views after 1 day (skip 72.8%) vs map reels 1,778 to 3,032; only-one clusters keep the best skip (52 to 58%). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
