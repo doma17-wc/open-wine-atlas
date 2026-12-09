@@ -84,9 +84,21 @@ function loadData() {
     DATA = d;
     DATA.byLesson = new Map(); DATA.byPath = new Map();
     d.paths.forEach((p) => { DATA.byPath.set(p.id, p); p.lessons.forEach((l, i) => { l.path = p; l.n = i; DATA.byLesson.set(l.id, l); }); });
+    if (O.TEMPF) withFahrenheit(d);
     return DATA;
   }).catch((e) => { loading = null; throw e; });
   return loading;
+}
+// the lesson texts with the Fahrenheit value after each temperature (O.dualTemp). A question on how much cooler it gets
+// with height is about a difference, and so are its options and its explanation.
+function withFahrenheit(d) {
+  const T = O.dualTemp, isDiff = (x) => /per 100 metres|every 100 metres|how much cooler/i.test(x || "");
+  d.paths.forEach((p) => p.lessons.forEach((l) => {
+    (l.sections || []).forEach((s) => { if (Array.isArray(s.p)) s.p = s.p.map((x) => T(x)); });
+    if (Array.isArray(l.key)) l.key = l.key.map((x) => T(x));
+    (l.questions || []).forEach((q) => { const D = isDiff(q.q); q.q = T(q.q); q.options = q.options.map((o) => T(o, D)); if (q.explain) q.explain = T(q.explain, D); });
+    (l.cards || []).forEach((c) => { const D = isDiff(c.f); c.f = T(c.f); c.b = T(c.b, D); });
+  }));
 }
 const lessonFree = (l) => l.n === 0 || member();
 
@@ -749,6 +761,11 @@ function recall(qs) {
   return qs.map((q) => q.kind === "mc" && !q.two && /^g:(grape|parent|state|commune|county|within):/.test(q.key) && Math.random() < 0.4
     ? Object.assign({}, q, { kind: "type", accept: [q.options[q.answer]] }) : q);
 }
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-rs-ankihelp]"); if (!b) return;
+  const n = b.closest(".rs, .dash-body, body").querySelector(".rs-ankihelp"); if (!n) return;
+  n.hidden = !n.hidden; b.setAttribute("aria-expanded", String(!n.hidden));
+});
 document.addEventListener("submit", (e) => {
   const tf = e.target.closest("[data-qz-type]");
   if (tf) {
@@ -809,8 +826,10 @@ async function drillQs(path, kinds, n = SESSION, typed = false) {
   const qs = buildDrill(levelPool(recs, 30), kinds, n, FOCUS);
   return typed ? recall(qs) : qs;
 }
-async function reviewQs() {
-  const keys = dueKeys().slice(0, 20);
+// pid: only the cards of that path (the region chosen next to the games); without it, everything that is due
+const dueIn = (pid) => dueKeys().filter((k) => pathOfCard(k) === pid);
+async function reviewQs(pid) {
+  const keys = (pid ? dueIn(pid) : dueKeys()).slice(0, 20);
   return (await Promise.all(keys.map((k) => fromKey(k).catch(() => null)))).filter(Boolean);
 }
 
@@ -1064,6 +1083,11 @@ const diffName = () => t_((DIFFS.find((d) => d[0] === diff()) || DIFFS[1])[1]);
 function diffHtml() {
   return '<div class="seg gm-diff" role="radiogroup" aria-label="' + esc(t_("Difficulty")) + '">' + DIFFS.map(([k, l]) => '<button type="button" role="radio" data-gm-diff="' + k + '" aria-checked="' + (diff() === k) + '">' + t_(l) + "</button>").join("") + "</div>";
 }
+// a second review button for the region chosen next to the games, when some of the due cards belong to it
+function regionReviewBtn() {
+  const p = ST().plan.gscope ? gameScope() : null, n = p && DATA ? dueIn(p.id).length : 0;
+  return n ? '<button class="mini-btn" data-st="review" data-st-path="' + esc(p.id) + '">' + t_("Only {region}: {n}", { region: esc(p.title), n }) + "</button>" : "";
+}
 function gamesHtml(p, compact) {
   const ps = gamePaths(), cur = p || gameScope();
   return (compact ? '<div class="gm-head compact">' + diffHtml() + "</div>" : '<div class="gm-head"><h3>' + t_("Games") + '</h3><div class="gm-ctl">' + diffHtml() + '<label>' + t_("Region") + ' <select id="gm-scope">' +
@@ -1290,6 +1314,7 @@ function feedbackRow() {
 function todayHtml() {
   const s = ST(), pl = s.plan; syncExam(pl);
   const cfg = testCfg(), due = dueKeys().length, weak = weakPath(), tests = Array.isArray(pl.tests) ? pl.tests : [], last = tests[tests.length - 1];
+  const mine = pl.gscope ? gamePaths().find((p) => p.id === pl.gscope) : null;
   const days = /^\d{4}-\d{2}-\d{2}$/.test(pl.date || "") ? Math.round((new Date(pl.date + "T00:00:00") - new Date(dayStr() + "T00:00:00")) / 864e5) : null;
   const step = (n, title, sub, btn) => '<li><span class="sd-n">' + n + '</span><div><b>' + title + "</b><small>" + sub + "</small></div>" + btn + "</li>";
   return '<section class="sd">' + feedbackRow() + (examsOf(pl).length ? examsHtml(pl) : "") + '<div class="sd-exam">' +
@@ -1299,10 +1324,13 @@ function todayHtml() {
     examCard(pl) + levelHtml() +
     "<h3>" + t_("Today, about 20 minutes") + '</h3><ol class="sd-steps">' +
     step(1, t_("Review the cards that are due"), due ? t_("{n} cards are waiting.", { n: due }) : t_("Nothing is due. A region drill makes new cards."),
-      '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button>") +
-    (weak ? step(2, t_("Work on your weak spot: {name}", { name: esc(weak.path.title) }), weak.started ? t_("This path has your lowest scores.") : t_("You have not started this path yet."),
+      '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button>" + regionReviewBtn()) +
+    // the region chosen next to the games comes before the weak spot worked out from the scores
+    (mine ? step(2, t_("Work on your region: {name}", { name: esc(mine.title) }), t_("The region you chose next to the games."),
+      '<button class="mini-btn" data-st-drill="' + esc(mine.id) + '">' + t_("Region drill") + "</button>")
+    : weak ? step(2, t_("Work on your weak spot: {name}", { name: esc(weak.path.title) }), weak.started ? t_("This path has your lowest scores.") : t_("You have not started this path yet."),
       '<button class="mini-btn" data-st-drill="' + esc(weak.path.id) + '">' + t_("Region drill") + "</button>") : "") +
-    step(weak ? 3 : 2, t_("Take a practice test"), last ? t_("Last result: {right} of {n} on {date}.", { right: last.right, n: last.n, date: esc(last.d) }) : t_("{n} questions in {m} minutes.", { n: cfg.n, m: cfg.min }),
+    step(mine || weak ? 3 : 2, t_("Take a practice test"), last ? t_("Last result: {right} of {n} on {date}.", { right: last.right, n: last.n, date: esc(last.d) }) : t_("{n} questions in {m} minutes.", { n: cfg.n, m: cfg.min }),
       '<button class="mini-btn" data-st="test">' + t_("Start the test") + "</button>") +
     '</ol><div class="row"><button class="mini-btn" data-st="progress">' + t_("Show my progress on the map") + "</button></div>" +
     '<p class="note">' + t_("Private preview: you see this because the atlas team invited you. Please do not share screenshots yet.") + "</p></section>";
@@ -1420,7 +1448,8 @@ function spaceHead(p) {
       t_("{r} of {n} lessons read", { r: read, n: p.lessons.length }) + "</p></div>" +
     (scope ? '<div class="rs-ring" style="--p:' + pct + '"><b>' + pct + "%</b></div>" : "") + "</div>" +
     '<div class="row rs-maps">' + (scope ? '<button class="mini-btn" data-rs-map="' + esc(p.id) + '">' + t_("Open the map of this region") + '</button><button class="mini-btn" data-rs-png="' + esc(p.id) + '">' + t_("Save the map as an image") + "</button>" : "") +
-      '<span class="rs-sep"></span><button class="mini-btn" data-rs-print>' + t_("Print or save as PDF") + '</button><button class="mini-btn" data-rs-md>' + t_("Download as text") + '</button><button class="mini-btn" data-rs-anki>' + t_("Flashcards for Anki") + "</button></div>" +
+      '<span class="rs-sep"></span><button class="mini-btn" data-rs-print>' + t_("Print or save as PDF") + '</button><button class="mini-btn" data-rs-md>' + t_("Download as text") + '</button><button class="mini-btn" data-rs-anki>' + t_("Flashcards for Anki") + '</button><button class="q" data-rs-ankihelp aria-expanded="false" aria-label="' + esc(t_("How to add the cards to Anki")) + '">?</button></div>' +
+    '<p class="note rs-ankihelp" hidden>' + t_("In Anki on a computer: File › Import, choose the downloaded file and press Import. Front, back and tags are set by the file. The cards then sync to the Anki app on your phone.") + "</p>" +
     '<nav class="rs-tabs" role="tablist">' + RS_TABS.filter(([k]) => scope || k === "learn" || k === "notes" || k === "cards" || k === "sources").map(([k, l]) => {
       const n = k === "notes" ? regionNotes(p).length : k === "cards" ? sp.cards.length : k === "sources" ? sp.src.length : k === "places" ? recs.length : 0;
       return '<button role="tab" aria-selected="' + (tab === k) + '" data-rs-tab="' + k + '">' + t_(l) + (n ? " <small>" + n + "</small>" : "") + "</button>";
@@ -1721,6 +1750,7 @@ function wire() {
       syncExam(pl); save(); O.renderDash(); return;
     }
     if (d.gm) return startGame(d.gm, d.gmPath);
+    if (d.st === "review" && d.stPath) { const back = Object.assign({}, VIEW), pid = d.stPath, P = DATA.byPath.get(pid); return begin(t_("Review") + (P ? ": " + P.title : ""), () => reviewQs(pid), back); }
     if (d.stFc || d.stFcl) {
       const back = Object.assign({}, VIEW), P = d.stFc && DATA.byPath.get(d.stFc), L = d.stFcl && DATA.byLesson.get(d.stFcl);
       return begin(t_("Flashcards") + " · " + (P ? P.title : L.title), async () => deckOf(P ? P.lessons.filter(lessonFree) : [L]), back);

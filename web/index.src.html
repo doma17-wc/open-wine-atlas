@@ -160,6 +160,7 @@ button, input { font: inherit; color: inherit; }
 .langmenu button { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 7px 10px; border-radius: 6px; font-size: 13px; }
 .langmenu button:hover, .langmenu button:focus-visible { background: var(--bg4); }
 .langmenu button[aria-checked="true"] { color: var(--gold); }
+.langmenu .lm-sep { height: 1px; margin: 5px 6px; background: var(--line2); }
 .langmenu .k { font: 500 10.5px var(--f-mono); color: var(--muted); }
 .rail.mini .langmenu { position: fixed; left: 76px; top: 120px; right: auto; }
 
@@ -1796,6 +1797,36 @@ INK.topo = { ...INK.light, halo: "rgba(255,255,255,.92)" };
 let baseMap = "dark", overlay = "relief", P = INK.dark;
 const store = { get(k) { try { return localStorage.getItem("owa." + k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem("owa." + k, v); } catch (e) {} } };
+// temperatures are kept in °C. With TEMPF the Fahrenheit value follows in brackets: the default for a browser set to
+// US English, and a choice in the language menu for everyone else.
+const TEMPF = (() => { const v = store.get("temp"); return v ? v === "cf" : /-(US|BS|BZ|KY|LR|PW|FM|MH)$/i.test(navigator.language || ""); })();
+// "16.5 to 18.5°C" -> "16.5 to 18.5°C (61.7 to 65.3°F)". A difference ("0.6°C per 100 metres", "1.2 °C warmer") is
+// multiplied by 1.8 and not shifted by 32: delta says that every figure in the text is one, otherwise the words around tell.
+function dualTemp(text, delta) {
+  if (!TEMPF || !text || text.indexOf("°C") < 0) return text;
+  const NUM = "[−-]?\\d+(?:[.,]\\d+)?";
+  const val = (s) => { s = s.replace("−", "-"); if (s.includes(",") && !s.includes(".")) s = s.replace(",", "."); return parseFloat(s); };
+  const dec = (s) => /[.,]\d/.test(s);
+  const out = (s, isD) => {
+    const c = val(s), f = isD ? c * 1.8 : c * 9 / 5 + 32;
+    const d = isD ? (Math.abs(f) < 20 && Math.round(f * 10) % 10 ? 1 : 0) : dec(s) ? 1 : 0;
+    return f.toFixed(d).replace("-", s.includes("−") ? "−" : "-");
+  };
+  const isDelta = (before, after) => delta || /^\s*(per|for every)\s+100/i.test(after) || /^\s*(warmer|cooler)/i.test(after) ||
+    /(falls|cools?|cooler)(\s+a\s+site)?(\s+by)?\s+(about\s+|roughly\s+|around\s+)?$/i.test(before) || /gives\s+(roughly\s+|about\s+)?$/i.test(before);
+  const done = (after) => /^\s?\([^)]*°F\)/.test(after);
+  text = text.replace(new RegExp("(" + NUM + ")(\\s?(?:to|–|and)\\s?)(" + NUM + ")(\\s?)°C(?![·\\w])", "g"), (m, a, mid, b, sp, at) => {
+    const after = text.slice(at + m.length, at + m.length + 40), before = text.slice(Math.max(0, at - 40), at);
+    if (done(after)) return m;
+    const D = isDelta(before, after);
+    return m + " (" + out(a, D) + mid + out(b, D) + sp + "°F)";
+  });
+  return text.replace(new RegExp("(" + NUM + ")(\\s?)°C(?![·\\w])", "g"), (m, a, sp, at, all) => {
+    const after = all.slice(at + m.length, at + m.length + 40), before = all.slice(Math.max(0, at - 40), at);
+    if (done(after)) return m;
+    return m + " (" + out(a, isDelta(before, after)) + sp + "°F)";
+  });
+}
 const rankColorP = (P) => ["case", ["in", ["get", "rank"], ["literal", TOP]], P.gold, ["==", ["get", "rank"], "premier_cru"], P.copper,
   ["==", ["get", "level"], "vineyard"], ["case", ["==", ["get", "country"], "DE"], P.slate, P.copper], P.parchment];
 const setP = (id, prop, v) => { if (map.getLayer(id)) try { map.setPaintProperty(id, prop, v); } catch (e) {} };
@@ -2435,8 +2466,8 @@ async function fillClimate(p, d, rec, token, terrain) {
       [N_("Spring frost days"), fmtN(N.frost, 1), t_(S ? "Oct–Nov" : "Apr–May") + ", ≤ −1 °C"], [N_("Cool nights"), N.night != null ? fmtN(N.night, 1) + " °C" : "–", t_(S ? "mean March minimum" : "mean September minimum")],
     ];
     b.innerHTML = '<h3>' + t_("Climate") + ' · 1991–2020 <button class="q" data-gloss="climate" aria-label="' + t_("About this data") + '">?</button></h3>' +
-      '<p class="lede" style="font-size:14px;margin-bottom:10px">' + esc(lede) + "</p>" +
-      '<dl class="facts">' + rows.map(([k, v, n]) => "<dt>" + t_(k) + '</dt><dd><span class="num">' + v + "</span>" + (n ? ' <span class="note">' + esc(n) + "</span>" : "") + "</dd>").join("") + "</dl>" +
+      '<p class="lede" style="font-size:14px;margin-bottom:10px">' + dualTemp(esc(lede)) + "</p>" +
+      '<dl class="facts">' + rows.map(([k, v, n]) => "<dt>" + dualTemp(t_(k)) + '</dt><dd><span class="num">' + dualTemp(v) + "</span>" + (n ? ' <span class="note">' + dualTemp(esc(n)) + "</span>" : "") + "</dd>").join("") + "</dl>" +
       '<div class="note" style="margin:12px 0 4px">' + t_("Growing season temperature per vintage, {first}–{last}. Dashed line: 1991–2020 mean.", { first: c.first, last: c.last }) + "</div>" +
       barChart(c.years, (y) => y.gst, { label: t_("Growing season mean temperature per vintage"), fmt: (v) => fmtN(v, 1) + " °C", ref: N.gst, min: Math.min(...c.years.map((y) => y.gst)) - 0.4 }) +
       '<div class="note" style="margin:10px 0 4px">' + t_("Rain in the growing season per vintage (mm).") + "</div>" +
@@ -4056,7 +4087,8 @@ applyLayout();
 // ---------- language picker: English by default, the choice is remembered; ?lang=xx in a link sets it too
 function renderLangMenu() {
   $("langCode").textContent = UILANG.toUpperCase();
-  $("langMenu").innerHTML = Object.entries(LANGS).map(([k, v]) => '<button role="menuitemradio" aria-checked="' + (k === UILANG) + '" data-lang="' + k + '" lang="' + k + '"><span>' + esc(v) + '</span><span class="k">' + k.toUpperCase() + "</span></button>").join("");
+  $("langMenu").innerHTML = Object.entries(LANGS).map(([k, v]) => '<button role="menuitemradio" aria-checked="' + (k === UILANG) + '" data-lang="' + k + '" lang="' + k + '"><span>' + esc(v) + '</span><span class="k">' + k.toUpperCase() + "</span></button>").join("") +
+    '<div class="lm-sep" role="separator"></div><button role="menuitemcheckbox" aria-checked="' + TEMPF + '" data-temp="' + (TEMPF ? "c" : "cf") + '"><span>' + esc(t_("Temperatures also in °F")) + '</span><span class="k">' + (TEMPF ? "✓" : "") + "</span></button>";
 }
 function toggleLangMenu(open) {
   const m = $("langMenu"), want = open ?? m.hidden;
@@ -4077,7 +4109,11 @@ function setLang(l) {
 renderLangMenu();
 $("langBtn").onclick = (e) => { e.stopPropagation(); toggleLangMenu(); };
 $("miniLang").onclick = (e) => { e.stopPropagation(); setRail("open"); toggleLangMenu(true); };
-$("langMenu").addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
+$("langMenu").addEventListener("click", (e) => {
+  const tb = e.target.closest("[data-temp]");
+  if (tb) { store.set("temp", tb.dataset.temp); location.reload(); return; }
+  const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang);
+});
 $("langMenu").addEventListener("keydown", (e) => {
   const all = [...$("langMenu").querySelectorAll("button")], i = all.indexOf(document.activeElement);
   if (e.key === "ArrowDown") { all[(i + 1) % all.length].focus(); e.preventDefault(); }
@@ -6019,7 +6055,7 @@ function dashAccount() {
   return '<p class="lead">' + t_("Loading…") + "</p>";
 }
 if (WEB) {
-  window.OWA = { MY, saveMY, myChanged, onSave: (f) => SAVE_HOOKS.push(f), openDash, get tab() { return dashTab; },
+  window.OWA = { dualTemp, TEMPF, MY, saveMY, myChanged, onSave: (f) => SAVE_HOOKS.push(f), openDash, get tab() { return dashTab; },
     renderDash: () => { if (!$("dash").hidden) renderDash(); }, toast, esc, t_, search, placeOf, recOf, kindOf, cname, store, LOCALE,
     // for study.js
     get INDEX() { return INDEX; }, byId, getDetails, fitTo, markSelected, clearSelected, quizMode, placesAt, closeDash, goTo,
