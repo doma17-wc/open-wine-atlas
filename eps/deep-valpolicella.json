@@ -1,0 +1,575 @@
+{
+ "slug": "deep-valpolicella",
+ "id": "it-eupdo-PDO-IT-A0442",
+ "duration": 57.0,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "warm",
+  57
+ ],
+ "markers": [
+  {
+   "lng": 10.87,
+   "lat": 45.39,
+   "label": "Verona Villafranca · 73 m",
+   "shots": [
+    0,
+    4
+   ]
+  },
+  {
+   "lng": 10.917,
+   "lat": 45.555,
+   "label": "Marano",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": 10.993,
+   "lat": 45.438,
+   "label": "Verona",
+   "shots": [
+    1
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     10.62,
+     45.58,
+     8.2,
+     0,
+     0
+    ],
+    [
+     2.0,
+     11.0,
+     45.5,
+     9.45,
+     10,
+     12
+    ]
+   ],
+   "layers": {
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     11.0,
+     45.5,
+     9.45,
+     10,
+     12
+    ],
+    [
+     6.5,
+     11.0,
+     45.5,
+     9.65,
+     16,
+     24
+    ]
+   ],
+   "layers": {
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "drying",
+   "dur": 9.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     10.925,
+     45.53,
+     11.6,
+     20,
+     32
+    ],
+    [
+     9.5,
+     10.925,
+     45.535,
+     11.85,
+     8,
+     40
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 8.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     10.925,
+     45.53,
+     11.35,
+     335,
+     62
+    ],
+    [
+     8.0,
+     10.925,
+     45.53,
+     11.5,
+     15,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 1.7
+  },
+  {
+   "name": "climate",
+   "dur": 12.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 490
+   },
+   "cam": [
+    [
+     0,
+     10.93,
+     45.52,
+     10.9,
+     0,
+     18
+    ],
+    [
+     4.5,
+     10.92,
+     45.45,
+     9.35,
+     0,
+     4
+    ],
+    [
+     12.5,
+     10.92,
+     45.45,
+     9.3,
+     -4,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 8.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 380
+   },
+   "cam": [
+    [
+     0,
+     10.885,
+     45.545,
+     12.6,
+     200,
+     44
+    ],
+    [
+     8.0,
+     10.885,
+     45.545,
+     12.8,
+     186,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 13.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     11.03,
+     45.52,
+     9.55,
+     0,
+     0
+    ],
+    [
+     13.5,
+     11.03,
+     45.52,
+     9.7,
+     -5,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.4,
+   "fadeIn": 0.05,
+   "kicker": "Italy · Deep dive",
+   "title": "Valpolicella",
+   "sub": "Why can't Amarone be<br>made before December?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.5,
+   "t1": 43.4,
+   "items": [
+    "Place",
+    "Drying",
+    "Terrain",
+    "Rain",
+    "Heat",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.5,
+     7.9
+    ],
+    [
+     7.9,
+     16.9
+    ],
+    [
+     16.9,
+     24.2
+    ],
+    [
+     24.2,
+     30.2
+    ],
+    [
+     30.2,
+     36.2
+    ],
+    [
+     36.2,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 7.8,
+   "kicker": "Layer 1 · The place",
+   "src": "Consorzio Tutela Vini Valpolicella, 2025",
+   "n": "8,614",
+   "u": "ha",
+   "c": "of vineyards in 19 communes and 11 valleys, in the hills north of Verona.",
+   "count": {
+    "v": 8614,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 8.0,
+   "t1": 12.6,
+   "kicker": "Layer 2 · Drying",
+   "src": "Amarone della Valpolicella DOCG rules",
+   "n": "100–120",
+   "u": "days",
+   "c": "Grapes dry in airy lofts, the fruttai, until they lose at least half their weight."
+  },
+  {
+   "kind": "card",
+   "t0": 12.7,
+   "t1": 16.8,
+   "kicker": "Layer 2 · Drying",
+   "src": "Amarone DOCG rules · Consorzio Valpolicella",
+   "n": "1 Dec",
+   "u": "",
+   "c": "the earliest date dried grapes may become Amarone. In 2025, 39% of the harvest went to dry."
+  },
+  {
+   "kind": "card",
+   "t0": 17.0,
+   "t1": 24.1,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Open Wine Atlas terrain · Amarone DOCG rules",
+   "n": "270",
+   "u": "m",
+   "c": "average height, from 21 to 1,204&nbsp;m. Vineyards climb to about 500&nbsp;m.",
+   "count": {
+    "v": 270,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 24.3,
+   "t1": 30.1,
+   "kicker": "Layer 4 · Rain",
+   "src": "WMO normals 1991–2020 (via JMA)",
+   "n": "746",
+   "u": "mm",
+   "c": "a year at Verona Villafranca. September and October are the wettest months.",
+   "count": {
+    "v": 745.5,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     33.1,
+     30.9,
+     38.4,
+     70.5,
+     60.6,
+     72.1,
+     61.4,
+     79.7,
+     86.1,
+     88.5,
+     72.1,
+     52.1
+    ],
+    "max": 100,
+    "bands": [],
+    "hot": [
+     8,
+     9
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Verona Villafranca 73&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 30.3,
+   "t1": 36.1,
+   "kicker": "Layer 5 · Heat",
+   "src": "WMO normals 1991–2020 (via JMA)",
+   "n": "19.5",
+   "u": "°C",
+   "c": "mean from April to October at Verona Villafranca. July: 24.7&nbsp;°C.",
+   "count": {
+    "v": 19.5,
+    "d": 1
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     3.0,
+     4.9,
+     9.3,
+     13.3,
+     18.3,
+     22.2,
+     24.7,
+     24.4,
+     19.7,
+     13.9,
+     8.4,
+     3.6
+    ],
+    "max": 28,
+    "bands": [
+     {
+      "from": 3,
+      "to": 9,
+      "label": "APR–OCT"
+     }
+    ],
+    "hot": [],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Verona Villafranca 73&nbsp;m &nbsp;·&nbsp; mean °C"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 36.3,
+   "t1": 39.9,
+   "kicker": "Layer 6 · Grapes",
+   "src": "Consorzio Tutela Vini Valpolicella, 2025",
+   "n": "56",
+   "u": "% Corvina",
+   "c": "of the vineyards. Rondinella and Corvinone 19% each.",
+   "count": {
+    "v": 56,
+    "d": 0
+   },
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Corvina",
+      "v": 56
+     },
+     {
+      "label": "Rondinella",
+      "v": 19
+     },
+     {
+      "label": "Corvinone",
+      "v": 19
+     },
+     {
+      "label": "Molinara",
+      "v": 2
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 40.0,
+   "t1": 43.4,
+   "kicker": "Layer 6 · Grapes",
+   "src": "Consorzio Tutela Vini Valpolicella, 2025",
+   "n": "27.4",
+   "u": "million",
+   "c": "bottles of Ripasso in 2025, the best-selling style.",
+   "count": {
+    "v": 27.4,
+    "d": 1
+   },
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Ripasso",
+      "v": 27.4,
+      "d": 1
+     },
+     {
+      "label": "Valpolicella",
+      "v": 16.5,
+      "d": 1
+     },
+     {
+      "label": "Amarone and Recioto",
+      "v": 13.6,
+      "d": 1
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 43.6,
+   "t1": 46.8,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "Which grape is most planted in Valpolicella?<br>A&nbsp;&nbsp;Rondinella<br>B&nbsp;&nbsp;Corvina<br>C&nbsp;&nbsp;Molinara"
+  },
+  {
+   "kind": "card",
+   "t0": 46.9,
+   "t1": 50.1,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "From which date may dried grapes become Amarone?<br>A&nbsp;&nbsp;1 October<br>B&nbsp;&nbsp;1 November<br>C&nbsp;&nbsp;1 December"
+  },
+  {
+   "kind": "card",
+   "t0": 50.2,
+   "t1": 53.4,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "Which style sold the most bottles in 2025?<br>A&nbsp;&nbsp;Amarone<br>B&nbsp;&nbsp;Ripasso<br>C&nbsp;&nbsp;Valpolicella"
+  },
+  {
+   "kind": "outro",
+   "t0": 53.5,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Valpolicella",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Jerez",
+   "srcs": "Sources: Amarone and Valpolicella rules · Consorzio Valpolicella · WMO normals · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 2,
+  "at": 0.7,
+  "kicker": "Deep dive · Italy",
+  "title": "Valpolicella",
+  "sub": "Why can't Amarone be<br>made before December?"
+ }
+}

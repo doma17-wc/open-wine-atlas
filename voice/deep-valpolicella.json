@@ -1,0 +1,107 @@
+{
+ "voice": "am_michael",
+ "lang": "en-us",
+ "sr": 24000,
+ "lines": [
+  {
+   "t0": 0.15,
+   "t_end_max": 3.1,
+   "text": "Why can't Amarone be made before December?",
+   "phonemes": "wˌaɪ kˈænt ˌɑːmɑːɹˈoʊneɪ biː mˌeɪd bᵻfˌɔːɹ dᵻsˈɛmbɚ?",
+   "speed": 1.05,
+   "dur": 2.88,
+   "end": 3.03,
+   "ok": true
+  },
+  {
+   "t0": 3.75,
+   "t_end_max": 7.5,
+   "text": "Eight thousand six hundred hectares, north of Verona.",
+   "phonemes": "ˈeɪt θˈaʊzənd sˈɪks hˈʌndɹɪd hˈɛktɛɹz, nˈɔːɹθ ʌv vəɹˈoʊnə.",
+   "speed": 1.0,
+   "dur": 3.43,
+   "end": 7.18,
+   "ok": true
+  },
+  {
+   "t0": 8.15,
+   "t_end_max": 12.3,
+   "text": "Grapes dry up to a hundred and twenty days, in lofts called fruttai.",
+   "phonemes": "ɡɹˈeɪps dɹˈaɪ ˌʌp tʊ ɐ hˈʌndɹɪd ænd twˈɛnti dˈeɪz, ɪn lˈɔfts kˈɔːld fɹuːtˈaɪ.",
+   "speed": 1.1,
+   "dur": 4.07,
+   "end": 12.22,
+   "ok": true
+  },
+  {
+   "t0": 12.85,
+   "t_end_max": 16.5,
+   "text": "Only from December first may they become Amarone.",
+   "phonemes": "ˈoʊnli fɹʌm dᵻsˈɛmbɚ fˈɜːst mˈeɪ ðeɪ bɪkˌʌm ˌɑːmɑːɹˈoʊneɪ.",
+   "speed": 1.0,
+   "dur": 3.61,
+   "end": 16.46,
+   "ok": true
+  },
+  {
+   "t0": 17.15,
+   "t_end_max": 23.8,
+   "text": "Average height, two hundred seventy metres. The vineyards climb to about five hundred.",
+   "phonemes": "ˈævɹɪdʒ hˈaɪt, tˈuː hˈʌndɹɪd sˈɛvənti mˈiːɾɚz. ðə vˈɪnjɚdz klˈaɪm tʊ ɐbˌaʊt fˈaɪv hˈʌndɹɪd.",
+   "speed": 1.0,
+   "dur": 5.7,
+   "end": 22.85,
+   "ok": true
+  },
+  {
+   "t0": 24.45,
+   "t_end_max": 29.8,
+   "text": "Seven hundred forty-six millimetres of rain. Wettest in September and October.",
+   "phonemes": "sˈɛvən hˈʌndɹɪd fˈɔːɹɾisˈɪks mˈɪlɪmˌiːɾɚz ʌv ɹˈeɪn. wˈɛɾɪst ɪn sɛptˈɛmbɚ ænd ɑːktˈoʊbɚ.",
+   "speed": 1.05,
+   "dur": 5.33,
+   "end": 29.78,
+   "ok": true
+  },
+  {
+   "t0": 30.45,
+   "t_end_max": 35.8,
+   "text": "April to October averages nineteen point five degrees.",
+   "phonemes": "ˈeɪpɹəl tʊ ɑːktˈoʊbɚɹ ˈævɹɪdʒᵻz nˈaɪntiːn pˈɔɪnt fˈaɪv dᵻɡɹˈiːz.",
+   "speed": 1.0,
+   "dur": 4.1,
+   "end": 34.55,
+   "ok": true
+  },
+  {
+   "t0": 36.45,
+   "t_end_max": 43.1,
+   "text": "Corvina leads, at fifty-six percent. Ripasso sells the most bottles.",
+   "phonemes": "kɔːɹvˈiːnə lˈiːdz, æt fˈɪftisˈɪks pɚsˈɛnt. ɹiːpˈɑːsoʊ sˈɛlz ðə mˈoʊst bˈɑːɾəlz.",
+   "speed": 1.0,
+   "dur": 5.16,
+   "end": 41.61,
+   "ok": true
+  },
+  {
+   "t0": 43.75,
+   "t_end_max": 53.1,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt.",
+   "speed": 1.0,
+   "dur": 3.8,
+   "end": 47.55,
+   "ok": true
+  },
+  {
+   "t0": 53.65,
+   "t_end_max": 56.6,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː æɾ ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm.",
+   "speed": 1.1,
+   "dur": 2.94,
+   "end": 56.59,
+   "ok": true
+  }
+ ]
+}

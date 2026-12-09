@@ -1,0 +1,280 @@
+{
+ "place": "Valpolicella",
+ "atlas_id": "it-eupdo-PDO-IT-A0442",
+ "checked": "2026-12-09",
+ "hook": {
+  "text": "Why can't Amarone be made before December?",
+  "basis": "Amarone DOCG rules Art. 5(8): dried grapes 'non possono essere vinificate prima del 1° dicembre' / 'cannot be made into wine before 1 December'",
+  "src": [
+   "https://aisitalia.it/Disciplinari/Veneto/DOCG/Amarone%20della%20Valpolicella.pdf",
+   "https://www.consorziovalpolicella.it/wp-content/uploads/2021/03/DOCG_Amarone_della_Valpolicella-ENG.pdf"
+  ],
+  "topical": "This week (9 Dec 2026) falls just after 1 December, when Amarone vinification may legally start."
+ },
+ "facts": [
+  {
+   "k": "vineyard_ha_2025",
+   "v": 8614,
+   "u": "ha",
+   "src": "Consorzio Tutela Vini Valpolicella, annual report (Superficie totale rivendicata 2025); QdS/askanews 9 Jul 2026",
+   "url": [
+    "https://landing.consorziovalpolicella.it/report.pdf",
+    "https://qds.it/consorzio-valpolicella-nel-2025-sul-mercato-575-mln-bottiglie-3/"
+   ]
+  },
+  {
+   "k": "communes_valleys",
+   "v": "19 communes, 11 valleys",
+   "src": "QdS/askanews 9 Jul 2026 quoting the Consorzio",
+   "url": "https://qds.it/consorzio-valpolicella-nel-2025-sul-mercato-575-mln-bottiglie-3/"
+  },
+  {
+   "k": "outline_area_ha",
+   "v": 64315,
+   "u": "ha",
+   "src": "Open Wine Atlas details-it.json (EU PDO outline)",
+   "note": "not shown on screen"
+  },
+  {
+   "k": "near_city",
+   "v": "Verona, 9 km",
+   "src": "Open Wine Atlas details-it.json near_city"
+  },
+  {
+   "k": "drying_days",
+   "v": "100 to 120",
+   "u": "days",
+   "src": "Amarone DOCG rules Art. 9 (Consorzio English translation): grapes remain in the lofts 100 to 120 days until they have lost at least half of their weight",
+   "url": "https://www.consorziovalpolicella.it/wp-content/uploads/2021/03/DOCG_Amarone_della_Valpolicella-ENG.pdf"
+  },
+  {
+   "k": "fruttai",
+   "v": "lofts called fruttai",
+   "src": "Amarone DOCG rules Art. 9; Open Wine Atlas study lesson italy-veneto",
+   "url": "https://www.consorziovalpolicella.it/wp-content/uploads/2021/03/DOCG_Amarone_della_Valpolicella-ENG.pdf"
+  },
+  {
+   "k": "earliest_vinification",
+   "v": "1 December",
+   "src": "Amarone DOCG rules Art. 5(8)",
+   "url": [
+    "https://aisitalia.it/Disciplinari/Veneto/DOCG/Amarone%20della%20Valpolicella.pdf",
+    "https://www.consorziovalpolicella.it/wp-content/uploads/2021/03/DOCG_Amarone_della_Valpolicella-ENG.pdf"
+   ]
+  },
+  {
+   "k": "grapes_2025_q",
+   "v": 840510,
+   "u": "quintals",
+   "src": "QdS/askanews quoting Consorzio",
+   "url": "https://qds.it/consorzio-valpolicella-nel-2025-sul-mercato-575-mln-bottiglie-3/"
+  },
+  {
+   "k": "grapes_for_drying_2025_q",
+   "v": 327545,
+   "u": "quintals",
+   "src": "QdS/askanews quoting Consorzio",
+   "url": "https://qds.it/consorzio-valpolicella-nel-2025-sul-mercato-575-mln-bottiglie-3/"
+  },
+  {
+   "k": "share_dried_pct",
+   "v": 39.0,
+   "derived": "327545/840510*100"
+  },
+  {
+   "k": "amarone_min_alcohol",
+   "v": 14,
+   "u": "% vol",
+   "src": "Amarone DOCG rules Art. 6(1)",
+   "url": "https://aisitalia.it/Disciplinari/Veneto/DOCG/Amarone%20della%20Valpolicella.pdf"
+  },
+  {
+   "k": "amarone_max_wine_yield_pct",
+   "v": 40,
+   "src": "Amarone DOCG rules Art. 5(4)",
+   "url": "https://aisitalia.it/Disciplinari/Veneto/DOCG/Amarone%20della%20Valpolicella.pdf"
+  },
+  {
+   "k": "valpolicella_max_wine_yield_pct",
+   "v": 70,
+   "src": "Valpolicella DOC rules Art. 5(4)",
+   "url": "https://aisitalia.it/Disciplinari/Veneto/DOC/Valpolicella.pdf"
+  },
+  {
+   "k": "terrain_m",
+   "v": {
+    "min": 21,
+    "mean": 270,
+    "max": 1204,
+    "p10": 51,
+    "p90": 617
+   },
+   "src": "Open Wine Atlas terrain (details-it.json e)"
+  },
+  {
+   "k": "vineyards_up_to_m",
+   "v": 500,
+   "src": "Amarone DOCG rules Art. 9: vineyard altitude can reach 500 m",
+   "url": "https://www.consorziovalpolicella.it/wp-content/uploads/2021/03/DOCG_Amarone_della_Valpolicella-ENG.pdf"
+  },
+  {
+   "k": "lessini",
+   "v": "hills between Lake Garda and the Lessini mountains",
+   "src": "Open Wine Atlas study lesson italy-veneto (web/data/study.json)"
+  },
+  {
+   "k": "station",
+   "v": "Verona Villafranca airport, WMO 16090, 73 m, 45.39N 10.87E",
+   "src": "JMA list of WMO climatological normals 1991-2020",
+   "url": [
+    "https://www.data.jma.go.jp/cpd/monitor/nrmlist/NrmMonth.php?stn=16090",
+    "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+   ]
+  },
+  {
+   "k": "rain_monthly_mm",
+   "v": [
+    33.1,
+    30.9,
+    38.4,
+    70.5,
+    60.6,
+    72.1,
+    61.4,
+    79.7,
+    86.1,
+    88.5,
+    72.1,
+    52.1
+   ],
+   "src": "JMA/WMO normals 1991-2020, Verona Villafranca",
+   "url": "https://www.data.jma.go.jp/cpd/monitor/nrmlist/NrmMonth.php?stn=16090"
+  },
+  {
+   "k": "temp_monthly_mean_c",
+   "v": [
+    3.0,
+    4.9,
+    9.3,
+    13.3,
+    18.3,
+    22.2,
+    24.7,
+    24.4,
+    19.7,
+    13.9,
+    8.4,
+    3.6
+   ],
+   "src": "JMA/WMO normals 1991-2020, Verona Villafranca",
+   "url": "https://www.data.jma.go.jp/cpd/monitor/nrmlist/NrmMonth.php?stn=16090"
+  },
+  {
+   "k": "rain_annual_mm",
+   "v": 745.5,
+   "derived": "sum of 12 months",
+   "shown": "746"
+  },
+  {
+   "k": "rain_apr_oct_mm",
+   "v": 518.9,
+   "derived": "sum Apr..Oct"
+  },
+  {
+   "k": "temp_apr_oct_mean_c",
+   "v": 19.5,
+   "derived": "mean of Apr..Oct monthly means"
+  },
+  {
+   "k": "wettest_months",
+   "v": "October 88.5, September 86.1",
+   "derived": "max of monthly rain"
+  },
+  {
+   "k": "varieties_2025_pct",
+   "v": {
+    "Corvina": 56,
+    "Rondinella": 19,
+    "Corvinone": 19,
+    "Molinara": 2
+   },
+   "src": "Consorzio annual report 2025; QdS",
+   "url": [
+    "https://landing.consorziovalpolicella.it/report.pdf",
+    "https://qds.it/consorzio-valpolicella-nel-2025-sul-mercato-575-mln-bottiglie-3/"
+   ]
+  },
+  {
+   "k": "grape_rules",
+   "v": "Corvina and/or Corvinone 45-95%, Rondinella 5-30%, others up to 25%",
+   "src": "Amarone DOCG and Valpolicella DOC rules Art. 2",
+   "url": [
+    "https://aisitalia.it/Disciplinari/Veneto/DOCG/Amarone%20della%20Valpolicella.pdf",
+    "https://aisitalia.it/Disciplinari/Veneto/DOC/Valpolicella.pdf"
+   ]
+  },
+  {
+   "k": "classico_communes",
+   "v": [
+    "Negrar",
+    "Marano",
+    "Fumane",
+    "Sant'Ambrogio",
+    "San Pietro in Cariano"
+   ],
+   "src": "Valpolicella DOC / Amarone DOCG Art. 3(3)",
+   "url": "https://aisitalia.it/Disciplinari/Veneto/DOC/Valpolicella.pdf"
+  },
+  {
+   "k": "bottles_2025",
+   "v": {
+    "Valpolicella": 16503067,
+    "Ripasso": 27372933,
+    "Amarone and Recioto": 13584933,
+    "total": 57460933
+   },
+   "src": "Consorzio annual report 2025; QdS",
+   "url": [
+    "https://landing.consorziovalpolicella.it/report.pdf",
+    "https://qds.it/consorzio-valpolicella-nel-2025-sul-mercato-575-mln-bottiglie-3/"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which grape is most planted in Valpolicella?",
+   "options": [
+    "A Rondinella",
+    "B Corvina",
+    "C Molinara"
+   ],
+   "answer": "B Corvina (56% in 2025)",
+   "src": "https://landing.consorziovalpolicella.it/report.pdf"
+  },
+  {
+   "q": "From which date may dried grapes become Amarone?",
+   "options": [
+    "A 1 October",
+    "B 1 November",
+    "C 1 December"
+   ],
+   "answer": "C 1 December",
+   "src": "https://aisitalia.it/Disciplinari/Veneto/DOCG/Amarone%20della%20Valpolicella.pdf"
+  },
+  {
+   "q": "Which style sold the most bottles in 2025?",
+   "options": [
+    "A Amarone",
+    "B Ripasso",
+    "C Valpolicella"
+   ],
+   "answer": "B Ripasso (27.4 million)",
+   "src": "https://qds.it/consorzio-valpolicella-nel-2025-sul-mercato-575-mln-bottiglie-3/"
+  }
+ ],
+ "dropped": [
+  "Sunshine hours and mean max/min: not on the JMA normals page",
+  "A comparison station: no second station from the same source was reachable",
+  "2026 rule changes (planting freeze, yield cuts): sources not readable"
+ ]
+}

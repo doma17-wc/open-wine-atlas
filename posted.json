@@ -804,6 +804,26 @@
     "Météo-France fiche 33281001 Bordeaux-Mérignac 1991-2020",
     "https://openwineatlas.com/places/france/chinon"
    ]
+  },
+  {
+   "slug": "deep-valpolicella",
+   "place": "Valpolicella",
+   "slot": "2026-12-09T17:50+01:00",
+   "hook": "Why can't Amarone be made before December?",
+   "classic": false,
+   "style": "2 s fly-in eastward from Lake Garda at zoom 8.2 to 9.45 with the Verona Villafranca station marker (no globe, labels off), hook on screen from frame 0; layers Place, Drying, Terrain, Rain, Heat, Grapes (new Drying layer second answers the hook: 100-120 days in the fruttai, not before 1 December, 39% of the 2025 harvest set aside; Sun dropped: no sunshine normals); drying shot over the Classico valleys at Marano pitched 32-40 with the Aspect overlay; 3D slow orbit terrain 1.7 from the plain looking NNW to NNE up the valleys towards the Lessini, bearing 335 to 15, pitch 62 to 66, alt tint plus Slope; climate shot zooms out from the valleys (10.9) to the Verona Villafranca station (9.3), single-station rain months chart with Sep-Oct highlighted, heat months chart with APR-OCT band; grapes shot looking south over Fumane pitched 44-50 with Slope overlay, variety shares chart then a bottles-by-style compare chart (Ripasso vs Valpolicella vs Amarone and Recioto); quiz on wide calm flat shot; music warm seed 57 (ambient); voice am_michael (male, en-us), music 6 dB lower base, ducked a further 6 dB under voice.",
+   "voice": "am_michael",
+   "music": "ambient",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=3952141622556311788",
+   "sources": [
+    "Amarone della Valpolicella DOCG disciplinare (Masaf, DM 03.08.2023) https://aisitalia.it/Disciplinari/Veneto/DOCG/Amarone%20della%20Valpolicella.pdf",
+    "Amarone DOCG rules, Consorzio English translation https://www.consorziovalpolicella.it/wp-content/uploads/2021/03/DOCG_Amarone_della_Valpolicella-ENG.pdf",
+    "Valpolicella DOC disciplinare https://aisitalia.it/Disciplinari/Veneto/DOC/Valpolicella.pdf",
+    "Consorzio Tutela Vini Valpolicella report 2025 https://landing.consorziovalpolicella.it/report.pdf",
+    "QdS/askanews 9 Jul 2026 https://qds.it/consorzio-valpolicella-nel-2025-sul-mercato-575-mln-bottiglie-3/",
+    "WMO normals 1991-2020 Verona Villafranca via JMA https://www.data.jma.go.jp/cpd/monitor/nrmlist/NrmMonth.php?stn=16090",
+    "https://openwineatlas.com/places/italy/valpolicella"
+   ]
   }
  ]
 }
