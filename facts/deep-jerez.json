@@ -1,0 +1,268 @@
+{
+ "place": "Jerez-Xérès-Sherry",
+ "atlas_id": "es-eupdo-PDO-ES-A1483",
+ "checked": "2026-12-10",
+ "hook": {
+  "text": "Only 12 mm of rain all summer.",
+  "value": 12,
+  "unit": "mm",
+  "calc": "June 9 + July 1 + August 2 = 12 mm, AEMET normals 1981-2010 Jerez de la Frontera Aeropuerto",
+  "source": "AEMET valores climatológicos normales 1981-2010, Jerez de la Frontera Aeropuerto (5960), 27 m",
+  "url": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5960"
+ },
+ "facts": [
+  {
+   "claim": "Registered vineyard 6,866.74 ha on 1 Aug 2025 (shown 6,867 ha), 1,330 registered growers (viñistas)",
+   "value": 6866.74,
+   "unit": "ha",
+   "source": "Consejo Regulador Jerez-Xérès-Sherry, Memoria 2025, p.15",
+   "url": "https://www.sherry.wine/documents/593/Memoria_2025_compressed_1.pdf"
+  },
+  {
+   "claim": "Sherry triangle: Jerez de la Frontera, El Puerto de Santa María, Sanlúcar de Barrameda",
+   "source": "Open Wine Atlas study lesson iberia-jerez; atlas_note",
+   "url": "https://openwineatlas.com/places/spain/jerez-xeres-sherry"
+  },
+  {
+   "claim": "Atlas outline is the 248,264 ha production zone, not vineyard",
+   "value": 248264,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-es.json outline_area_ha",
+   "url": "https://openwineatlas.com/places/spain/jerez-xeres-sherry"
+  },
+  {
+   "claim": "Monthly precipitation Jerez Aeropuerto (mm), annual 570",
+   "value": [
+    78,
+    56,
+    37,
+    49,
+    30,
+    9,
+    1,
+    2,
+    27,
+    72,
+    96,
+    109
+   ],
+   "annual": 570,
+   "unit": "mm",
+   "source": "AEMET normals 1981-2010, Jerez de la Frontera Aeropuerto 5960, 27 m",
+   "url": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5960"
+  },
+  {
+   "claim": "June-August rain 12 mm; October-March rain 448 mm",
+   "value": [
+    12,
+    448
+   ],
+   "calc": "sum(R[5:8]); sum Oct..Mar",
+   "unit": "mm",
+   "source": "AEMET normals 1981-2010",
+   "url": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5960"
+  },
+  {
+   "claim": "Albariza rich in calcium carbonate, up to 40 percent",
+   "value": 40,
+   "unit": "%",
+   "source": "Consejo Regulador, sherry.wine Viticulture",
+   "url": "https://sherry.wine/sherry-wine/production/viticulture"
+  },
+  {
+   "claim": "Albariza stores each winter's rainfall to nourish the vines in the dry months",
+   "source": "Consejo Regulador, sherry.wine Viticulture; sherry.wine news 19 May 2026",
+   "url": "https://sherry.wine/sherry-wine/production/viticulture"
+  },
+  {
+   "claim": "Vine roots can reach depths of up to 6 metres",
+   "value": 6,
+   "unit": "m",
+   "source": "Consejo Regulador, sherry.wine news 'What is Albariza?' 19 May 2026",
+   "url": "https://wwv.sherry.wine/news/what-is-albariza-the-soil-that-defines-sherry"
+  },
+  {
+   "claim": "Atlas terrain of the zone: min -1, mean 64, max 920, p10 2, p90 136 m",
+   "value": [
+    -1,
+    64,
+    920,
+    2,
+    136
+   ],
+   "unit": "m",
+   "source": "Open Wine Atlas details-es.json terrain e",
+   "url": "https://openwineatlas.com/places/spain/jerez-xeres-sherry"
+  },
+  {
+   "claim": "Vineyard slopes gradients of 10 to 15 per cent",
+   "value": [
+    10,
+    15
+   ],
+   "unit": "%",
+   "source": "Consejo Regulador, sherry.wine Viticulture",
+   "url": "https://sherry.wine/sherry-wine/production/viticulture"
+  },
+  {
+   "claim": "Poniente from the west, cool and humid, humidity can reach 95%; Levante hot and dry, humidity around 30%",
+   "value": [
+    95,
+    30
+   ],
+   "unit": "%",
+   "source": "Consejo Regulador, sherry.wine Viticulture",
+   "url": "https://sherry.wine/sherry-wine/production/viticulture"
+  },
+  {
+   "claim": "Mean max July: Jerez 33.6 C, Sevilla Aeropuerto 36.0 C; difference 2.4 C",
+   "value": [
+    33.6,
+    36.0,
+    2.4
+   ],
+   "calc": "36.0-33.6",
+   "unit": "°C",
+   "source": "AEMET normals 1981-2010, Jerez 5960 (27 m) and Sevilla Aeropuerto 5783 (34 m)",
+   "url": [
+    "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5960",
+    "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5783"
+   ]
+  },
+  {
+   "claim": "Monthly mean max temps Jerez",
+   "value": [
+    16.2,
+    17.8,
+    20.8,
+    22.2,
+    25.5,
+    29.9,
+    33.6,
+    33.5,
+    30.4,
+    25.5,
+    20.2,
+    16.9
+   ],
+   "unit": "°C",
+   "source": "AEMET normals 1981-2010",
+   "url": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5960"
+  },
+  {
+   "claim": "Monthly mean max temps Sevilla Aeropuerto",
+   "value": [
+    16.0,
+    18.1,
+    21.9,
+    23.4,
+    27.2,
+    32.2,
+    36.0,
+    35.5,
+    31.7,
+    26.0,
+    20.2,
+    16.6
+   ],
+   "unit": "°C",
+   "source": "AEMET normals 1981-2010",
+   "url": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5783"
+  },
+  {
+   "claim": "Annual sunshine Jerez Aeropuerto 2,965 h",
+   "value": 2965,
+   "unit": "h",
+   "source": "AEMET normals 1981-2010",
+   "url": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5960"
+  },
+  {
+   "claim": "2025 qualified must: Palomino 46,674 of 47,694 botas = 97.9%; Moscatel 690, PX 330",
+   "value": 97.9,
+   "calc": "46674/47694*100",
+   "unit": "%",
+   "source": "Consejo Regulador, Memoria 2025, p.18 Resumen de la vendimia 2025 (botas of 500 l)",
+   "url": "https://www.sherry.wine/documents/593/Memoria_2025_compressed_1.pdf"
+  },
+  {
+   "claim": "2025 harvest 34,408,479 kg qualified grapes, production down close to 45% after mildew and a heat wave",
+   "value": 34408479,
+   "unit": "kg",
+   "source": "Memoria 2025, p.17 and p.3",
+   "url": "https://www.sherry.wine/documents/593/Memoria_2025_compressed_1.pdf"
+  },
+  {
+   "claim": "UK 6,095,681 of 12,903,927 exported = 47% of exports 2025",
+   "value": 47,
+   "calc": "6095681/12903927*100",
+   "unit": "%",
+   "source": "Memoria 2025, p.26",
+   "url": "https://www.sherry.wine/documents/593/Memoria_2025_compressed_1.pdf"
+  },
+  {
+   "claim": "Moscatel 690/47,694 = 1.4%, Pedro Ximénez 330/47,694 = 0.7% of 2025 qualified must",
+   "value": [
+    1.4,
+    0.7
+   ],
+   "calc": "690/47694*100; 330/47694*100",
+   "unit": "%",
+   "source": "Memoria 2025, p.18",
+   "url": "https://www.sherry.wine/documents/593/Memoria_2025_compressed_1.pdf"
+  },
+  {
+   "claim": "Voiceover says 'nearly six thousand nine hundred hectares' for 6,866.74 ha",
+   "value": 6866.74,
+   "source": "Memoria 2025, p.15",
+   "url": "https://www.sherry.wine/documents/593/Memoria_2025_compressed_1.pdf"
+  },
+  {
+   "claim": "Poniente blows in from the Atlantic (card: 'the Atlantic wind')",
+   "source": "Open Wine Atlas study lesson iberia-jerez; sherry.wine Viticulture (from the west)",
+   "url": "https://openwineatlas.com/places/spain/jerez-xeres-sherry"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which grape gave 98% of Sherry's 2025 must?",
+   "options": [
+    "Pedro Ximénez",
+    "Palomino",
+    "Moscatel"
+   ],
+   "answer": "B Palomino",
+   "source": "Memoria 2025 p.18",
+   "url": "https://www.sherry.wine/documents/593/Memoria_2025_compressed_1.pdf"
+  },
+  {
+   "q": "Which wind is hot and dry?",
+   "options": [
+    "Poniente",
+    "Levante",
+    "Mistral"
+   ],
+   "answer": "B Levante",
+   "source": "sherry.wine Viticulture",
+   "url": "https://sherry.wine/sherry-wine/production/viticulture"
+  },
+  {
+   "q": "How much rain falls at Jerez from June to August?",
+   "options": [
+    "About 12 mm",
+    "About 120 mm",
+    "About 300 mm"
+   ],
+   "answer": "A About 12 mm",
+   "source": "AEMET normals 1981-2010",
+   "url": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5960"
+  }
+ ],
+ "dropped": [
+  "AEMET page gives 1981-2010 normals, not 1991-2020; used as published and labelled 1981-2010 (same as earlier Spanish deep dives)",
+  "Sales split by style: absolute figures and sales unit not verifiable verbatim",
+  "Sunshine from sherry.wine (3,000-3,200 h vs 300 days) conflicts; used AEMET 2,965 h only",
+  "Irrigation: atlas EU data says allowed, sherry.wine news says not permitted; left out",
+  "Number of municipalities: 9 in EU register vs 10 in the study lesson; left out",
+  "Pago count (up to 70) and pago names: not shown"
+ ]
+}

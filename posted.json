@@ -824,6 +824,24 @@
     "WMO normals 1991-2020 Verona Villafranca via JMA https://www.data.jma.go.jp/cpd/monitor/nrmlist/NrmMonth.php?stn=16090",
     "https://openwineatlas.com/places/italy/valpolicella"
    ]
+  },
+  {
+   "slug": "deep-jerez",
+   "place": "Jerez",
+   "slot": "2026-12-10T17:50+01:00",
+   "hook": "Only 12 mm of rain all summer.",
+   "classic": false,
+   "style": "2 s fly-in from inland at zoom 8.7 to 9.9 with the outline visible from frame 0 (no globe, labels off), hook on screen from frame 0; layers Place, Rain, Albariza, Terrain, Sea air, Grapes (Rain second sets up the hook, new Albariza layer answers it, new Sea air layer with a poniente/levante card and a Jerez vs Seville July max months comparison; Heat folded into Sea air, Sun dropped); albariza shot pitched 34-42 NW of Jerez with the Aspect overlay; 3D shot terrain 3.0 over the albariza hills looking ENE (bearing 60 to 88, pitch 62-66) with Slope overlay; sea air shot zooms out from Jerez to the Gulf of Cádiz and Seville (zoom 10.6 to 7.4) with both AEMET station markers; grapes shot looking SSW pitched 44-50; quiz on a calm wide shot; cover from the grapes shot",
+   "voice": "bf_emma",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=7584674220242191913",
+   "sources": [
+    "Consejo Regulador Jerez-Xérès-Sherry, Memoria 2025: https://www.sherry.wine/documents/593/Memoria_2025_compressed_1.pdf",
+    "sherry.wine Viticulture: https://sherry.wine/sherry-wine/production/viticulture",
+    "AEMET normals 1981-2010 Jerez Aeropuerto: https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5960",
+    "AEMET normals 1981-2010 Sevilla Aeropuerto: https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5783",
+    "Open Wine Atlas details-es.json"
+   ]
   }
  ]
 }

@@ -1,0 +1,97 @@
+{
+ "voice": "bf_emma",
+ "lang": "en-gb",
+ "lines": [
+  {
+   "start": 0.15,
+   "seg_end": 3.4,
+   "text": "Only twelve millimetres of rain, all summer.",
+   "phonemes": "ˈəʊnli twˈɛlv mˈɪlɪmˌiːtəz ɒv ɹˈeɪn, ˈɔːl sˈʌmə.",
+   "dur": 2.43,
+   "speed": 1.0,
+   "file": "l0.wav"
+  },
+  {
+   "start": 3.75,
+   "seg_end": 7.8,
+   "text": "Jerez. Nearly six thousand nine hundred hectares of vines.",
+   "phonemes": "həɹˈɛθ. nˌiəli sˈɪks θˈaʊzənd nˈaɪn hˈʌndɹɪd hˈɛkteəz ɒv vˈaɪnz.",
+   "dur": 3.2,
+   "speed": 1.0,
+   "file": "l1.wav"
+  },
+  {
+   "start": 8.15,
+   "seg_end": 13.6,
+   "text": "June to August brings just twelve millimetres. Most rain falls from October to March.",
+   "phonemes": "dʒˈuːn tʊ ˈɔːɡəst bɹˈɪŋz dʒˈʌst twˈɛlv mˈɪlɪmˌiːtəz. mˈəʊst ɹˈeɪn fˈɔːlz fɹɒm ɒktˈəʊbə tə mˈɑːtʃ.",
+   "dur": 5.03,
+   "speed": 1.0,
+   "file": "l2.wav"
+  },
+  {
+   "start": 13.95,
+   "seg_end": 19.6,
+   "text": "Albariza, up to forty percent calcium carbonate, soaks up winter rain for the dry summer.",
+   "phonemes": "ˌalbəɹˈiːθə, ˌʌp tə fˈɔːti pəsˈɛnt kˈalsiəm kˈɑːbənˌeɪt, sˈəʊks ˌʌp wˈɪntə ɹˈeɪn fəðə dɹˈaɪ sˈʌmə.",
+   "dur": 5.21,
+   "speed": 1.05,
+   "file": "l3.wav"
+  },
+  {
+   "start": 19.95,
+   "seg_end": 25.6,
+   "text": "The land is low and gentle. On average, just sixty four metres high.",
+   "phonemes": "ðə lˈand ɪz lˈəʊ and dʒˈɛntəl. ˌɒn ˈavɹɪdʒ, dʒˈʌst sˈɪksti fˈɔː mˈiːtəz hˈaɪ.",
+   "dur": 4.1,
+   "speed": 1.0,
+   "file": "l4.wav"
+  },
+  {
+   "start": 25.95,
+   "seg_end": 30.4,
+   "text": "The Atlantic poniente is humid. The levante is hot and dry.",
+   "phonemes": "ðɪ ɐtlˈantɪk pɒnjˈɛnteɪ ɪz hjˈuːmɪd. ðə lɛvˈɑːnteɪ ɪz hˈɒt and dɹˈaɪ.",
+   "dur": 3.93,
+   "speed": 1.0,
+   "file": "l5.wav"
+  },
+  {
+   "start": 30.75,
+   "seg_end": 35.8,
+   "text": "So July afternoons are two point four degrees cooler than in Seville.",
+   "phonemes": "sˌəʊ dʒuːlˈaɪ ˌaftənˈuːnz ɑː tˈuː pˈɔɪnt fˈɔː dɪɡɹˈiːz kˈuːlə ðɐn ɪn səvˈɪl.",
+   "dur": 3.82,
+   "speed": 1.0,
+   "file": "l6.wav"
+  },
+  {
+   "start": 36.15,
+   "seg_end": 40.9,
+   "text": "Palomino gave ninety eight percent of the twenty twenty five must.",
+   "phonemes": "pˌaləmˈiːnəʊ ɡˈeɪv nˈaɪnti ˈeɪt pəsˈɛnt ɒvðə twˈɛnti twˈɛnti fˈaɪv mˈʌst.",
+   "dur": 3.67,
+   "speed": 1.0,
+   "file": "l7.wav"
+  },
+  {
+   "start": 41.25,
+   "seg_end": 50.9,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈansəz ɪnðə fˈɜːst kˈɒmɛnt.",
+   "dur": 3.41,
+   "speed": 1.0,
+   "file": "l8.wav"
+  },
+  {
+   "start": 51.15,
+   "seg_end": 55.0,
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː at ˈəʊpən wˈaɪn ˈatləs dˈɒt kˈɒm.",
+   "dur": 2.56,
+   "speed": 1.0,
+   "file": "l9.wav"
+  }
+ ],
+ "mix": "music RMS-normalised, ducked 6 dB under voice with 0.25 s envelope, HP 80 Hz on voice, loudnorm I=-14 TP=-1.5"
+}

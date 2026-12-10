@@ -1,0 +1,606 @@
+{
+ "slug": "deep-jerez",
+ "id": "es-eupdo-PDO-ES-A1483",
+ "duration": 55.0,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "south",
+  41
+ ],
+ "markers": [
+  {
+   "lng": -6.06,
+   "lat": 36.745,
+   "label": "Jerez Aeropuerto · 27 m",
+   "shots": [
+    2,
+    5
+   ]
+  },
+  {
+   "lng": -5.893,
+   "lat": 37.418,
+   "label": "Sevilla Aeropuerto · 34 m",
+   "shots": [
+    5
+   ]
+  },
+  {
+   "lng": -6.351,
+   "lat": 36.778,
+   "label": "Sanlúcar",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": -6.233,
+   "lat": 36.594,
+   "label": "El Puerto",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": -6.137,
+   "lat": 36.686,
+   "label": "Jerez",
+   "shots": [
+    1,
+    3
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     -6.0,
+     36.85,
+     8.7,
+     25,
+     0
+    ],
+    [
+     2.0,
+     -6.2,
+     36.72,
+     9.9,
+     -10,
+     14
+    ]
+   ],
+   "layers": {
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     -6.2,
+     36.72,
+     9.9,
+     -10,
+     14
+    ],
+    [
+     6.3,
+     -6.2,
+     36.72,
+     10.1,
+     -16,
+     24
+    ]
+   ],
+   "layers": {
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "rain",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     -6.12,
+     36.73,
+     10.3,
+     0,
+     0
+    ],
+    [
+     6.3,
+     -6.12,
+     36.73,
+     10.45,
+     4,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "albariza",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     -6.18,
+     36.74,
+     12.0,
+     330,
+     34
+    ],
+    [
+     6.5,
+     -6.18,
+     36.745,
+     12.2,
+     345,
+     42
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 6.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     -6.17,
+     36.74,
+     11.1,
+     60,
+     62
+    ],
+    [
+     6.6,
+     -6.17,
+     36.74,
+     11.25,
+     88,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 3.0
+  },
+  {
+   "name": "seaair",
+   "dur": 10.7,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 490
+   },
+   "cam": [
+    [
+     0,
+     -6.15,
+     36.74,
+     10.6,
+     0,
+     10
+    ],
+    [
+     4.0,
+     -5.98,
+     37.12,
+     7.4,
+     0,
+     0
+    ],
+    [
+     10.7,
+     -5.98,
+     37.12,
+     7.35,
+     -3,
+     4
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 5.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 380
+   },
+   "cam": [
+    [
+     0,
+     -6.17,
+     36.74,
+     12.6,
+     200,
+     44
+    ],
+    [
+     5.6,
+     -6.17,
+     36.74,
+     12.8,
+     188,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -6.2,
+     36.72,
+     9.7,
+     0,
+     0
+    ],
+    [
+     14.5,
+     -6.2,
+     36.72,
+     9.85,
+     -5,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.4,
+   "fadeIn": 0.05,
+   "kicker": "Spain · Deep dive",
+   "title": "Jerez",
+   "sub": "Only 12 mm of rain<br>all summer."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.5,
+   "t1": 41.0,
+   "items": [
+    "Place",
+    "Rain",
+    "Albariza",
+    "Terrain",
+    "Sea air",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.5,
+     7.9
+    ],
+    [
+     7.9,
+     13.7
+    ],
+    [
+     13.7,
+     19.7
+    ],
+    [
+     19.7,
+     25.7
+    ],
+    [
+     25.7,
+     35.9
+    ],
+    [
+     35.9,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 7.8,
+   "kicker": "Layer 1 · The place",
+   "src": "Consejo Regulador Jerez, Memoria 2025",
+   "n": "6,867",
+   "u": "ha",
+   "c": "of vineyards in the triangle of Jerez, El&nbsp;Puerto de Santa María and Sanlúcar.",
+   "count": {
+    "v": 6866.74,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 8.0,
+   "t1": 13.6,
+   "kicker": "Layer 2 · Rain",
+   "src": "AEMET normals 1981–2010",
+   "n": "12",
+   "u": "mm",
+   "c": "from June to August at Jerez. Most of the 570&nbsp;mm a year falls from October to March.",
+   "count": {
+    "v": 12,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     78,
+     56,
+     37,
+     49,
+     30,
+     9,
+     1,
+     2,
+     27,
+     72,
+     96,
+     109
+    ],
+    "max": 120,
+    "bands": [],
+    "hot": [
+     5,
+     6,
+     7
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Jerez Aeropuerto 27&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 13.8,
+   "t1": 19.6,
+   "kicker": "Layer 3 · Albariza",
+   "src": "Consejo Regulador, sherry.wine",
+   "n": "40",
+   "u": "% max",
+   "c": "calcium carbonate in the white albariza. It stores winter rain for the dry summer.",
+   "count": {
+    "v": 40,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 19.8,
+   "t1": 25.6,
+   "kicker": "Layer 4 · Terrain",
+   "src": "Open Wine Atlas terrain · sherry.wine",
+   "n": "64",
+   "u": "m",
+   "c": "average height of the zone. 90% lies below 136&nbsp;m. Slopes of 10 to 15%.",
+   "count": {
+    "v": 64,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 25.8,
+   "t1": 30.4,
+   "kicker": "Layer 5 · Sea air",
+   "src": "Consejo Regulador, sherry.wine",
+   "n": "95",
+   "u": "%",
+   "c": "humidity can reach this in the poniente, the Atlantic wind. The dry levante: about 30%.",
+   "count": {
+    "v": 95,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 30.6,
+   "t1": 35.8,
+   "kicker": "Layer 5 · Sea air",
+   "src": "AEMET normals 1981–2010",
+   "n": "2.4",
+   "u": "°C",
+   "c": "cooler July afternoons than Seville: 33.6 against 36.0&nbsp;°C.",
+   "count": {
+    "v": 2.4,
+    "d": 1
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     16.2,
+     17.8,
+     20.8,
+     22.2,
+     25.5,
+     29.9,
+     33.6,
+     33.5,
+     30.4,
+     25.5,
+     20.2,
+     16.9
+    ],
+    "b": [
+     16.0,
+     18.1,
+     21.9,
+     23.4,
+     27.2,
+     32.2,
+     36.0,
+     35.5,
+     31.7,
+     26.0,
+     20.2,
+     16.6
+    ],
+    "max": 40,
+    "bands": [],
+    "hot": [
+     6
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Jerez 27&nbsp;m &nbsp;<span style='color:#c9c1b2'>□</span> Sevilla 34&nbsp;m &nbsp;·&nbsp; max °C"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 36.0,
+   "t1": 40.9,
+   "kicker": "Layer 6 · Grapes",
+   "src": "Consejo Regulador Jerez, Memoria 2025",
+   "n": "98",
+   "u": "% Palomino",
+   "c": "of the qualified must in 2025. Moscatel 1.4%, Pedro Ximénez 0.7%.",
+   "count": {
+    "v": 97.9,
+    "d": 0
+   },
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Palomino",
+      "v": 97.9
+     },
+     {
+      "label": "Moscatel",
+      "v": 1.4
+     },
+     {
+      "label": "Pedro Ximénez",
+      "v": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 41.1,
+   "t1": 44.3,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "Which grape gave 98% of Sherry's 2025 must?<br>A&nbsp;&nbsp;Pedro Ximénez<br>B&nbsp;&nbsp;Palomino<br>C&nbsp;&nbsp;Moscatel"
+  },
+  {
+   "kind": "card",
+   "t0": 44.4,
+   "t1": 47.6,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "Which wind is hot and dry?<br>A&nbsp;&nbsp;Poniente<br>B&nbsp;&nbsp;Levante<br>C&nbsp;&nbsp;Mistral"
+  },
+  {
+   "kind": "card",
+   "t0": 47.7,
+   "t1": 50.9,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "How much rain falls at Jerez from June to August?<br>A&nbsp;&nbsp;About 12 mm<br>B&nbsp;&nbsp;About 120 mm<br>C&nbsp;&nbsp;About 300 mm"
+  },
+  {
+   "kind": "outro",
+   "t0": 51.0,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Jerez",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Gigondas",
+   "srcs": "Sources: Consejo Regulador Jerez-Xérès-Sherry · AEMET normals 1981–2010 · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 6,
+  "at": 0.7,
+  "kicker": "Deep dive · Spain",
+  "title": "Jerez",
+  "sub": "Only 12 mm of rain<br>all summer."
+ }
+}
