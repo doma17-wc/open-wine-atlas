@@ -9110,5 +9110,167 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "map crop of the reel cover on a plain background",
+  "title": "Tavel reel teaser, sub 'Which one makes only rosé?'",
+  "hook": "",
+  "places": [
+   "Tavel"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-7383118864887494867",
+  "voice": false
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook map Beaune, answers map Corton",
+  "title": "Côte de Beaune quiz: Corton, Pommard, Volnay. Get all 4?",
+  "hook": "Corton, Pommard, Volnay. Get all 4?",
+  "places": [
+   "Corton",
+   "Pommard",
+   "Volnay"
+  ],
+  "question_keys": [
+   "bourgogne-cote-de-beaune#q8",
+   "bourgogne-cote-de-beaune#q9",
+   "bourgogne-cote-de-beaune#q14",
+   "bourgogne-cote-de-beaune#q16"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-5629276485516308491",
+  "voice": false
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow Southern Rhône, no sub, labels off, no_vines, total false, maxzoom 12.5, 3 places, hook 3.4 s, place 3.6 s, member 3.9 s, preset alpine seed 74, music: waltz, 18.4 s",
+  "title": "Three Rhône neighbours. Only one is all rosé. (Tavel 1,158, Lirac 1,309, Châteauneuf-du-Pape 3,737 ha; Tavel rosé only, Lirac red/white/rosé, CdP red and white)",
+  "hook": "Three Rhône neighbours. Only one is all rosé.",
+  "places": [
+   "Tavel",
+   "Lirac",
+   "Châteauneuf-du-Pape"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "6476730392990336858",
+  "voice": "am_fenrir"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "inside",
+  "style": "inside.py, 5 scenes plus end card, 20.6 s, preset harpsi seed 7 (waltz), specs as in the task prompt",
+  "title": "Inside the Atlas: producer search, place sheet, saved places, notebook",
+  "hook": "Type a producer. See where the wines grow.",
+  "places": [
+   "Domaine des Comtes Lafon (producer screen)",
+   "Corton"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7946518387401311095",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-7453973351466057337",
+  "voice": false
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "15:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Pomerol wines (answer A, red only, given on the 20:20 story), with yesterday's Hermitage answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-right-bank#q13"
+  ],
+  "experiment": "",
+  "metricool_uuid": "6663342337527136837",
+  "voice": false
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "frame of the inside-producer reel (notebook scene), scaled into the safe area",
+  "title": "Inside the Atlas story: 'Pin your notes to them.'",
+  "hook": "Pin your notes to them.",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "5459630580601540551",
+  "voice": false
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: Médoc commune with most classified growths (answer B, Margaux, still to show), with the Pomerol answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-left-bank#q9"
+  ],
+  "experiment": "",
+  "metricool_uuid": "6950704267426351570",
+  "voice": false
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 414 confirmed (408 on 9 Dec). Followers 7,545 on 2026-12-09 (7,462 on 8 Dec).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Margaux answer (B) still to show. All three first Inside reels are out (study, burgundy, producer); from 11 Dec one new feature a day, not repeating within 10 days (used: study 8 Dec, Burgundy Deep 9 Dec, producer/saved/notebook 10 Dec). Early data: Inside reels 470 to 669 views, skip 72 to 73%, watch 4.4 to 4.6 s, far below map reels (2,444 to 3,133, skip 61 to 66%); Inside hooks need a stronger first frame (try a famous place on screen in the first scene). Voices today: am_fenrir (10:05) then af_bella (12:10); tomorrow avoid af_bella first. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Vs games this week: none (Tue skipped; Sat allowed). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
