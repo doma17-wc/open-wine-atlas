@@ -9272,5 +9272,181 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "map crop of the reel cover, faded into the night background",
+  "title": "Médoc 1855 reel teaser, sub 'Only one made the 1855 list. Which one?'",
+  "hook": "",
+  "places": [
+   "Listrac-Médoc",
+   "Moulis",
+   "Margaux"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-3859239001808221838",
+  "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook and answers map Champagne; hook pattern changed from 'X, Y, Z. Get all 4?' to a question",
+  "title": "Champagne quiz: Four districts. Can you place them?",
+  "hook": "Four districts. Can you place them?",
+  "places": [
+   "Champagne"
+  ],
+  "question_keys": [
+   "north-france-champagne-region#q14",
+   "north-france-champagne-region#q9",
+   "north-france-champagne-region#q10",
+   "north-france-champagne-region#q8"
+  ],
+  "experiment": "EXPERIMENT: quiz hook as a question instead of the three-word list",
+  "metricool_uuid": "7041252764740702062",
+  "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow 'Médoc, Bordeaux', no sub, labels off (labels on showed the 1855 château labels and gave the answer away), no_vines, total false, maxzoom 12.5, 3 places, hook 4.4 s, place 3.2 s, member 3.5 s, preset warm seed 76, music: waltz, 17.9 s",
+  "title": "Three neighbours. Only one made the 1855 list. (Listrac-Médoc 1,282, Moulis 1,078, Margaux 1,874 ha; Margaux 21 classified growths, Listrac and Moulis none)",
+  "hook": "Three neighbours. Only one made the 1855 list.",
+  "places": [
+   "Listrac-Médoc",
+   "Moulis",
+   "Margaux"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: only-one cluster on a classification fact (1855) instead of a wine style",
+  "metricool_uuid": "-233540732999349099",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "inside",
+  "style": "inside.py, 5 scenes plus end card, 23.3 s, preset south seed 8 (waltz); famous place in the first frame (Vosne-Romanée climats, 'Find Romanée-Conti' game) as the 10 Dec note asked; new shots.py scenes games, game-odd, game-order, game-chain, game-sprint, game-clues, game-blitz (game-chain left out: its question text had a French 'ou'; game-order left out: map zoomed out to Europe)",
+  "title": "Inside the Atlas: the six study games (find it on the map, odd one out, guess from the clues, true or false, difficulty)",
+  "hook": "Can you find Romanée-Conti on a map?",
+  "places": [
+   "Romanée-Conti (game screen)",
+   "Burgundy"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: Inside hook as a challenge with a famous name",
+  "metricool_uuid": "6673890847958450336",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-938048835786751570",
+  "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "13:05",
+  "type": "post",
+  "format": "whats-new",
+  "style": "render.py feature, 5 slides (cover, 3 novelties with phone screens, end); new shots.py scenes space-head, space-places, light-dash, certs, certs-table (light-place did not open the sheet, not used)",
+  "title": "What's new in the Atlas, 4 to 11 December 2026: study space for every region (#53), wine certifications compared (#40), light theme (#43). Games (#50) left to the Inside reel the same day",
+  "hook": "What's new in the Atlas",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-3291296379342729603",
+  "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "15:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: NOT an original 1855 first growth (answer B, Mouton Rothschild, given on the 20:20 story), with yesterday's Margaux answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-left-bank#q14"
+  ],
+  "experiment": "",
+  "metricool_uuid": "2378324702100407429",
+  "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "frame of the inside-games reel (clues scene) scaled to 0.8 into the safe area",
+  "title": "Inside the Atlas story: 'Guess the place from the clues.'",
+  "hook": "Guess the place from the clues.",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6971482603734741577",
+  "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: appellation opposite Sancerre on the right bank (answer C, Pouilly-Fumé, still to show), with the Mouton answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-loire-centre#q12"
+  ],
+  "experiment": "",
+  "metricool_uuid": "5622649449794650993",
+  "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 417 confirmed (414 on 10 Dec). Followers 7,633 on 2026-12-10 (7,545 on 9 Dec, +88; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Pouilly-Fumé answer (C) still to show. Inside features used: study 8 Dec, Burgundy Deep 9 Dec, producer/saved/notebook 10 Dec, study games 11 Dec. What's new 11 Dec covered study space, certifications, light theme (not to repeat as Inside before 21 Dec unless new). Early data: Inside reels 360 to 713 views, skip 72 to 80% (producer reel 360, skip 79.5%), map reels 1,998 to 3,187 (skip 61 to 66%); Tavel only-one 590 after one day. Deep dives strong (Valpolicella 4,068). Voices today: bf_emma (10:05) then af_heart (12:10); tomorrow avoid af_heart first. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Vs games this week: none (Sat allowed). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]

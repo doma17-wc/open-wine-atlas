@@ -240,6 +240,79 @@ async def s_deep_lesson(pg, a):
     await click(pg, '[data-st-lesson]', 1800)
 
 
+async def s_games(pg, a):
+    await open_dash(pg, "study")
+    await pg.evaluate("document.querySelector('.gm-head')?.scrollIntoView({block:'start'})")
+    await pg.wait_for_timeout(600)
+
+
+async def _game(pg, gid, path="bourgogne", wait=6000):
+    await open_dash(pg, "study")
+    await pg.evaluate("(p) => { const s = document.getElementById('gm-scope'); if (s) { s.value = p; s.dispatchEvent(new Event('change', {bubbles: true})); } }", path)
+    await pg.wait_for_timeout(1500)
+    await click(pg, f'[data-gm="{gid}"]', wait)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(1500)
+
+
+async def s_game_odd(pg, a):
+    await _game(pg, "odd")
+
+
+async def s_game_order(pg, a):
+    await _game(pg, "order")
+
+
+async def s_game_chain(pg, a):
+    await _game(pg, "chain")
+
+
+async def s_game_sprint(pg, a):
+    await _game(pg, "sprint", wait=8000)
+
+
+async def s_game_clues(pg, a):
+    await _game(pg, "clues")
+
+
+async def s_game_blitz(pg, a):
+    await _game(pg, "blitz")
+
+
+async def s_space_head(pg, a):
+    await open_dash(pg, "study")
+    await click(pg, '[data-st-path="bourgogne"]', 2000)
+
+
+async def s_space_places(pg, a):
+    await s_space_head(pg, a)
+    await click(pg, '[data-rs-tab="places"]', 2000)
+    await pg.evaluate("document.querySelector('.rs-tabs')?.scrollIntoView({block:'start'})")
+    await pg.wait_for_timeout(600)
+
+
+async def s_light_dash(pg, a):
+    await open_dash(pg, "study")
+    await click(pg, "#dashTheme", 1500)
+
+
+async def s_light_place(pg, a):
+    await s_light_dash(pg, a)
+    await _sheet(pg, "fr-inao-a165", 8000)
+
+
+async def s_certs(pg, a):
+    base = pg.url.rsplit("/", 1)[0]
+    await pg.goto(base + "/certifications.html", wait_until="domcontentloaded")
+    await pg.wait_for_timeout(2500)
+
+
+async def s_certs_table(pg, a):
+    await s_certs(pg, a)
+    await pg.evaluate("document.querySelector('table')?.scrollIntoView({block:'start'})")
+    await pg.wait_for_timeout(800)
+
+
 SCENES = {
     "study-hub": ("Study tab: stats, review, the ten paths", "study", s_study_hub),
     "study-paths": ("The list of study paths", "study", s_study_paths),
@@ -261,6 +334,19 @@ SCENES = {
     "deep-wall": ("Burgundy Deep: the wall after 3 free places (Cros Parantoux)", "deep3", s_deep_wall),
     "deep-map": ("Burgundy Deep: Vosne-Romanée climats on the map", None, s_deep_map),
     "deep-lesson": ("Burgundy study path: first lesson", None, s_deep_lesson),
+    "games": ("Study tab: the six games", "study", s_games),
+    "game-odd": ("Game: odd one out (Burgundy)", "study", s_game_odd),
+    "game-order": ("Game: put them in order (Burgundy)", "study", s_game_order),
+    "game-chain": ("Game: higher or lower (Burgundy)", "study", s_game_chain),
+    "game-sprint": ("Game: find it on the map (Burgundy)", "study", s_game_sprint),
+    "game-clues": ("Game: guess from the clues (Burgundy)", "study", s_game_clues),
+    "game-blitz": ("Game: true or false in 60 seconds (Burgundy)", "study", s_game_blitz),
+    "space-head": ("Study space of a region: header and tabs (Burgundy)", "study", s_space_head),
+    "space-places": ("Study space: the Places checklist (Burgundy)", "study", s_space_places),
+    "light-dash": ("Light theme: the study tab in light", "study", s_light_dash),
+    "light-place": ("Light theme: a place sheet (Corton) on the Paper map", "study", s_light_place),
+    "certs": ("Wine certifications compared: the public page", None, s_certs),
+    "certs-table": ("Wine certifications compared: the table", None, s_certs_table),
 }
 
 
