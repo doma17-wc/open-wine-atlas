@@ -842,6 +842,26 @@
     "AEMET normals 1981-2010 Sevilla Aeropuerto: https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=5783",
     "Open Wine Atlas details-es.json"
    ]
+  },
+  {
+   "slug": "deep-gigondas",
+   "place": "Gigondas",
+   "slot": "2026-12-11T17:50+01:00",
+   "hook": "Same Grenache. Three times higher.",
+   "classic": true,
+   "style": "2 s push-in already at Gigondas (zoom 10.4 to 10.9, bearing 40 to 60, no globe, labels off) with the outline visible from frame 0 and the hook on screen; layers Place, Terrain, Soil, Rain, Heat, Grapes (Terrain second answers the hook with a new compare chart Gigondas vs Châteauneuf mean height; new Soil layer on the Dentelles; Sun dropped); 3D slow orbit terrain 1.8 from the west looking ENE to E at the Dentelles (bearing 70 to 100, pitch 62-66) with alt tint plus Slope; soil shot pitched 38-46 looking NE with the Aspect overlay; rain shot zooms out from Gigondas (11.4) to the Orange station (10.25) with a two-station months chart vs Paris-Montsouris, Sep-Nov highlighted; NEW heat as a min-max range chart with July highlighted; two grapes cards (red rules, white since 2023) on a shot looking S pitched 40-46; quiz on a calm wide flat shot; cover from the 3D shot",
+   "voice": "bm_george",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=2280048754076632486",
+   "sources": [
+    "INAO cahier des charges AOC Gigondas (arrêté 29.11.2023, modification 25.06.2024) https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf",
+    "The Drinks Business 13 Sep 2022 https://www.thedrinksbusiness.com/2022/09/gigondas-aoc-extended-to-white-wines-from-2023-vintage/",
+    "wein.plus https://magazine.wein.plus/news/aoc-gigondas-first-white-wines-go-on-sale-official-presentation-of-the-2023-vintage",
+    "Météo-France fiche 84087001 Orange 1991-2020 https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf",
+    "Météo-France fiche 75114001 Paris-Montsouris 1991-2020 https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf",
+    "Open Wine Atlas details-fr.json",
+    "https://openwineatlas.com/places/france/gigondas"
+   ]
   }
  ]
 }

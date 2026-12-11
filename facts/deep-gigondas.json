@@ -1,0 +1,317 @@
+{
+ "slug": "deep-gigondas",
+ "place": "Gigondas",
+ "atlas_id": "fr-inao-a281",
+ "made": "2026-12-11",
+ "hook": {
+  "text": "Same Grenache. Three times higher.",
+  "basis": "Mean terrain height inside the outline: Gigondas 247 m vs Châteauneuf-du-Pape 75 m (ratio 3.29); both Grenache-led (INAO rules, Open Wine Atlas Study lesson)",
+  "source": "Open Wine Atlas details-fr.json terrain e (fr-inao-a281, fr-inao-a267); INAO cahier des charges"
+ },
+ "station": {
+  "name": "Orange",
+  "id": "84087001",
+  "height_m": 57,
+  "lat": 44.144444444444446,
+  "lon": 4.860833333333333,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf",
+  "note": "Official fiche climatologique, edited 06/06/2026, statistics 1991-2020 (ETP 2001-2020, not used). No sunshine at this station ('Données non disponibles'), so the Sun layer is swapped for Wind. 8.4 km from the outline centre."
+ },
+ "comparison_station": {
+  "name": "Paris-Montsouris",
+  "id": "75114001",
+  "height_m": 75,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf",
+  "note": "Monthly precipitation reused from facts/deep-chablis.json (same fiche)."
+ },
+ "station_note": "Orange and Paris-Montsouris 1991-2020 monthly values reused from facts/deep-chateauneuf.json (official Météo-France fiches read on 2026-11-01). Orange is 11.5 km west of the Gigondas outline centre, on the valley floor; no sunshine at Orange, so the Sun layer is dropped (Soil added). The shell could not reach data.gouv.fr today.",
+ "monthly": {
+  "orange_tmax": [
+   10.3,
+   11.9,
+   16.2,
+   19.3,
+   23.6,
+   28.1,
+   31.1,
+   30.8,
+   25.5,
+   20.3,
+   14.2,
+   10.6
+  ],
+  "orange_tmax_year": 20.2,
+  "orange_tmin": [
+   2.1,
+   2.4,
+   5.3,
+   7.9,
+   11.9,
+   15.6,
+   18,
+   17.7,
+   14,
+   10.6,
+   6,
+   2.8
+  ],
+  "orange_tmin_year": 9.5,
+  "orange_tmean": [
+   6.2,
+   7.2,
+   10.8,
+   13.6,
+   17.7,
+   21.9,
+   24.5,
+   24.2,
+   19.7,
+   15.4,
+   10.1,
+   6.7
+  ],
+  "orange_tmean_year": 14.8,
+  "orange_precip_mm": [
+   54.8,
+   36.6,
+   44.5,
+   63,
+   60.1,
+   37.4,
+   38.4,
+   40.2,
+   105.3,
+   94.5,
+   96.6,
+   48.2
+  ],
+  "orange_precip_year": 719.6,
+  "orange_frost_nights": [
+   9.2,
+   7.4,
+   2.1,
+   0.0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.1,
+   2.3,
+   8.1
+  ],
+  "orange_frost_nights_year": 29.3,
+  "orange_gust16_days": [
+   12.1,
+   12.8,
+   12.8,
+   10.3,
+   9.2,
+   9.1,
+   9.8,
+   8.3,
+   9.0,
+   9.4,
+   11.4,
+   11.4
+  ],
+  "orange_gust16_days_year": 125.7,
+  "orange_gust28_days_year": 7.4,
+  "orange_wind_mean_ms_year": 4.5,
+  "paris_precip_mm": [
+   47.6,
+   41.8,
+   45.2,
+   45.8,
+   69,
+   51.3,
+   59.4,
+   58,
+   44.7,
+   55.2,
+   54.3,
+   62
+  ],
+  "paris_precip_year": 634.3
+ },
+ "derived": {
+  "aproct_tmean": 19.57,
+  "rain_year": 719.6,
+  "son_rain": 296.4,
+  "son_share_pct": 41.2,
+  "paris_year": 634.3,
+  "alt_ratio": 3.29,
+  "km_orange_station_to_centre": 11.5
+ },
+ "derived_code": "work/deep-gigondas/derive.py",
+ "facts": [
+  {
+   "claim": "Delimited area 1,736 ha",
+   "value": 1736,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-fr.json fr-inao-a281 area_ha (INAO data, 2026-08-31)"
+  },
+  {
+   "claim": "Geographic area: the single commune of Gigondas (Vaucluse)",
+   "source": "INAO cahier des charges IV.1",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  },
+  {
+   "claim": "At the foot of the Dentelles de Montmirail",
+   "source": "Open Wine Atlas atlas_note; INAO cahier X.1a",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  },
+  {
+   "claim": "Mean terrain height 247 m (min 96, max 546)",
+   "value": [
+    96,
+    247,
+    546,
+    146,
+    383
+   ],
+   "unit": "m",
+   "source": "Open Wine Atlas terrain e fr-inao-a281"
+  },
+  {
+   "claim": "Châteauneuf-du-Pape mean terrain height 75 m",
+   "value": 75,
+   "unit": "m",
+   "source": "Open Wine Atlas terrain e fr-inao-a267"
+  },
+  {
+   "claim": "Vineyards lie between 160 m and 400 m",
+   "value": [
+    160,
+    400
+   ],
+   "unit": "m",
+   "source": "INAO cahier des charges X.1a, X.3",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  },
+  {
+   "claim": "Dentelles de Montmirail limestone massif, top 630 m at the Rocher du Turc",
+   "value": 630,
+   "unit": "m",
+   "source": "INAO cahier des charges X.1a",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  },
+  {
+   "claim": "Upper part: sandy and limestone mollasses, light skeletal soils; lower part: old Ouvèze terraces, mostly red, very stony soils",
+   "source": "INAO cahier des charges X.1a",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  },
+  {
+   "claim": "Dentelles give morning shade and shelter from the Mistral; torrential rain around the equinoxes",
+   "source": "INAO cahier des charges X.1a, X.3",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  },
+  {
+   "claim": "Orange (57 m) 720 mm a year, 1991-2020",
+   "value": 719.6,
+   "unit": "mm",
+   "source": "Météo-France fiche 84087001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf"
+  },
+  {
+   "claim": "Sep-Nov 296 mm, 41% of the year at Orange (derived)",
+   "value": [
+    296.4,
+    41.2
+   ],
+   "source": "derived"
+  },
+  {
+   "claim": "Paris-Montsouris 634 mm a year 1991-2020",
+   "value": 634.3,
+   "unit": "mm",
+   "source": "Météo-France fiche 75114001",
+   "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf"
+  },
+  {
+   "claim": "April-October mean 19.6 °C at Orange (derived); WSET warm band 18.5-21",
+   "value": 19.57,
+   "unit": "°C",
+   "source": "derived; Open Wine Atlas Study foundations climate lesson"
+  },
+  {
+   "claim": "July mean max 31.1 °C, mean min 18.0 °C at Orange",
+   "value": [
+    31.1,
+    18.0
+   ],
+   "unit": "°C",
+   "source": "Météo-France fiche 84087001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf"
+  },
+  {
+   "claim": "Red and rosé: Grenache N at least 50%; Cinsaut, Mourvèdre and Syrah together at least 15%",
+   "value": [
+    50,
+    15
+   ],
+   "unit": "%",
+   "source": "INAO cahier des charges V.2",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  },
+  {
+   "claim": "White: Clairette B at least 70%",
+   "value": 70,
+   "unit": "%",
+   "source": "INAO cahier des charges V.2a, IX.1a; The Drinks Business 2022; wein.plus",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  },
+  {
+   "claim": "White Gigondas allowed from the 2023 vintage",
+   "source": "The Drinks Business 13 Sep 2022; wein.plus",
+   "url": "https://www.thedrinksbusiness.com/2022/09/gigondas-aoc-extended-to-white-wines-from-2023-vintage/",
+   "url2": "https://magazine.wein.plus/news/aoc-gigondas-first-white-wines-go-on-sale-official-presentation-of-the-2023-vintage"
+  },
+  {
+   "claim": "Gigondas is red, rosé and white (cahier section III)",
+   "source": "INAO",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPGigondas.pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which grape must make at least half of red Gigondas?",
+   "options": [
+    "A Syrah",
+    "B Grenache",
+    "C Mourvèdre"
+   ],
+   "answer": "B Grenache",
+   "source": "INAO cahier V.2"
+  },
+  {
+   "q": "Which limestone peaks rise above Gigondas?",
+   "options": [
+    "A Dentelles de Montmirail",
+    "B Alpilles",
+    "C Luberon"
+   ],
+   "answer": "A Dentelles de Montmirail",
+   "source": "INAO cahier X.1a"
+  },
+  {
+   "q": "Which grape leads white Gigondas, allowed since 2023?",
+   "options": [
+    "A Viognier",
+    "B Marsanne",
+    "C Clairette"
+   ],
+   "answer": "C Clairette",
+   "source": "INAO cahier V.2; The Drinks Business"
+  }
+ ],
+ "dropped": [
+  "Sun layer: no sunshine normals at Orange and data.gouv.fr unreachable from the shell",
+  "1971 AOC decree (only stated, not needed)",
+  "No village marker (coordinates not sourced)"
+ ]
+}

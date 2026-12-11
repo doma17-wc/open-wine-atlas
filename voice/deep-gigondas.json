@@ -1,0 +1,126 @@
+{
+ "voice": "bm_george",
+ "lang": "en-gb",
+ "lines": [
+  {
+   "start": 0.15,
+   "seg": [
+    0.0,
+    3.4
+   ],
+   "text": "Same Grenache. Three times higher.",
+   "phonemes": "sˈeɪm ɡɹənˈaʃ. θɹˈiː tˈaɪmz hˈaɪə.",
+   "speed": 1.0,
+   "dur": 2.47,
+   "fits": true
+  },
+  {
+   "start": 3.75,
+   "seg": [
+    3.6,
+    7.8
+   ],
+   "text": "Gigondas sits under the Dentelles de Montmirail.",
+   "phonemes": "ʒiɡɒndˈɑːs sˈɪts ˌʌndə ðə dɒntˈɛl də mɒntmiɹˈaɪ.",
+   "speed": 1.0,
+   "dur": 3.62,
+   "fits": true
+  },
+  {
+   "start": 8.15,
+   "seg": [
+    8.0,
+    13.6
+   ],
+   "text": "Average height: 247 metres. Châteauneuf: 75.",
+   "phonemes": "ˈavɹɪdʒ hˈaɪt: tˈuːhˈʌndɹɪdən fˈɔːti sˈɛvən mˈiːtəz. ʃˌatəʊnˈɜːf: sˈɛvənti fˈaɪv.",
+   "speed": 1.05,
+   "dur": 5.14,
+   "fits": true
+  },
+  {
+   "start": 13.95,
+   "seg": [
+    13.8,
+    19.6
+   ],
+   "text": "Limestone peaks above, stony red soils below.",
+   "phonemes": "lˈaɪmstəʊn pˈiːks əbˈʌv, stˈəʊni ɹˈɛd sˈɔɪlz bɪlˈəʊ.",
+   "speed": 1.0,
+   "dur": 3.4,
+   "fits": true
+  },
+  {
+   "start": 19.95,
+   "seg": [
+    19.8,
+    25.6
+   ],
+   "text": "At Orange, 41 percent of the rain falls in autumn.",
+   "phonemes": "at ɒɹˈɒnʒ, fˈɔːti wˈɒn pəsˈɛnt ɒvðə ɹˈeɪn fˈɔːlz ɪn ˈɔːtʌm.",
+   "speed": 1.0,
+   "dur": 3.69,
+   "fits": true
+  },
+  {
+   "start": 25.95,
+   "seg": [
+    25.8,
+    30.6
+   ],
+   "text": "A warm climate: 19.6 degrees, April to October.",
+   "phonemes": "ɐ wˈɔːm klˈaɪmət: nˈaɪntiːn pɔɪnt sˈɪks dɪɡɹˈiːz, ˈeɪpɹəl tʊ ɒktˈəʊbə.",
+   "speed": 1.05,
+   "dur": 4.33,
+   "fits": true
+  },
+  {
+   "start": 31.05,
+   "seg": [
+    30.9,
+    35.6
+   ],
+   "text": "Red Gigondas: at least half Grenache.",
+   "phonemes": "ɹˈɛd ʒiɡɒndˈɑːs: at lˈiːst hˈɑːf ɡɹənˈaʃ.",
+   "speed": 1.0,
+   "dur": 2.74,
+   "fits": true
+  },
+  {
+   "start": 35.95,
+   "seg": [
+    35.8,
+    40.9
+   ],
+   "text": "Since twenty twenty-three, white too: mostly Clairette.",
+   "phonemes": "sˈɪns twˈɛnti twˈɛntiθɹˈiː, wˈaɪt tˈuː: mˈəʊstli klɛɹˈɛt.",
+   "speed": 1.0,
+   "dur": 3.43,
+   "fits": true
+  },
+  {
+   "start": 41.25,
+   "seg": [
+    41.1,
+    50.9
+   ],
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈansəz ɪnðə fˈɜːst kˈɒmɛnt.",
+   "speed": 1.0,
+   "dur": 3.98,
+   "fits": true
+  },
+  {
+   "start": 51.15,
+   "seg": [
+    51.0,
+    55.0
+   ],
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː at ˈəʊpən wˈaɪn ˈatləs dˈɒt kˈɒm.",
+   "speed": 1.0,
+   "dur": 3.29,
+   "fits": true
+  }
+ ]
+}

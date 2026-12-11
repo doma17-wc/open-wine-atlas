@@ -1,0 +1,590 @@
+{
+ "slug": "deep-gigondas",
+ "id": "fr-inao-a281",
+ "duration": 55.0,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "dusk",
+  52
+ ],
+ "markers": [
+  {
+   "lng": 4.8608,
+   "lat": 44.1444,
+   "label": "Orange · 57 m",
+   "shots": [
+    4,
+    5
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     5.01,
+     44.162,
+     10.4,
+     40,
+     0
+    ],
+    [
+     2.0,
+     5.01,
+     44.162,
+     10.9,
+     60,
+     15
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     5.01,
+     44.162,
+     10.9,
+     60,
+     15
+    ],
+    [
+     6.3,
+     5.015,
+     44.163,
+     11.15,
+     72,
+     26
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     5.025,
+     44.166,
+     12.2,
+     70,
+     62
+    ],
+    [
+     6.3,
+     5.03,
+     44.168,
+     12.35,
+     100,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 1.8
+  },
+  {
+   "name": "soil",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     5.03,
+     44.163,
+     12.5,
+     25,
+     38
+    ],
+    [
+     6.5,
+     5.035,
+     44.166,
+     12.7,
+     42,
+     46
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rain",
+   "dur": 6.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     5.0,
+     44.16,
+     11.4,
+     0,
+     0
+    ],
+    [
+     3.5,
+     4.93,
+     44.152,
+     10.3,
+     0,
+     0
+    ],
+    [
+     6.6,
+     4.93,
+     44.152,
+     10.25,
+     -3,
+     4
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "heat",
+   "dur": 5.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     4.93,
+     44.152,
+     10.25,
+     -3,
+     4
+    ],
+    [
+     5.6,
+     4.94,
+     44.155,
+     10.4,
+     -7,
+     10
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 10.7,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 380
+   },
+   "cam": [
+    [
+     0,
+     5.01,
+     44.164,
+     11.9,
+     200,
+     40
+    ],
+    [
+     10.7,
+     5.01,
+     44.164,
+     12.1,
+     180,
+     46
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     5.01,
+     44.162,
+     10.9,
+     0,
+     0
+    ],
+    [
+     14.5,
+     5.01,
+     44.162,
+     11.05,
+     4,
+     5
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.4,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Gigondas",
+   "sub": "Same Grenache.<br>Three times higher."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.5,
+   "t1": 41.0,
+   "items": [
+    "Place",
+    "Terrain",
+    "Soil",
+    "Rain",
+    "Heat",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.5,
+     7.9
+    ],
+    [
+     7.9,
+     13.7
+    ],
+    [
+     13.7,
+     19.7
+    ],
+    [
+     19.7,
+     25.7
+    ],
+    [
+     25.7,
+     30.8
+    ],
+    [
+     30.8,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 7.8,
+   "kicker": "Layer 1 · The place",
+   "src": "Open Wine Atlas · INAO",
+   "n": "1,736",
+   "u": "ha",
+   "c": "delimited in a single commune, Gigondas, at the foot of the Dentelles de&nbsp;Montmirail.",
+   "count": {
+    "v": 1736,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 8.0,
+   "t1": 13.6,
+   "kicker": "Layer 2 · Terrain",
+   "src": "Open Wine Atlas terrain · INAO",
+   "n": "247",
+   "u": "m",
+   "c": "average height, against 75&nbsp;m at Châteauneuf-du-Pape. Vines climb from 160 to 400&nbsp;m.",
+   "count": {
+    "v": 247,
+    "d": 0
+   },
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Gigondas",
+      "v": 247
+     },
+     {
+      "label": "Châteauneuf-du-Pape",
+      "v": 75
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 13.8,
+   "t1": 19.6,
+   "kicker": "Layer 3 · Soil",
+   "src": "INAO cahier des charges",
+   "n": "630",
+   "u": "m",
+   "c": "the Rocher du Turc, top of the limestone Dentelles. Vines grow on light limestone and sand above, stony red soils below.",
+   "count": {
+    "v": 630,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 19.8,
+   "t1": 25.6,
+   "kicker": "Layer 4 · Rain",
+   "src": "Météo-France normals 1991–2020",
+   "n": "41",
+   "u": "%",
+   "c": "of Orange's 720&nbsp;mm a year falls from September to November. Paris gets 634&nbsp;mm.",
+   "count": {
+    "v": 41,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     54.8,
+     36.6,
+     44.5,
+     63,
+     60.1,
+     37.4,
+     38.4,
+     40.2,
+     105.3,
+     94.5,
+     96.6,
+     48.2
+    ],
+    "b": [
+     47.6,
+     41.8,
+     45.2,
+     45.8,
+     69,
+     51.3,
+     59.4,
+     58,
+     44.7,
+     55.2,
+     54.3,
+     62
+    ],
+    "max": 120,
+    "bands": [],
+    "hot": [
+     8,
+     9,
+     10
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Orange 57&nbsp;m &nbsp;▢ Paris-Montsouris 75&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 25.8,
+   "t1": 30.6,
+   "kicker": "Layer 5 · Heat",
+   "src": "Météo-France normals 1991–2020",
+   "n": "19.6",
+   "u": "°C",
+   "c": "mean from April to October at Orange, on the valley floor: a warm climate. July days: 31.1&nbsp;°C.",
+   "count": {
+    "v": 19.6,
+    "d": 1
+   },
+   "chart": {
+    "type": "range",
+    "lo": 0,
+    "hi": 34,
+    "grid": [
+     0,
+     10,
+     20,
+     30
+    ],
+    "hl": 6,
+    "lblPos": "tb",
+    "min": [
+     2.1,
+     2.4,
+     5.3,
+     7.9,
+     11.9,
+     15.6,
+     18,
+     17.7,
+     14,
+     10.6,
+     6,
+     2.8
+    ],
+    "max": [
+     10.3,
+     11.9,
+     16.2,
+     19.3,
+     23.6,
+     28.1,
+     31.1,
+     30.8,
+     25.5,
+     20.3,
+     14.2,
+     10.6
+    ],
+    "legend": "Orange 57&nbsp;m &nbsp;·&nbsp; mean min to max °C"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 30.9,
+   "t1": 35.6,
+   "kicker": "Layer 6 · Grapes",
+   "src": "INAO cahier des charges",
+   "n": "50",
+   "u": "% min",
+   "c": "Grenache in red Gigondas. Syrah, Mourvèdre and Cinsaut together: at least 15%.",
+   "count": {
+    "v": 50,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 35.8,
+   "t1": 40.9,
+   "kicker": "Layer 6 · Grapes",
+   "src": "INAO cahier des charges · The Drinks Business",
+   "n": "70",
+   "u": "% min",
+   "c": "Clairette in white Gigondas, allowed from the 2023 vintage.",
+   "count": {
+    "v": 70,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 41.1,
+   "t1": 44.3,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "Which grape must make at least half of red Gigondas?<br>A&nbsp;&nbsp;Syrah<br>B&nbsp;&nbsp;Grenache<br>C&nbsp;&nbsp;Mourvèdre"
+  },
+  {
+   "kind": "card",
+   "t0": 44.4,
+   "t1": 47.6,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "Which limestone peaks rise above Gigondas?<br>A&nbsp;&nbsp;Dentelles de Montmirail<br>B&nbsp;&nbsp;Alpilles<br>C&nbsp;&nbsp;Luberon"
+  },
+  {
+   "kind": "card",
+   "t0": 47.7,
+   "t1": 50.9,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "Which grape leads white Gigondas, allowed since 2023?<br>A&nbsp;&nbsp;Viognier<br>B&nbsp;&nbsp;Marsanne<br>C&nbsp;&nbsp;Clairette"
+  },
+  {
+   "kind": "outro",
+   "t0": 51.0,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Gigondas",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Chablis Grand Cru",
+   "srcs": "Sources: INAO · Météo-France normals 1991–2020 · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 2,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Gigondas",
+  "sub": "Same Grenache.<br>Three times higher."
+ }
+}

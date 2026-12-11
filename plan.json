@@ -634,8 +634,9 @@
    "series": "",
    "not_before": "2026-12-11",
    "why": "Rhône study path: Grenache-led reds below the limestone Dentelles de Montmirail, the southern cru next to Vacqueyras",
-   "status": "planned",
-   "note": "Added 2026-12-04 to keep 4+ classics planned. Slot 17:50. Source grape rules and soils from the INAO specification; Carpentras or Orange station for Météo-France normals."
+   "status": "posted",
+   "note": "Added 2026-12-04 to keep 4+ classics planned. Slot 17:50. Source grape rules and soils from the INAO specification; Carpentras or Orange station for Météo-France normals. Made 2026-12-11. Hook from atlas terrain (mean 247 m vs Châteauneuf 75 m), INAO cahier (PNO2024) for rules, 160-400 m, Rocher du Turc 630 m, soils; white from 2023 vintage via The Drinks Business/wein.plus. Climate reused from the Orange 84087001 and Paris-Montsouris fiches (deep-chateauneuf); Sun dropped for Soil.",
+   "slot": "2026-12-11T17:50+01:00"
   },
   {
    "slug": "deep-chablis-grand-cru",
@@ -686,6 +687,16 @@
    "why": "Loire study path: dry Chenin Blanc on schist slopes above the Loire, Coulée de Serrant and Roche aux Moines",
    "status": "planned",
    "note": "Added 2026-12-10 to keep 6+ planned and 4+ classics. Slot 17:50. Source rules from the INAO specification; Angers-Beaucouzé station for Météo-France normals."
+  },
+  {
+   "slug": "deep-bolgheri",
+   "place": "Bolgheri",
+   "atlas_id": "it-eupdo-PDO-IT-A1348",
+   "series": "",
+   "not_before": "2026-12-17",
+   "why": "Tuscany study path: Bordeaux varieties on the Tuscan coast, the Sassicaia DOC inside Bolgheri",
+   "status": "planned",
+   "note": "Added 2026-12-11 to keep 6+ planned. Slot 17:50. Rules from the Bolgheri and Bolgheri Sassicaia disciplinari (Masaf); ISPRA or Aeronautica Militare 1991-2020 normals for a coastal station (Cecina, Donoratico or Grosseto)."
   }
  ]
 }
