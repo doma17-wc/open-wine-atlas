@@ -9448,5 +9448,169 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "Montlouis panel of the vs reel (Loire and Cher visible) on a plain background",
+  "title": "Vouvray and Montlouis reel teaser, sub 'Vouvray and Montlouis, face to face across the Loire.'",
+  "hook": "",
+  "places": [
+   "Vouvray",
+   "Montlouis-sur-Loire"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "880551584715654826",
+  "voice": false
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook map Brunello di Montalcino, answers map Chianti Classico",
+  "title": "Tuscany quiz: Sangiovese country. Get all 4?",
+  "hook": "Sangiovese country. Get all 4?",
+  "places": [
+   "Chianti Classico",
+   "Morellino di Scansano",
+   "Vino Nobile di Montepulciano",
+   "Bolgheri"
+  ],
+  "question_keys": [
+   "italy-toscana#q10",
+   "italy-toscana#q9",
+   "italy-toscana#q12",
+   "italy-toscana#q7"
+  ],
+  "experiment": "",
+  "metricool_uuid": "3988057478737315218",
+  "voice": false
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "vs",
+  "style": "vs with story hook (not a size game), labels on, no_vines, fit_tiles (hook tiles show the Loire under both), hook 3.0 s, both 6.6 s, ratio 2.9 s, member 3.7 s, preset japan seed 78, music: ambient, 16.6 s",
+  "title": "Same grape. Opposite banks. (Vouvray 3,280.5 ha north bank, Montlouis-sur-Loire 1,502.9 ha south bank between Loire and Cher; both Chenin Blanc, Vouvray also a little Orbois; 2.2x)",
+  "hook": "Same grape. Opposite banks.",
+  "places": [
+   "Vouvray",
+   "Montlouis-sur-Loire"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: vs on a geography fact (opposite banks of one river) with a very short hook",
+  "metricool_uuid": "8289943201114771203",
+  "voice": "am_michael"
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "inside",
+  "style": "inside.py, 6 scenes plus end card, 24.9 s, preset alpine seed 80 (waltz); famous place in the first frame; new shots.py scenes herm-top, herm-where, herm-terrain, herm-vintages, herm-soil, herm-wines, herm-producers (climate and soil services are offline locally: screens framed to hide their error lines; herm-soil and herm-climate not used)",
+  "title": "Inside the Atlas: the place sheet (Hermitage: where it is, terrain, vintages, wines in the rules, producers)",
+  "hook": "How steep is the hill of Hermitage?",
+  "places": [
+   "Hermitage"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: Inside hook as a terrain question on a famous hill",
+  "metricool_uuid": "490148314854280108",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-7024446033499107659",
+  "voice": false
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "15:00",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Rasteau besides its dry red (answer A, Grenache vin doux naturel, given on the 20:20 story), with yesterday's Pouilly-Fumé answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "rhone-south-southern-rhone#q13"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1469377918189063137",
+  "voice": false
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "frame of the inside-place-sheet reel (terrain scene) scaled to 0.8 into the safe area",
+  "title": "Inside the Atlas story: 'A mean slope of 14°. Facing south.' (Hermitage sheet)",
+  "hook": "A mean slope of 14°. Facing south.",
+  "places": [
+   "Hermitage"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "1615041080961421084",
+  "voice": false
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: when Rosso di Montalcino may be released (answer C, 1 September of the year after harvest, still to show), with the Rasteau answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "italy-toscana#q14"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-1167370647366054635",
+  "voice": false
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 418 confirmed (417 on 11 Dec). Followers 7,713 on 2026-12-11 (7,633 on 10 Dec, +80; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Rosso di Montalcino answer (C) still to show. Piedmont only-one cluster (Barolo, Barbaresco, Roero) tried and dropped: commune-drawn outlines overlap into one gold blob with many DOC labels; avoid Italian clusters of overlapping DOCGs. Inside features used: study 8 Dec, Burgundy Deep 9 Dec, producer/saved/notebook 10 Dec, study games 11 Dec, place sheet 12 Dec. Data 5 to 11 Dec: Inside reels 357 to 750 views, skip 72 to 80%, watch 3.7 to 4.6 s; map reels 1,195 to 3,220, skip 61 to 66%; deep dives best (Valpolicella 4,312, skip 62.7%). Voices today: am_michael (10:05) then af_bella (12:10); tomorrow avoid af_bella first. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Vs games this week: none (the Vouvray vs is a story hook, not a size game). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]

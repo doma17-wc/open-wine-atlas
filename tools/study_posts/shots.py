@@ -313,6 +313,59 @@ async def s_certs_table(pg, a):
     await pg.wait_for_timeout(800)
 
 
+async def herm_sheet(pg, heading=None, expand=True):
+    """Hermitage place sheet, expanded, scrolled so the section titled `heading` sits near the top."""
+    await pg.evaluate("location.hash = 'fr-inao-a282'")
+    await pg.wait_for_timeout(7000)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(800)
+    if expand:
+        btn = pg.locator('button[aria-label="Expand"]:visible').first
+        if await btn.count():
+            await btn.click()
+            await pg.wait_for_timeout(1200)
+    if heading:
+        await pg.evaluate("""(h) => { const b = document.getElementById('sh-body');
+            const e = [...b.querySelectorAll('h3')].find(x => x.innerText.toUpperCase().startsWith(h));
+            if (!e) throw new Error('no section ' + h);
+            b.scrollTop += e.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; }""", heading)
+        await pg.wait_for_timeout(1500)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(600)
+
+
+async def s_herm_top(pg, a):
+    await herm_sheet(pg, None, expand=False)
+
+
+async def s_herm_terrain(pg, a):
+    await herm_sheet(pg, "TERRAIN")
+
+
+async def s_herm_climate(pg, a):
+    await herm_sheet(pg, "CLIMATE")
+
+
+async def s_herm_vintages(pg, a):
+    await herm_sheet(pg, "VINTAGES")
+
+
+async def s_herm_soil(pg, a):
+    await herm_sheet(pg, "SOIL")
+
+
+async def s_herm_wines(pg, a):
+    await herm_sheet(pg, "WINES IN")
+
+
+async def s_herm_producers(pg, a):
+    await herm_sheet(pg, "PRODUCERS")
+
+
+async def s_herm_where(pg, a):
+    await herm_sheet(pg, "WHERE IT IS")
+
+
 SCENES = {
     "study-hub": ("Study tab: stats, review, the ten paths", "study", s_study_hub),
     "study-paths": ("The list of study paths", "study", s_study_paths),
@@ -346,6 +399,14 @@ SCENES = {
     "light-dash": ("Light theme: the study tab in light", "study", s_light_dash),
     "light-place": ("Light theme: a place sheet (Corton) on the Paper map", "study", s_light_place),
     "certs": ("Wine certifications compared: the public page", None, s_certs),
+    "herm-top": ("Place sheet: Hermitage, top with the atlas note", None, s_herm_top),
+    "herm-where": ("Place sheet: Hermitage, where it is", None, s_herm_where),
+    "herm-terrain": ("Place sheet: Hermitage, terrain (elevation, slope, aspect)", None, s_herm_terrain),
+    "herm-climate": ("Place sheet: Hermitage, climate and vintages", None, s_herm_climate),
+    "herm-vintages": ("Place sheet: Hermitage, vintage scores", None, s_herm_vintages),
+    "herm-soil": ("Place sheet: Hermitage, soil", None, s_herm_soil),
+    "herm-wines": ("Place sheet: Hermitage, wines in the specification", None, s_herm_wines),
+    "herm-producers": ("Place sheet: Hermitage, producers", None, s_herm_producers),
     "certs-table": ("Wine certifications compared: the table", None, s_certs_table),
 }
 
