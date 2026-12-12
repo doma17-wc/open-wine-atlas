@@ -1,0 +1,114 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "lines": [
+  {
+   "start": 0.15,
+   "seg": [
+    0.0,
+    2.3
+   ],
+   "text": "Why are all seven on one slope?",
+   "phonemes": "wˌaɪ ɑːɹ ˈɔːl sˈɛvən ˌɔn wˈʌn slˈoʊp?",
+   "speed": 1.0,
+   "dur": 1.73,
+   "fits": true
+  },
+  {
+   "start": 3.75,
+   "seg": [
+    3.6,
+    7.8
+   ],
+   "text": "106.6 hectares, on one hill above the Serein.",
+   "phonemes": "wˈʌnhˈʌndɹɪd sˈɪks pɔɪnt sˈɪks hˈɛktɛɹz, ˌɔn wˈʌn hˈɪl əbˌʌv ðə səɹˈæn.",
+   "speed": 1.05,
+   "dur": 3.71,
+   "fits": true
+  },
+  {
+   "start": 8.15,
+   "seg": [
+    8.0,
+    15.4
+   ],
+   "text": "Seven climats share it. Les Clos is the largest, at 29.3 hectares. Grenouilles is the smallest.",
+   "phonemes": "sˈɛvən kliːmˈɑː ʃˈɛɹ ɪt. leɪ klˈoʊ ɪz ðə lˈɑːɹdʒɪst, æt twˈɛnti nˈaɪn pɔɪnt θɹˈiː hˈɛktɛɹz. ɡɹənˈuːj ɪz ðə smˈɔːlɪst.",
+   "speed": 1.0,
+   "dur": 6.63,
+   "fits": true
+  },
+  {
+   "start": 15.75,
+   "seg": [
+    15.6,
+    21.4
+   ],
+   "text": "It faces south-west: full sun, and shelter from cold north winds.",
+   "phonemes": "ɪt fˈeɪsᵻz sˈaʊθwˈɛst: fˈʊl sˈʌn, ænd ʃˈɛltɚ fɹʌm kˈoʊld nˈɔːɹθ wˈɪndz.",
+   "speed": 1.0,
+   "dur": 4.27,
+   "fits": true
+  },
+  {
+   "start": 21.75,
+   "seg": [
+    21.6,
+    27.3
+   ],
+   "text": "Frost is the danger here: 64.6 frosty nights a year.",
+   "phonemes": "fɹˈɔst ɪz ðə dˈeɪndʒɚ hˈɪɹ: sˈɪksti fˈɔːɹ pɔɪnt sˈɪks fɹˈɔsti nˈaɪts ɐ jˈɪɹ.",
+   "speed": 1.0,
+   "dur": 4.31,
+   "fits": true
+  },
+  {
+   "start": 27.65,
+   "seg": [
+    27.5,
+    33.3
+   ],
+   "text": "Rain: 740 millimetres a year, more than Paris, spread across every month.",
+   "phonemes": "ɹˈeɪn: sˈɛvənhˈʌndɹɪd fˈɔːɹɾi mˈɪlɪmˌiːɾɚz ɐ jˈɪɹ, mˈɔːɹ ðɐn pˈæɹɪs, spɹˈɛd əkɹˌɑːs ˈɛvɹi mˈʌnθ.",
+   "speed": 1.0,
+   "dur": 5.14,
+   "fits": true
+  },
+  {
+   "start": 33.65,
+   "seg": [
+    33.5,
+    40.2
+   ],
+   "text": "Only Chardonnay. Grand cru Chablis is a wine for keeping, at its fullest around ten years.",
+   "phonemes": "ˈoʊnli ʃˌɑːɹdənˈeɪ. ɡɹˈænd kɹˈuː ʃæblˈiː ɪz ɐ wˈaɪn fɔːɹ kˈiːpɪŋ, æɾ ɪts fˈʊlɪst ɚɹˈaʊnd tˈɛn jˈɪɹz.",
+   "speed": 1.0,
+   "dur": 5.57,
+   "fits": true
+  },
+  {
+   "start": 40.55,
+   "seg": [
+    40.4,
+    50.2
+   ],
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt.",
+   "speed": 1.0,
+   "dur": 3.67,
+   "fits": true
+  },
+  {
+   "start": 50.45,
+   "seg": [
+    50.3,
+    54.5
+   ],
+   "text": "Study it free at open wine atlas dot com.",
+   "phonemes": "stˈʌdi ɪt fɹˈiː æɾ ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm.",
+   "speed": 1.0,
+   "dur": 2.86,
+   "fits": true
+  }
+ ]
+}

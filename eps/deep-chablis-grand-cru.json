@@ -1,0 +1,547 @@
+{
+ "slug": "deep-chablis-grand-cru",
+ "id": "fr-inao-a147",
+ "duration": 54.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "alpine",
+  63
+ ],
+ "markers": [
+  {
+   "lng": 3.7911,
+   "lat": 47.8219,
+   "label": "Chablis station · 141 m",
+   "shots": [
+    4
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 440,
+    "bottom": 40
+   },
+   "cam": [
+    [
+     0,
+     3.806,
+     47.8215,
+     13.7,
+     40,
+     30
+    ],
+    [
+     2.0,
+     3.803,
+     47.822,
+     12.95,
+     40,
+     22
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 6.0,
+   "fps": 6,
+   "pad": {
+    "top": 150,
+    "bottom": 420
+   },
+   "cam": [
+    [
+     0,
+     3.803,
+     47.822,
+     12.95,
+     40,
+     22
+    ],
+    [
+     6.0,
+     3.802,
+     47.8222,
+     12.85,
+     30,
+     18
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "climats",
+   "dur": 8.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     3.803,
+     47.8225,
+     13.35,
+     20,
+     36
+    ],
+    [
+     8.5,
+     3.803,
+     47.8225,
+     13.5,
+     8,
+     42
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "aspect": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     3.8,
+     47.8255,
+     13.75,
+     20,
+     62
+    ],
+    [
+     6.5,
+     3.806,
+     47.8255,
+     13.85,
+     58,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.6
+  },
+  {
+   "name": "station",
+   "dur": 12.5,
+   "fps": 6,
+   "pad": {
+    "top": 250,
+    "bottom": 580
+   },
+   "cam": [
+    [
+     0,
+     3.797,
+     47.822,
+     13.1,
+     0,
+     10
+    ],
+    [
+     4.0,
+     3.8,
+     47.822,
+     12.2,
+     0,
+     0
+    ],
+    [
+     12.5,
+     3.8,
+     47.822,
+     12.1,
+     -4,
+     5
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 7.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 420
+   },
+   "cam": [
+    [
+     0,
+     3.809,
+     47.8195,
+     14.1,
+     215,
+     44
+    ],
+    [
+     7.5,
+     3.809,
+     47.8195,
+     14.3,
+     200,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     3.795,
+     47.815,
+     11.6,
+     0,
+     0
+    ],
+    [
+     14.5,
+     3.795,
+     47.815,
+     11.75,
+     5,
+     5
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 2.3,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Chablis Grand Cru",
+   "sub": "Why are all seven<br>on one slope?"
+  },
+  {
+   "kind": "chips",
+   "t0": 2.4,
+   "t1": 40.3,
+   "items": [
+    "Place",
+    "Climats",
+    "Terrain",
+    "Frost",
+    "Rain",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     2.4,
+     7.9
+    ],
+    [
+     7.9,
+     15.5
+    ],
+    [
+     15.5,
+     21.5
+    ],
+    [
+     21.5,
+     27.4
+    ],
+    [
+     27.4,
+     33.4
+    ],
+    [
+     33.4,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 7.8,
+   "kicker": "Layer 1 · The place",
+   "src": "INAO · Open Wine Atlas",
+   "n": "106.6",
+   "u": "ha",
+   "c": "one appellation on a single hillside, on the right bank of the&nbsp;Serein.",
+   "count": {
+    "v": 106.6,
+    "d": 1
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 8.0,
+   "t1": 15.4,
+   "kicker": "Layer 2 · Seven climats",
+   "src": "Open Wine Atlas · INAO delimitation",
+   "n": "29.3",
+   "u": "ha",
+   "c": "Les Clos, the largest. Grenouilles is the smallest at 9.4&nbsp;ha.",
+   "count": {
+    "v": 29.3,
+    "d": 1
+   },
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Les Clos",
+      "v": 27.5
+     },
+     {
+      "label": "Vaudésir",
+      "v": 15.4
+     },
+     {
+      "label": "Bougros",
+      "v": 14.9
+     },
+     {
+      "label": "Blanchot",
+      "v": 12.3
+     },
+     {
+      "label": "Preuses",
+      "v": 11.0
+     },
+     {
+      "label": "Valmur",
+      "v": 10.1
+     },
+     {
+      "label": "Grenouilles",
+      "v": 8.8
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 15.6,
+   "t1": 21.4,
+   "kicker": "Layer 3 · Terrain",
+   "src": "Open Wine Atlas terrain · INAO",
+   "n": "93",
+   "u": "m",
+   "c": "of rise, from 131 to 224&nbsp;m. It faces south-west: full sun, shelter from cold north&nbsp;winds.",
+   "count": {
+    "v": 93,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 21.6,
+   "t1": 27.3,
+   "kicker": "Layer 4 · Frost",
+   "src": "Météo-France normals 1991–2020",
+   "n": "64.6",
+   "u": "nights",
+   "c": "a year at 0&nbsp;°C or below at Chablis, 141&nbsp;m, by the slope. April still has&nbsp;5.3.",
+   "count": {
+    "v": 64.6,
+    "d": 1
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     13.9,
+     13.5,
+     10.9,
+     5.3,
+     0.5,
+     0.0,
+     0,
+     0,
+     0,
+     2.1,
+     6.3,
+     11.9
+    ],
+    "max": 16,
+    "bands": [],
+    "hot": [
+     3,
+     4
+    ],
+    "labels": [
+     {
+      "m": 3,
+      "v": 5.3,
+      "text": "5.3"
+     }
+    ],
+    "legend": "<span style='color:#e2b45f'>■</span> Chablis 141&nbsp;m &nbsp;·&nbsp; nights at 0&nbsp;°C or below"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 27.5,
+   "t1": 33.3,
+   "kicker": "Layer 5 · Rain",
+   "src": "Météo-France normals 1991–2020",
+   "n": "740",
+   "u": "mm",
+   "c": "a year at Chablis, more than Paris at 634&nbsp;mm. Every month gets 52 to 74&nbsp;mm.",
+   "count": {
+    "v": 740,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     57.2,
+     51.8,
+     54.4,
+     62.4,
+     73.2,
+     56.9,
+     59,
+     59.2,
+     58.6,
+     73.9,
+     66.3,
+     67.4
+    ],
+    "b": [
+     47.6,
+     41.8,
+     45.2,
+     45.8,
+     69,
+     51.3,
+     59.4,
+     58,
+     44.7,
+     55.2,
+     54.3,
+     62
+    ],
+    "max": 85,
+    "bands": [],
+    "hot": [],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Chablis 141&nbsp;m &nbsp;▢ Paris-Montsouris 75&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 33.5,
+   "t1": 40.2,
+   "kicker": "Layer 6 · Grapes",
+   "src": "INAO · Open Wine Atlas",
+   "n": "100",
+   "u": "%",
+   "c": "Chardonnay, at most 64&nbsp;hl/ha. A wine for keeping, at its fullest around 10&nbsp;years.",
+   "count": {
+    "v": 100,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 40.4,
+   "t1": 43.6,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "Which river flows below the grand cru slope?<br>A&nbsp;&nbsp;Yonne<br>B&nbsp;&nbsp;Serein<br>C&nbsp;&nbsp;Armançon"
+  },
+  {
+   "kind": "card",
+   "t0": 43.7,
+   "t1": 46.9,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "Which is the largest of the seven climats?<br>A&nbsp;&nbsp;Les Clos<br>B&nbsp;&nbsp;Grenouilles<br>C&nbsp;&nbsp;Blanchot"
+  },
+  {
+   "kind": "card",
+   "t0": 47.0,
+   "t1": 50.2,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "Which way does the grand cru slope face?<br>A&nbsp;&nbsp;North-east<br>B&nbsp;&nbsp;South-west<br>C&nbsp;&nbsp;East"
+  },
+  {
+   "kind": "outro",
+   "t0": 50.3,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Chablis<br>Grand Cru",
+   "small": "Study it free · Terrain, climate and soil for 4,600 wine places",
+   "next": "Next deep dive: Pessac-Léognan",
+   "srcs": "Sources: INAO · Météo-France normals 1991–2020 · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Chablis Grand Cru",
+  "sub": "Why are all seven<br>on one slope?"
+ }
+}

@@ -118,7 +118,7 @@ function chartHTML(ch) {
       <div style="height:30px;border-radius:15px;background:#ffffff14;overflow:hidden"><div class="hbar" data-w="${(r.v / max * 100).toFixed(2)}" style="height:100%;width:0;border-radius:15px;background:${i ? "#8c857a" : "#e2b45f"}"></div></div></div>`).join("") + `</div>`;
   }
   if (ch.type === "shares") {
-    const cols = ["#f0c766", "#c98a4a", "#9b6a4f", "#b7a27c", "#d8cfb8", "#5d5850"];
+    const cols = ["#f0c766", "#c98a4a", "#9b6a4f", "#b7a27c", "#d8cfb8", "#5d5850", "#7fb0d6"];
     let bar = `<div style="display:flex;height:44px;border-radius:10px;overflow:hidden;gap:3px">`;
     ch.rows.forEach((r, i) => { bar += `<div class="seg2" data-w="${r.v}" style="width:0;background:${cols[i % cols.length]}"></div>`; });
     bar += `</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:22px">`;

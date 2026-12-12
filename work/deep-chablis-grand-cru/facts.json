@@ -1,0 +1,297 @@
+{
+ "slug": "deep-chablis-grand-cru",
+ "place": "Chablis Grand Cru",
+ "atlas_id": "fr-inao-a147",
+ "made": "2026-12-12",
+ "hook": {
+  "text": "Why are all seven on one slope?",
+  "answer": "One south-west facing hillside on the right bank of the Serein: sun and shelter from cold north winds",
+  "source": "INAO product sheet Chablis Grand Cru; Open Wine Atlas terrain (aspect 204°, dom SW)",
+  "url": "https://www.inao.gouv.fr/node/32765/printable/pdf"
+ },
+ "station": {
+  "name": "Chablis (CHABLIS_SAPC)",
+  "id": "89068001",
+  "height_m": 141,
+  "lat": 47.8219,
+  "lon": 3.7911,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_89068001.pdf",
+  "note": "Official Météo-France fiche climatologique, statistics 1991-2020, edited 06/06/2025. No sunshine data for this station ('Données non disponibles'), so the Sun layer is swapped for Frost (days with Tn <= 0 °C from the same fiche)."
+ },
+ "comparison_station": {
+  "name": "Paris-Montsouris",
+  "id": "75114001",
+  "height_m": 75,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf",
+  "note": "Monthly precipitation reused from facts/deep-sauternes.json (same fiche)."
+ },
+ "station_reuse_note": "Monthly normals reused from facts/deep-chablis.json (Météo-France fiche 89068001, 1991-2020, checked 2026-10-26). Station at 47.8219 N 3.7911 E, at the foot of the Bougros climat.",
+ "monthly": {
+  "chablis_tmax": [
+   7.1,
+   8.8,
+   13.2,
+   17,
+   20.8,
+   24.5,
+   27.2,
+   27,
+   22.4,
+   17.2,
+   11.1,
+   7.8
+  ],
+  "chablis_tmean": [
+   3.9,
+   4.6,
+   7.6,
+   10.5,
+   14.4,
+   17.9,
+   20.2,
+   20,
+   16,
+   12.3,
+   7.4,
+   4.6
+  ],
+  "chablis_tmin": [
+   0.6,
+   0.3,
+   2.1,
+   4.1,
+   8,
+   11.3,
+   13.2,
+   13.1,
+   9.7,
+   7.3,
+   3.6,
+   1.4
+  ],
+  "chablis_precip_mm": [
+   57.2,
+   51.8,
+   54.4,
+   62.4,
+   73.2,
+   56.9,
+   59,
+   59.2,
+   58.6,
+   73.9,
+   66.3,
+   67.4
+  ],
+  "chablis_precip_year": 740.3,
+  "chablis_tmax_year": 17,
+  "chablis_tmin_year": 6.2,
+  "chablis_tmean_year": 11.6,
+  "chablis_frost_days_tn_le_0": [
+   13.9,
+   13.5,
+   10.9,
+   5.3,
+   0.5,
+   0.0,
+   0,
+   0,
+   0,
+   2.1,
+   6.3,
+   11.9
+  ],
+  "chablis_frost_days_year": 64.6,
+  "paris_precip_mm": [
+   47.6,
+   41.8,
+   45.2,
+   45.8,
+   69,
+   51.3,
+   59.4,
+   58,
+   44.7,
+   55.2,
+   54.3,
+   62
+  ],
+  "paris_precip_year": 634.3
+ },
+ "climats_area_ha": {
+  "Blanchot": 13.1,
+  "Bougros": 15.9,
+  "Grenouilles": 9.4,
+  "Les Clos": 29.3,
+  "Preuses": 11.7,
+  "Valmur": 10.8,
+  "Vaudésir": 16.4
+ },
+ "climats_share_pct": {
+  "Blanchot": 12.3,
+  "Bougros": 14.9,
+  "Grenouilles": 8.8,
+  "Les Clos": 27.5,
+  "Preuses": 11.0,
+  "Valmur": 10.1,
+  "Vaudésir": 15.4
+ },
+ "facts": [
+  {
+   "claim": "Chablis Grand Cru delimited area 106.6 ha, AOC, one commune (Chablis)",
+   "value": 106.6,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-fr.json fr-inao-a147 (INAO delimitation, source_date 2026-08-31)"
+  },
+  {
+   "claim": "The 7 official climats: Blanchot, Bougros, Les Clos, Grenouilles, Preuses, Valmur, Vaudésir",
+   "value": 7,
+   "source": "INAO product sheet: 'Les 7 climats \"officiels\" qui constituent l'AOP Chablis Grand Cru'",
+   "url": "https://www.inao.gouv.fr/node/32765/printable/pdf"
+  },
+  {
+   "claim": "On a hillside on the right bank of the Serein valley ('sur un coteau situé en rive droite de la vallée du Serein')",
+   "source": "INAO product sheet",
+   "url": "https://www.inao.gouv.fr/node/32765/printable/pdf"
+  },
+  {
+   "claim": "Exposure and slopes give optimal sunshine and protection from cold north winds ('l'exposition et les pentes assurant un ensoleillement optimal et la protection contre les vents froids du nord')",
+   "source": "INAO product sheet",
+   "url": "https://www.inao.gouv.fr/node/32765/printable/pdf"
+  },
+  {
+   "claim": "Slope faces south-west: dominant aspect SW, mean aspect 204°",
+   "value": 204,
+   "unit": "°",
+   "source": "Open Wine Atlas terrain stats fr-inao-a147; atlas_note 'single south-west facing slope'"
+  },
+  {
+   "claim": "Terrain 131 to 224 m, mean 170 m; rise 93 m",
+   "value": [
+    131,
+    170,
+    224
+   ],
+   "unit": "m",
+   "source": "Open Wine Atlas terrain e fr-inao-a147"
+  },
+  {
+   "claim": "Les Clos largest climat 29.3 ha (27.5%); Grenouilles smallest 9.4 ha (8.8%)",
+   "value": 29.3,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-fr.json d443, d442 (INAO delimitation)"
+  },
+  {
+   "claim": "Chardonnay only (Chardonnay B)",
+   "value": 100,
+   "unit": "%",
+   "source": "Open Wine Atlas details-fr.json fr-inao-a147 grapes (INAO data)"
+  },
+  {
+   "claim": "Maximum yield 64 hl/ha; minimum planting density 5,500 vines/ha",
+   "value": [
+    64,
+    5500
+   ],
+   "source": "Open Wine Atlas details-fr.json fr-inao-a147 (INAO data)"
+  },
+  {
+   "claim": "A wine for keeping, reaching its fullness around 10 years ('C'est un vin de garde, atteignant sa plénitude vers 10 ans')",
+   "value": 10,
+   "unit": "years",
+   "source": "INAO product sheet",
+   "url": "https://www.inao.gouv.fr/node/32765/printable/pdf"
+  },
+  {
+   "claim": "64.6 nights a year with Tn <= 0 °C at Chablis (141 m); April 5.3",
+   "value": 64.6,
+   "source": "Météo-France normals 1991-2020",
+   "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_89068001.pdf"
+  },
+  {
+   "claim": "Annual precipitation Chablis 740.3 mm vs Paris-Montsouris 634.3 mm; every month 51.8 to 73.9 mm",
+   "value": 740.3,
+   "unit": "mm",
+   "source": "Météo-France normals 1991-2020",
+   "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_89068001.pdf"
+  },
+  {
+   "claim": "Spring frost is the great threat; growers protect buds with heaters or sprinklers",
+   "source": "Open Wine Atlas Study lesson 'Chablis and the Grand Auxerrois'"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which river flows below the grand cru slope?",
+   "options": [
+    "Yonne",
+    "Serein",
+    "Armançon"
+   ],
+   "answer": "B, Serein",
+   "source": "INAO product sheet"
+  },
+  {
+   "q": "Which is the largest of the seven climats?",
+   "options": [
+    "Les Clos",
+    "Grenouilles",
+    "Blanchot"
+   ],
+   "answer": "A, Les Clos (29.3 ha)",
+   "source": "Open Wine Atlas (INAO delimitation)"
+  },
+  {
+   "q": "Which way does the grand cru slope face?",
+   "options": [
+    "North-east",
+    "South-west",
+    "East"
+   ],
+   "answer": "B, south-west",
+   "source": "Open Wine Atlas terrain; INAO product sheet"
+  }
+ ],
+ "derived": {
+  "climat_area_sum_ha": {
+   "value": 106.6,
+   "code": "sum(area_ha of d440..d446)"
+  },
+  "climat_share_sum_pct": {
+   "value": 100.0,
+   "code": "sum(share_of_parent)"
+  },
+  "relief_m": {
+   "value": 93,
+   "code": "terrain e max - min = 224-131"
+  },
+  "precip_year_check": {
+   "value": 740.3,
+   "code": "sum(monthly)"
+  },
+  "precip_month_min_max": {
+   "value": [
+    51.8,
+    73.9
+   ],
+   "code": "min/max monthly"
+  },
+  "paris_precip_year_check": {
+   "value": 634.3,
+   "code": "sum(monthly)"
+  },
+  "frost_days_check": {
+   "value": 64.4,
+   "code": "sum(monthly), fiche annual 64.6"
+  }
+ },
+ "dropped": [
+  "Decree date of AOC Chablis Grand Cru (cahier des charges not reached)",
+  "Sunshine (no data at Chablis station)",
+  "Soil details specific to the grands crus beyond the atlas bedrock (cahier not reached); Kimmeridgian kept out of the cards"
+ ]
+}

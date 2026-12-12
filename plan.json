@@ -641,12 +641,13 @@
   {
    "slug": "deep-chablis-grand-cru",
    "place": "Chablis Grand Cru",
-   "atlas_id": "",
+   "atlas_id": "fr-inao-a147",
    "series": "",
    "not_before": "2026-12-12",
    "why": "Burgundy study path: seven grands crus on one Kimmeridgian slope above the Serein, frost protection",
-   "status": "planned",
-   "note": "Added 2026-12-05 to keep 6+ planned and 4+ classics. Slot 17:50. Look up the atlas id (Chablis grand cru outline) and source the 7 climats from INAO/BIVB; Auxerre station for Météo-France normals."
+   "status": "posted",
+   "note": "Added 2026-12-05 to keep 6+ planned and 4+ classics. Slot 17:50. Look up the atlas id (Chablis grand cru outline) and source the 7 climats from INAO/BIVB; Auxerre station for Météo-France normals.",
+   "slot": "2026-12-12T17:50+01:00"
   },
   {
    "slug": "deep-pessac-leognan",
@@ -697,6 +698,26 @@
    "why": "Tuscany study path: Bordeaux varieties on the Tuscan coast, the Sassicaia DOC inside Bolgheri",
    "status": "planned",
    "note": "Added 2026-12-11 to keep 6+ planned. Slot 17:50. Rules from the Bolgheri and Bolgheri Sassicaia disciplinari (Masaf); ISPRA or Aeronautica Militare 1991-2020 normals for a coastal station (Cecina, Donoratico or Grosseto)."
+  },
+  {
+   "slug": "deep-cornas",
+   "place": "Cornas",
+   "atlas_id": "fr-inao-a271",
+   "series": "",
+   "not_before": "2026-12-18",
+   "why": "Rhône study path: northern Rhône Syrah only, steep granite slopes on the right bank facing south-east, opposite Valence",
+   "status": "planned",
+   "note": "Added 2026-12-12 to keep 6+ planned and 4+ classics. Slot 17:50. Rules from the INAO cahier des charges; Météo-France normals at Valence or Montélimar."
+  },
+  {
+   "slug": "deep-corton",
+   "place": "Corton",
+   "atlas_id": "fr-inao-a165",
+   "series": "",
+   "not_before": "2026-12-19",
+   "why": "Burgundy study path: the only Côte de Beaune red grand cru, on the hill of Corton with Corton-Charlemagne for white",
+   "status": "planned",
+   "note": "Added 2026-12-12. Slot 17:50. INAO cahier des charges; Savigny-lès-Beaune Météo-France normals."
   }
  ]
 }

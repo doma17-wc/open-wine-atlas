@@ -862,6 +862,25 @@
     "Open Wine Atlas details-fr.json",
     "https://openwineatlas.com/places/france/gigondas"
    ]
+  },
+  {
+   "slug": "deep-chablis-grand-cru",
+   "place": "Chablis Grand Cru",
+   "slot": "2026-12-12T17:50+01:00",
+   "hook": "Why are all seven on one slope?",
+   "classic": true,
+   "style": "Pull-back opening already over the grand cru slope (zoom 13.7 to 12.95, bearing 40, no globe, labels off) with the outline placed below the hook from frame 0; title shortened to 2.3 s; layers Place, Climats, Terrain, Frost, Rain, Grapes (new Climats layer with a 7-climat area shares chart, 7th colour added to the shares palette; Frost replaces Heat and Sun: no sunshine at the Chablis station); climats shot pitched 36-42 with the Aspect overlay; 3D shot terrain 2.6 from the town looking N to NE at the slope, bearing 20 to 58, pitch 62-66, alt tint plus Slope; frost and rain on one shot zooming out from the slope (13.1 to 12.1) to the Chablis station marker at the foot of Bougros, frost-nights months chart with April labelled, rain two-station months chart vs Paris-Montsouris; grapes shot low over Les Clos looking SW (bearing 215-200) pitched 44-50 with Slope; quiz on a calm wide flat shot of the Serein valley; cover from the 3D shot; music alpine seed 63 (ambient); voice af_heart (female, en-us), music -4 dB base, ducked a further 6 dB under voice.",
+   "voice": "af_heart",
+   "music": "ambient",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-2076480193837514093",
+   "sources": [
+    "INAO product sheet Chablis Grand Cru https://www.inao.gouv.fr/node/32765/printable/pdf",
+    "Météo-France fiche 89068001 Chablis 1991-2020 https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_89068001.pdf",
+    "Météo-France fiche 75114001 Paris-Montsouris 1991-2020 https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf",
+    "Open Wine Atlas details-fr.json (fr-inao-a147, d440-d446)",
+    "Open Wine Atlas Study lesson 'Chablis and the Grand Auxerrois'",
+    "https://openwineatlas.com/places/france/chablis-grand-cru"
+   ]
   }
  ]
 }
