@@ -1,0 +1,535 @@
+{
+ "slug": "deep-pessac-leognan",
+ "id": "fr-inao-a61",
+ "duration": 55.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "dusk",
+  40
+ ],
+ "markers": [
+  {
+   "lng": -0.61268,
+   "lat": 44.81425,
+   "label": "Château Haut-Brion",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": -0.69111,
+   "lat": 44.83056,
+   "label": "Bordeaux-Mérignac station · 47 m",
+   "shots": [
+    4
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 440,
+    "bottom": 40
+   },
+   "cam": [
+    [
+     0,
+     -0.585,
+     44.8,
+     10.9,
+     -20,
+     28
+    ],
+    [
+     2.0,
+     -0.59,
+     44.765,
+     10.45,
+     -8,
+     20
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 6.0,
+   "fps": 6,
+   "pad": {
+    "top": 150,
+    "bottom": 420
+   },
+   "cam": [
+    [
+     0,
+     -0.59,
+     44.765,
+     10.45,
+     -8,
+     20
+    ],
+    [
+     6.0,
+     -0.59,
+     44.762,
+     10.4,
+     0,
+     14
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "crus",
+   "dur": 8.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -0.615,
+     44.808,
+     13.2,
+     10,
+     38
+    ],
+    [
+     8.5,
+     -0.614,
+     44.808,
+     13.45,
+     28,
+     44
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     -0.592,
+     44.738,
+     12.25,
+     75,
+     63
+    ],
+    [
+     6.5,
+     -0.584,
+     44.738,
+     12.4,
+     100,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 3.2
+  },
+  {
+   "name": "station",
+   "dur": 12.5,
+   "fps": 6,
+   "pad": {
+    "top": 250,
+    "bottom": 580
+   },
+   "cam": [
+    [
+     0,
+     -0.66,
+     44.8,
+     11.6,
+     0,
+     8
+    ],
+    [
+     4.0,
+     -0.645,
+     44.79,
+     11.0,
+     0,
+     0
+    ],
+    [
+     12.5,
+     -0.64,
+     44.785,
+     10.9,
+     6,
+     4
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 7.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 420
+   },
+   "cam": [
+    [
+     0,
+     -0.57,
+     44.72,
+     12.9,
+     200,
+     44
+    ],
+    [
+     7.0,
+     -0.57,
+     44.72,
+     13.1,
+     185,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 16.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -0.59,
+     44.76,
+     10.55,
+     0,
+     0
+    ],
+    [
+     16.0,
+     -0.59,
+     44.76,
+     10.7,
+     4,
+     4
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 2.3,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Pessac-Léognan",
+   "sub": "Why is Haut-Brion<br>classified twice?"
+  },
+  {
+   "kind": "chips",
+   "t0": 2.4,
+   "t1": 40.3,
+   "items": [
+    "Place",
+    "Crus",
+    "Gravel",
+    "Rain",
+    "Sun",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     2.4,
+     7.9
+    ],
+    [
+     7.9,
+     15.5
+    ],
+    [
+     15.5,
+     21.5
+    ],
+    [
+     21.5,
+     27.4
+    ],
+    [
+     27.4,
+     33.4
+    ],
+    [
+     33.4,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.6,
+   "t1": 7.8,
+   "kicker": "Layer 1 · The place",
+   "src": "INAO · Open Wine Atlas",
+   "n": "1987",
+   "u": "",
+   "c": "the northern Graves became its own appellation, partly inside the suburbs of&nbsp;Bordeaux."
+  },
+  {
+   "kind": "card",
+   "t0": 8.0,
+   "t1": 15.4,
+   "kicker": "Layer 2 · Two classifications",
+   "src": "bordeaux.com · Decanter · Open Wine Atlas",
+   "n": "2",
+   "u": "lists",
+   "c": "Haut-Brion: a first growth in 1855, the only red ranked from outside the Médoc. And a Cru Classé de&nbsp;Graves.",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Pessac · Haut-Brion",
+      "v": 1
+     },
+     {
+      "label": "Pauillac",
+      "v": 3
+     },
+     {
+      "label": "Margaux",
+      "v": 1
+     }
+    ]
+   },
+   "nt": "First growths today, by commune",
+   "count": {
+    "v": 2,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 15.6,
+   "t1": 21.4,
+   "kicker": "Layer 3 · Gravel",
+   "src": "Open Wine Atlas terrain · Study",
+   "n": "35",
+   "u": "m",
+   "c": "average height, 4 to 60&nbsp;m. Graves means gravel: it drains well and warms in the sun for late Cabernet&nbsp;Sauvignon.",
+   "count": {
+    "v": 35,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 21.6,
+   "t1": 27.3,
+   "kicker": "Layer 4 · Rain",
+   "src": "Météo-France normals 1991–2020",
+   "n": "925",
+   "u": "mm",
+   "c": "a year at Bordeaux-Mérignac, 47&nbsp;m, by the vineyards. Pauillac in the Médoc gets 857&nbsp;mm.",
+   "count": {
+    "v": 925,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     86.9,
+     66.9,
+     63.3,
+     75.6,
+     71.1,
+     70.4,
+     48.6,
+     56.7,
+     81.2,
+     83.3,
+     114.5,
+     106.4
+    ],
+    "b": [
+     87.3,
+     60.2,
+     56.7,
+     67.4,
+     61,
+     59.2,
+     42,
+     53.7,
+     70,
+     88.2,
+     110.9,
+     100.4
+    ],
+    "max": 125,
+    "bands": [],
+    "hot": [],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Mérignac 47&nbsp;m &nbsp;▢ Pauillac 26&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 27.5,
+   "t1": 33.3,
+   "kicker": "Layer 5 · Sun",
+   "src": "Météo-France normals 1991–2020",
+   "n": "2,070",
+   "u": "h",
+   "c": "of sun a year at Mérignac. July has 256&nbsp;hours and days of 27&nbsp;°C on&nbsp;average.",
+   "count": {
+    "v": 2070,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     89.8,
+     117.4,
+     170.2,
+     186,
+     220.8,
+     237.7,
+     256,
+     248.8,
+     208.8,
+     150.3,
+     100,
+     84.1
+    ],
+    "max": 290,
+    "bands": [],
+    "hot": [
+     6
+    ],
+    "labels": [
+     {
+      "m": 6,
+      "v": 256,
+      "text": "256"
+     }
+    ],
+    "legend": "<span style='color:#e2b45f'>■</span> Mérignac 47&nbsp;m &nbsp;·&nbsp; hours of sun"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 33.5,
+   "t1": 40.2,
+   "kicker": "Layer 6 · Grapes",
+   "src": "INAO · Open Wine Atlas",
+   "n": "10",
+   "u": "grapes",
+   "c": "6 red, 4 white. Reds blend Cabernet Sauvignon and Merlot, whites Sauvignon and Sémillon. Red and dry&nbsp;white.",
+   "count": {
+    "v": 10,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 40.4,
+   "t1": 43.6,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q1",
+   "u": "",
+   "c": "Which estate is in both the 1855 and the Graves classification?<br>A&nbsp;&nbsp;Château Margaux<br>B&nbsp;&nbsp;Château Haut-Brion<br>C&nbsp;&nbsp;Château Pape Clément"
+  },
+  {
+   "kind": "card",
+   "t0": 43.7,
+   "t1": 46.9,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q2",
+   "u": "",
+   "c": "In which year was Pessac-Léognan created?<br>A&nbsp;&nbsp;1855<br>B&nbsp;&nbsp;1953<br>C&nbsp;&nbsp;1987"
+  },
+  {
+   "kind": "card",
+   "t0": 47.0,
+   "t1": 50.2,
+   "kicker": "Test yourself",
+   "src": "Answers in the first comment",
+   "n": "Q3",
+   "u": "",
+   "c": "Which river flows along its eastern side?<br>A&nbsp;&nbsp;Dordogne<br>B&nbsp;&nbsp;Garonne<br>C&nbsp;&nbsp;Gironde"
+  },
+  {
+   "kind": "outro",
+   "t0": 50.3,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Pessac-<br>Léognan",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for 4,600 wine places",
+   "next": "Follow for the next one: Vosne-Romanée",
+   "srcs": "Sources: Météo-France normals 1991–2020 · INAO · bordeaux.com · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Pessac-Léognan",
+  "sub": "Why is Haut-Brion<br>classified twice?"
+ }
+}

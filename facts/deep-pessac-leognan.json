@@ -1,0 +1,251 @@
+{
+ "slug": "deep-pessac-leognan",
+ "place": "Pessac-Léognan",
+ "atlas_id": "fr-inao-a61",
+ "made": "2026-12-13",
+ "hook": {
+  "text": "Why is Haut-Brion classified twice?",
+  "answer": "First growth in the 1855 classification (the only red ranked from outside the Médoc) and Cru Classé de Graves (1953, revised 1959). bordeaux.com: 'the only winemaking estate in Bordeaux to be classified twice ... Château Haut-Brion, which also features in the 1855 Classification.'",
+  "urls": [
+   "https://www.bordeaux.com/en/classifications/graves/",
+   "https://en.wikipedia.org/wiki/First_Growth",
+   "web/data/details-fr.json (fr-bxcc-chateau-haut-brion classifications)",
+   "web/data/study.json lesson bordeaux-graves-sauternes"
+  ]
+ },
+ "station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "lat": "44°49'50\"N",
+  "lon": "0°41'28\"W",
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "note": "Read again today (fiche edited 06/10/2025): all monthly values identical to facts/deep-margaux.json. Mérignac is one of the 10 communes of the appellation (atlas details). meteofrance.com normals page shows different annual numbers (1174 mm, 2117.5 h) that do not match its own fiche; the fiche with monthly detail and stated period is used."
+ },
+ "comparison_station": {
+  "name": "Pauillac",
+  "id": "33314005",
+  "height_m": 26,
+  "service": "Météo-France",
+  "period": "1991-2020 (precipitation)",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33314005.pdf",
+  "note": "values from facts/deep-pauillac.json and deep-margaux.json, read from the fiche on earlier runs; fiche host not reachable from the shell today"
+ },
+ "monthly": {
+  "merignac_precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "merignac_precip_year": 924.9,
+  "pauillac_precip_mm": [
+   87.3,
+   60.2,
+   56.7,
+   67.4,
+   61,
+   59.2,
+   42,
+   53.7,
+   70,
+   88.2,
+   110.9,
+   100.4
+  ],
+  "pauillac_precip_year": 857,
+  "merignac_sun_h": [
+   89.8,
+   117.4,
+   170.2,
+   186,
+   220.8,
+   237.7,
+   256,
+   248.8,
+   208.8,
+   150.3,
+   100,
+   84.1
+  ],
+  "merignac_sun_year": 2069.8,
+  "merignac_tmax": [
+   10.5,
+   12,
+   15.5,
+   18,
+   21.7,
+   25,
+   27.1,
+   27.6,
+   24.2,
+   19.6,
+   14.1,
+   11
+  ],
+  "merignac_tmin": [
+   3.7,
+   3.6,
+   5.8,
+   8,
+   11.4,
+   14.6,
+   16.2,
+   16.3,
+   13.3,
+   10.7,
+   6.7,
+   4.4
+  ],
+  "merignac_rain_days_1mm_year": 122.5
+ },
+ "derived": {
+  "dist_station_to_haut_brion_km": {
+   "value": 6.4,
+   "how": "haversine station 44.83056,-0.69111 to atlas Haut-Brion 44.81425,-0.61268"
+  },
+  "dist_station_to_atlas_centre_km": {
+   "value": 15.0,
+   "how": "haversine to atlas centre 44.73278,-0.56095"
+  },
+  "precip_diff_mer_minus_pau_mm": {
+   "value": 67.9,
+   "how": "924.9-857"
+  },
+  "merignac_precip_apr_oct_mm": {
+   "value": 486.9,
+   "how": "sum Apr-Oct"
+  },
+  "checks": {
+   "P_sum": 924.9,
+   "PP_sum": 857.0,
+   "S_sum": 2069.9
+  },
+  "terrain_rise_m": {
+   "value": 56,
+   "how": "60-4 from atlas terrain e"
+  },
+  "grapes_count": {
+   "value": 10,
+   "how": "atlas grapes list: 6 red (Cabernet Franc, Cabernet Sauvignon, Carmenère, Cot, Merlot, Petit Verdot), 4 white (Muscadelle, Sauvignon, Sauvignon Gris, Sémillon)"
+  }
+ },
+ "claims": [
+  {
+   "claim": "Haut-Brion: first growth (Premier Grand Cru Classé) in 1855 and Cru Classé de Graves; the only estate classified twice",
+   "urls": [
+    "https://www.bordeaux.com/en/classifications/graves/",
+    "https://en.wikipedia.org/wiki/Classification_of_Graves_wine",
+    "web/data/details-fr.json"
+   ]
+  },
+  {
+   "claim": "Of the 61 classified reds of 1855 all but one came from the Médoc; the exception was Haut-Brion in Graves",
+   "url": "https://en.wikipedia.org/wiki/First_Growth"
+  },
+  {
+   "claim": "First growths today: Lafite Rothschild, Latour, Mouton Rothschild (Pauillac), Margaux (Margaux), Haut-Brion (Pessac, Graves)",
+   "urls": [
+    "https://www.decanter.com/learn/the-official-bordeaux-wine-classification-of-1855-41072",
+    "https://en.wikipedia.org/wiki/First_Growth"
+   ],
+   "chart": "Pessac 1, Pauillac 3, Margaux 1"
+  },
+  {
+   "claim": "Graves classification 1953, revised 1959; 16 classified growths then; all in Pessac-Léognan; 14 today after La Tour Haut-Brion and Laville Haut-Brion merged into La Mission Haut-Brion",
+   "urls": [
+    "https://www.bordeaux.com/en/classifications/graves/",
+    "https://en.wikipedia.org/wiki/Classification_of_Graves_wine"
+   ]
+  },
+  {
+   "claim": "Pessac-Léognan created in 1987 from the northern part of the Graves, partly within the suburbs of Bordeaux; red and dry white",
+   "urls": [
+    "web/data/study.json lesson bordeaux-graves-sauternes",
+    "web/data/details-fr.json atlas_note",
+    "https://en.wikipedia.org/wiki/Classification_of_Graves_wine (came into effect on September 9, 1987)"
+   ]
+  },
+  {
+   "claim": "10 communes incl. Pessac, Léognan, Mérignac, Talence",
+   "url": "web/data/details-fr.json communes (INAO)"
+  },
+  {
+   "claim": "Graves takes its name from its gravel soils; gravel drains freely and warms up in the sun, which helps late-ripening Cabernet Sauvignon",
+   "url": "web/data/study.json (lessons bordeaux-graves-sauternes and bordeaux-left-bank)",
+   "note": "atlas study text; INAO specification not reachable (robots)"
+  },
+  {
+   "claim": "Terrain 4 to 60 m, mean 35 m",
+   "value": "e=[4,35,60,15,53]",
+   "url": "web/data/details-fr.json terrain"
+  },
+  {
+   "claim": "Garonne 5.9 km from the appellation",
+   "url": "web/data/details-fr.json rivers"
+  },
+  {
+   "claim": "Rain 925 mm a year at Bordeaux-Mérignac (924.9), Pauillac 857 mm",
+   "urls": [
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33314005.pdf"
+   ]
+  },
+  {
+   "claim": "2,070 h of sun a year (2069.8); July 256 h; July mean max 27.1 °C, August 27.6 °C",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf"
+  },
+  {
+   "claim": "Max yield 60 hl/ha, min density 6,500 vines/ha, red and white",
+   "url": "web/data/details-fr.json (INAO data)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which estate is in both the 1855 and the Graves classification?",
+   "options": [
+    "A Château Margaux",
+    "B Château Haut-Brion",
+    "C Château Pape Clément"
+   ],
+   "answer": "B Château Haut-Brion",
+   "source": "https://www.bordeaux.com/en/classifications/graves/"
+  },
+  {
+   "q": "In which year was Pessac-Léognan created?",
+   "options": [
+    "A 1855",
+    "B 1953",
+    "C 1987"
+   ],
+   "answer": "C 1987",
+   "source": "study.json; https://en.wikipedia.org/wiki/Classification_of_Graves_wine"
+  },
+  {
+   "q": "Which river flows along the appellation's eastern side?",
+   "options": [
+    "A Dordogne",
+    "B Garonne",
+    "C Gironde"
+   ],
+   "answer": "B Garonne",
+   "source": "details-fr.json rivers; study.json"
+  }
+ ],
+ "dropped": [
+  "INAO cahier des charges not reachable (robots): rules taken from atlas INAO data",
+  "Vineyard area: atlas area_ha 4,487.3 is the delimited outline, not planted vines: not shown",
+  "History before 1855 (Pepys etc.) not sourced: left out",
+  "Grape shares: no official shares found"
+ ]
+}

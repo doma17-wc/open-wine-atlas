@@ -881,6 +881,27 @@
     "Open Wine Atlas Study lesson 'Chablis and the Grand Auxerrois'",
     "https://openwineatlas.com/places/france/chablis-grand-cru"
    ]
+  },
+  {
+   "slug": "deep-pessac-leognan",
+   "place": "Pessac-Léognan",
+   "slot": "2026-12-13T17:50+01:00",
+   "hook": "Why is Haut-Brion classified twice?",
+   "classic": true,
+   "style": "2 s pull-back from the Bordeaux side south over the appellation (zoom 10.9 to 10.45, bearing -20 to -8, no globe, labels off) with the outline below the hook from frame 0; layers Place, Crus, Gravel, Rain, Sun, Grapes (new Crus layer second answers the hook with a first growths by commune compare chart: Pessac 1, Pauillac 3, Margaux 1; Heat dropped, Rain and Sun kept with Mérignac charts, rain vs Pauillac); crus shot close over Pessac pitched 38-44 with a Château Haut-Brion marker; 3D shot terrain 3.2 looking east across the gravel to the Garonne and the right-bank côtes, bearing 75 to 100, pitch 63-66, alt tint plus Slope; rain and sun on one flat shot zooming out to the Bordeaux-Mérignac station marker; grapes shot low looking SSW (bearing 200-185) pitched 44-50 with Slope; quiz on a calm wide flat shot; video 55.5 s (outro 1 s longer for the voice); cover from the 3D shot; music dusk seed 40 (waltz); voice af_bella (female, en-us), music -4 dB base, ducked a further 6 dB under voice. Note: station label sits close to the chips row during rain/sun.",
+   "voice": "af_bella",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=6973136680210285937",
+   "sources": [
+    "Météo-France fiche 33281001 Bordeaux-Mérignac 1991-2020 https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+    "Météo-France fiche 33314005 Pauillac 1991-2020 https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33314005.pdf",
+    "bordeaux.com Graves classification https://www.bordeaux.com/en/classifications/graves/",
+    "Decanter 1855 classification https://www.decanter.com/learn/the-official-bordeaux-wine-classification-of-1855-41072",
+    "Wikipedia First Growth and Classification of Graves wine",
+    "Open Wine Atlas details-fr.json (fr-inao-a61, fr-bxcc-chateau-haut-brion)",
+    "Open Wine Atlas Study lesson 'Graves, Pessac-Léognan and Sauternes'",
+    "https://openwineatlas.com/places/france/pessac-leognan"
+   ]
   }
  ]
 }

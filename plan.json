@@ -652,12 +652,13 @@
   {
    "slug": "deep-pessac-leognan",
    "place": "Pessac-Léognan",
-   "atlas_id": "",
+   "atlas_id": "fr-inao-a61",
    "series": "",
    "not_before": "2026-12-13",
    "why": "Bordeaux study path: Graves gravel south of the city, the only Graves commune with a first growth (Haut-Brion), red and dry white",
-   "status": "planned",
-   "note": "Added 2026-12-06 to keep 4+ classics planned. Slot 17:50. Look up the atlas id; Bordeaux-Mérignac station sits right next to the appellation."
+   "status": "posted",
+   "note": "Added 2026-12-06 to keep 4+ classics planned. Slot 17:50. Look up the atlas id; Bordeaux-Mérignac station sits right next to the appellation.",
+   "slot": "2026-12-13T17:50+01:00"
   },
   {
    "slug": "deep-vosne-romanee",
@@ -718,6 +719,16 @@
    "why": "Burgundy study path: the only Côte de Beaune red grand cru, on the hill of Corton with Corton-Charlemagne for white",
    "status": "planned",
    "note": "Added 2026-12-12. Slot 17:50. INAO cahier des charges; Savigny-lès-Beaune Météo-France normals."
+  },
+  {
+   "slug": "deep-cote-des-blancs",
+   "place": "Côte des Blancs",
+   "atlas_id": "",
+   "series": "",
+   "not_before": "2026-12-20",
+   "why": "Champagne study path: the chalk slope south of Épernay planted almost only with Chardonnay, home of the blanc de blancs grand cru villages (Cramant, Avize, Oger, Le Mesnil-sur-Oger)",
+   "status": "planned",
+   "note": "Added 2026-12-13 to keep 6+ planned and 5+ classics. Slot 17:50. Check the atlas id (Champagne sub-area or grand cru villages); Reims-Prunay Météo-France normals; CIVC for grape shares."
   }
  ]
 }
