@@ -366,6 +366,64 @@ async def s_herm_where(pg, a):
     await herm_sheet(pg, "WHERE IT IS")
 
 
+async def _records(pg, scope="ALL", card=None):
+    """Records tab (Today > Records), scope ALL or a country code, scrolled so the card titled `card` sits near the top."""
+    await open_dash(pg, "records")
+    await pg.wait_for_timeout(1500)
+    if scope != "ALL":
+        await pg.evaluate("""(sc) => { const s = document.getElementById('rec-cc'); s.value = sc; s.dispatchEvent(new Event('change', {bubbles: true})); }""", scope)
+        await pg.wait_for_timeout(1800)
+    if card:
+        await pg.evaluate("""(h) => { const e = [...document.querySelectorAll('.rec-card h3')].find(x => x.innerText.trim().toUpperCase() === h);
+            if (!e) throw new Error('no card ' + h); e.closest('.rec-card').scrollIntoView({block: 'start'}); }""", card)
+        await pg.wait_for_timeout(900)
+
+
+async def s_rec_head(pg, a):
+    await _records(pg)
+
+
+async def s_rec_fr_steep(pg, a):
+    await _records(pg, "FR", "STEEPEST")
+
+
+async def s_rec_steep(pg, a):
+    await _records(pg, "ALL", "STEEPEST")
+
+
+async def s_rec_high(pg, a):
+    await _records(pg, "ALL", "HIGHEST")
+
+
+async def s_rec_north(pg, a):
+    await _records(pg, "ALL", "FARTHEST NORTH")
+
+
+async def s_rec_small(pg, a):
+    await _records(pg, "ALL", "SMALLEST")
+
+
+async def s_rec_rangen(pg, a):
+    await _sheet(pg, "fr-inao-a1220", 8000)
+
+
+async def s_rec_rangen_chips(pg, a):
+    await _sheet(pg, "fr-inao-a1220", 8000)
+    btn = pg.locator('button[aria-label="Expand"]:visible').first
+    if await btn.count():
+        await btn.click()
+        await pg.wait_for_timeout(1200)
+    await pg.evaluate("""() => { const e = document.getElementById('rec-sec'); if (!e || e.hidden) throw new Error('no records on sheet');
+        const b = document.getElementById('sh-body'); b.scrollTop += e.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; }""")
+    await pg.wait_for_timeout(1200)
+
+
+async def s_rec_rangen_map(pg, a):
+    await _sheet(pg, "fr-inao-a1220", 8000)
+    await pg.evaluate("document.querySelector('.sheet')?.classList.remove('open')")
+    await pg.wait_for_timeout(1500)
+
+
 SCENES = {
     "study-hub": ("Study tab: stats, review, the ten paths", "study", s_study_hub),
     "study-paths": ("The list of study paths", "study", s_study_paths),
@@ -408,6 +466,15 @@ SCENES = {
     "herm-wines": ("Place sheet: Hermitage, wines in the specification", None, s_herm_wines),
     "herm-producers": ("Place sheet: Hermitage, producers", None, s_herm_producers),
     "certs-table": ("Wine certifications compared: the table", None, s_certs_table),
+    "rec-head": ("Records: the top of the tab (whole world)", None, s_rec_head),
+    "rec-fr-steep": ("Records: France, steepest", None, s_rec_fr_steep),
+    "rec-steep": ("Records: whole world, steepest", None, s_rec_steep),
+    "rec-high": ("Records: whole world, highest", None, s_rec_high),
+    "rec-north": ("Records: whole world, farthest north", None, s_rec_north),
+    "rec-small": ("Records: whole world, smallest", None, s_rec_small),
+    "rec-rangen": ("Place sheet: Alsace grand cru Rangen", None, s_rec_rangen),
+    "rec-rangen-chips": ("Place sheet: Rangen, its records chips", None, s_rec_rangen_chips),
+    "rec-rangen-map": ("Map: Rangen above Thann, sheet closed", None, s_rec_rangen_map),
 }
 
 

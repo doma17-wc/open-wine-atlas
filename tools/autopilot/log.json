@@ -9612,5 +9612,189 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "map crop of the reel cover (top 990 px, text cut off) on the night background",
+  "title": "Morey Clos reel teaser, sub 'Which one has a single owner?'",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-3949515648798997946",
+  "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook map Pomerol, answers map Saint-Emilion",
+  "title": "Right Bank quiz: Pomerol and Saint-Émilion. Get all 4?",
+  "hook": "Pomerol and Saint-Émilion. Get all 4?",
+  "places": [
+   "Pomerol",
+   "Saint-Emilion"
+  ],
+  "question_keys": [
+   "bordeaux-right-bank#q11",
+   "bordeaux-right-bank#q12",
+   "bordeaux-right-bank#q14",
+   "bordeaux-right-bank#q16"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1398245839835252618",
+  "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow 'Morey-Saint-Denis, Burgundy', no sub, labels ON (climat names and hectares on the map), no_vines, total on, maxzoom 16, 4 places south to north, hook 3.0 s, place 2.9 s, total 3.3 s, member 3.4 s, preset dusk seed 82, music: waltz, 21.7 s",
+  "title": "Four grand crus. All named Clos. (Clos de Tart 7.5, Clos des Lambrays 8.8, Clos Saint-Denis 6.6, Clos de la Roche 16.9; total 39.8 ha; Clos de Tart single owner; all red; Morey also has part of Bonnes-Mares)",
+  "hook": "Four grand crus. All named Clos.",
+  "places": [
+   "Clos de Tart",
+   "Clos des Lambrays",
+   "Clos Saint-Denis",
+   "Clos de la Roche"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3656389526693101796",
+  "voice": "bm_fable"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "inside",
+  "style": "inside.py, 6 scenes plus end card, 25.9 s, preset south seed 84 (ambient); famous-ish place with a question in the first frame (Rangen sheet); new shots.py scenes rec-head, rec-fr-steep, rec-steep, rec-high, rec-north, rec-small, rec-rangen, rec-rangen-chips, rec-rangen-map (rec-rangen-map not used: map tiles offline, black base; rec-rangen window kept above the offline 'vineyard map could not be loaded' line)",
+  "title": "Inside the Atlas: Records (Rangen steepest in France 29.5°, French top ten steepest, world top ten steepest all German, highest West Elks 1,764 m, farthest north Dons, Denmark)",
+  "hook": "Where is France's steepest grand cru?",
+  "places": [
+   "Alsace grand cru Rangen",
+   "Goldwingert",
+   "West Elks",
+   "Dons"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: Inside reel built on records numbers (a ranking) instead of a tool walk-through",
+  "metricool_uuid": "-7437176248887393267",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7221156847351907618",
+  "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook map Côte Rôtie, answers map Hermitage",
+  "title": "Northern Rhône quiz: Syrah on granite. Get all 4?",
+  "hook": "Syrah on granite. Get all 4?",
+  "places": [
+   "Côte Rôtie",
+   "Hermitage"
+  ],
+  "question_keys": [
+   "rhone-south-northern-rhone#q1",
+   "rhone-south-northern-rhone#q13",
+   "rhone-south-northern-rhone#q14",
+   "rhone-south-northern-rhone#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-6245096166501824273",
+  "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Clos de Vougeot size (answer A, about 50 ha, given on the 20:20 story), with yesterday's Rosso di Montalcino answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bourgogne-cote-de-nuits#q14"
+  ],
+  "experiment": "",
+  "metricool_uuid": "5330749464423254450",
+  "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "frame of the inside-records reel (world steepest scene) scaled to 0.8 into the safe area",
+  "title": "Inside the Atlas story: 'Worldwide, all ten are in Germany.'",
+  "hook": "Worldwide, all ten are in Germany.",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7189189274569296336",
+  "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: why Right Bank reds are softer in youth (answer B, Merlot-led, still to show), with the Clos de Vougeot answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-right-bank#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "7132176859316308654",
+  "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 418 confirmed (418 on 12 Dec, +0). Followers 7,782 on 2026-12-12 (7,713 on 11 Dec, +69; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Merlot answer (B) still to show. First day of the 13 Dec programme: 12:10 back to map reel B Monday to Saturday, Inside weekly on Sundays only, 2 quiz carousels (09:05, 15:05), stories 08:50 12:50 15:30 18:50 20:20. Inside features used: study 8 Dec, Burgundy Deep 9 Dec, producer/saved/notebook 10 Dec, study games 11 Dec, place sheet 12 Dec, Records 13 Dec. Rangen sheet and Records chips work offline; satellite, 3D and map tiles do not (no shots possible). Data 6 to 12 Dec: map reels 1,300 to 3,247 (Vosne monopoles 3,247, Maranges 3,236, Saint-Bris 3,210, Loire only-one 3,127, Montrachet 3,071; Vouvray vs 1,300; Tavel 735); Inside reels 427 to 794, skip 72 to 80%; deep dives 1,587 to 4,468. Voices today: bm_fable (10:05) then bf_emma (12:10); tomorrow avoid bf_emma first. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Note: the 12 Dec Inside reel caption still said 'Try it free' (already published). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
