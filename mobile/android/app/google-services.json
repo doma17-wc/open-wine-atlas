@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "160129707936",
+    "project_id": "open-wine-atlas",
+    "storage_bucket": "open-wine-atlas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:160129707936:android:1cac71fe3e3c4c4cc37ec5",
+        "android_client_info": {
+          "package_name": "com.openwineatlas.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeu3xq8XJMDO-9uJL3jraGRht6sFzc8Xk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
