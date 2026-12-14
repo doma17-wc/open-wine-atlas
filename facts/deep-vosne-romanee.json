@@ -1,0 +1,290 @@
+{
+ "slug": "deep-vosne-romanee",
+ "place": "Vosne-Romanée",
+ "atlas_id": "fr-inao-a241",
+ "made": "2026-12-14",
+ "hook": {
+  "text": "France's smallest appellation is here.",
+  "answer": "La Romanée grand cru (0.8 ha in INAO geodata), in the commune of Vosne-Romanée.",
+  "sources": [
+   {
+    "name": "INAO product sheet Vosne-Romanée: 'La Romanée est, en surface, le plus petit des grands crus et la plus petite appellation de France'",
+    "url": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+   },
+   {
+    "name": "Open Wine Atlas INAO geodata fr-inao-a190 La Romanée area_ha 0.8, commune Vosne-Romanee",
+    "url": "web/data/details-fr.json"
+   }
+  ]
+ },
+ "topical": "No dated event this week; plan 'why' is the Burgundy study path (Côte de Nuits lesson: Vougeot and Vosne-Romanée). Kept, no event hook.",
+ "station": {
+  "name": "Dijon-Longvic",
+  "id": "21473001",
+  "height_m": 219,
+  "lat": 47.26778,
+  "lon": 5.08806,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf",
+  "note": "Values reused from facts/deep-gevrey-chambertin.json and deep-chambolle-musigny.json (same fiche). Nearest Météo-France fiche with sunshine."
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "precip_year": 924.9,
+  "sun_year": 2069.8
+ },
+ "monthly": {
+  "precip_mm": [
+   56.8,
+   42.9,
+   48.2,
+   57.5,
+   76.1,
+   65.8,
+   64.9,
+   62,
+   56.4,
+   73.6,
+   77.6,
+   61.6
+  ],
+  "precip_year_printed": 743.4,
+  "sun_h": [
+   60.8,
+   95.1,
+   159.8,
+   193.7,
+   215.5,
+   240.3,
+   256.9,
+   239.7,
+   190.9,
+   118,
+   66.5,
+   52.9
+  ],
+  "sun_year_printed": 1890.0,
+  "tm": [
+   2.7,
+   3.8,
+   7.5,
+   10.7,
+   14.6,
+   18.5,
+   20.8,
+   20.4,
+   16.4,
+   11.8,
+   6.5,
+   3.4
+  ],
+  "tx": [
+   5.6,
+   7.6,
+   12.5,
+   16.2,
+   20,
+   24.2,
+   26.7,
+   26.2,
+   21.7,
+   16.1,
+   9.7,
+   6.1
+  ],
+  "tn": [
+   -0.2,
+   0,
+   2.6,
+   5.2,
+   9.2,
+   12.8,
+   14.9,
+   14.6,
+   11,
+   7.6,
+   3.3,
+   0.7
+  ]
+ },
+ "derived": {
+  "station_to_aoc_centre_km": {
+   "value": 15.65,
+   "shown": "16 km north-east",
+   "how": "haversine Dijon-Longvic 47.26778,5.08806 to atlas centre 47.16106,4.95291"
+  },
+  "precip_apr_oct_mm": {
+   "value": 456.3,
+   "shown": "456",
+   "how": "sum(precip_mm[3:10])"
+  },
+  "tmean_apr_oct_C": {
+   "value": 16.17,
+   "how": "mean(tm[3:10])"
+  },
+  "wettest_months": {
+   "value": "Nov 77.6, May 76.1, Oct 73.6",
+   "how": "sorted(precip_mm)"
+  },
+  "sun_sum_check": {
+   "value": 1890.1,
+   "how": "sum(sun_h) vs printed 1890.0"
+  }
+ },
+ "claims": [
+  {
+   "claim": "Appellation area 233.9 ha (shown 234) in two communes: Vosne-Romanée and Flagey-Échezeaux",
+   "value": 233.9,
+   "source": "Open Wine Atlas INAO geodata fr-inao-a241; INAO sheet 'L'aire géographique couvre deux communes ... Flagey-Echézeaux et Vosne-Romanée'",
+   "url": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+  },
+  {
+   "claim": "In 1866 the most prestigious cru 'Romanée' was added to the village name 'Vosne'",
+   "value": 1866,
+   "source": "INAO sheet 'En 1866, le cru le plus prestigieux \"Romanée\" vient enrichir le nom du village initial \"Vosne\"'",
+   "url": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+  },
+  {
+   "claim": "8 grands crus (Echezeaux, Grands-Echezeaux, La Romanée, Romanée-Conti, La Tâche, Romanée-Saint-Vivant, Richebourg, La Grande Rue) and 14 premiers crus",
+   "value": [
+    8,
+    14
+   ],
+   "source": "INAO sheet",
+   "url": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+  },
+  {
+   "claim": "Echezeaux and Grands-Echezeaux lie in the commune of Flagey-Echezeaux",
+   "source": "Open Wine Atlas INAO geodata communes; study lesson",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "La Romanée is the smallest grand cru and the smallest appellation in France",
+   "source": "INAO sheet",
+   "url": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+  },
+  {
+   "claim": "Grand cru areas: La Romanée 0.8 ha, La Grande Rue 1.6, Romanée-Conti 1.8, La Tâche 6.1",
+   "value": [
+    0.8,
+    1.6,
+    1.8,
+    6.1
+   ],
+   "source": "Open Wine Atlas INAO geodata area_ha fr-inao-a190, a189, a222, a191",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "La Romanée lies just above Romanée-Conti (terrain 268-279 m vs 261-272 m)",
+   "source": "Open Wine Atlas atlas_note and terrain for fr-inao-a190 and a222",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Terrain 230 to 352 m, mean 264 m, dominant aspect E",
+   "value": [
+    230,
+    264,
+    352
+   ],
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Sunshine 1,890 h/yr Dijon-Longvic (219 m), 2,070 h Bordeaux-Mérignac",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  },
+  {
+   "claim": "Rain 743 mm/yr at Dijon-Longvic, 456 mm Apr-Oct; Mérignac 925 mm",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  },
+  {
+   "claim": "Vosne-Romanée is a red wine; main grape Pinot Noir",
+   "source": "INAO sheet 'L'AOP Vosne-Romanée est un vin rouge de Bourgogne'; atlas INAO wines (Red, main Pinot Noir N)",
+   "url": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+  },
+  {
+   "claim": "Max yield 58 hl/ha village, 56 premier cru, 49 grands crus (Romanée-Conti, La Tâche, Richebourg...); min 9,000 vines/ha",
+   "source": "INAO rules in the atlas (details-fr.json)",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Voice: 'The vines climb to 350 metres' (max terrain 352 m, rounded)",
+   "value": 352,
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Voice: rain 'spread over every month' (every month 42.9 to 77.6 mm at Dijon-Longvic)",
+   "value": [
+    42.9,
+    77.6
+   ],
+   "source": "Météo-France 1991-2020 fiche 21473001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  },
+  {
+   "claim": "Voice: Dijon-Longvic sun 'fewer than Bordeaux' (1,890 vs 2,070 h)",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "When did Vosne add Romanée to its name?",
+   "options": [
+    "1866",
+    "1892",
+    "1936"
+   ],
+   "answer": "A, 1866",
+   "source": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+  },
+  {
+   "q": "How many premiers crus does Vosne-Romanée have?",
+   "options": [
+    "6",
+    "14",
+    "41"
+   ],
+   "answer": "B, 14",
+   "source": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+  },
+  {
+   "q": "Which is the smallest appellation in France?",
+   "options": [
+    "La Tâche",
+    "Richebourg",
+    "La Romanée"
+   ],
+   "answer": "C, La Romanée",
+   "source": "https://www.inao.gouv.fr/node/34245/printable/pdf"
+  }
+ ],
+ "dropped": [
+  "Soils and geology: no INAO text on soils in the product sheet; not shown",
+  "Ownership/monopole details (Domaine de la Romanée-Conti etc.): only study lesson, kept out for time",
+  "La Grande Rue grand cru date (1992 in study lesson vs 1996 registration in atlas): kept out"
+ ]
+}

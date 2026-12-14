@@ -667,8 +667,9 @@
    "series": "",
    "not_before": "2026-12-14",
    "why": "Burgundy study path: the Côte de Nuits village of La Romanée, La Tâche and Richebourg, the grands crus neighbour just north of Nuits-Saint-Georges",
-   "status": "planned",
-   "note": "Added 2026-12-07 to keep 6+ planned and 4+ classics. Slot 17:50. Verify the grand cru list (Échezeaux and Grands-Échezeaux lie in Flagey) in INAO data; Savigny-lès-Beaune or Dijon-Longvic station for Météo-France normals."
+   "status": "posted",
+   "note": "Added 2026-12-07 to keep 6+ planned and 4+ classics. Slot 17:50. Verify the grand cru list (Échezeaux and Grands-Échezeaux lie in Flagey) in INAO data; Savigny-lès-Beaune or Dijon-Longvic station for Météo-France normals. Made 2026-12-14. Hook 'France's smallest appellation is here.' from the INAO product sheet (La Romanée). Climate: reused Météo-France Dijon-Longvic 1991-2020 fiche vs Bordeaux-Mérignac. Soils dropped (no INAO text).",
+   "slot": "2026-12-14T17:50+01:00"
   },
   {
    "slug": "deep-muscadet",

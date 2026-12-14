@@ -902,6 +902,23 @@
     "Open Wine Atlas Study lesson 'Graves, Pessac-Léognan and Sauternes'",
     "https://openwineatlas.com/places/france/pessac-leognan"
    ]
+  },
+  {
+   "slug": "deep-vosne-romanee",
+   "place": "Vosne-Romanée",
+   "slot": "2026-12-14T17:50+01:00",
+   "hook": "France's smallest appellation is here.",
+   "classic": true,
+   "style": "2 s push-in already over the Côte de Nuits (zoom 11.55 to 12.3, bearing -12 to 0, no globe, labels off) with outlines visible behind the hook from frame 0; title held to 3.3 s; layers Place, Grands crus, Terrain, Sun, Rain, Grapes (Grands crus second answers the hook with a smallest-grands-crus compare chart in hectares with decimals: La Romanée 0.8, La Grande Rue 1.6, Romanée-Conti 1.8, La Tâche 6.1; Heat dropped); crus shot close over La Romanée looking WNW (bearing -70 to -58) pitched 36-44 with Slope overlay and La Romanée marker; 3D slow orbit terrain 2.0 from the north-east looking SW past the Clos de Vougeot to the Vosne slope and combes, bearing 205 to 238, pitch 62-66, alt tint plus the Aspect overlay (not Slope); station shot zooms out north-east to Dijon-Longvic; NEW sun as a two-row compare chart (Dijon-Longvic vs Bordeaux-Mérignac hours); rain two-station months chart with May, Oct, Nov highlighted; grapes shot low looking W (bearing 262-276) pitched 44-50 with Slope; quiz on a calm wide flat shot; cover from the 3D shot; music warm seed 87 (ambient); voice bm_fable (male, en-gb), music -4 dB base, ducked a further 6 dB under voice. Note: Dijon-Longvic label passes near the chips row during the sun card.",
+   "music": "ambient",
+   "voice": "bm_fable",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-8457784951127258700",
+   "sources": [
+    "https://www.inao.gouv.fr/node/34245/printable/pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+    "Open Wine Atlas INAO geodata (web/data/details-fr.json)"
+   ]
   }
  ]
 }

@@ -1,0 +1,558 @@
+{
+ "slug": "deep-vosne-romanee",
+ "id": "fr-inao-a241",
+ "duration": 56.0,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "warm",
+  87
+ ],
+ "markers": [
+  {
+   "lng": 4.9486,
+   "lat": 47.1616,
+   "label": "La Romanée",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": 5.08806,
+   "lat": 47.26778,
+   "label": "Dijon-Longvic · 219 m",
+   "shots": [
+    4
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.965,
+     47.172,
+     11.55,
+     -12,
+     0
+    ],
+    [
+     2.0,
+     4.953,
+     47.161,
+     12.3,
+     0,
+     10
+    ]
+   ],
+   "layers": {},
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.953,
+     47.161,
+     12.3,
+     0,
+     10
+    ],
+    [
+     6.5,
+     4.953,
+     47.161,
+     12.5,
+     8,
+     22
+    ]
+   ],
+   "layers": {},
+   "labels": false
+  },
+  {
+   "name": "crus",
+   "dur": 8.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     4.9486,
+     47.1612,
+     14.4,
+     -70,
+     36
+    ],
+    [
+     8.5,
+     4.9486,
+     47.1612,
+     14.6,
+     -58,
+     44
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "terrain": 2.0,
+   "cam": [
+    [
+     0,
+     4.951,
+     47.1635,
+     13.8,
+     205,
+     62
+    ],
+    [
+     6.5,
+     4.951,
+     47.1635,
+     13.95,
+     238,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "aspect": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "station",
+   "dur": 12.5,
+   "fps": 6,
+   "pad": {
+    "top": 250,
+    "bottom": 580
+   },
+   "cam": [
+    [
+     0,
+     4.953,
+     47.161,
+     12.4,
+     0,
+     10
+    ],
+    [
+     4.5,
+     5.05,
+     47.235,
+     10.3,
+     0,
+     0
+    ],
+    [
+     12.5,
+     5.055,
+     47.24,
+     10.2,
+     5,
+     4
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 7.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 380
+   },
+   "cam": [
+    [
+     0,
+     4.9525,
+     47.1622,
+     14.5,
+     262,
+     44
+    ],
+    [
+     7.0,
+     4.9525,
+     47.1622,
+     14.7,
+     276,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 16.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.953,
+     47.161,
+     12.0,
+     0,
+     0
+    ],
+    [
+     16.0,
+     4.953,
+     47.161,
+     12.15,
+     -5,
+     4
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.3,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Vosne-Romanée",
+   "sub": "France's smallest<br>appellation is here."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.4,
+   "t1": 40.0,
+   "items": [
+    "Place",
+    "Grands crus",
+    "Terrain",
+    "Sun",
+    "Rain",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.4,
+     7.8
+    ],
+    [
+     7.8,
+     15.5
+    ],
+    [
+     15.5,
+     21.5
+    ],
+    [
+     21.5,
+     27.5
+    ],
+    [
+     27.5,
+     33.5
+    ],
+    [
+     33.5,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.5,
+   "t1": 5.4,
+   "kicker": "Layer 1 · The place",
+   "n": "234",
+   "u": "ha",
+   "c": "of appellation land in two communes: Vosne-Romanée and Flagey-Échezeaux.",
+   "src": "Open Wine Atlas (INAO geodata) · INAO",
+   "count": {
+    "v": 234,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 5.5,
+   "t1": 7.7,
+   "kicker": "Layer 1 · The place",
+   "n": "1866",
+   "u": "",
+   "c": "the year Vosne added the name of its most prestigious cru: Romanée.",
+   "src": "INAO"
+  },
+  {
+   "kind": "card",
+   "t0": 7.9,
+   "t1": 11.4,
+   "kicker": "Layer 2 · Grands crus",
+   "n": "8",
+   "u": "grands crus",
+   "c": "counted by INAO, with Échezeaux and Grands-Échezeaux in Flagey. Plus 14 premiers crus.",
+   "src": "INAO",
+   "count": {
+    "v": 8,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 11.5,
+   "t1": 15.4,
+   "kicker": "Layer 2 · Grands crus",
+   "n": "0.8",
+   "u": "ha",
+   "c": "La Romanée, just above Romanée-Conti: the smallest appellation in France.",
+   "src": "INAO · Open Wine Atlas (INAO geodata)",
+   "count": {
+    "v": 0.8,
+    "d": 1
+   },
+   "nt": "Smallest grands crus · ha",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "La Romanée",
+      "v": 0.8,
+      "d": 1
+     },
+     {
+      "label": "La Grande Rue",
+      "v": 1.6,
+      "d": 1
+     },
+     {
+      "label": "Romanée-Conti",
+      "v": 1.8,
+      "d": 1
+     },
+     {
+      "label": "La Tâche",
+      "v": 6.1,
+      "d": 1
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 15.6,
+   "t1": 21.4,
+   "kicker": "Layer 3 · Terrain",
+   "n": "264",
+   "u": "m",
+   "c": "average height, from 230 to 352&nbsp;m. The slope faces east, to the morning sun.",
+   "src": "Open Wine Atlas terrain",
+   "count": {
+    "v": 264,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 21.6,
+   "t1": 27.4,
+   "kicker": "Layer 4 · Sun",
+   "n": "1,890",
+   "u": "h",
+   "c": "of sunshine a year at Dijon-Longvic, 219&nbsp;m, 16&nbsp;km north-east.",
+   "src": "Météo-France normals 1991–2020",
+   "count": {
+    "v": 1890,
+    "d": 0
+   },
+   "nt": "Sunshine hours a year",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Dijon-Longvic",
+      "v": 1890
+     },
+     {
+      "label": "Bordeaux-Mérignac",
+      "v": 2070
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 27.6,
+   "t1": 33.4,
+   "kicker": "Layer 5 · Rain",
+   "n": "743",
+   "u": "mm",
+   "c": "of rain a year, 456&nbsp;mm of it from April to October. Bordeaux-Mérignac: 925&nbsp;mm.",
+   "src": "Météo-France normals 1991–2020",
+   "count": {
+    "v": 743.4,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     56.8,
+     42.9,
+     48.2,
+     57.5,
+     76.1,
+     65.8,
+     64.9,
+     62,
+     56.4,
+     73.6,
+     77.6,
+     61.6
+    ],
+    "b": [
+     86.9,
+     66.9,
+     63.3,
+     75.6,
+     71.1,
+     70.4,
+     48.6,
+     56.7,
+     81.2,
+     83.3,
+     114.5,
+     106.4
+    ],
+    "max": 120,
+    "bands": [],
+    "hot": [
+     4,
+     9,
+     10
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Dijon-Longvic 219&nbsp;m &nbsp; ▢ Bordeaux-Mérignac 47&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 33.6,
+   "t1": 36.7,
+   "kicker": "Layer 6 · Grapes",
+   "n": "Pinot Noir",
+   "u": "",
+   "c": "Vosne-Romanée is a red wine, made from Pinot Noir.",
+   "src": "INAO"
+  },
+  {
+   "kind": "card",
+   "t0": 36.8,
+   "t1": 39.9,
+   "kicker": "Layer 6 · Grapes",
+   "n": "58",
+   "u": "hl/ha",
+   "c": "maximum yield for village Vosne. Premier cru: 56. Grands crus: 49. At least 9,000 vines/ha.",
+   "src": "INAO rules (Open Wine Atlas)"
+  },
+  {
+   "kind": "card",
+   "t0": 40.1,
+   "t1": 43.4,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "When did Vosne add Romanée to its name?<br>A&nbsp;&nbsp;1866<br>B&nbsp;&nbsp;1892<br>C&nbsp;&nbsp;1936",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 43.5,
+   "t1": 46.8,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "How many premiers crus does Vosne-Romanée have?<br>A&nbsp;&nbsp;6<br>B&nbsp;&nbsp;14<br>C&nbsp;&nbsp;41",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 46.9,
+   "t1": 50.2,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "Which is the smallest appellation in France?<br>A&nbsp;&nbsp;La Tâche<br>B&nbsp;&nbsp;Richebourg<br>C&nbsp;&nbsp;La Romanée",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 50.3,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Vosne-<br>Romanée",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for 4,600 wine places",
+   "next": "Follow for the next one: Muscadet",
+   "srcs": "Sources: INAO · Météo-France normals 1991–2020 · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Vosne-Romanée",
+  "sub": "France's smallest<br>appellation is here."
+ }
+}
