@@ -1,9 +1,24 @@
 {
   "site": "https://www.openwineatlas.com",
   "revenuecat": {
-    "ios": "",
-    "android": "",
+    "ios": "appl_GjsiLaSKKPLGpyzhqRWrBXyeitD",
+    "android": "goog_FvwpkoSOrOgJwGLgKntzRSqTKXw",
     "entitlement": "premium",
-    "products": { "monthly": "owa_premium_monthly", "annual": "owa_premium_annual", "founding": "owa_premium_annual_founding" }
+    "products": {
+      "ios": {
+        "monthly": "owa_premium_monthly",
+        "annual": "owa_premium_annual",
+        "founding": "owa_premium_annual_founding"
+      },
+      "android": {
+        "monthly": "owa_premium:monthly",
+        "annual": "owa_premium:annual",
+        "founding": "owa_premium_founding:annual"
+      }
+    },
+    "offerings": {
+      "default": "default",
+      "founding": "founding"
+    }
   }
 }
