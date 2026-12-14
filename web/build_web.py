@@ -21,13 +21,13 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
-<title>Open Wine Atlas: map of the world's wine appellations</title>
-<meta name="description" content="Open map of the world's wine appellations, crus and vineyards: {N_PLACES} places in {N_COUNTRIES} countries with official outlines, grape rules, terrain and vintages.">
+<title>Open Wine Atlas: the interactive wine map of the world</title>
+<meta name="description" content="Interactive wine map of the world's appellations, crus and vineyards: {N_PLACES} places in {N_COUNTRIES} countries with official outlines, grape rules, terrain and vintages.">
 <link rel="canonical" href="https://www.openwineatlas.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Wine Atlas">
 <meta property="og:url" content="https://www.openwineatlas.com/">
-<meta property="og:title" content="Open Wine Atlas: map of the world's wine appellations">
+<meta property="og:title" content="Open Wine Atlas: the interactive wine map of the world">
 <meta property="og:description" content="Wine appellations, geographical indications, crus and single vineyards of {N_COUNTRIES} countries from official registers, with terrain, climate, vintages and soil for each place.">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{LD}</script>
