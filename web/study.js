@@ -492,7 +492,7 @@ async function start(title, qs, back, opts) {
   show();
 }
 function stop(toStudy) {
-  clearInterval(ticker);
+  clearInterval(ticker); clearTimeout(mapWatch);
   if (O.quizMark) O.quizMark(null);
   pinsOff(); hud(null);
   O.quizMode(false);
@@ -515,6 +515,7 @@ function frameFor(q) {
 function show() {
   const q = QZ.qs[QZ.i], el = card();
   QZ.answered = false;
+  clearTimeout(mapWatch);
   O.quizMode(q.map === "find" ? "find" : true);
   unmark();
   const G = QZ.game, fast = G && (G.id === "blitz" || G.id === "chain"), ends = QZ.test ? QZ.test.ends : G && G.ends;
@@ -556,7 +557,7 @@ function show() {
   // the map: an outlined place for "identify", the area around for "find", the place itself for other questions about a place
   if (q.map) {
     const b = frameFor(q); if (b) O.fitTo(b, "appellation");
-    if (q.map === "identify") setTimeout(() => mark(q.place), 50);
+    if (q.map === "identify") { setTimeout(() => mark(q.place), 50); watchMap(q); }
   }
   // the options of a question on the map, numbered like the buttons
   else if (q.optIds) setTimeout(() => showOptions(q), 30);
@@ -567,9 +568,42 @@ function show() {
     if (r) setTimeout(() => mark(q.place), 50);
   }
 }
+// "which place is outlined": the question is the outline. When the map does not draw it (tiles that do not arrive
+// on a slow or broken connection, a page left open across a new release), ask the tiles again once, and then offer
+// to try again or to skip the question, so nobody answers a blank map and nobody is scored on it
+let mapWatch = 0;
+function watchMap(q) {
+  clearTimeout(mapWatch);
+  if (!O.quizSeen) return;
+  const me = QZ, i = QZ.i, t0 = Date.now();
+  let asked = false;
+  const check = () => {
+    if (QZ !== me || QZ.i !== i || QZ.answered || QZ.ended) return;
+    if (O.quizSeen(q.place)) { const s = $("qz-slow"); if (s) s.remove(); return; }
+    const t = Date.now() - t0;
+    if (t > 4500 && !asked && O.refreshTiles) { asked = true; O.refreshTiles(); setTimeout(() => { if (QZ === me && QZ.i === i) mark(q.place); }, 400); }
+    if (t > 9000) return slowMap();
+    mapWatch = setTimeout(check, 900);
+  };
+  mapWatch = setTimeout(check, 2500);
+}
+function slowMap() {
+  const el = card(); if (!el || $("qz-slow")) return;
+  const box = document.createElement("div"); box.id = "qz-slow"; box.className = "qz-slow";
+  box.innerHTML = "<p>" + t_("The map is not showing the outline yet.") + '</p><div class="qz-row"><button class="ghost" data-qz="map-retry">' + t_("Try again") + '</button><button class="ghost" data-qz="skip">' + t_("Skip this question") + "</button></div>";
+  const o = el.querySelector(".qz-o"); if (o) o.before(box); else el.appendChild(box);
+}
+function skipQ() {
+  clearTimeout(mapWatch);
+  QZ.qs.splice(QZ.i, 1);
+  if (!QZ.qs.length) return stop(true);
+  if (QZ.i >= QZ.qs.length) return finish();
+  show();
+}
 function answer(ok, chosen, pts, note) {
   if (QZ.answered) return;
   QZ.answered = true;
+  clearTimeout(mapWatch); { const s = $("qz-slow"); if (s) s.remove(); }
   const q = QZ.qs[QZ.i], el = card(), G = QZ.game;
   if (G) { gameCount(ok); G.streak = ok ? G.streak + 1 : 0; G.score += pts != null ? pts : ok ? 1 : 0; if (ok) QZ.right++; save(); }
   else { countAnswer(q.key, ok); if (ok) QZ.right++; else QZ.missed.push(q.key); }
@@ -717,6 +751,13 @@ document.addEventListener("click", (e) => {
   if (a === "close") stop(true);
   else if (a === "next") next();
   else if (a === "giveup") answer(false, -1);
+  else if (a === "skip" && !QZ.answered) skipQ();
+  else if (a === "map-retry" && !QZ.answered) {
+    const q = QZ.qs[QZ.i], s = $("qz-slow"); if (s) s.remove();
+    if (O.refreshTiles) O.refreshTiles();
+    const bb = frameFor(q); if (bb) O.fitTo(bb, "appellation");
+    setTimeout(() => mark(q.place), 300); watchMap(q);
+  }
   else if (a === "missed") missedAgain();
   else if (a === "mapstyle") {
     QZ.styles = !QZ.styles; b.setAttribute("aria-expanded", String(QZ.styles));
@@ -1084,6 +1125,82 @@ function diffHtml() {
   return '<div class="seg gm-diff" role="radiogroup" aria-label="' + esc(t_("Difficulty")) + '">' + DIFFS.map(([k, l]) => '<button type="button" role="radio" data-gm-diff="' + k + '" aria-checked="' + (diff() === k) + '">' + t_(l) + "</button>").join("") + "</div>";
 }
 // a second review button for the region chosen next to the games, when some of the due cards belong to it
+// ---------- the study set: the regions a member works on now, finer than the paths (Champagne without Alsace and the
+// Loire, Oregon and Washington without California, or only Napa Valley). The practice test, the drills and the review
+// keep to it. Kept as tree keys or place ids in plan.focus, synced with the account like the rest of the study.
+const setKeys = () => { const f = ST().plan.focus; return Array.isArray(f) ? f.filter((k) => O.tnode(k) || O.byId.has(k)) : []; };
+let SET_MEMO = null;
+function setOf(keys = setKeys()) {
+  if (!keys.length) return null;
+  const sig = keys.join("|");
+  if (SET_MEMO && SET_MEMO.sig === sig) return SET_MEMO;
+  const places = new Set(keys.concat(placesIn(keys).map((r) => r[1])));
+  SET_MEMO = { sig, keys, places, has: (id) => !!id && (places.has(id) || (O.byId.has(id) ? O.pathOf(id) || [] : []).some((k) => keys.includes(k))) };
+  return SET_MEMO;
+}
+// the places a lesson is about: its sections, its questions and its cards
+function lessonPlaces(l) {
+  if (!l._places) { l._places = new Set(); l.sections.forEach((s) => (s.places || []).forEach((id) => l._places.add(id))); l.questions.forEach((q) => q.place && l._places.add(q.place)); (l.cards || []).forEach((c) => c.place && l._places.add(c.place)); }
+  return l._places;
+}
+const lessonIn = (l, S) => [...lessonPlaces(l)].some((id) => S.has(id));
+function setPath() {
+  const S = setOf(); if (!S) return null;
+  const lessons = []; DATA.paths.forEach((P) => P.lessons.forEach((l) => { if (lessonIn(l, S)) lessons.push(l); }));
+  return { id: "set", title: t_("My study set"), scope: S.keys, lessons };
+}
+function cardInSet(key, S) {
+  const p = key.split(":");
+  if (p[0] === "l" || p[0] === "f") { const l = DATA.byLesson.get(p[1]); return !!l && lessonIn(l, S); }
+  if (p[0] === "g") return S.has(p.slice(2).join(":"));
+  return false;
+}
+async function setReviewQs() {
+  const S = setOf(); if (!S) return [];
+  const keys = dueKeys().filter((k) => cardInSet(k, S)).slice(0, 20);
+  return (await Promise.all(keys.map((k) => fromKey(k).catch(() => null)))).filter(Boolean);
+}
+// the box on the study page: what is in the set, and the way to change it
+function setHtml() {
+  const keys = setKeys();
+  return '<div class="ss-box"><div><b>' + t_("My study set") + "</b><span>" + (keys.length ? keys.map((k) => esc(nameOf(k))).join(" · ") : t_("Choose the regions you are studying now. The test, the drills and the review keep to them.")) + "</span></div>" +
+    '<button class="mini-btn" data-ss-open="1">' + (keys.length ? t_("Change") : t_("Choose regions")) + "</button></div>";
+}
+// the picker: every region of the paths, and inside each the areas with at least three places, two levels down
+function setRowsHtml() {
+  const on = new Set(setKeys()), cnt = (k) => { const n = O.tnode(k); return n ? n[4] || 0 : 0; };
+  const row = (k, d) => {
+    const n = cnt(k), kids = d < 2 ? (O.kidsOf(k) || []).filter((c) => cnt(c) >= 3).sort((a, b) => cnt(b) - cnt(a)).slice(0, 14) : [];
+    return '<label class="ss-row" style="--d:' + d + '"><input type="checkbox" data-ss-key="' + esc(k) + '"' + (on.has(k) ? " checked" : "") + "><span>" + esc(nameOf(k)) + "</span>" + (n ? "<small>" + t_("{n} places", { n: O.fmtN(n) }) + "</small>" : "") + "</label>" + kids.map((c) => row(c, d + 1)).join("");
+  };
+  return DATA.paths.filter((p) => p.scope && p.scope.length).map((p) => '<div class="ss-group"><h4>' + esc(p.title) + "</h4>" + p.scope.map((k) => row(k, 0)).join("") + "</div>").join("");
+}
+function setView() {
+  const n = setKeys().length;
+  return '<div class="st-nav"><button class="mini-btn" data-ss-close="1">← ' + t_("Study") + "</button></div>" +
+    '<h3 class="st-title">' + t_("My study set") + "</h3>" +
+    '<p class="lead">' + t_("Tick the regions you are studying now. A region includes everything inside it. Add the next one when you get to it.") + "</p>" +
+    '<div class="row"><button class="primary" data-ss-close="1">' + t_("Done") + "</button>" + (n ? '<button class="mini-btn" data-ss-clear="1">' + t_("Clear the set") + "</button>" : "") + "</div>" +
+    '<div class="ss-list">' + setRowsHtml() + "</div>";
+}
+document.addEventListener("change", (e) => {
+  const c = e.target.closest && e.target.closest("[data-ss-key]"); if (!c) return;
+  const pl = ST().plan, k = c.dataset.ssKey, cur = setKeys().filter((x) => x !== k);
+  pl.focus = c.checked ? cur.concat([k]) : cur;
+  save();
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-ss-open], [data-ss-close], [data-ss-clear], [data-ss-drill], [data-ss-map], [data-ss-review]");
+  if (!b || !DATA) return;
+  const d = b.dataset;
+  if (d.ssOpen) { VIEW = Object.assign({}, VIEW, { set: true }); return O.renderDash(); }
+  if (d.ssClose) { VIEW = Object.assign({}, VIEW, { set: false }); return O.renderDash(); }
+  if (d.ssClear) { ST().plan.focus = []; save(); return O.renderDash(); }
+  const P = setPath(); if (!P) return;
+  const back = Object.assign({}, VIEW);
+  if (d.ssReview) return begin(t_("Review") + ": " + t_("My study set"), setReviewQs, back);
+  return begin(t_("My study set") + " · " + (d.ssMap ? t_("Map quiz") : t_("Region drill")), () => drillQs(P, d.ssMap ? MAP_KINDS : ALL_KINDS, SESSION, !d.ssMap && diff() === "hard"), back);
+});
 function regionReviewBtn() {
   const p = ST().plan.gscope ? gameScope() : null, n = p && DATA ? dueIn(p.id).length : 0;
   return n ? '<button class="mini-btn" data-st="review" data-st-path="' + esc(p.id) + '">' + t_("Only {region}: {n}", { region: esc(p.title), n }) + "</button>" : "";
@@ -1231,13 +1348,17 @@ function weakPath() {
 const sigQ = (q) => q.options && q.answer != null && !q.two ? q.options.map(plain).sort().join("|") + "=" + plain(q.options[q.answer]) : q.key;
 async function testQs(N = TEST_N) {
   await loadData();
-  const cards = ST().cards, now = Date.now();
+  const cards = ST().cards, now = Date.now(), S = setOf();
   // never seen first, then missed or due, then the ones known; among equals the one answered longest ago
   const rankOf = (q) => { const c = cards[q.key]; return !c ? 0 : c.due <= now || c.b <= 1 ? 1 : 2; };
   // one question from a lesson at a time, the lessons seen least first: test after test goes through the whole programme
   const lessons = [];
   DATA.paths.forEach((P) => P.lessons.forEach((l) => {
-    const qs = shuffle(l.questions.map((q) => lessonQ(l, q))).sort((a, b) => rankOf(a) - rankOf(b) || ((cards[a.key] || {}).last || 0) - ((cards[b.key] || {}).last || 0));
+    // with a study set: only its lessons, and no question about a place outside it; from the general paths
+    // (foundations, winemaking) only the questions about a place of the set
+    if (S && !lessonIn(l, S)) return;
+    const regional = P.scope && P.scope.length;
+    const qs = shuffle(l.questions.filter((q) => !S || (q.place ? S.has(q.place) : regional)).map((q) => lessonQ(l, q))).sort((a, b) => rankOf(a) - rankOf(b) || ((cards[a.key] || {}).last || 0) - ((cards[b.key] || {}).last || 0));
     if (qs.length) lessons.push({ pid: P.id, qs, seen: qs.filter((q) => cards[q.key]).length / qs.length });
   }));
   shuffle(lessons).sort((a, b) => a.seen - b.seen);
@@ -1254,7 +1375,9 @@ async function testQs(N = TEST_N) {
   // the rest from the atlas data of two paths, without the questions answered by a click on the map
   const kinds = ALL_KINDS.filter((k) => k !== "find");
   const extra = Math.ceil(N * 0.15);
-  for (const P of shuffle(DATA.paths.filter((x) => x.scope && x.scope.length)).slice(0, 2)) {
+  // with a study set the atlas questions come from the set, and they fill the test when the set has few lessons
+  if (S) { try { for (const q of await drillQs(setPath(), kinds, N + 6)) { if (out.length >= N) break; take(q); } } catch (e) {} }
+  else for (const P of shuffle(DATA.paths.filter((x) => x.scope && x.scope.length)).slice(0, 2)) {
     try { let n = 0; for (const q of await drillQs(P, kinds, extra + 2)) { if (n < extra && take(q)) n++; } } catch (e) {}
   }
   return shuffle(out).slice(0, N);
@@ -1314,23 +1437,26 @@ function feedbackRow() {
 function todayHtml() {
   const s = ST(), pl = s.plan; syncExam(pl);
   const cfg = testCfg(), due = dueKeys().length, weak = weakPath(), tests = Array.isArray(pl.tests) ? pl.tests : [], last = tests[tests.length - 1];
-  const mine = pl.gscope ? gamePaths().find((p) => p.id === pl.gscope) : null;
+  const mine = pl.gscope ? gamePaths().find((p) => p.id === pl.gscope) : null, S = setOf(), sdue = S ? dueKeys().filter((k) => cardInSet(k, S)).length : 0;
   const days = /^\d{4}-\d{2}-\d{2}$/.test(pl.date || "") ? Math.round((new Date(pl.date + "T00:00:00") - new Date(dayStr() + "T00:00:00")) / 864e5) : null;
-  const step = (n, title, sub, btn) => '<li><span class="sd-n">' + n + '</span><div><b>' + title + "</b><small>" + sub + "</small></div>" + btn + "</li>";
+  const step = (n, title, sub, btn) => '<li><span class="sd-n">' + n + '</span><div><b>' + title + "</b><small>" + sub + "</small></div><span class=\"sd-btns\">" + btn + "</span></li>";
   return '<section class="sd">' + feedbackRow() + (examsOf(pl).length ? examsHtml(pl) : "") + '<div class="sd-exam">' +
     '<label>' + t_("I am preparing for") + '<select id="sd-exam"><option value="">' + t_("Choose…") + "</option>" + examOptions(pl) + "</select></label>" +
     '<label>' + t_("Exam date") + '<input type="date" id="sd-date" value="' + esc(pl.date || "") + '"></label>' +
     '<div class="sd-count"><b>' + (days == null ? "–" : Math.max(0, days)) + "</b><span>" + (days == null ? t_("add your exam date") : days < 0 ? t_("the exam date has passed") : days === 1 ? t_("day to your exam") : t_("days to your exam")) + "</span></div></div>" +
-    examCard(pl) + levelHtml() +
+    examCard(pl) + levelHtml() + setHtml() +
     "<h3>" + t_("Today, about 20 minutes") + '</h3><ol class="sd-steps">' +
     step(1, t_("Review the cards that are due"), due ? t_("{n} cards are waiting.", { n: due }) : t_("Nothing is due. A region drill makes new cards."),
-      '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button>" + regionReviewBtn()) +
-    // the region chosen next to the games comes before the weak spot worked out from the scores
-    (mine ? step(2, t_("Work on your region: {name}", { name: esc(mine.title) }), t_("The region you chose next to the games."),
+      '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button>" +
+      (S ? (sdue ? '<button class="mini-btn" data-ss-review="1">' + t_("Only my study set: {n}", { n: sdue }) + "</button>" : "") : regionReviewBtn())) +
+    // the study set first, then the region chosen next to the games, then the weak spot worked out from the scores
+    (S ? step(2, t_("Work on your study set"), esc(S.keys.map(nameOf).join(" · ")),
+      '<button class="mini-btn" data-ss-drill="1">' + t_("Region drill") + '</button><button class="mini-btn" data-ss-map="1">' + t_("Map quiz") + "</button>")
+    : mine ? step(2, t_("Work on your region: {name}", { name: esc(mine.title) }), t_("The region you chose next to the games."),
       '<button class="mini-btn" data-st-drill="' + esc(mine.id) + '">' + t_("Region drill") + "</button>")
     : weak ? step(2, t_("Work on your weak spot: {name}", { name: esc(weak.path.title) }), weak.started ? t_("This path has your lowest scores.") : t_("You have not started this path yet."),
       '<button class="mini-btn" data-st-drill="' + esc(weak.path.id) + '">' + t_("Region drill") + "</button>") : "") +
-    step(mine || weak ? 3 : 2, t_("Take a practice test"), last ? t_("Last result: {right} of {n} on {date}.", { right: last.right, n: last.n, date: esc(last.d) }) : t_("{n} questions in {m} minutes.", { n: cfg.n, m: cfg.min }),
+    step(S || mine || weak ? 3 : 2, t_("Take a practice test"), (S ? t_("Only your study set.") + " " : "") + (last ? t_("Last result: {right} of {n} on {date}.", { right: last.right, n: last.n, date: esc(last.d) }) : t_("{n} questions in {m} minutes.", { n: cfg.n, m: cfg.min })),
       '<button class="mini-btn" data-st="test">' + t_("Start the test") + "</button>") +
     '</ol><div class="row"><button class="mini-btn" data-st="progress">' + t_("Show my progress on the map") + "</button></div>" +
     '<p class="note">' + t_("Private preview: you see this because the atlas team invited you. Please do not share screenshots yet.") + "</p></section>";
@@ -1378,6 +1504,7 @@ function render() {
     loadData().then(() => O.renderDash()).catch(() => { const b = $("dashBody"); if (b) b.innerHTML = '<p class="lead">' + t_("The lessons could not be loaded right now.") + "</p>"; });
     return '<p class="lead">' + t_("Loading…") + "</p>";
   }
+  if (VIEW.set) return setView();
   if (VIEW.lesson && DATA.byLesson.has(VIEW.lesson)) return lessonView(DATA.byLesson.get(VIEW.lesson));
   if (VIEW.path && DATA.byPath.has(VIEW.path)) return pathView(DATA.byPath.get(VIEW.path));
   return hub();
@@ -1829,6 +1956,7 @@ css.textContent = `
 .qz-f.ok { border-left-color: #6f9d5a; } .qz-f.no { border-left-color: #b45f4f; }
 .qz-why { margin: 6px 0 0; color: var(--muted, #8d877c); }
 .qz-type { display: flex; gap: 8px; } .qz-type input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line, #2a2a31); background: var(--bg3); color: inherit; font: inherit; }
+.qz-slow { margin: 10px 0 12px; padding: 10px 12px; border: 1px solid var(--gold-line); border-radius: 10px; font-size: 13px; } .qz-slow p { margin: 0 0 8px; } .qz-slow .qz-row { margin: 0; }
 .qz-type input:focus { outline: none; border-color: var(--gold-line); } .qz-type.right input { border-color: var(--vine); } .qz-type.wrong input { border-color: var(--err); }
 .qz-type button { padding: 10px 14px; border-radius: 10px; }
 .qz-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -1953,6 +2081,12 @@ css.textContent = `
 .sd-medal.on { color: var(--parchment); } .sd-medal.on i { background: var(--gold); border-color: var(--gold); color: var(--on-gold); } .sd-medal.on i::after { background: var(--copper); }
 .sd-medal.now i { box-shadow: 0 0 0 3px var(--bg1), 0 0 0 4px var(--gold); }
 .sd-medal small { font-family: var(--f-mono); font-size: 11px; }
+.sd-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ss-box { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 14px 0; padding: 12px 14px; border: 1px solid var(--gold-line); border-radius: 12px; }
+.ss-box > div { display: grid; gap: 3px; min-width: 0; } .ss-box span { color: var(--muted, #8d877c); font-size: 13px; }
+.ss-list { display: grid; gap: 14px; margin-top: 14px; } .ss-group h4 { margin: 0 0 4px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #8d877c); }
+.ss-row { display: flex; gap: 10px; align-items: center; padding: 7px 0 7px calc(var(--d) * 22px); border-top: 1px solid var(--line); cursor: pointer; }
+.ss-row small { margin-left: auto; color: var(--muted, #8d877c); } .ss-row input { accent-color: var(--gold, #e7c06a); }
 .sd-steps { list-style: none; margin: 0; padding: 0; display: grid; }
 .sd-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
 .sd-steps li:first-child { border-top: 0; }

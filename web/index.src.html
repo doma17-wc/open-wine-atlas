@@ -1357,7 +1357,9 @@ function addOverview() {
       "text-offset": ["case", ["==", ["get", "ol"], "point"], ["literal", [0, 0.7]], ["literal", [0, 0]]],
       "symbol-sort-key": ["-", 0, ["get", "ha"]] },
     paint: { "text-color": ["case", ["in", ["get", "rank"], ["literal", TOP]], C.gold, "#cbbfa9"], "text-halo-color": "rgba(11,11,13,.9)", "text-halo-width": 1.4 } }, "app");
-  addTreeHl("ov", ["appellations"], { maxzoom: 10.6 }, "ov-labels");
+  // the INAO parcel files take over from zoom 10.5; every other outline (Champagne communes, AVAs, the rest of the
+  // world) has only the overview, so its highlight and quiz outline must stay on when the map zooms in further
+  addTreeHl("ov", ["appellations"], { filter: ["any", ["!=", ["get", "src"], "inao"], ["<", ["zoom"], 10.6]] }, "ov-labels");
   deepStyleLayers();
 }
 
@@ -4319,6 +4321,25 @@ function quizMark(id, at) {
   const el = document.createElement("div"); el.className = "qz-pin"; el.innerHTML = "<b></b><i></i>";
   qzPin = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(c).addTo(map);
 }
+// is the outline of a quiz place drawn on the screen now? (study.js watches the map with it)
+function quizSeen(id) {
+  try {
+    const layers = map.getStyle().layers.filter((l) => /-qzl$/.test(l.id) && map.getLayer(l.id)).map((l) => l.id);
+    return map.queryRenderedFeatures({ layers }).some((f) => f.properties && f.properties.id === id);
+  } catch (e) { return true; }
+}
+// tiles that did not arrive (a dropped connection, a file replaced by a new release while the page was open):
+// forget what the archives remember and ask every vector source again
+function refreshTiles() {
+  try {
+    (protocol.tiles || new Map()).forEach((pm) => { try { if (pm.source && pm.source.url) { const pr = pm.cache.invalidate(pm.source); if (pr && pr.catch) pr.catch(() => {}); } } catch (e) {} });
+    Object.entries(map.getStyle().sources).forEach(([id, s]) => {
+      const src = map.getSource(id);
+      if (s.type === "vector" && typeof s.url === "string" && s.url.startsWith("pmtiles://") && src && src.setUrl) src.setUrl(s.url);
+    });
+    map.triggerRepaint();
+  } catch (e) {}
+}
 // tile sources are added as the map moves into a region: mark the place in each new one as it arrives
 map.on("idle", () => { if (QZID) applyQuizMark(); });
 map.on("sourcedata", (e) => { if (QZID && e.sourceDataType === "metadata" && Object.keys(map.getStyle().sources).length !== qzSrcN) applyQuizMark(); });
@@ -6060,7 +6081,7 @@ if (WEB) {
     renderDash: () => { if (!$("dash").hidden) renderDash(); }, toast, esc, t_, search, placeOf, recOf, kindOf, cname, store, LOCALE,
     // for study.js
     get INDEX() { return INDEX; }, byId, getDetails, fitTo, markSelected, clearSelected, quizMode, placesAt, closeDash, goTo,
-    tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; }, quizMark, quizPins, toggleSaved, mapImage, setBase, get baseMap() { return baseMap; },
+    tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; }, quizMark, quizPins, quizSeen, refreshTiles, toggleSaved, mapImage, setBase, get baseMap() { return baseMap; },
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
     get preview() { return PREVIEW; }, setPreview, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for forum.js
