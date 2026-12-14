@@ -4,6 +4,6 @@
     "ios": "",
     "android": "",
     "entitlement": "premium",
-    "products": { "monthly": "owa_premium_monthly", "annual": "owa_premium_annual" }
+    "products": { "monthly": "owa_premium_monthly", "annual": "owa_premium_annual", "founding": "owa_premium_annual_founding" }
   }
 }

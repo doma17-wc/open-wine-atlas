@@ -45,7 +45,8 @@ npm run ios                       # opens Xcode (on a Mac)
    Set `aps-environment` to `production` for the store build.
 3. **Android**: put `google-services.json` from Firebase in `android/app/`. Create the upload key and keep it safe
    (Play App Signing keeps the app key).
-4. **RevenueCat**: products `owa_premium_monthly` and `owa_premium_annual` in App Store Connect and Play Console,
+4. **RevenueCat**: products `owa_premium_monthly` (7.90), `owa_premium_annual` (69) and `owa_premium_annual_founding`
+   (39, introductory offer 19 the first year) in App Store Connect and Play Console,
    entitlement `premium`, offering `default` (and `founding` for the launch price). Put the public SDK keys in
    `app.config.json`. Webhook → `https://budizvexjzlbzzcmlaey.supabase.co/functions/v1/revenuecat` with an
    Authorization value that is also the function's secret `REVENUECAT_WEBHOOK_AUTH`.

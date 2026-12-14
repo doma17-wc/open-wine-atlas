@@ -9,7 +9,8 @@
 //
 // Product ids (the same in App Store Connect, Google Play and RevenueCat):
 //   owa_premium_monthly   7.90 a month
-//   owa_premium_annual    69 a year (the Founding price is an introductory offer on this product)
+//   owa_premium_annual    69 a year
+//   owa_premium_annual_founding   39 a year, introductory offer 19 the first year (Founding period only)
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
