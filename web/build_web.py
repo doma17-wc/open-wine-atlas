@@ -31,7 +31,9 @@ HEAD = """<!doctype html>
 <meta property="og:description" content="Wine appellations, geographical indications, crus and single vineyards of {N_COUNTRIES} countries from official registers, with terrain, climate, vintages and soil for each place.">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{LD}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0d'/%3E%3Cpath d='M7 22l6-9 4 5 3-4 5 8z' fill='none' stroke='%23e7c06a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Wine Atlas">
@@ -48,10 +50,13 @@ _idx = json.load(open(os.path.join(here, "data", "search.json"), encoding="utf-8
 HEAD = (HEAD.replace("{N_PLACES}", f"{len(_idx):,}").replace("{N_COUNTRIES}", str(len({r[2] for r in _idx})))
         .replace("{LD}", json.dumps({"@context": "https://schema.org", "@graph": [
             {"@type": "WebSite", "@id": "https://www.openwineatlas.com/#website", "url": "https://www.openwineatlas.com/",
-             "name": "Open Wine Atlas", "inLanguage": "en", "publisher": {"@id": "https://www.openwineatlas.com/#org"}},
+             "name": "Open Wine Atlas", "alternateName": "openwineatlas.com", "inLanguage": "en", "publisher": {"@id": "https://www.openwineatlas.com/#org"}},
             {"@type": "Organization", "@id": "https://www.openwineatlas.com/#org", "name": "Open Wine Atlas",
              "url": "https://www.openwineatlas.com/", "email": "hello@openwineatlas.com",
-             "sameAs": ["https://www.instagram.com/openwineatlas/", "https://www.pinterest.com/openwineatlas/"]}]}, ensure_ascii=False)))
+             "logo": {"@type": "ImageObject", "url": "https://www.openwineatlas.com/icons/icon-512.png", "width": 512, "height": 512},
+             "description": "Open map of the world's wine appellations, crus and vineyards from official registers.",
+             "sameAs": ["https://www.instagram.com/openwineatlas/", "https://www.pinterest.com/openwineatlas/",
+                        "https://www.youtube.com/@Openwineatlas"]}]}, ensure_ascii=False)))
 web_src, n_head = re.subn(r"\A<title>.*?</title>\n<meta name=\"description\"[^>]*>\n", "", src, count=1)
 assert n_head == 1, "title and description at the top of index.src.html not found"
 web = web_src.replace('const MODE = "artifact";', 'const MODE = "web";', 1)
