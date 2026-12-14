@@ -398,6 +398,12 @@ function signedIn() {
     '<div><h3>' + t_("Your data") + '</h3><div class="acct-card"><p class="lead" style="margin:0">' +
     t_("Kept in your account and on this device: {list}.", { list: countList(c) }) + "</p>" +
     '<div class="row"><button class="mini-btn" id="acct-export">' + t_("Download everything (JSON)") + "</button></div></div></div>" +
+    // members this account blocked in the forum, filled in by loadBlocks() after the page is drawn
+    '<div id="acct-blocks" hidden><h3>' + t_("Blocked members") + '</h3><div class="acct-card"><div id="acct-blocks-list"></div></div></div>' +
+    // only in the App Store and Google Play apps: notifications for the daily challenge and replies
+    (window.OWA_APP && window.OWA_APP.native ? '<div><h3>' + t_("Notifications") + '</h3><div class="acct-card"><p class="note">' +
+      t_("The daily challenge and replies to your discussions, at most once a day.") + '</p><div class="row"><button class="mini-btn" id="acct-push">' +
+      t_("Turn on notifications") + '</button><span class="note" id="acct-push-msg"></span></div></div></div>' : "") +
     // the two actions that cannot be undone sit folded away, and each asks again before it runs
     '<details class="acct-danger"' + (S.dangerOpen ? " open" : "") + '><summary>' + t_("Clear this device or delete the account") + '</summary><div class="acct-card">' +
     '<div><b>' + t_("Sign out and clear this device") + '</b><p class="note">' + t_("Removes your saved places, tastings, notes, recent places and compare list from this browser. Your account keeps them, and they come back when you sign in again.") + "</p>" +
@@ -411,7 +417,31 @@ function signedIn() {
 }
 
 // ---------- events
+async function loadBlocks() {
+  const box = $("acct-blocks"), list = $("acct-blocks-list");
+  if (!box || !list) return;
+  let rows = [];
+  try { rows = await window.OWA_ACCOUNT.rpc("my_blocked_members"); } catch (e) { return; }
+  if (!rows || !rows.length) { box.hidden = true; return; }
+  box.hidden = false;
+  list.innerHTML = '<p class="note">' + t_("You do not see their posts in the forum. They are not told.") + "</p>" +
+    rows.map((r) => '<div class="row"><span>@' + esc(r.handle) + (r.name ? " · " + esc(r.name) : "") + '</span><button class="mini-btn" data-unblock="' + esc(r.handle) + '">' + t_("Unblock") + "</button></div>").join("");
+  list.onclick = async (e) => {
+    const b = e.target.closest("[data-unblock]"); if (!b) return;
+    b.disabled = true;
+    try { await window.OWA_ACCOUNT.rpc("unblock_member", { p_handle: b.dataset.unblock }); O.toast(t_("Unblocked.")); } catch (err) { O.toast(t_("Could not save. Please try again.")); }
+    loadBlocks();
+  };
+}
+
 function wire() {
+  if ($("acct-blocks")) loadBlocks();
+  const pu = $("acct-push");
+  if (pu && window.OWA_APP && window.OWA_APP.push) {
+    const show = (st) => { const on = st === "granted"; pu.hidden = on; $("acct-push-msg").textContent = on ? t_("Notifications are on. Turn them off in the phone's settings.") : st === "denied" ? t_("Notifications are off in the phone's settings.") : ""; };
+    window.OWA_APP.push.status().then(show).catch(() => {});
+    pu.onclick = async () => { pu.disabled = true; try { show(await window.OWA_APP.push.enable()); } catch (e) {} pu.disabled = false; };
+  }
   const rt = $("acct-retry");
   if (rt) rt.onclick = () => { S.loadFailed = false; rerender(); };
   const ef = $("acct-email-form");
@@ -522,7 +552,7 @@ function busy(b) { S.busy = b; document.querySelectorAll(".acct button[type=subm
 async function sendCode() {
   busy(true);
   const create = !!(S.isNew && S.agreed);
-  const options = { shouldCreateUser: create, emailRedirectTo: location.origin + "/?signin=1" };
+  const options = { shouldCreateUser: create, emailRedirectTo: (window.OWA_SITE || location.origin) + "/?signin=1" };
   let src = "account";
   try { src = sessionStorage.getItem("owa.signup_src") || src; } catch (e) {}
   if (create) options.data = { terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString(), adult_confirmed: true, signup_source: src, newsletter_opt_in: !!S.news };
@@ -556,7 +586,7 @@ function suggestHandle() {
   if (h.length < 3) h = (h + "-taster").slice(0, 30);
   return h;
 }
-const passportUrl = (h) => location.origin + "/u/" + h;
+const passportUrl = (h) => (window.OWA_SITE || location.origin) + "/u/" + h;
 function passportCard() {
   const p = S.profile || {}, h = p.handle || "";
   const pub = !!p.is_public, shared = MY.journal.filter((j) => j.public).length;
@@ -669,7 +699,7 @@ function onboard() {
 // (Supabase only stores the metadata when it creates the user). Returns "ok", "rate", "invalid" or "error".
 async function quickSend(email, src) {
   try { await client(); } catch (e) { return "error"; }
-  const { error } = await S.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + "/?signin=1",
+  const { error } = await S.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: (window.OWA_SITE || location.origin) + "/?signin=1",
     data: { terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString(), adult_confirmed: true, signup_source: src || "deep_wall" } } });
   if (error) return /rate|seconds|too many/i.test(error.message) ? "rate" : "error";
   S.email = email; S.step = "code"; S.isNew = false; S.msg = "";
@@ -684,6 +714,8 @@ async function quickVerify(code) {
 }
 
 window.OWA_ACCOUNT = { render, wire, line, sync: fullSync, signedIn: () => !!S.user, quickSend, quickVerify,
+  // the account id, for the store apps (purchases and notifications are tied to it)
+  userId: () => (S.user ? S.user.id : null),
   profile: () => (S.user ? { ...(S.profile || {}) } : null), sharePassport, onboard, why,
   // a database function called as the signed-in member (forum.js)
   rpc: async (name, args) => { const sb = await client(); const { data, error } = await sb.rpc(name, args || {}); if (error) throw error; return data; } };

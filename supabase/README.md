@@ -88,3 +88,10 @@ templates; both switches are on. The steps, for a new project:
 * Authentication > Emails > templates "Magic link" and "Confirm signup": `templates/sign-in-code.html`, so the
   email carries a code as well as the link (the link only works on the device that asked for it).
 * Edge Function `founding`: deployed with JWT verification off; it checks every request itself.
+
+* `migrations/20261214000000_app_stores.sql` (applied 14 December 2026) and `functions/revenuecat`: what
+  the App Store and Google Play ask for. Members block members (`block_member()`, `unblock_member()`,
+  `my_blocked_members()`; `forum_visible()` hides a blocked member's posts from the member who blocked them), a word
+  filter on forum posts (`moderation_words`, error `words`, admin list `admin_words()`), store subscriptions
+  (`store_subscriptions`, written by the `revenuecat` webhook, read by `my_entitlement()`) and push tokens of the apps
+  (`register_push()`). Deploy `revenuecat` with verify_jwt = false and the secret `REVENUECAT_WEBHOOK_AUTH`.

@@ -1,0 +1,32 @@
+{
+  "name": "open-wine-atlas-app",
+  "private": true,
+  "description": "Open Wine Atlas for the App Store and Google Play (Capacitor). The page is the one in ../web; data comes from the site.",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#0b0b0d' --iconBackgroundColorDark '#0b0b0d' --splashBackgroundColor '#0b0b0d' --splashBackgroundColorDark '#0b0b0d'",
+    "sync": "npm run build && cap sync",
+    "android": "npm run sync && cap open android",
+    "ios": "npm run sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/push-notifications": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "@revenuecat/purchases-capacitor": "^15.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "esbuild": "^0.25.0",
+    "maplibre-gl": "5.24.0",
+    "pmtiles": "4.5.0"
+  }
+}

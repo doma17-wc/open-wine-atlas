@@ -1124,7 +1124,8 @@ function localizeConsts() {
   LOCALIZE.forEach(walk);
 }
 
-const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+// the store apps (mobile/) carry the page and read the data from the site: they set OWA_DATA_BASE before this script
+const base = window.OWA_DATA_BASE || (location.origin + location.pathname.replace(/[^/]*$/, ""));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = (s) => String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 // ---------- language of the interface

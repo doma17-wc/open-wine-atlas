@@ -15,6 +15,9 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.openwineatlas.com/#website", "url": "https://www.openwineatlas.com/", "name": "Open Wine Atlas", "inLanguage": "en", "publisher": {"@id": "https://www.openwineatlas.com/#org"}}, {"@type": "Organization", "@id": "https://www.openwineatlas.com/#org", "name": "Open Wine Atlas", "url": "https://www.openwineatlas.com/", "email": "hello@openwineatlas.com", "sameAs": ["https://www.instagram.com/openwineatlas/", "https://www.pinterest.com/openwineatlas/"]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0d'/%3E%3Cpath d='M7 22l6-9 4 5 3-4 5 8z' fill='none' stroke='%23e7c06a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Wine Atlas">
 <!-- Vercel Web Analytics -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1145,7 +1148,8 @@ function localizeConsts() {
   LOCALIZE.forEach(walk);
 }
 
-const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+// the store apps (mobile/) carry the page and read the data from the site: they set OWA_DATA_BASE before this script
+const base = window.OWA_DATA_BASE || (location.origin + location.pathname.replace(/[^/]*$/, ""));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = (s) => String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 // ---------- language of the interface
@@ -1196,7 +1200,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "e2e4977e0d";
+const DATA_V = "31a11c3b63";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
