@@ -1,0 +1,49 @@
+{
+  "_about": "Short editorial introductions shown on the region and place pages for the wine regions people search most (build_pages.py). Keyed by tree node or place id. Plain facts that hold for the region as a whole; numbers that the atlas counts itself are added by the page builder, not written here.",
+  "g:FR/bourgogne": {
+    "sections": [
+      ["Where Burgundy is", "Burgundy runs for about 230 km through eastern France, from Chablis and the Auxerrois in the north to the Mâconnais in the south. Its heart is the Côte d'Or, a narrow east-facing escarpment between Dijon and Santenay, split into the Côte de Nuits in the north and the Côte de Beaune in the south. The Côte Chalonnaise and the Mâconnais continue the slope towards Mâcon."],
+      ["Grapes", "Burgundy is a region of two main grapes. Pinot Noir makes the red wines and Chardonnay the white wines, from Chablis to Pouilly-Fuissé. Aligoté has its own regional appellation, Gamay appears in some regional wines, and Saint-Bris is the one appellation for Sauvignon."],
+      ["How the appellations work", "Burgundy classifies land, not producers. Regional appellations such as Bourgogne cover the whole region. Village appellations such as Gevrey-Chambertin or Meursault cover one or more communes. Inside them, the best named vineyards, the climats, are premier cru, and the very best are grand cru, each with its own appellation, such as Chambertin, Romanée-Conti or Montrachet. The climats of the Côte de Nuits and Côte de Beaune are listed by UNESCO as World Heritage since 2015."],
+      ["On this map", "Every outline here comes from the INAO register of AOC boundaries: regional and village appellations, premier cru climats and grand crus, with terrain, slope, exposure and soil for each one."]
+    ]
+  },
+  "g:FR/bordeaux": {
+    "sections": [
+      ["Where Bordeaux is", "Bordeaux lies in south-west France around the city of Bordeaux, where the Garonne and the Dordogne meet to form the Gironde estuary. The rivers split the region into three parts: the Left Bank west of the Garonne and the Gironde (Médoc, Graves, Sauternes), the Right Bank north of the Dordogne (Saint-Émilion, Pomerol, Fronsac) and Entre-deux-Mers, the land between the two rivers."],
+      ["Grapes", "Most Bordeaux is a blend. Merlot is the most planted grape and leads on the Right Bank, often with Cabernet Franc. On the gravel of the Left Bank, Cabernet Sauvignon leads. Petit Verdot, Malbec and Carmenère complete the traditional red grapes. White Bordeaux is based on Sauvignon Blanc and Sémillon, and in Sauternes and Barsac noble rot on Sémillon gives the sweet wines."],
+      ["How the appellations work", "Regional appellations such as Bordeaux and Bordeaux Supérieur cover the whole area. Above them sit district and commune appellations such as Haut-Médoc, Pauillac, Margaux, Pessac-Léognan, Saint-Émilion and Pomerol. Bordeaux also ranks châteaux, not vineyards: the 1855 classification of the Médoc and Sauternes, the Graves classification and the Saint-Émilion classification are separate from the appellations on the map."],
+      ["On this map", "Outlines come from the INAO register of AOC boundaries, with terrain, soil and climate for each appellation. Open any outline on the map to see its rules and grapes."]
+    ]
+  },
+  "g:FR/champagne": {
+    "sections": [
+      ["Where Champagne is", "Champagne is the most northerly of the classic French wine regions, about 150 km north-east of Paris. Most vineyards sit around Reims and Épernay: the Montagne de Reims, the Vallée de la Marne and the Côte des Blancs, with the Côte de Sézanne further south. The Côte des Bar, in the Aube around Bar-sur-Seine and Les Riceys, is a separate block far to the south-east."],
+      ["Grapes", "Three grapes make almost all Champagne: Pinot Noir, Meunier and Chardonnay. Chardonnay dominates the Côte des Blancs, Pinot Noir the Montagne de Reims and the Côte des Bar, and Meunier the Vallée de la Marne. Arbane, Petit Meslier, Pinot Blanc and Pinot Gris are also allowed, in very small amounts."],
+      ["How the appellations work", "There are three appellations: Champagne for the sparkling wine, made by second fermentation in the bottle, Coteaux Champenois for still wines, and Rosé des Riceys for a still rosé from one commune. The classification works by village: 17 villages are grand cru and a larger group are premier cru, a ranking that comes from the old échelle des crus."],
+      ["On this map", "Every Champagne village is mapped with its official status, terrain and soil, so you can see where the grand cru villages sit on the slopes of the Montagne de Reims and the Côte des Blancs."]
+    ]
+  },
+  "g:IT/piemonte": {
+    "sections": [
+      ["Where Piedmont is", "Piedmont lies in north-west Italy, enclosed by the Alps and the Apennines on three sides. Its name means at the foot of the mountains. The great vineyards are on the hills south of the Tanaro river around Alba: the Langhe, home of Barolo and Barbaresco, and the Roero across the river. Asti and the Monferrato hills lie to the east, and Alto Piemonte, with Gattinara and Ghemme, sits at the foot of the Alps in the north."],
+      ["Grapes", "Nebbiolo makes the most famous wines: Barolo, Barbaresco, Roero, Gattinara and Ghemme. Barbera is the most planted red grape and Dolcetto is grown across the south. For white wines, Moscato Bianco makes Asti and Moscato d'Asti, Cortese makes Gavi and Arneis is the white grape of the Roero."],
+      ["How the appellations work", "Piedmont is all DOC and DOCG: unlike other Italian regions, it has no IGT. Barolo and Barbaresco are divided into named vineyard areas, the MGA (Menzioni Geografiche Aggiuntive), which can appear on the label. The vineyard landscapes of the Langhe-Roero and Monferrato are a UNESCO World Heritage site since 2014."],
+      ["On this map", "Outlines come from the official registers, with the Barolo and Barbaresco MGA where they are open data, and terrain, slope and soil for each place."]
+    ]
+  },
+  "g:IT/toscana": {
+    "sections": [
+      ["Where Tuscany is", "Tuscany is in central Italy, between the Apennines and the Tyrrhenian Sea. Chianti Classico fills the hills between Florence and Siena, and the wider Chianti area surrounds it. South of Siena lie Montalcino and Montepulciano. On the coast, the vineyards run from Bolgheri south through the Maremma to Scansano."],
+      ["Grapes", "Sangiovese is the grape of Tuscany. It makes Chianti and Chianti Classico, Brunello di Montalcino, Vino Nobile di Montepulciano and Morellino di Scansano. On the coast, Bolgheri is known for Cabernet Sauvignon, Merlot and Cabernet Franc. The main white wine with DOCG status is Vernaccia di San Gimignano, and Vin Santo is the traditional sweet wine."],
+      ["How the appellations work", "Tuscany has DOCG, DOC and IGT wines. Many of the famous blends called Super Tuscans began as IGT Toscana wines outside the old rules. Chianti Classico is a separate DOCG from Chianti. Since 2021 it has defined village areas, the UGA (Unità Geografiche Aggiuntive), first used on Gran Selezione labels."],
+      ["On this map", "Outlines come from the official registers, with terrain, slope and soil for every appellation and sub-zone."]
+    ]
+  },
+  "us-ava-napa_valley": {
+    "sections": [
+      ["About Napa Valley", "Napa Valley is an American Viticultural Area in California, about 80 km north of San Francisco. It was approved in 1981 as the first AVA in California. The valley runs about 50 km from the cool south near San Pablo Bay, where fog and wind come in, to the warmer north around Calistoga, between the Mayacamas Mountains in the west and the Vaca Range in the east."],
+      ["Grapes and districts", "Cabernet Sauvignon is the flagship grape, from valley-floor AVAs such as Oakville, Rutherford and St. Helena and from mountain AVAs such as Howell Mountain, Spring Mountain District and Mt. Veeder. The cooler south, including Los Carneros, which Napa shares with Sonoma, is known for Chardonnay and Pinot Noir. Napa Valley contains 16 smaller AVAs, all mapped in the atlas."]
+    ]
+  }
+}

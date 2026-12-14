@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import unicodedata
+from urllib.parse import quote
 from collections import Counter
 from datetime import date
 
@@ -45,7 +46,7 @@ def fit_title(*cands, n=60):
     return min(cands, key=len)
 
 
-SAME_AS = ["https://www.instagram.com/openwineatlas/", "https://www.pinterest.com/openwineatlas/"]
+SAME_AS = ["https://www.instagram.com/openwineatlas/", "https://www.pinterest.com/openwineatlas/", "https://www.youtube.com/@Openwineatlas"]
 
 
 def slugify(s):
@@ -212,6 +213,18 @@ def main():
         if m:
             details.update(json.load(open(os.path.join(DATA, f), encoding="utf-8")))
     by_id = {r[1]: r for r in idx}
+    # editorial introductions for the regions people search most (pipeline/area_intros.json)
+    try:
+        INTROS = json.load(open(os.path.join(HERE, "..", "pipeline", "area_intros.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        INTROS = {}
+
+    def intro_html(k):
+        return "".join(f"<h2>{esc(h)}</h2><p>{esc(p)}</p>" for h, p in (INTROS.get(k) or {}).get("sections", []))
+
+    def area_image(k, label):
+        """Map picture of a whole region or country, drawn by /api/story from every outline inside it."""
+        return f"{SITE}/api/story?area={quote(k, safe='')}&format=square&name={quote(label, safe='')}"
     by_name = {}
     for r in idx:
         k = norm(r[0] + (" " + r[7] if len(r) > 7 and r[7] else ""))
@@ -561,6 +574,9 @@ def main():
                      f'loading="lazy" decoding="async" alt="Map of {esc(name)}: outline of the {esc(kind)} in {esc(cname(cc))}"></a>'
                      f'<figcaption>Map of {esc(name)}. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
 
+        if pid in INTROS:
+            b.append(intro_html(pid))
+
         facts = []
         add = lambda k, v: v not in (None, "", "na", []) and facts.append((k, v))
         add("Official name", esc(d.get("official_name", "")) if d.get("official_name") and d.get("official_name") != name else "")
@@ -760,6 +776,46 @@ def main():
         urls.append((path, "monthly", "0.6" if level == "vineyard" else "0.7"))
 
     # ---------- region pages from the country tree
+    def descendants(k, seen=None):
+        seen = seen if seen is not None else set()
+        out = []
+        for c in nodes.get(k, [0, 0, 0, []])[3] or []:
+            if c in seen:
+                continue
+            seen.add(c)
+            if c in nodes:
+                out += descendants(c, seen)
+            elif c in by_id:
+                out.append(by_id[c])
+        return out
+
+    def area_figure(k, label, country, img):
+        # a page that answers "<region> wine map" should show one; the same picture is the og:image
+        return (f'<figure class="map"><a href="/#{esc(k)}"><img src="{esc(img)}" width="1080" height="1080" loading="lazy" decoding="async" '
+                f'alt="Wine map of {esc(label)}, {esc(country)}: the official outlines of its appellations"></a>'
+                f'<figcaption>Wine map of {esc(label)} from the official registers. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
+
+    TOP_HEAD = {"grand_cru": "Grand crus", "docg": "DOCG wines", "doca": "DOCa wines", "pago": "Vinos de Pago"}
+
+    def top_ranked(k, label):
+        """The highest-ranked places inside a region, linked: the pages people look for after the region itself."""
+        rows = [r for r in descendants(k) if r[4] in TOP_HEAD]
+        if not rows:
+            return ""
+        best = {}
+        order = {"appellation": 0, "subzone": 1, "region": 2, "vineyard": 3}
+        for r in rows:
+            nk = norm(r[0])
+            if nk not in best or order.get(r[3], 9) < order.get(best[nk][3], 9):
+                best[nk] = r
+        rows = sorted(best.values(), key=lambda r: norm(r[0]))
+        if len(rows) > 80:
+            return ""
+        heads = Counter(r[4] for r in rows).most_common()
+        head = TOP_HEAD[heads[0][0]] if len(heads) == 1 else "Top-ranked places"
+        return (f"<h2>{esc(head)} in {esc(label)}</h2><ul class=\"cols\">" +
+                "".join(f"<li>{link(r[1])}<span class=\"k\">{esc(RANK.get(r[4], ''))}</span></li>" for r in rows) + "</ul>")
+
     def list_node_children(k):
         out = []
         for c in nodes[k][3] or []:
@@ -794,9 +850,12 @@ def main():
         en = EN_NAME.get(name, name)  # people search "burgundy wine map", the registers say Bourgogne
         both = f"{en} ({name})" if en != name else name
         lead = f"{both} is a wine region of {cname_run(cc)} with {count} wine places in the atlas: appellations, sub-zones, crus and vineyard sites from the official registers."
+        img = area_image(k, en)
         body = (crumbs_html(k) + f'<div class="eyebrow">{esc(cname(cc))} · Wine region</div><h1>{esc(en)} wine map</h1><p class="lead">{esc(lead)}</p>'
-                f'<a class="cta" href="/">Explore {esc(en)} on the map →</a><h2>Places in {esc(en)}</h2>' + list_node_children(k))
-        write(path, page(fit_title(f"{en} wine map: appellations and vineyards | Open Wine Atlas", f"{en} wine map: appellations and vineyards", f"{en} wine map: appellations", f"{en} wine map"), node_desc(k, f"{both} wine map", f"{count} wine places of {cname_run(cc)} with official outlines, grape rules and terrain."), path, body, [crumbs_ld(k, name, path)]))
+                + area_figure(k, en, cname(cc), img) +
+                f'<a class="cta" href="/#{esc(k)}">Explore {esc(en)} on the map →</a>' + intro_html(k) + top_ranked(k, en)
+                + f'<h2>Places in {esc(en)}</h2>' + list_node_children(k))
+        write(path, page(fit_title(f"{en} wine map: appellations and vineyards | Open Wine Atlas", f"{en} wine map: appellations and vineyards", f"{en} wine map: appellations", f"{en} wine map"), node_desc(k, f"{both} wine map", f"{count} wine places of {cname_run(cc)} with official outlines, grape rules and terrain."), path, body, [crumbs_ld(k, name, path)], image=img))
         urls.append((path, "monthly", "0.8"))
 
     # ---------- country pages
@@ -811,19 +870,32 @@ def main():
             count = v[4] if len(v) > 4 else 0
             lead = (f"Every wine appellation, protected origin and named vineyard of {cname_run(cc)} in the Open Wine Atlas: {count} places "
                     f"from the official registers, with outlines, rules, grapes, terrain and climate on the map.")
+            img = area_image(g, cname(cc)) if nodes[g][2] else None
             body = (crumbs_html(g) + f'<div class="eyebrow">{esc(root_name)}</div><h1>Wine map of {esc(cname(cc))}</h1><p class="lead">{esc(lead)}</p>'
-                    f'<a class="cta" href="/">Open the map →</a><h2>Regions and places</h2>' + list_node_children(g))
-            write(path, page(fit_title(f"{cname(cc)} wine map: {count} appellations and wine regions | Open Wine Atlas", f"{cname(cc)} wine map: {count} appellations and wine regions", f"{cname(cc)} wine map: {count} appellations"), node_desc(g, f"{cname(cc)} wine map", f"{count} wine places with official outlines, grapes, terrain and climate."), path, body, [crumbs_ld(g, cname(cc), path)]))
+                    + (area_figure(g, cname(cc), root_name, img) if img else "") +
+                    f'<a class="cta" href="/#{esc(g)}">Open {esc(cname(cc))} on the map →</a>' + intro_html(g) + f'<h2>Regions and places</h2>' + list_node_children(g))
+            write(path, page(fit_title(f"{cname(cc)} wine map: {count} appellations and wine regions | Open Wine Atlas", f"{cname(cc)} wine map: {count} appellations and wine regions", f"{cname(cc)} wine map: {count} appellations"), node_desc(g, f"{cname(cc)} wine map", f"{count} wine places with official outlines, grapes, terrain and climate."), path, body, [crumbs_ld(g, cname(cc), path)], image=img))
             urls.append((path, "monthly", "0.9"))
             countries.append((root_name, cc, count))
 
     # ---------- all places
+    POPULAR = [("g:FR/bourgogne", "Burgundy"), ("g:FR/bordeaux", "Bordeaux"), ("g:FR/champagne", "Champagne"),
+               ("g:FR/vallee-du-rhone", "Rhône Valley"), ("g:FR/vallee-de-la-loire", "Loire Valley"), ("g:FR/alsace", "Alsace"),
+               ("g:IT/piemonte", "Piedmont"), ("g:IT/toscana", "Tuscany"), ("g:IT/veneto", "Veneto"),
+               ("us-ava-napa_valley", "Napa Valley"), ("es-eupdo-PDO-ES-A0117", "Rioja"), ("de-eupdo-PDO-DE-A1270", "Mosel"),
+               ("pt-eupdo-PDO-PT-A1539", "Douro"), ("es-eupdo-PDO-ES-A1560", "Priorat"), ("us-ava-willamette_valley", "Willamette Valley"),
+               ("au-world-barossa-valley", "Barossa Valley")]
+
+    def popular_maps():
+        items = [f"<li>{link(k, label + ' wine map')}</li>" for k, label in POPULAR if k in url_of]
+        return "<h2>Popular wine maps</h2><ul class=\"cols\">" + "".join(items) + "</ul>" if items else ""
+
     groups = {}
     for root_name, cc, count in countries:
         groups.setdefault(root_name, []).append((cc, count))
     body = ('<h1>All wine places</h1><p class="lead">' + f"{len(idx):,}" + " appellations, protected origins, crus and vineyard sites in "
             f"{len(countries)} countries, built from official open registers. Pick a country.</p>"
-            '<a class="cta" href="/">Open the map →</a>' +
+            '<a class="cta" href="/">Open the map →</a>' + popular_maps() +
             "".join(f"<h2>{esc(g)}</h2><ul class=\"cols\">" + "".join(f"<li>{link('g:' + cc, cname(cc))}<span class=\"k\">{c}</span></li>" for cc, c in sorted(v, key=lambda x: cname(x[0])))
                     + "</ul>" for g, v in groups.items()))
     write("/places/", page("All wine places: appellations of the world by country | Open Wine Atlas",

@@ -113,7 +113,7 @@
   ],
   "functions": {
     "api/story.mjs": {
-      "includeFiles": "{web/data/manifest.json,web/data/search.json,web/data/details-*.json,web/data/*.pmtiles,api/fonts/*.ttf}",
+      "includeFiles": "{web/data/manifest.json,web/data/search.json,web/data/tree.json,web/data/details-*.json,web/data/*.pmtiles,api/fonts/*.ttf}",
       "memory": 1024,
       "maxDuration": 30
     },

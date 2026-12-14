@@ -236,7 +236,27 @@ function scaleBar(view, lat, x, y) {
 }
 
 // ---------- the picture
-async function render(rec, d, format) {
+// ---------- a region of the country tree (web/places/<country>/area/<group>): every place inside it, lit together
+function findArea(key) {
+  const nodes = readJSON("tree.json").nodes;
+  const node = nodes[key];
+  if (!node || !node[2]) return null;
+  const ids = new Set(), seen = new Set();
+  const walk = (k) => {
+    if (seen.has(k)) return;
+    seen.add(k);
+    for (const c of (nodes[k] && nodes[k][3]) || []) { if (nodes[c]) walk(c); else ids.add(c); }
+  };
+  walk(key);
+  const bbox = node[2];
+  const cc = key.slice(2).split("/")[0];
+  // a wide region reads from the world overview, a district from the country's own detailed tiles
+  const wide = bbox[2] - bbox[0] > 1.6 || bbox[3] - bbox[1] > 1.2;
+  const count = node[4] || ids.size;
+  return { rec: [node[0], "area:" + key, cc, wide ? "region" : "appellation", "", "", bbox], ids, count };
+}
+
+async function render(rec, d, format, hitIds) {
   const F = FORMATS[format] || FORMATS.story;
   const [name, id, cc, level, rank, parent, bbox] = rec;
   const accent = TOP.has(rank) ? C.gold : rank === "premier_cru" ? C.copper : level === "vineyard" && cc === "DE" ? C.slate : C.parchment;
@@ -299,7 +319,7 @@ async function render(rec, d, format) {
     const g = byTile.get(k);
     const dpath = featurePath(it, zv, view);
     if (!dpath) continue;
-    if (it.f.properties.id === id) { g.hit += dpath; found = true; }
+    if (hitIds ? hitIds.has(it.f.properties.id) : it.f.properties.id === id) { g.hit += dpath; found = true; }
     else if (it.layer !== "grosslagen") g.ctx += dpath;
   }
   let outlines = "";
@@ -308,15 +328,15 @@ async function render(rec, d, format) {
     outlines += '<clipPath id="t' + k + '"><rect x="' + (tx * TILE * s - view.ox).toFixed(1) + '" y="' + (ty * TILE * s - view.oy).toFixed(1) + '" width="' + (TILE * s).toFixed(1) + '" height="' + (TILE * s).toFixed(1) + '"/></clipPath>' +
       '<g clip-path="url(#t' + k + ')">' +
       (g.ctx ? '<path d="' + g.ctx + '" fill="none" stroke="' + C.parchment + '" stroke-opacity="' + (photo ? 0.55 : 0.3) + '" stroke-width="1.6"/>' : "") +
-      (g.hit ? '<path d="' + g.hit + '" fill="' + accent + '" fill-opacity="' + (photo ? 0.22 : 0.16) + '" fill-rule="evenodd"/>' +
+      (g.hit ? '<path d="' + g.hit + '" fill="' + accent + '" fill-opacity="' + (photo ? 0.22 : 0.16) + '" fill-rule="' + (hitIds ? "nonzero" : "evenodd") + '"/>' +
         (photo ? '<path d="' + g.hit + '" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="9" stroke-linejoin="round"/>' : "") +
-        '<path d="' + g.hit + '" fill="none" stroke="' + accent + '" stroke-width="4.5" stroke-linejoin="round"/>' : "") + "</g>";
+        '<path d="' + g.hit + '" fill="none" stroke="' + accent + '" stroke-width="' + (hitIds ? 2.4 : 4.5) + '" stroke-linejoin="round"/>' : "") + "</g>";
   }
   if (!found) {
     const px = wx(cLon, z) - view.ox, py = wy(cLat, z) - view.oy;
     outlines += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="16" fill="' + accent + '" stroke="#000" stroke-opacity=".5" stroke-width="5"/>';
   }
-  attribution.push(sourceLabel(id));
+  attribution.push(hitIds ? "Outlines from official registers" : sourceLabel(id));
 
   // text
   const ctry = COUNTRY[cc] || cc;
@@ -331,7 +351,7 @@ async function render(rec, d, format) {
   const afterTitle = top + 40 + T.size * 0.95 * T.lines.length;
   if (parent) head += '<text x="80" y="' + (afterTitle + 46).toFixed(0) + '" font-family="IBM Plex Sans" font-size="28" fill="' + C.muted + '">Part of ' + esc(parent) + "</text>";
 
-  const list = facts(d).slice(0, format === "square" ? 2 : 4);
+  const list = (d.__facts || facts(d)).slice(0, format === "square" ? 2 : 4);
   const note = d.atlas_note && format !== "square" ? wrap(d.atlas_note, 52, format === "story" ? 4 : 2) : [];
   let low = "";
   let y = F.mapH + (format === "story" ? 20 : 10);
@@ -383,14 +403,18 @@ export default async function handler(req, res) {
   try {
     const u = new URL(req.url, "http://x");
     // a trailing .png lets tools that sniff the extension accept /story/<id>.png
-    const rec = findPlace((u.searchParams.get("id") || "").replace(/\.png$/i, ""), u.searchParams.get("q"));
+    const area = u.searchParams.get("area") ? findArea(u.searchParams.get("area")) : null;
+    const rec = area ? area.rec : findPlace((u.searchParams.get("id") || "").replace(/\.png$/i, ""), u.searchParams.get("q"));
     if (!rec) { res.statusCode = 404; res.setHeader("Content-Type", "text/plain"); return res.end("Place not found. Use ?id=<atlas id> or ?q=<name>."); }
     const format = FORMATS[u.searchParams.get("format")] ? u.searchParams.get("format") : "story";
-    const details = (() => { try { return readJSON("details-" + rec[2].toLowerCase() + ".json")[rec[1]] || {}; } catch (e) { return {}; } })();
-    const { png, photo } = await render(rec, details, format);
+    const details = area
+      ? { type: u.searchParams.get("area").includes("/") ? "Wine region" : "Wine country", __facts: [["Wine places", fmt(area.count)], ["Outlines", "Official registers"]] }
+      : (() => { try { return readJSON("details-" + rec[2].toLowerCase() + ".json")[rec[1]] || {}; } catch (e) { return {}; } })();
+    if (area && u.searchParams.get("name")) rec[0] = u.searchParams.get("name").slice(0, 60);
+    const { png, photo } = await render(rec, details, format, area ? area.ids : null);
     res.statusCode = 200;
     res.setHeader("Content-Type", "image/png");
-    res.setHeader("Content-Disposition", 'inline; filename="' + rec[1] + "-" + format + '.png"');
+    res.setHeader("Content-Disposition", 'inline; filename="' + rec[1].replace(/[^\w-]+/g, "-") + "-" + format + '.png"');
     // a day at the edge; a failed photo fetch is cached only briefly so the next request tries again
     res.setHeader("Cache-Control", photo || !rec ? "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" : "public, max-age=300, s-maxage=600");
     res.end(png);
