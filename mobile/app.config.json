@@ -1,0 +1,9 @@
+{
+  "site": "https://www.openwineatlas.com",
+  "revenuecat": {
+    "ios": "",
+    "android": "",
+    "entitlement": "premium",
+    "products": { "monthly": "owa_premium_monthly", "annual": "owa_premium_annual" }
+  }
+}

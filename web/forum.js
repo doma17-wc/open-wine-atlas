@@ -42,6 +42,7 @@ const WHY = {
   body_length: N_("The text is too long."),
   own: N_("You cannot vote for your own post."),
   blocked: N_("This account cannot post."),
+  words: N_("Some words in your text break the forum rules. Please rewrite it."),
 };
 const why = (e) => { const m = String((e && e.message) || ""); const k = Object.keys(WHY).find((x) => m.includes(x)); return t_(k ? WHY[k] : N_("That did not work. Please try again.")); };
 
@@ -148,7 +149,7 @@ function comment(c, child) {
     "<p>" + text(c.body || "") + "</p>" +
     '<div class="fo-acts">' + voteBtn("comment", c) + '<button class="fo-act" data-fo-replyto="' + esc(c.id) + '">' + t_("Reply") + "</button>" +
     (c.mine ? '<button class="fo-act" data-fo-del="comment" data-id="' + esc(c.id) + '">' + t_("Delete") + "</button>"
-      : c.by && c.by.handle ? '<button class="pp-report" data-fo-report="comment" data-id="' + esc(c.id) + '">' + t_("Report") + "</button>" : "") + "</div></div>";
+      : c.by && c.by.handle ? '<button class="pp-report" data-fo-report="comment" data-id="' + esc(c.id) + '">' + t_("Report") + "</button>" + blockBtn(c.by.handle) : "") + "</div></div>";
 }
 const replyBox = (parent) => '<form class="fo-reply" data-parent="' + esc(parent || "") + '">' +
   (signedIn() ? '<textarea maxlength="4000" rows="3" required placeholder="' + esc(t_("Write a reply. Wines and places, in your own words.")) + '" aria-label="' + esc(t_("Your reply")) + '"></textarea>' +
@@ -185,7 +186,7 @@ async function openThread(id) {
     (T.body ? '<p class="fo-body">' + text(T.body) + "</p>" : "") +
     '<div class="fo-acts">' + voteBtn("thread", T) + '<button class="fo-act" data-fo-share="' + esc(T.id) + '">' + t_("Share") + "</button>" +
       (T.mine ? '<button class="fo-act" data-fo-del="thread" data-id="' + esc(T.id) + '">' + t_("Delete") + "</button>"
-        : T.by && T.by.handle ? '<button class="pp-report" data-fo-report="thread" data-id="' + esc(T.id) + '">' + t_("Report") + "</button>" : "") + "</div>" +
+        : T.by && T.by.handle ? '<button class="pp-report" data-fo-report="thread" data-id="' + esc(T.id) + '">' + t_("Report") + "</button>" + blockBtn(T.by.handle) : "") + "</div>" +
     '<div class="sec"><h3>' + esc(cs.length === 1 ? t_("1 reply") : t_("{n} replies", { n: cs.length })) + "</h3>" +
       (tops.length ? tops.map((c) => comment(c) + kids(c.id).map((k) => comment(k, true)).join("")).join("") : '<p class="pp-empty">' + t_("No replies yet. Add the first.") + "</p>") + "</div>" +
     '<div class="sec">' + replyBox("") + "</div></div>" +
@@ -260,6 +261,28 @@ function compose(placeId) {
     } catch (err) { msg.textContent = why(err); btn.disabled = false; }
   });
 }
+// blocking a member: their posts disappear for you, they are not told (App Store and Google Play ask for it)
+const blockBtn = (handle) => signedIn() ? '<button class="pp-report" data-fo-block="' + esc(handle) + '">' + t_("Block") + "</button>" : "";
+function block(handle) {
+  const box = document.createElement("div");
+  box.className = "onb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+  box.innerHTML = '<div class="onb-card"><span class="ey">' + t_("Block") + "</span><h3>" + esc(t_("Block @{handle}?", { handle })) + "</h3>" +
+    '<p class="onb-lead">' + t_("You will no longer see their discussions, replies and shared tastings. They are not told. You can unblock them under My atlas › Account.") + "</p>" +
+    '<div class="onb-acts"><button type="button" class="onb-skip" data-bk="cancel">' + t_("Cancel") + '</button><button type="button" class="primary" data-bk="go">' + t_("Block") + "</button></div></div>";
+  document.body.appendChild(box);
+  box.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-bk]"); if (!b) { if (e.target === box) box.remove(); return; }
+    if (b.dataset.bk === "cancel") return box.remove();
+    b.disabled = true;
+    try {
+      await rpc("block_member", { p_handle: handle });
+      O.toast(esc(t_("Blocked. You will not see @{handle} in the forum any more.", { handle })));
+      box.remove();
+      keepScroll = true;
+      if (V.thread) openThread(V.thread); else openFeed({});
+    } catch (err) { O.toast(esc(why(err))); box.remove(); }
+  });
+}
 function report(kind, id) {
   const box = document.createElement("div");
   box.className = "onb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
@@ -299,10 +322,11 @@ document.addEventListener("click", async (e) => {
   const kd = el.closest("[data-fo-kind]"); if (kd) { e.preventDefault(); openFeed({ kind: kd.dataset.foKind || null }); return; }
   const si = el.closest("[data-fo-signin]"); if (si) { e.preventDefault(); O.openDash("account"); return; }
   const rp = el.closest("[data-fo-report]"); if (rp) { e.preventDefault(); report(rp.dataset.foReport, rp.dataset.id); return; }
+  const bk = el.closest("[data-fo-block]"); if (bk) { e.preventDefault(); if (!signedIn()) { O.openDash("account"); return; } block(bk.dataset.foBlock); return; }
   const sh = el.closest("[data-fo-share]");
   if (sh) {
     e.preventDefault();
-    const url = location.origin + "/t/" + sh.dataset.foShare;
+    const url = (window.OWA_SITE || location.origin) + "/t/" + sh.dataset.foShare;
     if (navigator.share) navigator.share({ url }).catch(() => {}); else navigator.clipboard.writeText(url).then(() => O.toast(esc(t_("Link copied."))));
     return;
   }

@@ -1,0 +1,192 @@
+// Open Wine Atlas in the App Store and Google Play apps.
+//
+// This file runs before the atlas page (web/index.html, copied into www/ by scripts/build-www.mjs). The page is the
+// same as on the site; what changes in the apps:
+//   * data (tiles, place files, map fonts, study data) is read from the site, not shipped in the app
+//   * links that leave the map open in the in-app browser, never inside the app's window
+//   * sharing uses the phone's share sheet, links shared point to www.openwineatlas.com
+//   * notifications (daily challenge, replies) through Apple and Google push
+//   * Premium is bought through Apple or Google (RevenueCat), never through a web payment page: store rules
+//   * the Android back button closes what is open first
+// window.OWA_APP tells the page it runs inside an app (and on which platform).
+import { Capacitor } from "@capacitor/core";
+import { App } from "@capacitor/app";
+import { Browser } from "@capacitor/browser";
+import { Share } from "@capacitor/share";
+import { StatusBar, Style } from "@capacitor/status-bar";
+import { PushNotifications } from "@capacitor/push-notifications";
+import { Purchases } from "@revenuecat/purchases-capacitor";
+import CONF from "../app.config.json";
+
+const SITE = CONF.site.replace(/\/$/, "");
+const platform = Capacitor.getPlatform(); // ios, android or web (a browser preview of www/)
+const native = Capacitor.isNativePlatform();
+
+window.OWA_SITE = SITE;
+window.OWA_DATA_BASE = SITE + "/";
+
+// ---------- data from the site
+// the page asks for data/…, /data/…, fonts/…, places/… as if it were on the site
+const REMOTE = /^\/?(data|fonts|places|r|records|reels|story|api)\//;
+const toSite = (u) => SITE + "/" + u.replace(/^\//, "");
+const nativeFetch = window.fetch.bind(window);
+window.fetch = (input, init) => {
+  if (typeof input === "string" && !/^[a-z][a-z0-9+.-]*:/i.test(input) && REMOTE.test(input)) input = toSite(input);
+  else if (input instanceof Request) {
+    const u = new URL(input.url);
+    if (u.origin === location.origin && REMOTE.test(u.pathname)) input = new Request(toSite(u.pathname + u.search), input);
+  }
+  return nativeFetch(input, init);
+};
+
+// ---------- links
+// the pages the app carries; every other address of the site opens in the in-app browser
+const LOCAL = /^\/(terms|privacy|legal)(\.html)?$/;
+function openOutside(href) {
+  const url = new URL(href, SITE + "/");
+  if (url.origin === location.origin) { url.protocol = new URL(SITE).protocol; url.host = new URL(SITE).host; }
+  return Browser.open({ url: url.href, presentationStyle: "popover" });
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a || e.defaultPrevented) return;
+  const href = a.getAttribute("href");
+  if (!href || href.startsWith("#") || href.startsWith("javascript:") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+  const url = new URL(href, location.href);
+  const inApp = url.origin === location.origin;
+  if (inApp && (url.pathname === "/" || url.pathname === "/index.html" || LOCAL.test(url.pathname))) return; // stays in the app
+  e.preventDefault();
+  openOutside(url.href);
+}, true);
+const nativeOpen = window.open.bind(window);
+window.open = (u, target, features) => {
+  if (u && native) { openOutside(String(u)); return null; }
+  return nativeOpen(u, target, features);
+};
+
+// ---------- share sheet (Android's web view has no navigator.share)
+if (native) {
+  navigator.share = async (data) => {
+    const url = data && data.url ? String(data.url).replace(location.origin, SITE) : undefined;
+    await Share.share({ title: data && data.title, text: data && data.text, url, dialogTitle: data && data.title });
+  };
+  navigator.canShare = () => true;
+}
+
+// ---------- the app's shell
+window.OWA_APP = { platform, native, site: SITE };
+if (native) {
+  document.documentElement.classList.add("owa-app", "owa-" + platform);
+  StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
+  if (platform === "android") StatusBar.setBackgroundColor({ color: "#0b0b0d" }).catch(() => {});
+
+  // Android back: close the open sheet or dialog, then go back, then leave the app
+  App.addListener("backButton", ({ canGoBack }) => {
+    const dialog = document.querySelector(".onb[role=dialog]");
+    if (dialog) { dialog.remove(); return; }
+    // the page closes My atlas, then the place sheet, on Escape
+    const dash = document.getElementById("dash"), sheet = document.getElementById("sheet");
+    if ((dash && !dash.hidden) || (sheet && sheet.classList.contains("open"))) {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      return;
+    }
+    if (canGoBack) history.back(); else App.minimizeApp();
+  });
+
+  // links to the site opened from mail or another app (universal links / app links): show the same thing here
+  App.addListener("appUrlOpen", ({ url }) => {
+    try {
+      const u = new URL(url);
+      let q = u.search;
+      const m = u.pathname.match(/^\/(t|u)\/([^/]+)/);
+      if (m) q = "?" + m[1] + "=" + encodeURIComponent(m[2]);
+      location.href = "/index.html" + q + u.hash;
+    } catch (e) {}
+  });
+}
+
+// ---------- the signed-in account, once the page has it
+const account = () => window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn() && window.OWA_ACCOUNT.userId ? window.OWA_ACCOUNT.userId() : null;
+async function rpc(name, args) {
+  if (account() && window.OWA_ACCOUNT.rpc) return window.OWA_ACCOUNT.rpc(name, args);
+  const C = window.OWA_CONFIG;
+  if (!C) return null;
+  const r = await nativeFetch(C.supabaseUrl + "/rest/v1/rpc/" + name, { method: "POST",
+    headers: { apikey: C.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+  return r.ok ? r.text().then((t) => (t ? JSON.parse(t) : null)) : null;
+}
+
+// ---------- notifications
+let pushToken = null;
+const push = {
+  // asked from the page (My atlas › Account), never at the first start: Apple and Google both advise it
+  async enable() {
+    if (!native) return "unavailable";
+    let p = await PushNotifications.checkPermissions();
+    if (p.receive === "prompt" || p.receive === "prompt-with-rationale") p = await PushNotifications.requestPermissions();
+    if (p.receive !== "granted") return "denied";
+    await PushNotifications.register();
+    return "granted";
+  },
+  async status() { return native ? (await PushNotifications.checkPermissions()).receive : "unavailable"; },
+};
+if (native) {
+  PushNotifications.addListener("registration", ({ value }) => {
+    pushToken = value;
+    const lang = (() => { try { return localStorage.getItem("owa.lang") || "en"; } catch (e) { return "en"; } })();
+    rpc("register_push", { p_token: value, p_platform: platform, p_lang: lang }).catch(() => {});
+  });
+  PushNotifications.addListener("pushNotificationActionPerformed", ({ notification }) => {
+    const link = notification && notification.data && notification.data.link; // e.g. "?t=<id>" or "?daily=1"
+    if (link && /^\?[\w=&%-]+$/.test(link)) location.href = "/index.html" + link;
+  });
+  // a token registered before sign-in is moved to the account once there is one
+  PushNotifications.checkPermissions().then((p) => { if (p.receive === "granted") PushNotifications.register(); }).catch(() => {});
+}
+window.OWA_APP.push = push;
+
+// ---------- Premium through Apple and Google (RevenueCat). The page draws the offer; this does the buying.
+const rcKey = native ? CONF.revenuecat[platform] : "";
+let rcReady = null, rcUser = null;
+async function rc() {
+  if (!rcKey) throw new Error("store_not_configured");
+  if (!rcReady) rcReady = Purchases.configure({ apiKey: rcKey, appUserID: account() || undefined }).then(() => { rcUser = account(); });
+  await rcReady;
+  const uid = account();
+  if (uid && uid !== rcUser) { await Purchases.logIn({ appUserID: uid }); rcUser = uid; } // purchases belong to the atlas account
+  return Purchases;
+}
+const isPremium = (info) => !!(info && info.entitlements && info.entitlements.active && info.entitlements.active[CONF.revenuecat.entitlement]);
+window.OWA_APP.store = {
+  available: !!rcKey,
+  // the packages of the current offering, with prices in the buyer's currency as the store shows them
+  async offer() {
+    const P = await rc();
+    const o = await P.getOfferings();
+    const cur = o && o.current;
+    return cur ? cur.availablePackages.map((p) => ({ id: p.identifier, product: p.product.identifier, price: p.product.priceString,
+      title: p.product.title, period: p.product.subscriptionPeriod, intro: p.product.introPrice ? p.product.introPrice.priceString : null })) : [];
+  },
+  // buying needs an atlas account, so the subscription follows the member to the web and to other phones
+  async buy(packageId) {
+    if (!account()) throw new Error("sign_in");
+    const P = await rc();
+    const o = await P.getOfferings();
+    const pkg = o.current && o.current.availablePackages.find((p) => p.identifier === packageId);
+    if (!pkg) throw new Error("no_package");
+    try {
+      const r = await P.purchasePackage({ aPackage: pkg });
+      return isPremium(r.customerInfo);
+    } catch (e) {
+      if (e && (e.userCancelled || e.code === "1" || /cancel/i.test(e.message || ""))) return false;
+      throw e;
+    }
+  },
+  async restore() { const P = await rc(); const r = await P.restorePurchases(); return isPremium(r.customerInfo); },
+  async premium() { if (!rcKey) return false; const P = await rc(); const r = await P.getCustomerInfo(); return isPremium(r.customerInfo); },
+  // Apple and Google manage the subscription (cancel, change plan) in their own pages
+  manage() {
+    return Browser.open({ url: platform === "ios" ? "https://apps.apple.com/account/subscriptions"
+      : "https://play.google.com/store/account/subscriptions?package=com.openwineatlas.app" });
+  },
+};

@@ -180,7 +180,7 @@ document.addEventListener("click", (e) => {
   const sh = e.target.closest("[data-pp-share]");
   if (sh) {
     e.preventDefault();
-    const A = window.OWA_ACCOUNT, h = sh.dataset.ppShare, url = location.origin + "/u/" + h;
+    const A = window.OWA_ACCOUNT, h = sh.dataset.ppShare, url = (window.OWA_SITE || location.origin) + "/u/" + h;
     if (A && A.sharePassport) return A.sharePassport(h, SHOWN && SHOWN.name);
     if (navigator.share) navigator.share({ url }).catch(() => {}); else navigator.clipboard.writeText(url).then(() => O.toast(t_("Link copied.")));
     return;
