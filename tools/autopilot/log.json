@@ -9796,5 +9796,196 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "PIL composite: reel A cover crop in a gold rounded frame, kicker 'New reel at 10:05', Cormorant title (new layout, not make.py story-teaser)",
+  "title": "Three white legends reel teaser, sub 'Only one has no grand cru. Which one?'",
+  "hook": "",
+  "places": [
+   "Chassagne-Montrachet",
+   "Puligny-Montrachet",
+   "Meursault"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "2778865524644462638",
+  "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook map Beaune, answers map Puligny-Montrachet",
+  "title": "Burgundy quiz: Meursault to Vosne. Can you get all 4?",
+  "hook": "Meursault to Vosne. Can you get all 4?",
+  "places": [
+   "Meursault",
+   "Puligny-Montrachet",
+   "Vosne-Romanée",
+   "Beaune"
+  ],
+  "question_keys": [
+   "bourgogne-cote-de-beaune#q10",
+   "bourgogne-cote-de-beaune#q12",
+   "bourgogne-cote-de-nuits#q10",
+   "bourgogne-cote-de-beaune#q13"
+  ],
+  "experiment": "",
+  "metricool_uuid": "6619467172352247258",
+  "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first with eyebrow 'Côte de Beaune, Burgundy', no sub, labels off, no_vines, no_crus (without it the climat layer covered the gold), total false, maxzoom 13, 3 places south to north, hook 3.5 s, place 3.95 s, member 2.7 s, preset south seed 86, music: waltz, 18.4 s",
+  "title": "Three white legends. Only one has no grand cru. (Chassagne-Montrachet 355 ha, 3 grand crus; Puligny-Montrachet 237 ha, 4 grand crus; Meursault 443 ha, none)",
+  "hook": "Three white legends. Only one has no grand cru.",
+  "places": [
+   "Chassagne-Montrachet",
+   "Puligny-Montrachet",
+   "Meursault"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-5507586821322945020",
+  "voice": "am_fenrir"
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "vs",
+  "style": "vs with story hook (not a size game), labels ON (1855 château labels Lafite, Latour visible on the Pauillac tile), no_vines, no_crus, hook 3.0 s, both 6.4 s, ratio 3.2 s, member 2.7 s, preset warm seed 87, music: ambient, 15.7 s",
+  "title": "Neighbours. One has three first growths. (Pauillac 1,636 ha with Lafite Rothschild, Latour, Mouton Rothschild; Saint-Julien 1,049 ha, none; 1.6x)",
+  "hook": "Neighbours. One has three first growths.",
+  "places": [
+   "Pauillac",
+   "Saint-Julien"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: vs built on a classification fact with labels on, so the first growths show on the map",
+  "metricool_uuid": "5080332891814380047",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3160791637316682762",
+  "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook and answers map Mosel",
+  "title": "Mosel quiz: Slate and steep slopes. Get all 4?",
+  "hook": "Slate and steep slopes. Get all 4?",
+  "places": [
+   "Mosel",
+   "Würzgarten",
+   "Calmont"
+  ],
+  "question_keys": [
+   "germany-austria-mosel#q9",
+   "germany-austria-mosel#q10",
+   "germany-austria-mosel#q14",
+   "germany-austria-mosel#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "300001217221904730",
+  "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: tiers of the 1855 red classification (answer D, five, given on the 20:20 story), with yesterday's Merlot answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-left-bank#q10"
+  ],
+  "experiment": "",
+  "metricool_uuid": "5837521394658526003",
+  "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "PIL composite: shots.py compare screen in a gold rounded frame, kicker Inside the Atlas",
+  "title": "Inside the Atlas story: 'Any two places. Side by side.' (compare, Romanée-Conti 1.8 ha vs La Tâche 6.1 ha)",
+  "hook": "Any two places. Side by side.",
+  "places": [
+   "Romanée-Conti",
+   "La Tâche"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7743602842958515464",
+  "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: why Southern Rhône gobelet bush vines (answer A, mistral, still to show), with the 1855 answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "rhone-south-southern-rhone#q10"
+  ],
+  "experiment": "",
+  "metricool_uuid": "6727507791943714948",
+  "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 421 confirmed (418 on 13 Dec, +3; 403 on 7 Dec, +18 in the week). Followers 7,861 on 2026-12-13 (7,782 on 12 Dec, +79; 7,299 on 6 Dec, +562 in the week, 80 a day; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Gobelet answer (A) still to show. Weekly report sent (Monday). Week 7 to 13 Dec: account views 11,566 a day (16,508 the week before; target 17,000), 13 Dec 13,514; median reel 1,668 (target 3,000); skip 68.8% (62.4% the week before). Map reels A 811 to 3,276; Records Inside reel 1,454 after one day (best Inside). Cormorant hook renders 'ô' badly in render.py quiz (Côte came out with a floating circumflex): avoid ô in quiz hooks. Village AOCs in the Côte d'Or need no_crus true or the climat layer hides the gold. Voices today: am_fenrir (10:05) then af_heart (12:10); tomorrow avoid af_heart first. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Size games this week: none yet (Tue/Sat allowed). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
