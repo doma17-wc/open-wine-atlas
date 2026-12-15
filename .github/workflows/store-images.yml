@@ -11,13 +11,10 @@ permissions:
   contents: read
 
 jobs:
+  # one job, one set after the other: GitHub has few Mac machines, and several at once were not all given one
   shots:
     runs-on: macos-latest
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        set: [app-store-iphone-6.9, app-store-ipad-13, google-play-phone, google-play-tablet, banner]
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -25,17 +22,19 @@ jobs:
           node-version: 24
       - name: Build the page and take the pictures
         working-directory: mobile
-        env:
-          ONLY: ${{ matrix.set }}
         run: |
           npm ci --no-audit --no-fund
           npm run build
           npm install --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install chromium > /dev/null
-          node store/shots.cjs "$RUNNER_TEMP/out"
+          for set in app-store-iphone-6.9 app-store-ipad-13 google-play-phone google-play-tablet banner; do
+            echo "== $set"
+            ONLY="$set" node store/shots.cjs "$RUNNER_TEMP/one"  # empties its folder first
+            mkdir -p "$RUNNER_TEMP/out" && cp -R "$RUNNER_TEMP/one/." "$RUNNER_TEMP/out/"
+          done
       - uses: actions/upload-artifact@v7
         with:
-          name: store-${{ matrix.set }}
+          name: store-pictures
           path: ${{ runner.temp }}/out
           if-no-files-found: error
           retention-days: 30
@@ -50,9 +49,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with:
-          pattern: store-*
+          name: store-pictures
           path: ${{ runner.temp }}/out
-          merge-multiple: true
       - name: Keep them on the branch store-images
         run: |
           git checkout --orphan store-images
