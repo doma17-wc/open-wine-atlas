@@ -41,7 +41,7 @@ npm run ios                       # opens Xcode (on a Mac)
 1. **Accounts** (Paolino Grand Cru GmbH, D-U-N-S number): Apple Developer Program, Google Play Console
    (organisation), RevenueCat, Firebase (Android notifications).
 2. **iOS in Xcode**: Signing & Capabilities → team; add *Push Notifications*, *Associated Domains* (already in
-   `App/App.entitlements`), *In-App Purchase*. Drag `App/PrivacyInfo.xcprivacy` into the App target once.
+   `App/App.entitlements`), *In-App Purchase*.
    Set `aps-environment` to `production` for the store build.
 3. **Android**: put `google-services.json` from Firebase in `android/app/`. Create the upload key and keep it safe
    (Play App Signing keeps the app key).

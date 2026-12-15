@@ -1,0 +1,92 @@
+# Checks the iPhone app on a pull request that touches it: builds it without signing (device and simulator), opens it
+# in a simulated iPhone and reads what is on the screen. Signed builds for TestFlight come once the Apple account is open.
+name: iPhone app
+
+on:
+  pull_request:
+    paths: ["mobile/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Web part and Capacitor sync
+        run: |
+          xcodebuild -version
+          npm ci --no-audit --no-fund
+          npm run build
+          npx cap sync ios
+
+      - name: Build for iPhone (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/device.log" 2>&1 \
+            || { grep -E "error:|BUILD|ARCHIVE" "$RUNNER_TEMP/device.log" | sort -u | head -40; tail -30 "$RUNNER_TEMP/device.log"; exit 1; }
+          grep -E "ARCHIVE SUCCEEDED" "$RUNNER_TEMP/device.log"
+
+      - name: What is in the app
+        run: |
+          A="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          for k in CFBundleIdentifier CFBundleDisplayName CFBundleShortVersionString CFBundleVersion MinimumOSVersion DTSDKName; do
+            echo "$k = $(/usr/libexec/PlistBuddy -c "Print :$k" "$A/Info.plist")"; done
+          du -sh "$A"
+          for f in PrivacyInfo.xcprivacy capacitor.config.json public/index.html public/app.js public/vendor/maplibre-gl.js; do
+            test -f "$A/$f" && echo "ok $f" || { echo "::error::$f is missing in the app"; exit 1; }; done
+
+      - name: Build for the simulator
+        run: |
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/sim.log" 2>&1 \
+            || { grep -E "error:|BUILD" "$RUNNER_TEMP/sim.log" | sort -u | head -40; exit 1; }
+          echo "simulator build ok"
+
+      - name: Open it in a simulated iPhone
+        run: |
+          cat > "$RUNNER_TEMP/read.swift" <<'SWIFT'
+          import Foundation
+          import Vision
+          let h = VNImageRequestHandler(url: URL(fileURLWithPath: CommandLine.arguments[1]))
+          let r = VNRecognizeTextRequest()
+          r.recognitionLevel = .accurate
+          try h.perform([r])
+          for o in r.results ?? [] { if let t = o.topCandidates(1).first { print(t.string) } }
+          SWIFT
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl bootstatus "$ID" -b > /dev/null
+          xcrun simctl list devices | grep "$ID"
+          xcrun simctl install "$ID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
+          xcrun simctl launch --stdout="$RUNNER_TEMP/out.log" --stderr="$RUNNER_TEMP/err.log" "$ID" com.openwineatlas.app
+          mkdir -p "$RUNNER_TEMP/shots"
+          for s in 10 45; do
+            sleep "$s"; xcrun simctl io "$ID" screenshot "$RUNNER_TEMP/shots/after-$s.png" > /dev/null 2>&1
+            echo "--- on the screen, $s s later"; swift "$RUNNER_TEMP/read.swift" "$RUNNER_TEMP/shots/after-$s.png"
+          done
+          echo "--- messages from the app"
+          cat "$RUNNER_TEMP/out.log" "$RUNNER_TEMP/err.log" | grep -iE "error|⚡️|fail" | cut -c1-300 | sort | uniq -c | sort -rn | head -40
+          xcrun simctl spawn "$ID" launchctl list | grep -q com.openwineatlas.app || { echo "::error::The app closed by itself"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: open-wine-atlas-iphone-screens-${{ github.run_number }}
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+          retention-days: 14
