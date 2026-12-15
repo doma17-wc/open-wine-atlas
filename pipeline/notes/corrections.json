@@ -25,9 +25,70 @@
     {
       "id": "fr-inao-a1202",
       "name": "Alsace grand cru Hengst",
-      "set": {"area_ha": 75.78},
+      "set": {
+        "area_ha": 75.78,
+        "grapes": "Gewürztraminer Rs/Muscat Ottonel B/Muscat À Petits Grains Blancs B/Muscat À Petits Grains Roses Rs/Pinot Gris G/Pinot Noir N/Riesling B"
+      },
       "area_note": "The appellation rules give 75.78 ha. The INAO parcel layer of 31 August 2026 maps only 53.6 ha of it, so part of the grand cru is missing from the outline.",
-      "source": "Alsace grand cru Hengst: 75.78 ha in the appellation rules; INAO parcel layer 2026-08-31 covers 53.6 ha"
+      "source": "Alsace grand cru Hengst: 75.78 ha in the appellation rules; INAO parcel layer 2026-08-31 covers 53.6 ha. Red wine from Pinot Noir: Arrêté du 9 mai 2022 (JORF 13 May 2022), from the 2022 vintage; ceiling yield 48 hl/ha and 5500 vines/ha for the reds. Reported by federicoomelis-somm (issue 64)",
+      "add_wines": [
+        {
+          "wine": "Alsace Grand Cru Hengst",
+          "colour": "Red",
+          "category": "Wine",
+          "main": [
+            "Pinot Noir N"
+          ],
+          "secondary_total": 0,
+          "yield_hl": "48",
+          "density": "5500",
+          "registered": "1999-02-19"
+        }
+      ]
+    },
+    {
+      "id": "fr-inao-a1207",
+      "name": "Alsace grand cru Kirchberg de Barr",
+      "set": {
+        "grapes": "Gewürztraminer Rs/Muscat Ottonel B/Muscat À Petits Grains Blancs B/Muscat À Petits Grains Roses Rs/Pinot Gris G/Pinot Noir N/Riesling B"
+      },
+      "add_wines": [
+        {
+          "wine": "Alsace Grand Cru Kirchberg de Barr",
+          "colour": "Red",
+          "category": "Wine",
+          "main": [
+            "Pinot Noir N"
+          ],
+          "secondary_total": 0,
+          "yield_hl": "48",
+          "density": "5000",
+          "registered": "1999-02-19"
+        }
+      ],
+      "source": "Red wine from Pinot Noir: Arrêté du 9 mai 2022 (JORF 13 May 2022), from the 2022 vintage; ceiling yield 48 hl/ha and 5000 vines/ha for the reds. Reported by federicoomelis-somm (issue 63)"
+    },
+    {
+      "id": "fr-inao-a1232",
+      "name": "Alsace grand cru Vorbourg",
+      "set": {
+        "grapes": "Gewürztraminer Rs/Muscat Ottonel B/Muscat À Petits Grains Blancs B/Muscat À Petits Grains Roses Rs/Pinot Gris G/Pinot Noir N/Riesling B"
+      },
+      "add_wines": [
+        {
+          "wine": "Alsace Grand Cru Vorbourg",
+          "colour": "Red",
+          "category": "Wine",
+          "main": [
+            "Pinot Noir N"
+          ],
+          "secondary_total": 0,
+          "yield_hl": "48",
+          "density": "5500",
+          "registered": "1999-02-19"
+        }
+      ],
+      "source": "Red wine from Pinot Noir: Arrêté du 4 juillet 2024 (JORF 7 July 2024, NOR AGRT2417975A); ceiling yield 48 hl/ha and 5500 vines/ha for the reds. Reported by federicoomelis-somm (issue 65)"
     }
   ],
   "drop_overlap_plots": "Separate plots are only shown for places of 200 ha or less with parcel-level outlines (INAO, LWK Rheinland-Pfalz), counted after joining pieces less than 20 m apart (roads, paths, tile seams)."

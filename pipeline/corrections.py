@@ -3,6 +3,7 @@
 The open data is right almost everywhere, but a few appellations overlap or are cut short in the source
 (Chambertin includes Clos de Bèze, Charmes and Mazoyères share one area, part of Hengst is missing).
 Each correction sets the official figure and keeps an `area_note` that says what the source shows.
+`add_wines` adds wines that the rules allow since the open data was compiled (red Alsace grands crus).
 
 Run on its own to patch the published files in web/data:  python pipeline/corrections.py
 """
@@ -29,6 +30,11 @@ def apply(merged):
         d.update(c.get("set", {}))
         if c.get("area_note"):
             d["area_note"] = c["area_note"]
+        # wines the open data does not know yet, once each
+        have = {(w.get("wine"), w.get("colour")) for w in d.get("wines", [])}
+        d.setdefault("wines", []).extend(w for w in c.get("add_wines", []) if (w["wine"], w["colour"]) not in have)
+        if not d["wines"]:
+            del d["wines"]
         done.append(c["id"])
     return done
 
