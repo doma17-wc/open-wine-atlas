@@ -50,8 +50,8 @@ npm run ios                       # opens Xcode (on a Mac)
    entitlement `premium`, offering `default` (and `founding` for the launch price). Put the public SDK keys in
    `app.config.json`. Webhook → `https://budizvexjzlbzzcmlaey.supabase.co/functions/v1/revenuecat` with an
    Authorization value that is also the function's secret `REVENUECAT_WEBHOOK_AUTH`.
-5. **Links from the site**: publish `web/.well-known/apple-app-site-association` (team id) and
-   `web/.well-known/assetlinks.json` (SHA-256 of the Play signing key) once both are known.
+5. **Links from the site**: `web/.well-known/apple-app-site-association` is there (team AZ3TTRD5PW). Still to
+   publish: `web/.well-known/assetlinks.json`, with the SHA-256 of the Play signing key from Play Console.
 6. **Review account**: a member account for Apple and Google reviewers with a handle, a few saved places and
    notes, and Premium given in RevenueCat (promotional).
 

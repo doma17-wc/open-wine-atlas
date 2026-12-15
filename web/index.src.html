@@ -231,7 +231,7 @@ body.maponly .rail, body.maponly .mcrumbs { display: none !important; }
 .tmore:hover { color: var(--parchment); }
 
 /* ---------- map breadcrumb */
-.mcrumbs { position: absolute; z-index: 2; top: calc(16px + env(safe-area-inset-top, 0px)); left: var(--railR, 372px); max-width: calc(100% - var(--railR, 372px) - var(--topR, 16px) - 300px);
+.mcrumbs { position: absolute; z-index: 2; top: calc(16px + env(safe-area-inset-top, 0px)); left: var(--railR, 372px); max-width: calc(100% - var(--railR, 372px) - var(--topR, 16px) - 336px);
   display: flex; align-items: center; gap: 2px; padding: 4px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
   backdrop-filter: blur(10px); font-size: 12.5px; white-space: nowrap; overflow: hidden; }
 .mcrumbs button { all: unset; cursor: pointer; padding: 3px 8px; border-radius: 999px; color: var(--muted); min-width: 0; max-width: 190px;
@@ -427,6 +427,10 @@ form.suggest textarea { min-height: 90px; resize: vertical; }
 .deep-card span { grid-column: 1; color: var(--text2); font-size: 12.5px; line-height: 1.45; }
 .deep-card i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; color: var(--gold); font-size: 16px; }
 @media (max-width: 760px) { .deep-go span { display: none; } .deep-go { padding: 0 11px; } }
+/* the bar over the map, when sidebar and sheet leave it little room (applyLayout): first the long label goes, then the trail, then the button */
+body[data-room="m"]:has(.mcrumbs:not([hidden])) .deep-go span, body[data-room="s"] .deep-go span, body[data-room="xs"] .deep-go { display: none; }
+body[data-room="m"]:has(.mcrumbs:not([hidden])) .deep-go, body[data-room="s"] .deep-go { padding: 0 11px; }
+body[data-room="s"] .mcrumbs, body[data-room="xs"] .mcrumbs { display: none; }
 /* Deep Region: the Burgundy key on the map and hectares in the region list */
 .deep-key { position: absolute; z-index: 2; top: calc(62px + env(safe-area-inset-top, 0px)); left: var(--railR, 372px); display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
   padding: 5px 6px 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); backdrop-filter: blur(10px); max-width: calc(100% - var(--railR, 372px) - 16px); }
@@ -4066,7 +4070,9 @@ function applyLayout() {
   sh.classList.toggle("min", size === "min");
   const open = sh.classList.contains("open"), w = size === "min" ? 300 : curSheetW();
   const R = document.documentElement.style;
-  R.setProperty("--railR", (!desk || UI.mapOnly ? 16 : UI.rail === "mini" ? 76 : 372) + "px");
+  const railR = !desk || UI.mapOnly ? 16 : UI.rail === "mini" ? 76 : 372, room = vw() - railR - (open && desk ? w + 32 : 16);
+  document.body.dataset.room = !desk || room >= 820 ? "l" : room >= 480 ? "m" : room >= 300 ? "s" : "xs";
+  R.setProperty("--railR", railR + "px");
   R.setProperty("--sheetW", w + "px");
   R.setProperty("--topR", (open && desk ? w + 32 : 16) + "px");
   R.setProperty("--botR", (open && desk && size !== "min" ? w + 32 : 16) + "px");

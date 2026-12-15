@@ -44,7 +44,8 @@ const SCREENS = [
   { id: "5-study", title: "Study region by region", sub: "Lessons, flashcards and a checklist for each one", hash: "", run: dash("study") },
   { id: "6-journal", notes: true, title: "Your own wine atlas", sub: "Tasting notes, pinned to where the wine comes from", hash: "", run: async (p) => {
     await dash("journal")(p);
-    await p.evaluate(() => { const h = [...document.querySelectorAll("#dash *")].find((e) => e.children.length === 0 && /^your journal/i.test(e.textContent)); if (h) h.scrollIntoView({ block: "start" }); });
+    // on a phone the form fills the screen: go down to the notes. A tablet shows both
+    if (p.viewportSize().width <= 760) await p.evaluate(() => { const h = [...document.querySelectorAll("#dash *")].find((e) => e.children.length === 0 && /^your journal/i.test(e.textContent)); if (h) h.scrollIntoView({ block: "start" }); });
     await p.waitForTimeout(1200);
   } },
 ];
@@ -118,7 +119,9 @@ async function main() {
   }
   if (only && only !== "banner") { await b.close(); srv.close(); return; }
   const mark = fs.readFileSync(path.join(__dirname, "../assets/icon-only.png"));
-  await compose(banner(b64(await open([1280, 625], 2, false, SCREENS[0])), b64(mark)), 1024, 500, path.join(OUT, "google-play-feature-1024x500.png"));
+  // the map alone: no buttons on the banner
+  const bare = { ...SCREENS[0], run: (p) => p.addStyleTag({ content: ".viewbar,.maplibregl-ctrl-group,.rail{display:none!important}" }) };
+  await compose(banner(b64(await open([1280, 625], 2, false, bare)), b64(mark)), 1024, 500, path.join(OUT, "google-play-feature-1024x500.png"));
   await compose(`<style>*{margin:0}img{width:512px;height:512px;display:block}</style><img src="${b64(mark)}">`, 512, 512, path.join(OUT, "google-play-icon-512.png"));
   await b.close(); srv.close();
 }
