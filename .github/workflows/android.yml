@@ -1,0 +1,102 @@
+# Builds the Android app bundle (.aab) for Google Play.
+# On a pull request that touches the app: an unsigned bundle, to check that it builds.
+# By hand (Actions > Android app > Run workflow): signed with the upload key, ready for Play Console.
+#   Repository secrets: ANDROID_UPLOAD_KEYSTORE_B64 (the key file, base64) and ANDROID_UPLOAD_PASSWORD.
+name: Android app
+
+on:
+  pull_request:
+    paths: ["mobile/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: Version shown to users
+        default: "1.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            mobile/android/**/*.gradle
+            mobile/android/gradle/wrapper/gradle-wrapper.properties
+            mobile/package-lock.json
+
+      - name: Web part and Capacitor sync
+        working-directory: mobile
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx cap sync android
+
+      - name: Upload key
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}
+        run: |
+          test -n "$KEYSTORE_B64" || { echo "::error::Secret ANDROID_UPLOAD_KEYSTORE_B64 is missing"; exit 1; }
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.p12"
+          echo "OWA_UPLOAD_KEYSTORE=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
+
+      # Maven Central answers 429 to GitHub's shared addresses at busy times: wait, then go on from what is cached
+      - name: Libraries
+        working-directory: mobile/android
+        run: |
+          for wait in 60 120 180 0; do
+            ./gradlew :app:dependencies --configuration releaseRuntimeClasspath > "$RUNNER_TEMP/deps.log" 2>&1 \
+              && ! grep -q " FAILED" "$RUNNER_TEMP/deps.log" && exit 0
+            grep -q "status code 429" "$RUNNER_TEMP/deps.log" || break
+            [ "$wait" = 0 ] || { echo "Maven Central is busy, next try in $wait s"; sleep "$wait"; }
+          done
+          tail -60 "$RUNNER_TEMP/deps.log"; exit 1
+
+      - name: Build the bundle
+        working-directory: mobile/android
+        env:
+          OWA_VERSION_CODE: ${{ github.run_number }}
+          OWA_VERSION_NAME: ${{ inputs.version_name || '1.0' }}
+          OWA_UPLOAD_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && secrets.ANDROID_UPLOAD_PASSWORD || '' }}
+        run: ./gradlew :app:bundleRelease --no-daemon --stacktrace
+
+      # what Play Console asks about: id, version, permissions. Billing must be there, the advertising id must not.
+      - name: What is in the bundle
+        working-directory: mobile/android/app/build
+        run: |
+          M=$(find intermediates/merged_manifest -name AndroidManifest.xml | head -1)
+          grep -oE '(package|android:versionCode|android:versionName|android:minSdkVersion|android:targetSdkVersion)="[^"]+"' "$M" | sort -u
+          grep -oE '<uses-permission[^>]*android:name="[^"]+"' "$M" | sed 's/.*name=//' | sort -u
+          unzip -l outputs/bundle/release/app-release.aab | grep -E 'assets/public/(index.html|app.js|vendor/)'
+          ls -l outputs/bundle/release/app-release.aab
+          grep -q 'com.android.vending.BILLING' "$M" || { echo "::error::Billing permission missing"; exit 1; }
+          ! grep -q 'com.google.android.gms.permission.AD_ID' "$M" || { echo "::error::Advertising id permission present"; exit 1; }
+
+      - name: Check the signature
+        if: github.event_name == 'workflow_dispatch'
+        run: jarsigner -verify mobile/android/app/build/outputs/bundle/release/app-release.aab | grep -q "jar verified"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.p12"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: open-wine-atlas-android-${{ github.run_number }}${{ github.event_name == 'pull_request' && '-unsigned' || '' }}
+          path: mobile/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
