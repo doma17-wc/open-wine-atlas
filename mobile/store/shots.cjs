@@ -73,8 +73,13 @@ async function main() {
     r.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); }).listen(0, "127.0.0.1");
   await new Promise((ok) => srv.on("listening", ok));
   const base = `http://127.0.0.1:${srv.address().port}/index.html`;
-  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  // the live map with its relief needs a graphics card: on a Mac Chromium uses it, elsewhere everything is drawn by the processor
+  const b = await chromium.launch(process.platform === "darwin"
+    ? { channel: "chromium", args: ["--use-angle=metal", "--ignore-gpu-blocklist", "--enable-gpu"] }
+    : { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const plain = await b.newPage();
+  plain.setDefaultTimeout(240000);
+  console.log("drawn by", await plain.evaluate(() => { const g = document.createElement("canvas").getContext("webgl2"), x = g && g.getExtension("WEBGL_debug_renderer_info"); return g ? g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) : "no webgl"; }));
   const compose = async (html, w, h, file) => { await plain.setViewportSize({ width: w, height: h }); await plain.setContent(html, { waitUntil: "load" });
     await plain.evaluate(() => document.fonts.ready); await plain.screenshot({ path: file }); };
 
@@ -90,10 +95,14 @@ async function main() {
       localStorage.setItem("owa.journal", JSON.stringify(rows));
     }, x.notes ? JOURNAL : null);
     const p = await c.newPage();
+    p.setDefaultTimeout(240000);
     p.on("pageerror", (e) => console.log("  page error:", e.message.slice(0, 160)));
     await p.goto(base + (view[0] > 700 && x.wide || x.hash), { waitUntil: "domcontentloaded" });
     await p.waitForTimeout(8000 * WAIT);
     if (x.run) await x.run(p);
+    // the map has everything it asked for, or 40 seconds have passed
+    await p.waitForFunction(() => !window.OWA || (window.OWA.map.areTilesLoaded() && !window.OWA.map.isMoving()), null, { timeout: 40000, polling: 500 }).catch(() => console.log("  map still loading:", x.id));
+    await p.waitForTimeout(1500);
     const shot = await p.screenshot();
     await c.close();
     return shot;
