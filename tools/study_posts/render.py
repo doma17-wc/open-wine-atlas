@@ -41,7 +41,7 @@ QUIZ_CSS = f"""
 .hook h1{{font:500 112px/1.1 'Cormorant Garamond';margin:22px 0 0;text-wrap:balance}}
 .hook p{{font:400 40px/1.35 'IBM Plex Sans';margin:30px 0 0;color:{PARCH};max-width:880px}}
 .pill{{display:inline-block;padding:10px 24px;border:2px solid {GOLD};color:{GOLD};border-radius:999px;font:500 28px 'IBM Plex Mono'}}
-.qtext{{font:500 72px/1.1 'Cormorant Garamond';margin:24px 0 0;text-wrap:balance}}
+.qtext{{font:500 72px/1.1 'Cormorant Garamond';margin:24px 0 0;padding-bottom:14px;text-wrap:balance}}
 .opts{{display:grid;gap:22px}}
 .opt{{display:flex;align-items:center;gap:30px;padding:26px 30px;border:2px solid {LINE};border-radius:22px;background:#151519;font:400 40px/1.2 'IBM Plex Sans'}}
 .opt b{{flex:none;width:68px;height:68px;border-radius:50%;border:2px solid {GOLD};color:{GOLD};display:grid;place-items:center;font:500 34px 'IBM Plex Mono'}}
@@ -103,7 +103,7 @@ STORY_CSS = f"""
 .glow{{position:absolute;inset:0;background:radial-gradient(1200px 800px at 85% 8%,rgba(231,192,106,.13),rgba(11,11,13,0) 60%),radial-gradient(900px 700px at 0% 100%,rgba(231,192,106,.08),rgba(11,11,13,0) 60%)}}
 .prev{{padding:22px 28px;border:2px solid #3b3426;border-radius:20px;background:#17140e;font:400 30px/1.35 'IBM Plex Sans';color:#d8cfbf}}
 .prev b{{color:{GOLD};font-weight:400}}
-.qtext{{font:500 84px/1.1 'Cormorant Garamond';margin:26px 0 0;text-wrap:balance;flex:none}}
+.qtext{{font:500 84px/1.1 'Cormorant Garamond';margin:26px 0 0;padding-bottom:16px;text-wrap:balance;flex:none}}
 .opts{{display:grid;gap:24px}}
 .opt{{display:flex;align-items:center;gap:30px;padding:30px 32px;border:2px solid {LINE};border-radius:24px;background:#151519;font:400 42px/1.2 'IBM Plex Sans'}}
 .opt b{{flex:none;width:74px;height:74px;border-radius:50%;border:2px solid {GOLD};color:{GOLD};display:grid;place-items:center;font:500 36px 'IBM Plex Mono'}}

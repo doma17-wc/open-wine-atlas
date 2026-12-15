@@ -9987,5 +9987,190 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "gold rounded frame with the reel A map, kicker 'New reel at 10:05'",
+  "title": "Musigny reel teaser, sub 'Which of these three grand crus is it?'",
+  "hook": "",
+  "places": [
+   "Bonnes-Mares",
+   "Musigny",
+   "Clos de Vougeot"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "5498407786696626079",
+  "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook map Chablis, answers map Chablis Grand Cru",
+  "title": "Chablis quiz: Do you really know Chablis?",
+  "hook": "Do you really know Chablis?",
+  "places": [
+   "Chablis",
+   "Chablis Grand Cru"
+  ],
+  "question_keys": [
+   "bourgogne-chablis#q9",
+   "bourgogne-chablis#q10",
+   "bourgogne-chablis#q11",
+   "bourgogne-chablis#q12"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-6533443389121606968",
+  "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, hook first, labels off, no_vines, no_crus, total false, maxzoom 15.5; NEW PAINT (make.GOLD_PAINT overridden from a wrapper: selected fill 0.95 and line 3, neighbours line-width 1.2 and opacity 0.28), much cleaner than the default thick grey lines; answer on the cards through rename ('Musigny: red and white'); hook 3.8 s, place 4.1 s, member 3.2 s, preset alpine seed 88, music: waltz, 19.7 s",
+  "title": "Three red legends. Only one also makes white. (Bonnes-Mares 15.1, Clos de Vougeot 51.1, Musigny 10.9 ha; Musigny white is Chardonnay)",
+  "hook": "Three red legends. Only one also makes white.",
+  "places": [
+   "Bonnes-Mares",
+   "Clos de Vougeot",
+   "Musigny"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "5589918231900668731",
+  "voice": "bm_george"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "shape quiz",
+  "style": "text on top, solid gold silhouette below (new layout), no labels, thin neighbours, own script on make.py functions (Mapper, card, video): Napa question 2.8 s, reveal 2.6, Mosel question 2.6, reveal 3.6, Beaujolais 'Now your turn' 5.0, member 3.1; preset dusk seed 91, music: waltz, 20.1 s",
+  "title": "Guess the region from its shape: 1 Napa Valley, 2 Mosel, 3 unnamed (answer BEAUJOLAIS, promised for the 16 Dec story)",
+  "hook": "Can you name this wine region?",
+  "places": [
+   "Napa Valley",
+   "Mosel",
+   "Beaujolais"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: shape game with an open third question, answer by comment and in tomorrow's story",
+  "metricool_uuid": "-382960756661075232",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-7710465746824313703",
+  "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, answers slide 6, hook and answers map Sauternes",
+  "title": "Sauternes quiz: Sweet gold of Bordeaux. Get all 4?",
+  "hook": "Sweet gold of Bordeaux. Get all 4?",
+  "places": [
+   "Sauternes"
+  ],
+  "question_keys": [
+   "bordeaux-graves-sauternes#q9",
+   "bordeaux-graves-sauternes#q10",
+   "bordeaux-graves-sauternes#q12",
+   "bordeaux-graves-sauternes#q16"
+  ],
+  "experiment": "",
+  "metricool_uuid": "4705824053149715382",
+  "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: château added to the 1855 Classification in 1856 (answer A, Cantemerle, given on the 20:20 story), with yesterday's gobelet answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-left-bank#q11"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-7529496403654653170",
+  "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "shots.py map-quiz screen in a gold rounded frame, kicker Inside the Atlas",
+  "title": "Inside the Atlas story: 'Can you find it on the map?' (map quiz, Criots-Bâtard-Montrachet)",
+  "hook": "Can you find it on the map?",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-1448165213821320937",
+  "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: driest Champagne style (answer D, Brut Nature, still to show), with the Cantemerle answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-champagne-method#q11"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-3714665019714483935",
+  "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 423 confirmed (421 on 14 Dec, +2). Followers 7,922 on 2026-12-14 (7,861 on 13 Dec, +61; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "TO DO 16 DEC: one story must give the shape quiz answer, number 3 = Beaujolais (promised in the 12:10 reel and its caption). Brut Nature answer (D) also still to show. No stock drafts today. Early data: white legends 1,763 after one day with skip 58.1% (best skip of the week), Pauillac vs Saint-Julien 902 (skip 74.2%), Morey Clos 2,306, quizzes 911 (Mosel) to 2,326 (Northern Rhône). Voices today: bm_george (10:05) then af_bella (12:10); tomorrow avoid af_bella first. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Size games this week: none (Sat allowed); other games this week: 1 (shape quiz). render.py: padding-bottom added to .qtext, because tails of y and g were cut in questions. Wednesday 16 Dec: 09:05 is the study buddy quiz. auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
