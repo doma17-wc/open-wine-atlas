@@ -674,12 +674,13 @@
   {
    "slug": "deep-muscadet",
    "place": "Muscadet Sèvre et Maine",
-   "atlas_id": "",
+   "atlas_id": "fr-inao-a100",
    "series": "",
    "not_before": "2026-12-15",
    "why": "Loire study path: Melon de Bourgogne near the Atlantic, sur lie ageing, the Nantes vineyard",
-   "status": "planned",
-   "note": "Added 2026-12-08. Slot 17:50. Check atlas id and Nantes-Bouguenais normals."
+   "status": "posted",
+   "note": "Added 2026-12-08. Slot 17:50. Check atlas id and Nantes-Bouguenais normals.",
+   "slot": "2026-12-15T17:50+01:00"
   },
   {
    "slug": "deep-savennieres",
@@ -730,6 +731,26 @@
    "why": "Champagne study path: the chalk slope south of Épernay planted almost only with Chardonnay, home of the blanc de blancs grand cru villages (Cramant, Avize, Oger, Le Mesnil-sur-Oger)",
    "status": "planned",
    "note": "Added 2026-12-13 to keep 6+ planned and 5+ classics. Slot 17:50. Check the atlas id (Champagne sub-area or grand cru villages); Reims-Prunay Météo-France normals; CIVC for grape shares."
+  },
+  {
+   "slug": "deep-volnay",
+   "place": "Volnay",
+   "atlas_id": "fr-inao-a240",
+   "series": "",
+   "not_before": "2026-12-21",
+   "why": "Burgundy study path: red-only Pinot Noir village of the Côte de Beaune between Pommard and Meursault",
+   "status": "planned",
+   "note": "Added 2026-12-15 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges and the nearest Météo-France 1991-2020 fiche."
+  },
+  {
+   "slug": "deep-crozes-hermitage",
+   "place": "Crozes-Hermitage",
+   "atlas_id": "fr-inao-a280",
+   "series": "",
+   "not_before": "2026-12-22",
+   "why": "Rhône study path: the large appellation around the Hermitage hill, Syrah, compare with Hermitage",
+   "status": "planned",
+   "note": "Added 2026-12-15 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges and the nearest Météo-France 1991-2020 fiche."
   }
  ]
 }

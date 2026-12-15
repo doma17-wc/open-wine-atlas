@@ -1,0 +1,610 @@
+{
+ "slug": "deep-muscadet",
+ "id": "fr-inao-a100",
+ "duration": 57.2,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "music": [
+  "south",
+  62
+ ],
+ "markers": [
+  {
+   "lng": -1.299,
+   "lat": 47.0995,
+   "label": "Gorges",
+   "shots": [
+    4
+   ]
+  },
+  {
+   "lng": -1.2817,
+   "lat": 47.0866,
+   "label": "Clisson",
+   "shots": [
+    4
+   ]
+  },
+  {
+   "lng": -1.6086,
+   "lat": 47.1497,
+   "label": "Nantes-Bouguenais · 26 m",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 420,
+    "bottom": 140
+   },
+   "cam": [
+    [
+     0,
+     -1.62,
+     47.2,
+     8.75,
+     -14,
+     0
+    ],
+    [
+     2.0,
+     -1.335,
+     47.16,
+     9.45,
+     0,
+     8
+    ]
+   ],
+   "layers": {
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.1,
+   "fps": 6,
+   "pad": {
+    "top": 420,
+    "bottom": 140
+   },
+   "cam": [
+    [
+     0,
+     -1.335,
+     47.16,
+     9.45,
+     0,
+     8
+    ],
+    [
+     1.7,
+     -1.335,
+     47.16,
+     9.47,
+     1,
+     8
+    ],
+    [
+     3.6,
+     -1.335,
+     47.015,
+     9.5,
+     3,
+     10
+    ],
+    [
+     7.1,
+     -1.335,
+     47.015,
+     9.58,
+     7,
+     12
+    ]
+   ],
+   "layers": {
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "surlie",
+   "dur": 9.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     -1.315,
+     47.165,
+     12.0,
+     40,
+     30
+    ],
+    [
+     9.0,
+     -1.3,
+     47.175,
+     12.5,
+     68,
+     42
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false,
+    "aspect": true
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     -1.297,
+     47.098,
+     13.0,
+     304,
+     62
+    ],
+    [
+     6.3,
+     -1.297,
+     47.098,
+     13.2,
+     326,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 5.0
+  },
+  {
+   "name": "rock",
+   "dur": 6.7,
+   "fps": 6,
+   "pad": {
+    "top": 120,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -1.293,
+     47.0985,
+     11.9,
+     -8,
+     10
+    ],
+    [
+     6.7,
+     -1.293,
+     47.0985,
+     12.2,
+     -22,
+     24
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.4,
+    "pts": false,
+    "slope": true,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "rain",
+   "dur": 6.5,
+   "fps": 6,
+   "pad": {
+    "top": 250,
+    "bottom": 580
+   },
+   "cam": [
+    [
+     0,
+     -1.49,
+     47.16,
+     9.45,
+     0,
+     0
+    ],
+    [
+     4.2,
+     -1.66,
+     47.16,
+     8.95,
+     0,
+     0
+    ],
+    [
+     6.5,
+     -1.67,
+     47.16,
+     8.88,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grape",
+   "dur": 7.3,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 380
+   },
+   "cam": [
+    [
+     0,
+     -1.29,
+     47.135,
+     12.6,
+     170,
+     46
+    ],
+    [
+     7.3,
+     -1.29,
+     47.13,
+     12.9,
+     150,
+     52
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false,
+    "slope": true
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 15.8,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -1.335,
+     47.15,
+     9.25,
+     0,
+     0
+    ],
+    [
+     15.8,
+     -1.335,
+     47.15,
+     9.45,
+     6,
+     4
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.3,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Muscadet<br><span style='font-size:112px;line-height:1'>Sèvre et Maine</span>",
+   "sub": "Why is Muscadet aged<br>on dead yeast?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.4,
+   "t1": 41.4,
+   "items": [
+    "Place",
+    "Sur lie",
+    "Terrain",
+    "Rock",
+    "Rain",
+    "Grape"
+   ],
+   "spans": [
+    [
+     3.4,
+     8.1
+    ],
+    [
+     8.1,
+     16.6
+    ],
+    [
+     16.6,
+     22.4
+    ],
+    [
+     22.4,
+     28.6
+    ],
+    [
+     28.6,
+     34.6
+    ],
+    [
+     34.6,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.5,
+   "t1": 5.6,
+   "kicker": "Layer 1 · The place",
+   "n": "30",
+   "u": "km",
+   "c": "from the Atlantic, south-east of Nantes, at the western end of the Loire.",
+   "src": "Open Wine Atlas",
+   "delay": 0.15,
+   "grow": 0.7,
+   "count": {
+    "v": 30,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 5.7,
+   "t1": 8.0,
+   "kicker": "Layer 1 · The place",
+   "n": "23",
+   "u": "communes",
+   "c": "Its own appellation since 1936.",
+   "src": "INAO",
+   "delay": 0.15,
+   "grow": 0.7,
+   "count": {
+    "v": 23,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 8.2,
+   "t1": 12.2,
+   "kicker": "Layer 2 · Sur lie",
+   "n": "1 March",
+   "u": "",
+   "c": "The wine rests on its fine lees, mostly dead yeast, until at least this day after harvest.",
+   "src": "INAO rules · Decanter"
+  },
+  {
+   "kind": "card",
+   "t0": 12.3,
+   "t1": 16.5,
+   "kicker": "Layer 2 · Sur lie",
+   "n": "Why?",
+   "u": "",
+   "c": "The lees protect the wine from oxidation. They add richness and length, and sur lie wines keep a light prickle.",
+   "src": "INAO rules"
+  },
+  {
+   "kind": "card",
+   "t0": 16.7,
+   "t1": 22.3,
+   "kicker": "Layer 3 · Terrain",
+   "n": "44",
+   "u": "m",
+   "c": "average height, from 3 to 96&nbsp;m. Here the Sèvre river cuts through the low hills around Clisson.",
+   "src": "Open Wine Atlas terrain",
+   "count": {
+    "v": 44,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 22.5,
+   "t1": 28.5,
+   "kicker": "Layer 4 · Rock",
+   "n": "Gabbro",
+   "u": "",
+   "c": "under Gorges, granite under Clisson. Two crus communaux, two rocks.",
+   "src": "INAO · Open Wine Atlas bedrock data",
+   "nt": "Bedrock of the whole appellation",
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Schist, gneiss",
+      "v": 47
+     },
+     {
+      "label": "Granite",
+      "v": 23
+     },
+     {
+      "label": "Gabbro type",
+      "v": 20
+     },
+     {
+      "label": "Other",
+      "v": 10
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 28.7,
+   "t1": 34.5,
+   "kicker": "Layer 5 · Rain",
+   "n": "820",
+   "u": "mm",
+   "c": "of rain a year, only half of it from April to October. Tours, further inland: 678&nbsp;mm.",
+   "src": "Météo-France normals 1991–2020",
+   "chart": {
+    "type": "months",
+    "a": [
+     87.9,
+     67.5,
+     58.4,
+     58.3,
+     61,
+     48.5,
+     44.2,
+     50.3,
+     59.5,
+     88.8,
+     94.1,
+     101
+    ],
+    "b": [
+     63,
+     52.4,
+     48.7,
+     53,
+     57.7,
+     53.2,
+     46.6,
+     44,
+     51.8,
+     66,
+     69.3,
+     72.1
+    ],
+    "max": 115,
+    "bands": [],
+    "hot": [
+     9,
+     10,
+     11,
+     0
+    ],
+    "labels": [
+     {
+      "m": 11,
+      "v": 101,
+      "text": "101"
+     },
+     {
+      "m": 6,
+      "v": 46.6,
+      "text": "44"
+     }
+    ],
+    "legend": "<span style='color:#e2b45f'>■</span> Nantes-Bouguenais 26&nbsp;m &nbsp; ▢ Tours 108&nbsp;m &nbsp;·&nbsp; mm"
+   },
+   "count": {
+    "v": 819.5,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 34.7,
+   "t1": 38.1,
+   "kicker": "Layer 6 · Grape",
+   "n": "Melon",
+   "u": "",
+   "c": "the only grape allowed, also called Melon de Bourgogne. Muscadet is the wine, not the grape.",
+   "src": "INAO rules"
+  },
+  {
+   "kind": "card",
+   "t0": 38.2,
+   "t1": 41.3,
+   "kicker": "Layer 6 · Grape",
+   "n": "1635",
+   "u": "",
+   "c": "the name Muscadet appears for the first time, on a lease kept in Gorges.",
+   "src": "INAO"
+  },
+  {
+   "kind": "card",
+   "t0": 41.5,
+   "t1": 44.8,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "Until when, at least, does the wine stay on its lees?<br>A&nbsp;&nbsp;1 December<br>B&nbsp;&nbsp;1 March<br>C&nbsp;&nbsp;1 July",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 44.9,
+   "t1": 48.2,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "Which rock lies under Gorges?<br>A&nbsp;&nbsp;Chalk<br>B&nbsp;&nbsp;Granite<br>C&nbsp;&nbsp;Gabbro",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 48.3,
+   "t1": 51.6,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "Which grape makes Muscadet Sèvre et Maine?<br>A&nbsp;&nbsp;Melon<br>B&nbsp;&nbsp;Chenin Blanc<br>C&nbsp;&nbsp;Folle Blanche",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 51.7,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Muscadet<br><span style='font-size:92px'>Sèvre et Maine</span>",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for 4,600 wine places",
+   "next": "Follow for the next one: Savennières",
+   "srcs": "Sources: INAO · Météo-France normals 1991–2020 · Decanter · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Muscadet",
+  "sub": "Why is it aged<br>on dead yeast?"
+ }
+}

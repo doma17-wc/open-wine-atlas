@@ -919,6 +919,26 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
     "Open Wine Atlas INAO geodata (web/data/details-fr.json)"
    ]
+  },
+  {
+   "slug": "deep-muscadet",
+   "place": "Muscadet Sèvre et Maine",
+   "slot": "2026-12-15T17:50+01:00",
+   "hook": "Why is Muscadet aged on dead yeast?",
+   "classic": true,
+   "style": "2 s fly-in from the Loire estuary inland (zoom 8.75 to 9.45, no globe, labels off), outline below the hook from frame 0 (pad top 420), then the place slides up to make room for the cards; layers Place, Sur lie, Terrain, Rock, Rain, Grape (new Sur lie layer second answers the hook; new Rock layer with a bedrock shares chart and Gorges and Clisson markers; Sun and Heat dropped); sur lie shot close over the parcels near Vallet pitched 30-42 with Aspect; 3D shot terrain 5.0 down the Sèvre valley from Clisson looking NW (bearing 304 to 326) with Slope; rain shot zooms out west to the Nantes-Bouguenais marker and the ocean, two-station months chart vs Tours; grape shot looking SSE pitched 46-52 with Slope; quiz on a calm wide flat shot; 57.2 s; cover from the 3D shot; music south seed 62 (waltz); voice bf_emma (female, en-gb), music -4 dB base, ducked a further 6 dB under voice.",
+   "music": "waltz",
+   "voice": "bf_emma",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=5318274442135617592",
+   "sources": [
+    "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf",
+    "https://www.inao.gouv.fr/node/37684/printable/pdf",
+    "https://www.inao.gouv.fr/node/37679/printable/pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_37179001.pdf",
+    "https://decanter.com/learn/what-is-sur-lie-ageing-and-what-does-it-do-to-wine-ask-decanter-465202/",
+    "Open Wine Atlas (web/data/details-fr.json)"
+   ]
   }
  ]
 }

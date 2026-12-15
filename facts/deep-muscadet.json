@@ -1,0 +1,213 @@
+{
+ "slug": "deep-muscadet",
+ "place": "Muscadet Sèvre et Maine",
+ "atlas_id": "fr-inao-a100",
+ "made": "2026-12-15",
+ "hook": {
+  "text": "Why is Muscadet aged on dead yeast?",
+  "answer": "All wines of the appellation rest on their fine lees until at least 1 March after harvest; the lees preserve them from oxidation and add richness and aromatic persistence.",
+  "sources": [
+   "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf",
+   "https://decanter.com/learn/what-is-sur-lie-ageing-and-what-does-it-do-to-wine-ask-decanter-465202/"
+  ]
+ },
+ "topical": "No dated event this week; plan 'why' is the Loire study path. No event hook used.",
+ "station": {
+  "name": "Nantes-Bouguenais",
+  "id": "44020001",
+  "height_m": 26,
+  "lat": 47.1497,
+  "lon": -1.6086,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf"
+ },
+ "comparison_station": {
+  "name": "Tours",
+  "id": "37179001",
+  "height_m": 108,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_37179001.pdf",
+  "note": "Reused from facts/deep-vouvray.json (same fiche)",
+  "precip_mm": [
+   63,
+   52.4,
+   48.7,
+   53,
+   57.7,
+   53.2,
+   46.6,
+   44,
+   51.8,
+   66,
+   69.3,
+   72.1
+  ],
+  "precip_year": 677.8
+ },
+ "monthly": {
+  "precip_mm": [
+   87.9,
+   67.5,
+   58.4,
+   58.3,
+   61,
+   48.5,
+   44.2,
+   50.3,
+   59.5,
+   88.8,
+   94.1,
+   101
+  ],
+  "precip_year_printed": 819.5,
+  "sun_year": 1873.3
+ },
+ "derived": {
+  "precip_sum": {
+   "value": 819.5,
+   "how": "sum(precip)"
+  },
+  "apr_oct_mm": {
+   "value": 410.6,
+   "how": "sum(precip[3:10])"
+  },
+  "apr_oct_share_pct": {
+   "value": 50.1,
+   "shown": "half"
+  },
+  "tours_sum": {
+   "value": 677.8
+  },
+  "bedrock_other": {
+   "value": 10,
+   "how": "100 minus the three listed shares"
+  },
+  "station_to_centre_km": 21.2
+ },
+ "claims": [
+  {
+   "claim": "About 30 km from the Atlantic, south-east of Nantes",
+   "value": 30,
+   "source": "Open Wine Atlas fr-inao-a100 sea_km, near_city; INAO sheet",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "23 communes; AOC recognised 1936",
+   "value": [
+    23,
+    1936
+   ],
+   "source": "INAO product sheets (23 communes); décret 14 November 1936 in the cahier des charges",
+   "url": "https://www.inao.gouv.fr/node/37684/printable/pdf"
+  },
+  {
+   "claim": "Élevage on fine lees until at least 1 March of the year after harvest (general provision, all wines)",
+   "value": "1 March",
+   "source": "INAO cahier des charges IX.1",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf"
+  },
+  {
+   "claim": "Lees are mostly dead yeast cells",
+   "value": null,
+   "source": "Decanter",
+   "url": "https://decanter.com/learn/what-is-sur-lie-ageing-and-what-does-it-do-to-wine-ask-decanter-465202/"
+  },
+  {
+   "claim": "Lees preserve wines from oxidation; add 'richesse en bouche' and 'persistance aromatique'; sur lie wines have a 'léger perlant' of CO2",
+   "value": null,
+   "source": "INAO cahier des charges X.1 b, X.3",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf"
+  },
+  {
+   "claim": "Height mean 44 m, from 3 to 96 m",
+   "value": [
+    44,
+    3,
+    96
+   ],
+   "source": "Open Wine Atlas fr-inao-a100 terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Gorges on gabbro, Clisson on coarse granite",
+   "value": null,
+   "source": "INAO cahier des charges X.1 a; atlas bedrock fr-inao-d2522 (82% basic plutonic), fr-inao-d2521 (83% granite)",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf"
+  },
+  {
+   "claim": "Bedrock: 47% schist/slate/gneiss, 23% granite, 20% basic plutonic, 10% other",
+   "value": [
+    47,
+    23,
+    20,
+    10
+   ],
+   "source": "Open Wine Atlas fr-inao-a100 bedrock (GLiM)",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Rain 819.5 mm a year at Nantes-Bouguenais (shown 820), 44.2 July, 101 December",
+   "value": 819.5,
+   "source": "Météo-France",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf"
+  },
+  {
+   "claim": "Rain 677.8 mm at Tours (shown 678)",
+   "value": 677.8,
+   "source": "Météo-France",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_37179001.pdf"
+  },
+  {
+   "claim": "Melon B is the only grape; also called Melon de Bourgogne",
+   "value": null,
+   "source": "INAO cahier des charges; INAO sheet",
+   "url": "https://www.inao.gouv.fr/node/37684/printable/pdf"
+  },
+  {
+   "claim": "Name Muscadet first appears in 1635 on a lease kept in Gorges",
+   "value": 1635,
+   "source": "INAO cahier des charges X.1 b",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf"
+  }
+ ],
+ "dropped": [
+  "Latest bottling date for sur lie: 30 November (2011 cahier) vs 31 December (INAO sheet)",
+  "Exact lees time for Clisson and Gorges: being changed in the 2025 proposal",
+  "1709 winter: only in the regional Muscadet cahier, not checked for Sèvre et Maine",
+  "Hectares under vine: figures differ by document"
+ ],
+ "quiz": [
+  {
+   "q": "Until when, at least, does the wine stay on its lees?",
+   "options": [
+    "1 December",
+    "1 March",
+    "1 July"
+   ],
+   "answer": "B, 1 March",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf"
+  },
+  {
+   "q": "Which rock lies under Gorges?",
+   "options": [
+    "Chalk",
+    "Granite",
+    "Gabbro"
+   ],
+   "answer": "C, Gabbro",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf"
+  },
+  {
+   "q": "Which grape makes Muscadet Sèvre et Maine?",
+   "options": [
+    "Melon",
+    "Chenin Blanc",
+    "Folle Blanche"
+   ],
+   "answer": "A, Melon",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNOCDC-Muscadet-SevreEtMaine.pdf"
+  }
+ ]
+}
