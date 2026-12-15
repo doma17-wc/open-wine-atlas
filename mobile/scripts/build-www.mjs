@@ -2,7 +2,7 @@
 //   node scripts/build-www.mjs
 // Run `python3 web/build_web.py` first when web/index.src.html changed (the app takes the built web/index.html).
 //
-// The app carries the page, its scripts, the interface languages, the legal pages, MapLibre and PMTiles (so the map
+// The app carries the page, its scripts, the interface languages, MapLibre and PMTiles (so the map
 // starts without a CDN). Tiles, place files, map fonts and study data stay on the site and are read from there
 // (src/app.js), so a data release on the site reaches the apps without a store update.
 import { build } from "esbuild";
@@ -21,7 +21,7 @@ fs.mkdirSync(path.join(OUT, "vendor"), { recursive: true });
 const copy = (from, to = from) => fs.cpSync(path.join(WEB, from), path.join(OUT, to), { recursive: true });
 
 // the page's own files
-for (const f of ["account.js", "forum.js", "passport.js", "study.js", "config.js", "terms.html", "privacy.html", "legal.html"]) copy(f);
+for (const f of ["account.js", "forum.js", "passport.js", "study.js", "config.js"]) copy(f);
 copy("i18n");
 copy("icons");
 

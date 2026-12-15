@@ -231,7 +231,7 @@ body.maponly .rail, body.maponly .mcrumbs { display: none !important; }
 .tmore:hover { color: var(--parchment); }
 
 /* ---------- map breadcrumb */
-.mcrumbs { position: absolute; z-index: 2; top: calc(16px + env(safe-area-inset-top, 0px)); left: var(--railR, 372px); max-width: calc(100% - var(--railR, 372px) - var(--topR, 16px) - 300px);
+.mcrumbs { position: absolute; z-index: 2; top: calc(16px + env(safe-area-inset-top, 0px)); left: var(--railR, 372px); max-width: calc(100% - var(--railR, 372px) - var(--topR, 16px) - 336px);
   display: flex; align-items: center; gap: 2px; padding: 4px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
   backdrop-filter: blur(10px); font-size: 12.5px; white-space: nowrap; overflow: hidden; }
 .mcrumbs button { all: unset; cursor: pointer; padding: 3px 8px; border-radius: 999px; color: var(--muted); min-width: 0; max-width: 190px;
@@ -427,6 +427,10 @@ form.suggest textarea { min-height: 90px; resize: vertical; }
 .deep-card span { grid-column: 1; color: var(--text2); font-size: 12.5px; line-height: 1.45; }
 .deep-card i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; color: var(--gold); font-size: 16px; }
 @media (max-width: 760px) { .deep-go span { display: none; } .deep-go { padding: 0 11px; } }
+/* the bar over the map, when sidebar and sheet leave it little room (applyLayout): first the long label goes, then the trail, then the button */
+body[data-room="m"]:has(.mcrumbs:not([hidden])) .deep-go span, body[data-room="s"] .deep-go span, body[data-room="xs"] .deep-go { display: none; }
+body[data-room="m"]:has(.mcrumbs:not([hidden])) .deep-go, body[data-room="s"] .deep-go { padding: 0 11px; }
+body[data-room="s"] .mcrumbs, body[data-room="xs"] .mcrumbs { display: none; }
 /* Deep Region: the Burgundy key on the map and hectares in the region list */
 .deep-key { position: absolute; z-index: 2; top: calc(62px + env(safe-area-inset-top, 0px)); left: var(--railR, 372px); display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
   padding: 5px 6px 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); backdrop-filter: blur(10px); max-width: calc(100% - var(--railR, 372px) - 16px); }
@@ -892,7 +896,10 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   .rail-scroll { max-height: 58vh; }
   .mcrumbs { display: none; }
   .rtabs .rcollapse { display: none; }
-  .lang-btn { bottom: auto; top: 12px; right: 92px; }
+  /* clear of My atlas at its widest (a number, a longer language); on narrow phones only the globe */
+  .lang-btn { bottom: auto; top: 12px; right: 122px; }
+  @media (max-width: 400px) { .lang-btn #langCode { display: none; } }
+  @media (max-width: 370px) { .rail .brand h1 { font-size: 19px; } }
   .sheet.min.open ~ .viewbar { display: flex; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .rtabs { grid-template-columns: 1fr 1fr; }
   .sheet.wide { max-height: calc(100% - 24px); }
@@ -1257,7 +1264,10 @@ window.__map = map; // handy for debugging in the console
 // world and every flight are centred in the free part of the screen. Fits add their own padding on top.
 // panel sizes, set by the sidebar and sheet buttons (see "panel sizes" below)
 const UI = { rail: "open", sheet: "normal", mapOnly: false };
-const railPad = () => ({ top: 0, bottom: 0, right: 0, left: innerWidth > 760 ? (UI.mapOnly ? 0 : UI.rail === "mini" ? 62 : 370) : 0 });
+// the width the layout has, the one the style sheet goes by. innerWidth is larger on a tablet when something waits outside
+// the screen (the closed sheet), and the map then reckoned with room that is not there.
+const vw = () => document.documentElement.clientWidth || window.innerWidth;
+const railPad = () => ({ top: 0, bottom: 0, right: 0, left: vw() > 760 ? (UI.mapOnly ? 0 : UI.rail === "mini" ? 62 : 370) : 0 });
 const VIEW_PAD = { top: 40, bottom: 40, left: 20, right: 20 };
 map.setPadding(railPad());
 if (!INTRO && !SAVED_VIEW) map.fitBounds(EUROPE, { padding: VIEW_PAD, duration: 0 });
@@ -1703,7 +1713,7 @@ function flyToGeo(g) {
   const maxZoom = point ? 11 : { river: 10, lake: 11, range: 8.5, plateau: 8.5, valley: 9.5 }[g.kind] || 10;
   const km = map.getCenter().distanceTo(new maplibregl.LngLat((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)) / 1000;
   // room for the sheet only when it is open; on phones the search bar sits on top
-  const open = $("sheet").classList.contains("open"), wide = innerWidth > 760;
+  const open = $("sheet").classList.contains("open"), wide = vw() > 760;
   const padding = wide ? { top: 90, bottom: 50, left: 30, right: open ? curSheetW() + 50 : 50 }
     : { top: 150, bottom: open ? innerHeight * 0.62 + 20 : 80, left: 24, right: 24 };
   map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding, maxZoom, pitch: Math.min(map.getPitch(), pitchCap(maxZoom)),
@@ -2253,7 +2263,7 @@ $("btnGlobe").onclick = () => !isGlobe && setGlobe(true);
 $("btnFlat").onclick = () => isGlobe && setGlobe(false);
 // the zoom at which the whole earth fits the free part of the screen
 function worldZoom() {
-  const wide = innerWidth > 760, w = innerWidth - (wide ? 380 : 0), h = innerHeight;
+  const wide = vw() > 760, w = vw() - (wide ? 380 : 0), h = innerHeight;
   if (!isGlobe) return Math.max(0.6, Math.log2(Math.min(w / 512, h / 400)));
   return Math.max(0.6, Math.log2((wide ? 0.8 : 0.94) * Math.min(w, h) * Math.PI / 512));
 }
@@ -3529,16 +3539,19 @@ async function select(p, feature) {
   }
 }
 const fitMaxZ = (b, level) => b[0] === b[2] && b[1] === b[3] ? 10.5 : { vineyard: 15, subzone: 13.5, appellation: 12.5, region: 9, subregion: 11.5, state: 8, country: 6.5, group: 11.5 }[level] || 13;
-const fitPad = () => { const wide = innerWidth > 760, small = UI.mapOnly || UI.sheet === "min";
+const fitPad = () => { const wide = vw() > 760, small = UI.mapOnly || UI.sheet === "min";
   if (QUIZ_ON) { const q = $("quiz"), h = q ? q.offsetHeight : 0, w = q ? q.offsetWidth : 0;
     return wide ? { top: 70, bottom: 50, left: 40, right: w + 60 } : { top: 70, bottom: h + 24, left: 24, right: 24 }; }
-  return { top: small ? 110 : 60, bottom: wide ? 60 : small ? 120 : innerHeight * 0.5, left: wide ? 10 : 30, right: wide ? (small ? 40 : curSheetW() + 40) : 30 }; };
+  // the padding of the sidebar comes on top (railPad): always leave 160 px of map, or the map cannot work out where to go
+  const right = wide ? Math.min(small ? 40 : curSheetW() + 40, Math.max(0, vw() - railPad().left - 170)) : 30;
+  return { top: small ? 110 : 60, bottom: wide ? 60 : small ? 120 : innerHeight * 0.5, left: wide ? 10 : 30, right }; };
 // the zoom fitTo would land on
 function fitZoom(b, level) {
   const cam = map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPad(), maxZoom: fitMaxZ(b, level) });
   return cam && cam.zoom != null ? cam.zoom : fitMaxZ(b, level);
 }
 function fitTo(b, level) {
+  applyLayout(); // a sheet that has just opened changes the free part of the map
   // from far out, or to the other side of the earth, the flight takes longer so the turn of the globe reads
   const km = map.getCenter().distanceTo(new maplibregl.LngLat((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)) / 1000;
   const far = map.getZoom() < 4 || km > 2500 ? Math.min(3600, 2200 + km / 10) : 1400;
@@ -4019,7 +4032,7 @@ function choose(r) {
 document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".search")) { resEl.hidden = true; $("qfPanel").hidden = true; $("qf").setAttribute("aria-expanded", "false"); } });
 
 // ---------- sidebar tabs: Explore regions / Map and layers
-const PHONE = () => innerWidth <= 760;
+const PHONE = () => vw() <= 760;
 function setTab(which, toggle = false) {
   const rail = $("rail"), isEx = which === "explore";
   // on phones the tabs open and close the panel; on a desk one panel is always open
@@ -4037,17 +4050,29 @@ $("tabMap").onclick = () => setTab("map", true);
 // ---------- panel sizes: slim sidebar, small / normal / large sheet, map only
 function curSheetW() {
   const railR = UI.mapOnly ? 16 : UI.rail === "mini" ? 76 : 372;
-  return UI.sheet === "wide" ? Math.max(380, Math.min(680, innerWidth - railR - 360)) : 380;
+  return UI.sheet === "wide" ? Math.max(380, Math.min(680, vw() - railR - 360)) : 380;
+}
+// on a tablet the sidebar and the sheet together cover the map: while a sheet is open the sidebar is slim, and it
+// comes back when the sheet closes. Whoever opens the sidebar by hand meanwhile keeps it.
+const TABLET = () => vw() > 760 && vw() < 1100;
+let railAuto = false, sheetWasOpen = false;
+function tabletRail(open) {
+  if (open && !sheetWasOpen && TABLET() && UI.rail === "open") { UI.rail = "mini"; railAuto = true; }
+  else if (railAuto && (!open || !TABLET())) { UI.rail = "open"; railAuto = false; }
+  sheetWasOpen = open;
 }
 function applyLayout() {
-  const desk = innerWidth > 760, sh = $("sheet"), size = UI.mapOnly ? "min" : UI.sheet;
+  tabletRail($("sheet").classList.contains("open"));
+  const desk = vw() > 760, sh = $("sheet"), size = UI.mapOnly ? "min" : UI.sheet;
   document.body.classList.toggle("maponly", UI.mapOnly);
   $("rail").classList.toggle("mini", desk && UI.rail === "mini");
   sh.classList.toggle("wide", size === "wide");
   sh.classList.toggle("min", size === "min");
   const open = sh.classList.contains("open"), w = size === "min" ? 300 : curSheetW();
   const R = document.documentElement.style;
-  R.setProperty("--railR", (!desk || UI.mapOnly ? 16 : UI.rail === "mini" ? 76 : 372) + "px");
+  const railR = !desk || UI.mapOnly ? 16 : UI.rail === "mini" ? 76 : 372, room = vw() - railR - (open && desk ? w + 32 : 16);
+  document.body.dataset.room = !desk || room >= 820 ? "l" : room >= 480 ? "m" : room >= 300 ? "s" : "xs";
+  R.setProperty("--railR", railR + "px");
   R.setProperty("--sheetW", w + "px");
   R.setProperty("--topR", (open && desk ? w + 32 : 16) + "px");
   R.setProperty("--botR", (open && desk && size !== "min" ? w + 32 : 16) + "px");
@@ -4067,7 +4092,7 @@ function setSheetSize(v) {
   store.set("sheet", UI.sheet === "wide" ? "wide" : "normal"); // a small window is for now, not for the next visit
   applyLayout();
 }
-function setRail(v) { UI.rail = v; store.set("rail", v); applyLayout(); }
+function setRail(v) { UI.rail = v; railAuto = false; store.set("rail", v); applyLayout(); }
 function setMapOnly(on) { UI.mapOnly = on; applyLayout(); }
 $("shMin").onclick = () => setSheetSize("min");
 $("shWide").onclick = () => setSheetSize("wide");

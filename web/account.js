@@ -142,7 +142,7 @@ function nudge() {
   try { n = JSON.parse(localStorage.getItem(NUDGE_KEY)) || {}; } catch (e) {}
   if (Date.now() - (n.t || 0) < 14 * 864e5) return;
   const kinds = [];
-  if (!S.founding) kinds.push("founding");
+  if (!S.founding && !(window.OWA_APP && window.OWA_APP.native)) kinds.push("founding"); // not in the store apps
   if (!S.profile.studying) kinds.push("study");
   if (!kinds.length) return;
   const k = kinds.find((x) => x !== n.k) || kinds[0];

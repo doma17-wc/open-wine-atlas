@@ -1,0 +1,61 @@
+# The pictures for the App Store and Google Play (mobile/store/shots.cjs), made from the page of the app with the live map.
+# Runs when the generator changes, or by hand. The result is kept with the run and on the branch "store-images".
+name: Store pictures
+
+on:
+  pull_request:
+    paths: ["mobile/store/**", ".github/workflows/store-images.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # one job, one set after the other: GitHub has few Mac machines, and several at once were not all given one
+  shots:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build the page and take the pictures
+        working-directory: mobile
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install chromium > /dev/null
+          for set in app-store-iphone-6.9 app-store-ipad-13 google-play-phone google-play-tablet banner; do
+            echo "== $set"
+            ONLY="$set" node store/shots.cjs "$RUNNER_TEMP/one"  # empties its folder first
+            mkdir -p "$RUNNER_TEMP/out" && cp -R "$RUNNER_TEMP/one/." "$RUNNER_TEMP/out/"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: store-pictures
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+          retention-days: 30
+
+  keep:
+    needs: shots
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: store-pictures
+          path: ${{ runner.temp }}/out
+      - name: Keep them on the branch store-images
+        run: |
+          git checkout --orphan store-images
+          git rm -rfq .
+          cp -r "$RUNNER_TEMP"/out/* .
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Store pictures from run ${{ github.run_number }}"
+          git push -f origin store-images

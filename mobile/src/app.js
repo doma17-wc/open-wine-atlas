@@ -34,18 +34,22 @@ window.fetch = (input, init) => {
   if (typeof input === "string" && !/^[a-z][a-z0-9+.-]*:/i.test(input) && REMOTE.test(input)) input = toSite(input);
   else if (input instanceof Request) {
     const u = new URL(input.url);
-    if (u.origin === location.origin && REMOTE.test(u.pathname)) input = new Request(toSite(u.pathname + u.search), input);
+    if (own(u) && REMOTE.test(u.pathname)) input = new Request(toSite(u.pathname + u.search), input);
   }
   return nativeFetch(input, init);
 };
 
 // ---------- links
-// the pages the app carries; every other address of the site opens in the in-app browser
-const LOCAL = /^\/(terms|privacy|legal)(\.html)?$/;
+// every page of the site except the map itself opens in the in-app browser, the terms and the privacy policy too: it has
+// a way back, and the text is always the current one.
+// On iPhone the page lives at capacitor://localhost. There URL.origin is "null" and the scheme of a URL cannot be
+// changed to https, so "is this our own page" is asked with scheme and host, and site addresses are put together anew.
+const own = (url) => url.protocol === location.protocol && url.host === location.host;
+const onSite = (url) => (own(url) ? SITE + url.pathname.replace(/\.html$/, "").replace(/^\/index$/, "/") + url.search + url.hash : url.href);
 function openOutside(href) {
-  const url = new URL(href, SITE + "/");
-  if (url.origin === location.origin) { url.protocol = new URL(SITE).protocol; url.host = new URL(SITE).host; }
-  return Browser.open({ url: url.href, presentationStyle: "popover" });
+  const url = new URL(href, location.href);
+  if (!/^(https?|capacitor):$/.test(url.protocol)) return Promise.resolve();
+  return Browser.open({ url: onSite(url), presentationStyle: "popover" });
 }
 document.addEventListener("click", (e) => {
   const a = e.target.closest && e.target.closest("a[href]");
@@ -53,8 +57,7 @@ document.addEventListener("click", (e) => {
   const href = a.getAttribute("href");
   if (!href || href.startsWith("#") || href.startsWith("javascript:") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
   const url = new URL(href, location.href);
-  const inApp = url.origin === location.origin;
-  if (inApp && (url.pathname === "/" || url.pathname === "/index.html" || LOCAL.test(url.pathname))) return; // stays in the app
+  if (own(url) && (url.pathname === "/" || url.pathname === "/index.html")) return; // the map stays in the app
   e.preventDefault();
   openOutside(url.href);
 }, true);
@@ -77,6 +80,10 @@ if (native) {
 window.OWA_APP = { platform, native, site: SITE };
 if (native) {
   document.documentElement.classList.add("owa-app", "owa-" + platform);
+  // Founding membership is an offer of the website, paid there. Apple and Google do not allow an app to lead to it.
+  const css = document.createElement("style");
+  css.textContent = ".owa-app .fm-link, .owa-app .fm-card, .owa-app .fm-reserve { display: none !important; }";
+  document.head.appendChild(css);
   StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
   if (platform === "android") StatusBar.setBackgroundColor({ color: "#0b0b0d" }).catch(() => {});
 
