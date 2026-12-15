@@ -24,7 +24,7 @@
       "showSpinner": false
     },
     "Keyboard": {
-      "resize": "native",
+      "resize": "none",
       "style": "DARK"
     },
     "PushNotifications": {

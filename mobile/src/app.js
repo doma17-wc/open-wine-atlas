@@ -87,11 +87,27 @@ if (native) {
   // The clock and the battery stand over the map, which can be light (Paper, Topo) or dark: a strip in the colour of the
   // theme behind them, and their own colour goes with the theme.
   css.textContent = ".owa-app .fm-link, .owa-app .fm-card, .owa-app .fm-reserve, .owa-app #openStudyDash:not([hidden]):has(#studyDashPill:not([hidden])) { display: none !important; }" +
-    ".owa-app body::before { content: ''; position: fixed; z-index: 2; left: 0; right: 0; top: 0; height: var(--sat, 0px); background: color-mix(in srgb, var(--night) 78%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); pointer-events: none; }";
+    ".owa-app body::before { content: ''; position: fixed; z-index: 2; left: 0; right: 0; top: 0; height: var(--sat, 0px); background: color-mix(in srgb, var(--night) 78%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); pointer-events: none; }" +
+    // with the keyboard open a phone has little room left: it goes to what is being written
+    "@media (max-width: 760px) { .owa-kb .dash-tabs, .owa-kb .dash-sub { display: none !important; } }";
   document.head.appendChild(css);
-  // The keyboard makes the app shorter instead of pushing it up (capacitor.config.json: resize native, no page scroll);
-  // what is being written stays in sight because the panel itself scrolls. "Done" above the keyboard closes it.
-  if (platform === "ios") Keyboard.setAccessoryBarVisible({ isVisible: true }).catch(() => {});
+  // The keyboard makes the page shorter (--kb in the styles) instead of pushing it up or covering it, and the field that
+  // is being written in comes into sight in its own panel. The bar above the keyboard has the button that closes it.
+  if (platform === "ios") {
+    const root = document.documentElement.style;
+    const show = () => { const e = document.activeElement; if (e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)) e.scrollIntoView({ block: e.offsetHeight > 160 ? "nearest" : "center" }); };
+    const keyboard = (h) => {
+      root.setProperty("--kb", h + "px");
+      if (h) root.setProperty("--safe-area-inset-bottom", "0px"); else root.removeProperty("--safe-area-inset-bottom");
+      document.documentElement.classList.toggle("owa-kb", h > 0);
+      if (h) requestAnimationFrame(show);
+    };
+    Keyboard.setAccessoryBarVisible({ isVisible: true }).catch(() => {});
+    Keyboard.addListener("keyboardWillShow", (k) => keyboard(k.keyboardHeight));
+    Keyboard.addListener("keyboardDidShow", (k) => keyboard(k.keyboardHeight));
+    Keyboard.addListener("keyboardWillHide", () => keyboard(0));
+    document.addEventListener("focusin", () => { if (parseFloat(root.getPropertyValue("--kb")) > 0) setTimeout(show, 60); });
+  }
   const barStyle = () => {
     const light = document.documentElement.dataset.theme === "light";
     StatusBar.setStyle({ style: light ? Style.Light : Style.Dark }).catch(() => {});

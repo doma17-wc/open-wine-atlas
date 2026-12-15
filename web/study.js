@@ -1935,7 +1935,7 @@ css.textContent = `
 .quiz { position: fixed; z-index: 30; right: 16px; top: calc(16px + var(--sat, 0px)); width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 32px - var(--sat, 0px) - var(--sab, 0px)); overflow: auto;
   background: var(--panel, var(--bg1)); border: 1px solid var(--line, #2a2a31); border-radius: 14px; padding: 14px 16px 16px; box-shadow: 0 10px 40px rgba(0,0,0,.45);
   backdrop-filter: blur(12px); color: var(--parchment, #e6dccb); font: 14px/1.5 var(--f-body, sans-serif); }
-@media (max-width: 760px) { .quiz { left: 8px; right: 8px; top: auto; bottom: calc(8px + var(--sab, 0px)); width: auto; max-height: 52vh; border-radius: 16px; } }
+@media (max-width: 760px) { .quiz { left: 8px; right: 8px; top: auto; bottom: calc(8px + var(--sab, 0px) + var(--kb, 0px)); width: auto; max-height: 52vh; border-radius: 16px; } }
 .qz-h { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted, #8d877c); }
 .qz-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: .04em; text-transform: uppercase; font-family: var(--f-mono, monospace); }
 .qz-n { font-family: var(--f-mono, monospace); }

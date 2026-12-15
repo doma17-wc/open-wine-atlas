@@ -85,11 +85,12 @@
   --on-gold: #fffaf0; --gold-line: #d8c393; --gold-bg: #f8f0dd; --gold-hi: #b5852a; --err: #b0452f; --ink: 36,33,28; --scrim: rgba(60,50,35,.28);
 }
 [hidden] { display: none !important; }
-html, body { height: 100%; }
+html { height: 100%; }
 /* The page itself never scrolls, only what is in it. A closed sheet waits below the screen: with overflow: hidden a phone
    still slid the whole page up to it when the keyboard opened, and left it there. "clip" cannot be scrolled by anything. */
 html { overflow: hidden; }
-body { position: fixed; inset: 0; width: 100%; }
+/* --kb: the height of the keyboard, set by the iPhone app. The page ends above it */
+body { position: fixed; inset: 0 0 var(--kb, 0px) 0; }
 @supports (overflow: clip) { body { overflow: clip !important; } }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
 body { margin: 0; background: var(--night); color: var(--parchment); font: 14px/1.5 var(--f-body); overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -123,7 +124,7 @@ button, input { font: inherit; color: inherit; }
 .qfpanel button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); opacity: .55; }
 .results { list-style: none; margin: 6px 0 0; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
-  max-height: 46vh; overflow: auto; backdrop-filter: blur(10px); }
+  max-height: min(46vh, calc(100vh - var(--kb, 0px) - var(--sat) - 150px)); overflow: auto; backdrop-filter: blur(10px); }
 .results li button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px;
   padding: 8px 10px; border-radius: 7px; cursor: pointer; }
 .results li button:hover, .results li button[aria-selected="true"] { background: var(--bg4); }
@@ -621,8 +622,8 @@ body.maponly .deep-key { display: none !important; }
 .pp-addr { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--bg3); overflow: hidden; }
 .pp-addr span { padding: 0 2px 0 10px; color: var(--muted); font: 13px var(--f-mono); white-space: nowrap; }
 .pp-addr input, .jform .pp-addr input { border: 0 !important; background: none !important; padding-left: 0 !important; font: 13px var(--f-mono) !important; min-width: 0; flex: 1; }
-.onb { position: fixed; inset: 0; z-index: 30; background: var(--scrim); display: grid; place-items: center; padding: calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal)); }
-.onb-card { width: min(520px, 100%); box-sizing: border-box; max-height: calc(100dvh - 32px - var(--sat) - var(--sab)); overflow: auto; background: var(--bg1); border: 1px solid var(--gold-line); border-radius: 14px; padding: 22px 20px; display: grid; gap: 10px; color: var(--parchment); }
+.onb { position: fixed; inset: 0 0 var(--kb, 0px) 0; z-index: 30; background: var(--scrim); display: grid; place-items: center; padding: calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal)); }
+.onb-card { width: min(520px, 100%); box-sizing: border-box; max-height: calc(100dvh - 32px - var(--sat) - var(--sab) - var(--kb, 0px)); overflow: auto; background: var(--bg1); border: 1px solid var(--gold-line); border-radius: 14px; padding: 22px 20px; display: grid; gap: 10px; color: var(--parchment); }
 .onb-card .ey { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .onb-card h3 { margin: 0; font: 500 26px/1.15 var(--f-display); }
 .onb-lead { margin: 0; color: var(--text2); font-size: 14px; line-height: 1.55; }
@@ -1300,7 +1301,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "6370f71568";
+const DATA_V = "3b1bb5be55";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
