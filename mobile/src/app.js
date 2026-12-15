@@ -14,6 +14,7 @@ import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
 import { Share } from "@capacitor/share";
 import { StatusBar, Style } from "@capacitor/status-bar";
+import { Keyboard, KeyboardStyle } from "@capacitor/keyboard";
 import { PushNotifications } from "@capacitor/push-notifications";
 import { Purchases } from "@revenuecat/purchases-capacitor";
 import CONF from "../app.config.json";
@@ -88,7 +89,14 @@ if (native) {
   css.textContent = ".owa-app .fm-link, .owa-app .fm-card, .owa-app .fm-reserve, .owa-app #openStudyDash:not([hidden]):has(#studyDashPill:not([hidden])) { display: none !important; }" +
     ".owa-app body::before { content: ''; position: fixed; z-index: 2; left: 0; right: 0; top: 0; height: var(--sat, 0px); background: color-mix(in srgb, var(--night) 78%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); pointer-events: none; }";
   document.head.appendChild(css);
-  const barStyle = () => StatusBar.setStyle({ style: document.documentElement.dataset.theme === "light" ? Style.Light : Style.Dark }).catch(() => {});
+  // The keyboard makes the app shorter instead of pushing it up (capacitor.config.json: resize native, no page scroll);
+  // what is being written stays in sight because the panel itself scrolls. "Done" above the keyboard closes it.
+  if (platform === "ios") Keyboard.setAccessoryBarVisible({ isVisible: true }).catch(() => {});
+  const barStyle = () => {
+    const light = document.documentElement.dataset.theme === "light";
+    StatusBar.setStyle({ style: light ? Style.Light : Style.Dark }).catch(() => {});
+    if (platform === "ios") Keyboard.setStyle({ style: light ? KeyboardStyle.Light : KeyboardStyle.Dark }).catch(() => {});
+  };
   barStyle();
   new MutationObserver(barStyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (platform === "android") StatusBar.setBackgroundColor({ color: "#0b0b0d" }).catch(() => {});

@@ -62,6 +62,11 @@
 }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
+/* The page itself never scrolls, only what is in it. A closed sheet waits below the screen: with overflow: hidden a phone
+   still slid the whole page up to it when the keyboard opened, and left it there. "clip" cannot be scrolled by anything. */
+html { overflow: hidden; }
+body { position: fixed; inset: 0; width: 100%; }
+@supports (overflow: clip) { body { overflow: clip !important; } }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
 body { margin: 0; background: var(--night); color: var(--parchment); font: 14px/1.5 var(--f-body); overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 #map { position: absolute; inset: 0; background: var(--night); }
@@ -286,8 +291,9 @@ svg.pair .sb text { fill: var(--muted); font: 500 10px var(--f-mono); }
 /* ---------- detail sheet */
 .sheet { position: absolute; z-index: 4; top: calc(16px + var(--sat)); right: 16px; bottom: calc(16px + var(--sab)); width: min(var(--sheetW, 380px), calc(100% - 32px));
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); backdrop-filter: blur(12px);
-  display: flex; flex-direction: column; transform: translateX(calc(100% + 24px)); transition: transform .32s cubic-bezier(.2,.7,.2,1); }
-.sheet.open { transform: none; }
+  display: flex; flex-direction: column; transform: translateX(calc(100% + 24px)); visibility: hidden; transition: transform .32s cubic-bezier(.2,.7,.2,1), visibility 0s .32s; }
+/* closed is closed: not to be seen, tapped or reached with Tab */
+.sheet.open { transform: none; visibility: visible; transition: transform .32s cubic-bezier(.2,.7,.2,1), visibility 0s; }
 .sheet header { padding: 18px 18px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
 .eyebrow { font: 500 10.5px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
 .sheet h2 { margin: 0; font: 600 32px/1.02 var(--f-display); text-wrap: balance; overflow-wrap: anywhere; }
@@ -4193,6 +4199,11 @@ $("btnMapOnly").onclick = () => setMapOnly(!UI.mapOnly);
 $("showPanels").onclick = () => setMapOnly(false);
 new MutationObserver(applyLayout).observe($("sheet"), { attributes: true, attributeFilter: ["class"] });
 addEventListener("resize", applyLayout);
+// a browser may still move the page to show a text field above the keyboard: back to the top once the field is left
+const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+const pageHome = () => { if (!typing() && (scrollX || scrollY)) scrollTo(0, 0); };
+addEventListener("scroll", pageHome, { passive: true });
+addEventListener("focusout", () => setTimeout(pageHome, 60));
 UI.rail = store.get("rail") === "mini" ? "mini" : "open";
 UI.sheet = store.get("sheet") === "wide" ? "wide" : "normal";
 applyLayout();
@@ -5436,7 +5447,7 @@ const EXP = { q: "", cc: "", level: "", top: false, sort: "name", dir: 1, limit:
 function openDash(tab, prefillId) {
   dashTab = tab || dashTab; dashPrefill = prefillId || null;
   $("dash").hidden = false; renderDash();
-  const first = document.querySelector('#dashTabs button[aria-selected="true"]'); if (first) first.focus();
+  const first = document.querySelector('#dashTabs button[aria-selected="true"]'); if (first) first.focus({ preventScroll: true });
 }
 function closeDash() { if (dashTab === "notebook" && NB.dirty && $("nb-form")) nbSave(true); $("dash").hidden = true; }
 function goView(v) {
