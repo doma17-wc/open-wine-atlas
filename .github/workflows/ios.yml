@@ -14,9 +14,9 @@ on:
         default: "1.0"
         required: true
       task:
-        description: Make a new build, or only give the newest one to the internal testers
+        description: Make a new build, give the newest one to the internal testers, or take pictures of the app in the simulator
         type: choice
-        options: [build, testers]
+        options: [build, testers, screens]
         default: build
 
 permissions:
@@ -121,7 +121,7 @@ jobs:
         run: node mobile/ios/ci/apple.mjs testers
 
   testflight:
-    if: github.event_name == 'workflow_dispatch' && inputs.task != 'testers'
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'build'
     runs-on: macos-latest
     timeout-minutes: 45
     defaults:
@@ -203,3 +203,45 @@ jobs:
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/key.p8"
+
+  # The app on a simulated iPhone and iPad, one screen after the other, to look at what only a real iOS draws: the clock and
+  # the battery over the page, date fields, fonts. The pictures go to the branch "app-screens".
+  screens:
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'screens'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build for the simulator, with a tour through the screens
+        working-directory: mobile
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node ios/ci/tour.mjs www/index.html
+          npx cap sync ios
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/sim.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/sim.log" | sort -u | head; exit 1; }
+      - name: Pictures
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots"
+          for kind in "iPhone" "iPad"; do
+            ID=$(xcrun simctl list devices available -j | KIND="$kind" python3 -c "import json,os,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith(os.environ['KIND'])][0])")
+            xcrun simctl bootstatus "$ID" -b > /dev/null
+            xcrun simctl list devices | grep "$ID"
+            xcrun simctl install "$ID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
+            xcrun simctl launch --stdout="$RUNNER_TEMP/$kind.log" --stderr="$RUNNER_TEMP/$kind.err" "$ID" com.openwineatlas.app
+            # the tour changes the screen every 12 seconds; a picture every 4 catches each of them
+            for i in $(seq -w 1 36); do sleep 3; xcrun simctl io "$ID" screenshot --type=jpeg "$RUNNER_TEMP/shots/$kind-$i.jpg" > /dev/null 2>&1 || true; done
+            grep -h "TOUR" "$RUNNER_TEMP/$kind.log" "$RUNNER_TEMP/$kind.err" | cut -c1-600 | tee "$RUNNER_TEMP/shots/$kind.txt" || true
+            xcrun simctl shutdown "$ID"
+          done
+      - name: Keep them on the branch app-screens
+        run: |
+          git checkout --orphan app-screens && git rm -rfq . && cp "$RUNNER_TEMP"/shots/* . && git add -- *.jpg *.txt
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "App screens from run $GITHUB_RUN_NUMBER"
+          git push -f origin app-screens
