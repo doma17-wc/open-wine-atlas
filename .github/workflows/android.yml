@@ -32,6 +32,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            mobile/android/**/*.gradle
+            mobile/android/gradle/wrapper/gradle-wrapper.properties
+            mobile/package-lock.json
 
       - name: Web part and Capacitor sync
         working-directory: mobile
@@ -48,6 +53,18 @@ jobs:
           test -n "$KEYSTORE_B64" || { echo "::error::Secret ANDROID_UPLOAD_KEYSTORE_B64 is missing"; exit 1; }
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.p12"
           echo "OWA_UPLOAD_KEYSTORE=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
+
+      # Maven Central answers 429 to GitHub's shared addresses at busy times: wait, then go on from what is cached
+      - name: Libraries
+        working-directory: mobile/android
+        run: |
+          for wait in 60 120 180 0; do
+            ./gradlew :app:dependencies --configuration releaseRuntimeClasspath > "$RUNNER_TEMP/deps.log" 2>&1 \
+              && ! grep -q " FAILED" "$RUNNER_TEMP/deps.log" && exit 0
+            grep -q "status code 429" "$RUNNER_TEMP/deps.log" || break
+            [ "$wait" = 0 ] || { echo "Maven Central is busy, next try in $wait s"; sleep "$wait"; }
+          done
+          tail -60 "$RUNNER_TEMP/deps.log"; exit 1
 
       - name: Build the bundle
         working-directory: mobile/android
