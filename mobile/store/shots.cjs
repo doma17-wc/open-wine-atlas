@@ -29,7 +29,8 @@ const SCREENS = [
     wide: "#de-rlp-gl-mosel-badstube" }, // a large screen would show the producers of the Côte de Nuits: no names of others in our pictures
   { id: "3-quiz", title: "Learn it on the map", sub: "Quizzes and study games for wine students", hash: "", run: async (p) => {
     // the first question that asks for a part of Corton: a hill everybody who studies wine knows
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; ; i++) {
+      if (i === 90) throw new Error("no question about Corton in 90 tries");
       await dash("study")(p);
       await p.waitForSelector('[data-gm="sprint"]', { state: "attached", timeout: 20000 });
       await p.evaluate(() => document.querySelector('[data-gm="sprint"]').click());
