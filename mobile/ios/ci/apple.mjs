@@ -61,6 +61,11 @@ async function testers() {
     }
     const t = need(await api("/v1/betaGroups/" + g.id + "/betaTesters?limit=50"), "The testers could not be read");
     console.log("testers: " + t.length + ", " + t.map((x) => x.attributes.state || x.attributes.inviteType).join(", "));
+    // somebody added before the first build was ready gets no email by itself
+    for (const x of t.filter((x) => x.attributes.state === "NOT_INVITED")) {
+      const r = await api("/v1/betaTesterInvitations", { type: "betaTesterInvitations", relationships: { app: { data: { type: "apps", id: app.id } }, betaTester: { data: { type: "betaTesters", id: x.id } } } });
+      console.log(r.ok ? "ok  invitation sent" : "not invited (" + r.status + "): " + r.why);
+    }
   }
   const d = await api("/v1/builds/" + build.id + "/buildBetaDetail");
   console.log(d.ok ? "state for internal testers: " + d.data.attributes.internalBuildState : "state not readable: " + d.why);
