@@ -13,8 +13,9 @@ android {
     defaultConfig {
         applicationId "com.openwineatlas.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // the build on GitHub sets these (.github/workflows/android.yml); Google Play wants a higher versionCode each upload
+        versionCode((System.getenv("OWA_VERSION_CODE") ?: "1") as Integer)
+        versionName System.getenv("OWA_VERSION_NAME") ?: "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,8 +23,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // upload key: only from the environment, never in the repository. Without it the bundle is built unsigned.
+    def uploadKeystore = System.getenv("OWA_UPLOAD_KEYSTORE")
+    if (uploadKeystore) {
+        signingConfigs {
+            release {
+                storeFile file(uploadKeystore)
+                storePassword System.getenv("OWA_UPLOAD_PASSWORD")
+                keyAlias "upload"
+                keyPassword System.getenv("OWA_UPLOAD_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (uploadKeystore) signingConfig signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
