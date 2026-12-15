@@ -13,6 +13,11 @@ on:
         description: Version shown to users
         default: "1.0"
         required: true
+      task:
+        description: Make a new build, or only give the newest one to the internal testers
+        type: choice
+        options: [build, testers]
+        default: build
 
 permissions:
   contents: read
@@ -99,8 +104,24 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  testers:
+    if: github.event_name == 'workflow_dispatch' && inputs.task == 'testers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Newest build to the internal testers
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: node mobile/ios/ci/apple.mjs testers
+
   testflight:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.task != 'testers'
     runs-on: macos-latest
     timeout-minutes: 45
     defaults:

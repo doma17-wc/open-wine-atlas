@@ -2,6 +2,7 @@
 // Checks the key, registers the app id with what the app uses, and says whether the app record exists.
 //   APPLE_API_KEY_ID, APPLE_API_ISSUER_ID, APPLE_API_KEY_P8 (the text of the .p8 file) come from the repository secrets.
 //   node apple.mjs <file to write the key to>
+//   node apple.mjs testers     gives the newest build to the internal TestFlight groups and says where it stands
 import { createPrivateKey, sign } from "node:crypto";
 import fs from "node:fs";
 
@@ -19,7 +20,8 @@ if (!body) fail("APPLE_API_KEY_P8 is missing");
 const pem = "-----BEGIN PRIVATE KEY-----\n" + body.match(/.{1,64}/g).join("\n") + "\n-----END PRIVATE KEY-----\n";
 let key;
 try { key = createPrivateKey(pem); } catch { fail("APPLE_API_KEY_P8 is not a readable key: paste the whole text of the .p8 file"); }
-fs.writeFileSync(process.argv[2], pem, { mode: 0o600 });
+const TESTERS = process.argv[2] === "testers";
+if (!TESTERS) fs.writeFileSync(process.argv[2], pem, { mode: 0o600 });
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 function token() {
@@ -33,6 +35,37 @@ async function api(path, data) {
   const j = await r.json().catch(() => ({}));
   return { ok: r.ok, status: r.status, data: j.data, why: (j.errors || []).map((e) => e.title + ": " + e.detail).join(" | ") };
 }
+
+// The log of a public repository is public: no names and no addresses of testers here
+async function testers() {
+  const need = (r, what) => { if (!r.ok) fail(what + " (" + r.status + "): " + r.why); return r.data; };
+  const app = need(await api("/v1/apps?filter[bundleId]=" + BUNDLE), "The apps could not be read").find((a) => a.attributes.bundleId === BUNDLE);
+  if (!app) fail("There is no app record yet");
+  let build;
+  for (let i = 0; i < 40; i++) {
+    build = need(await api("/v1/builds?filter[app]=" + app.id + "&sort=-uploadedDate&limit=1"), "The builds could not be read")[0];
+    const s = build ? build.attributes.processingState : "not listed yet";
+    console.log("build " + (build ? build.attributes.version : "") + ": " + s + (build ? ", encryption " + build.attributes.usesNonExemptEncryption + ", expired " + build.attributes.expired : ""));
+    if (build && s !== "PROCESSING") break;
+    await new Promise((ok) => setTimeout(ok, 30000));
+  }
+  if (!build || build.attributes.processingState !== "VALID") fail("Apple has not finished with the build, or refused it");
+  const groups = need(await api("/v1/apps/" + app.id + "/betaGroups?limit=50"), "The groups could not be read").filter((g) => g.attributes.isInternalGroup);
+  if (!groups.length) fail("There is no internal group");
+  for (const g of groups) {
+    const a = g.attributes;
+    console.log("group " + a.name + ": all builds " + a.hasAccessToAllBuilds);
+    if (!a.hasAccessToAllBuilds) {
+      const r = await api("/v1/betaGroups/" + g.id + "/relationships/builds", [{ type: "builds", id: build.id }]);
+      console.log(r.ok ? "ok  build added" : "not added (" + r.status + "): " + r.why);
+    }
+    const t = need(await api("/v1/betaGroups/" + g.id + "/betaTesters?limit=50"), "The testers could not be read");
+    console.log("testers: " + t.length + ", " + t.map((x) => x.attributes.state || x.attributes.inviteType).join(", "));
+  }
+  const d = await api("/v1/builds/" + build.id + "/buildBetaDetail");
+  console.log(d.ok ? "state for internal testers: " + d.data.attributes.internalBuildState : "state not readable: " + d.why);
+}
+if (TESTERS) { await testers(); process.exit(0); }
 
 const ids = await api("/v1/bundleIds?filter[identifier]=" + BUNDLE + "&limit=200");
 if (ids.status === 401) fail("Apple does not accept the key: key id, issuer id and .p8 file must belong together");
