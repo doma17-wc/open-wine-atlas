@@ -74,6 +74,18 @@ jobs:
           OWA_UPLOAD_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && secrets.ANDROID_UPLOAD_PASSWORD || '' }}
         run: ./gradlew :app:bundleRelease --no-daemon --stacktrace
 
+      # what Play Console asks about: id, version, permissions. Billing must be there, the advertising id must not.
+      - name: What is in the bundle
+        working-directory: mobile/android/app/build
+        run: |
+          M=$(find intermediates/merged_manifest -name AndroidManifest.xml | head -1)
+          grep -oE '(package|android:versionCode|android:versionName|android:minSdkVersion|android:targetSdkVersion)="[^"]+"' "$M" | sort -u
+          grep -oE '<uses-permission[^>]*android:name="[^"]+"' "$M" | sed 's/.*name=//' | sort -u
+          unzip -l outputs/bundle/release/app-release.aab | grep -E 'assets/public/(index.html|app.js|vendor/)'
+          ls -l outputs/bundle/release/app-release.aab
+          grep -q 'com.android.vending.BILLING' "$M" || { echo "::error::Billing permission missing"; exit 1; }
+          ! grep -q 'com.google.android.gms.permission.AD_ID' "$M" || { echo "::error::Advertising id permission present"; exit 1; }
+
       - name: Check the signature
         if: github.event_name == 'workflow_dispatch'
         run: jarsigner -verify mobile/android/app/build/outputs/bundle/release/app-release.aab | grep -q "jar verified"
