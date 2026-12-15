@@ -916,7 +916,10 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   .rail-scroll { max-height: 58vh; }
   .mcrumbs { display: none; }
   .rtabs .rcollapse { display: none; }
-  .lang-btn { bottom: auto; top: 12px; right: 92px; }
+  /* clear of My atlas at its widest (a number, a longer language); on narrow phones only the globe */
+  .lang-btn { bottom: auto; top: 12px; right: 122px; }
+  @media (max-width: 400px) { .lang-btn #langCode { display: none; } }
+  @media (max-width: 370px) { .rail .brand h1 { font-size: 19px; } }
   .sheet.min.open ~ .viewbar { display: flex; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .rtabs { grid-template-columns: 1fr 1fr; }
   .sheet.wide { max-height: calc(100% - 24px); }
@@ -1202,7 +1205,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "e5a25d1edf";
+const DATA_V = "8820dbac17";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)

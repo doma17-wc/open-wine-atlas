@@ -892,7 +892,10 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   .rail-scroll { max-height: 58vh; }
   .mcrumbs { display: none; }
   .rtabs .rcollapse { display: none; }
-  .lang-btn { bottom: auto; top: 12px; right: 92px; }
+  /* clear of My atlas at its widest (a number, a longer language); on narrow phones only the globe */
+  .lang-btn { bottom: auto; top: 12px; right: 122px; }
+  @media (max-width: 400px) { .lang-btn #langCode { display: none; } }
+  @media (max-width: 370px) { .rail .brand h1 { font-size: 19px; } }
   .sheet.min.open ~ .viewbar { display: flex; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .rtabs { grid-template-columns: 1fr 1fr; }
   .sheet.wide { max-height: calc(100% - 24px); }
