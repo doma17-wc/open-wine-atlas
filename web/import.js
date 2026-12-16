@@ -146,6 +146,7 @@ const ART = new Set("le la les l de du des d di del della dei degli delle do da 
 const bare = (k) => k.split(" ").filter((w) => w && !ART.has(w)).join(" ");
 // colour and style words that follow an appellation name in a list: "Bourgogne Blanc", "Jurançon Sec"
 const STYLE = /\b(blanc|rouge|rose|bianco|rosso|rosato|sec|moelleux|demi sec|brut|cremant|passito|classico|superiore|sur lie|docg?|igt|igp)\b/g;
+let ADMIN = false, FOR = null;   // FOR: the member the atlas team is loading notes for
 let PLACES = null, CC = null, SITES = null, NODES = null;
 function buildIndex() {
   if (PLACES) return;
@@ -318,7 +319,7 @@ function build(rows) {
   const out = { src, total: body.length, ok: [], noPlace: [], empty: 0, dup: 0, regions: 0, wines: 0, flawed: 0, head: rows[0], hasNote: m.note != null || m.score != null, hasOrigin: m.appellation != null || m.region != null || m.subregion != null };
   if (!out.hasNote || !out.hasOrigin || m.wine == null) return out;
   const dayFirst = dayFirstOf(body.map((r) => get(r, "date")), src);
-  const have = new Set(MY.journal.map((j) => j.at));
+  const have = new Set(FOR ? [] : MY.journal.map((j) => j.at));   // for a member the database skips what is already there
   const seen = new Set();
   for (const r of body) {
     let note = [get(r, "note"), m.note2 != null ? String(r[m.note2] ?? "").trim() : ""].filter(Boolean).join("\n\n");
@@ -347,6 +348,39 @@ function build(rows) {
   return out;
 }
 
+// ---------- for the atlas team: load the file a member sent into that member's account. The database checks who is asking
+// (admin_import_tastings), only adds notes and drops any public mark. Everyone else never sees the field.
+const rpc = (name, args) => window.OWA_ACCOUNT.rpc(name, args);
+function teamField() {
+  return ADMIN ? '<form id="imp-for" class="imp-for"><label>For a member (atlas team only)<input id="imp-mail" type="email" autocomplete="off" placeholder="Leave empty for your own journal" value="' + esc(FOR ? FOR.email : "") + '"></label>' +
+    '<button class="mini-btn">Check account</button><p class="note" id="imp-who">' + (FOR ? whoText() : "") + "</p></form>" : "";
+}
+const whoText = () => "Notes go to <b>" + esc(FOR.email) + "</b>. " + fmt(FOR.notes) + " notes there now. Passport " + (FOR.passport_public ? "public" : "private") + ".";
+async function chooseMember() {
+  const mail = $("imp-mail").value.trim().toLowerCase(), out = $("imp-who");
+  FOR = null; out.textContent = ""; if (!mail) return true;
+  try {
+    const m = await rpc("admin_import_member", { p_email: mail });
+    if (!m || !m.found) { out.textContent = "No account with this email."; return false; }
+    FOR = { email: mail, ...m }; out.innerHTML = whoText(); return true;
+  } catch (e) { console.warn(e); out.textContent = "Could not check this account. Try again."; return false; }
+}
+async function sendToMember(btn) {
+  const rows = R.ok, who = FOR, step = 200; let added = 0;
+  btn.disabled = true;
+  try {
+    for (let i = 0; i < rows.length; i += step) {
+      added += await rpc("admin_import_tastings", { p_email: who.email, p_rows: rows.slice(i, i + step).map((j) => JSON.parse(JSON.stringify(j))) });
+      btn.textContent = fmt(Math.min(i + step, rows.length)) + " of " + fmt(rows.length);
+    }
+  } catch (e) {
+    console.warn(e); btn.disabled = false; btn.textContent = "Try again";
+    O.toast(fmt(added) + " notes added, then it stopped. Try again: nothing is added twice."); return;
+  }
+  R = null; FOR = null; O.closeModal();
+  O.toast(fmt(added) + " notes added to " + esc(who.email) + ", all private." + (added < rows.length ? " " + fmt(rows.length - added) + " were already there." : ""));
+}
+
 // ---------- the dialog
 let R = null;
 const fmt = (n) => Number(n).toLocaleString(O.LOCALE);
@@ -355,6 +389,7 @@ function intro(msg) {
     "<p>" + t_("Bring the notes you wrote elsewhere into your journal. Export them as a CSV file from CellarTracker, Vivino or a spreadsheet and choose the file here.") + "</p>" +
     '<p class="note">' + t_("The file is read on this device and is not uploaded. Only the notes you import are saved to your journal. They stay private until you publish them.") + "</p>" +
     '<p class="note">' + t_("The file needs a column for the wine, one for its appellation or region and one for the note or the score.") + "</p>" +
+    teamField() +
     (msg ? '<p class="note" style="color:var(--copper)">' + esc(msg) + "</p>" : "") +
     '<div class="row"><label class="mini-btn" style="cursor:pointer">' + t_("Choose a CSV file") + '<input id="imp-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden></label></div>';
 }
@@ -365,6 +400,7 @@ function preview() {
   const name = SRC_NAME[R.src];
   return '<span class="ey">' + t_("Tasting journal") + "</span><h3>" + t_("Import your tasting notes") + "</h3>" +
     "<p>" + (name ? t_("{n} rows read from a {source} export.", { n: fmt(R.total), source: name }) : t_("{n} rows read from the file.", { n: fmt(R.total) })) + "</p>" +
+    (FOR ? '<p class="note" id="imp-who">' + whoText() + "</p>" : "") +
     '<ul class="imp-sum">' +
     "<li><b>" + fmt(R.ok.length - R.regions) + "</b> " + t_("notes placed on their appellation or cru") + "</li>" +
     (R.regions ? "<li><b>" + fmt(R.regions) + "</b> " + t_("notes placed on their wine region, without a pin on the map") + "</li>" : "") +
@@ -376,15 +412,18 @@ function preview() {
     (R.ok.length ? '<div class="imp-list">' + R.ok.slice(0, 6).map((j) => "<div><b>" + esc([j.wine, j.vintage].filter(Boolean).join(" ")) + "</b><span>" + esc(j.place) + " · " + esc(j.country) + (j.date ? " · " + esc(j.date) : "") + "</span></div>").join("") +
       (R.ok.length > 6 ? '<div class="note">' + t_("and {n} more", { n: fmt(R.ok.length - 6) }) + "</div>" : "") + "</div>" : "") +
     (miss.length ? '<p class="note">' + t_("Not placed, most frequent first:") + " " + miss.map(([o, n]) => esc(o) + " (" + n + ")").join(", ") + '. <button class="mini-btn" id="imp-miss">' + t_("Download these rows") + "</button></p>" : "") +
-    (R.ok.length ? '<p class="note">' + t_("All imported notes stay private. Read through them in your journal, then publish the ones you want, or all of them.") + "</p>" : "") +
+    (R.ok.length ? '<p class="note">' + (FOR ? "Every note arrives private. The member reads them and decides what to publish." : t_("All imported notes stay private. Read through them in your journal, then publish the ones you want, or all of them.")) + "</p>" : "") +
     '<div class="row">' + (R.ok.length ? '<button class="primary" id="imp-go">' + t_("Import {n} notes", { n: fmt(R.ok.length) }) + "</button>" : "") +
     '<button class="mini-btn" id="imp-back">' + t_("Choose another file") + "</button></div>";
 }
 function show(html) {
   O.openModal('<div class="imp">' + html + "</div>");
   const f = $("imp-file");
+  if ($("imp-for")) $("imp-for").onsubmit = (e) => { e.preventDefault(); chooseMember(); };
   if (f) f.onchange = async () => {
     const file = f.files[0]; if (!file) return;
+    // an address that does not check out stops here: the notes must not end up in the wrong journal
+    if ($("imp-mail") && !(await chooseMember())) { f.value = ""; return; }
     if (file.size > 30 * 1024 * 1024) { show(intro(t_("That file is too large. Export only your tasting notes."))); return; }
     let rows;
     try { rows = parseCSV(decode(await file.arrayBuffer())); } catch (e) { show(intro(t_("That file could not be read."))); return; }
@@ -403,6 +442,7 @@ function show(html) {
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   };
   if ($("imp-go")) $("imp-go").onclick = () => {
+    if (FOR) { sendToMember($("imp-go")); return; }
     const n = R.ok.length;
     for (const j of R.ok) { if (!j.tastedAt) delete j.tastedAt; MY.journal.push(j); }
     R = null;
@@ -410,5 +450,8 @@ function show(html) {
     O.toast(t_("{n} notes imported. They are private.", { n: fmt(n) }));
   };
 }
-window.OWA_IMPORT = { open: () => { R = null; show(intro()); }, _test: { parseCSV, mapHeader, parseDate, dayFirstOf, readScore, findPlace, findWine, build } };
+window.OWA_IMPORT = { open: () => {
+  R = null; FOR = null; show(intro());
+  if (!ADMIN && window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn()) rpc("is_admin").then((a) => { if (a === true) { ADMIN = true; if (!R && $("imp-file")) show(intro()); } }, () => {});
+}, _test: { parseCSV, mapHeader, parseDate, dayFirstOf, readScore, findPlace, findWine, build } };
 })();

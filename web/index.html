@@ -600,6 +600,11 @@ body.maponly .deep-key { display: none !important; }
 .imp .ey { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .imp h3 { margin: 0; font: 500 24px/1.15 var(--f-display); }
 .imp p { margin: 0; }
+.imp-for { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.imp-for label { display: grid; gap: 4px; flex: 1 1 220px; font-size: 12.5px; color: var(--muted); }
+.imp-for input { background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; color: var(--parchment); }
+.imp-for p { flex-basis: 100%; margin: 0; }
+.imp-for p:empty { display: none; }
 .imp-sum { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .imp-sum b { font: 500 15px var(--f-mono); color: var(--gold); margin-right: 4px; }
 .imp-list { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
@@ -1312,7 +1317,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "ba923aa0ea";
+const DATA_V = "ee756c7369";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
