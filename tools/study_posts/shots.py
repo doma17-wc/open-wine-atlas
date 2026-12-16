@@ -366,6 +366,14 @@ async def s_herm_where(pg, a):
     await herm_sheet(pg, "WHERE IT IS")
 
 
+async def s_beaujolais_top(pg, a):
+    """Beaujolais place sheet, collapsed, with its outline on the map above."""
+    await pg.evaluate("location.hash = 'fr-inao-a1032'")
+    await pg.wait_for_timeout(7000)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(800)
+
+
 async def _records(pg, scope="ALL", card=None):
     """Records tab (Today > Records), scope ALL or a country code, scrolled so the card titled `card` sits near the top."""
     await open_dash(pg, "records")
@@ -457,6 +465,7 @@ SCENES = {
     "light-dash": ("Light theme: the study tab in light", "study", s_light_dash),
     "light-place": ("Light theme: a place sheet (Corton) on the Paper map", "study", s_light_place),
     "certs": ("Wine certifications compared: the public page", None, s_certs),
+    "beaujolais-top": ("Place sheet: Beaujolais, collapsed, outline on the map", None, s_beaujolais_top),
     "herm-top": ("Place sheet: Hermitage, top with the atlas note", None, s_herm_top),
     "herm-where": ("Place sheet: Hermitage, where it is", None, s_herm_where),
     "herm-terrain": ("Place sheet: Hermitage, terrain (elevation, slope, aspect)", None, s_herm_terrain),

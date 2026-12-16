@@ -10172,5 +10172,193 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "PIL composite: reel A map in a gold rounded frame, kicker 'New reel at 10:05'",
+  "title": "Chablis reel teaser: Four Chablis names. Only one is not a grand cru. Sub: Valmur, Les Clos, Blanchot or Mont de Milieu?",
+  "hook": "",
+  "places": [
+   "Valmur",
+   "Les Clos",
+   "Blanchot",
+   "Mont de Milieu"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3242841028497984010",
+  "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 3 questions, 5 slides, hook map Corton, answers map Clos de Vougeot",
+  "title": "Study buddy quiz: Burgundy. Tag your study friend. 3 out of 3?",
+  "hook": "Tag the friend you study with. Who gets 3 out of 3?",
+  "places": [
+   "Burgundy"
+  ],
+  "question_keys": [
+   "bourgogne-overview#q9",
+   "bourgogne-overview#q10",
+   "bourgogne-overview#q11"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-3420309368090049650",
+  "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "cluster, own script on make.py functions: text at the bottom, the four names as sub on the hook card so viewers can guess, status line 'Grand cru' or 'Premier cru' in gold on each card, clean paint of 15 Dec, labels off, no_vines, maxzoom 16; hook 4.0 s, places 3.5 to 4.1 s, member 3.0 s, preset warm seed 92, music: waltz, 22.5 s",
+  "title": "Four Chablis names. Only one is not a grand cru. (Valmur 10.8, Les Clos 29.3, Blanchot 13.1 ha grand cru; Mont de Milieu 18.2 ha premier cru)",
+  "hook": "Four Chablis names. Only one is not a grand cru.",
+  "places": [
+   "Chablis Grand Cru Valmur",
+   "Chablis Grand Cru Les Clos",
+   "Chablis Grand Cru Blanchot",
+   "Chablis premier cru Mont de Milieu"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-5067281866429544066",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question cluster",
+  "style": "NEW LOOK: text on top, two colours on the map (gold west, wine red east, east recoloured with PIL), village names written on the map; hook 3.6 s, west 6.6, east 7.2, both 4.7, member 3.3, preset japan seed 93, music: ambient, 25.8 s",
+  "title": "One grape. Two styles of Barolo. Why? (West: La Morra, Barolo, younger Tortonian marls, perfumed; East: Serralunga, Monforte, older soils with more sandstone, firmer; source study.json italy-piemonte)",
+  "hook": "One grape. Two styles of Barolo. Why?",
+  "places": [
+   "La Morra",
+   "Barolo",
+   "Serralunga d'Alba",
+   "Monforte d'Alba"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: deep-dive style why question answered by a two-colour map in slot B; no hectares at all",
+  "metricool_uuid": "4737359759671641572",
+  "voice": "am_michael"
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4675071120048474897",
+  "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Champagne",
+  "title": "Champagne quiz: Champagne season. 4 out of 4?",
+  "hook": "Champagne season. 4 out of 4?",
+  "places": [
+   "Champagne"
+  ],
+  "question_keys": [
+   "north-france-champagne-region#q11",
+   "north-france-champagne-region#q15",
+   "north-france-champagne-region#q13",
+   "north-france-champagne-region#q16"
+  ],
+  "experiment": "",
+  "metricool_uuid": "665915401463023002",
+  "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: most planted grape in Bordeaux (answer A, Merlot, given on the 20:20 story), with yesterday's Brut Nature answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-overview#q10"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-4896231525258409357",
+  "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "new shots.py scene beaujolais-top in a gold rounded frame, cropped at 1228 px above the offline vineyard line",
+  "title": "Shape quiz answer: Number 3 was Beaujolais (Beaujolais place sheet on the phone screen)",
+  "hook": "Number 3 was Beaujolais.",
+  "places": [
+   "Beaujolais"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-5748032266953866368",
+  "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: why Barbaresco is often more approachable young than Barolo (answer B, lower and a little warmer zone, still to show), with the Merlot answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "italy-piemonte#q14"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-5430802238099471095",
+  "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 425 confirmed (423 on 15 Dec, +2). Followers 8,009 on 2026-12-15 (7,922 on 14 Dec, +87; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-16",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Barbaresco answer (B) still to show. Data 9 to 15 Dec: white legends 2,186 (skip 56.4%, best of the week), shape quiz 2,076 after one day (skip 59.8%, good for slot B), Musigny 1,643 after one day, Morey Clos 2,369, Montrachet 3,200, Pauillac vs Saint-Julien 1,176 (skip 72.2%), Records Inside 1,611; deep dives 1,593 to 4,738. Quizzes 1,277 (Mosel) to 2,599 (Tuscany). Montée de Tonnerre is not in search.json. Feature ids on the Italian subzones do not match paint expressions: recolour the screenshot instead. Last quiz hook line: avoid letters with tails (g, y), the tails are cut. Voices today: af_heart (10:05) then am_michael (12:10); tomorrow avoid am_michael first. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Size games this week: none (Sat allowed); other games this week: 1. auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
