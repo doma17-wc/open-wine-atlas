@@ -75,6 +75,15 @@ TOP = {"grand_cru", "docg", "doca", "pago"}
 LEVEL_ORDER = {"region": 0, "appellation": 1, "subzone": 2, "vineyard": 3, "vineyard_area": 4}
 
 
+# A grand cru that lies in several communes hangs under each of their villages. The path on its sheet and page shows one:
+# the village with the largest part of it, not the first one from north to south.
+MAIN_VILLAGE = {
+    "fr-inao-a165": "fr-inao-a126",  # Corton: Aloxe-Corton
+    "fr-inao-a166": "fr-inao-a126",  # Corton-Charlemagne: Aloxe-Corton
+    "fr-inao-a137": "fr-inao-a150",  # Bonnes-Mares: Chambolle-Musigny
+}
+
+
 def norm(s):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
@@ -394,9 +403,10 @@ def build():
     if lost:
         print("  not reached:", lost[:20], file=sys.stderr)
 
+    main = {c: p for c, p in MAIN_VILLAGE.items() if c in out_nodes.get(p, [0, 0, 0, []])[3]}
     path = os.path.join(WEB, "tree.json")
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"version": 1, "roots": roots, "nodes": out_nodes}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"version": 1, "main": main, "roots": roots, "nodes": out_nodes}, f, ensure_ascii=False, separators=(",", ":"))
     print("wrote", path, os.path.getsize(path), "bytes")
 
 

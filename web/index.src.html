@@ -1487,17 +1487,24 @@ const QZ_C = "#3fd8ff";
 // gold outline for what the pointer is on in the sidebar or a sheet list (feature-state "thl"), one pair per source
 // "rhl" is the same gold for every place of an open reel or selection (#r:, #set:, #vs:), kept while it is open
 const THL = ["any", ["boolean", ["feature-state", "thl"], false], ["boolean", ["feature-state", "rhl"], false]];
+// "phl": the places of an open producer. Each keeps the colour of its rank, so a Grand cru does not disappear among the
+// villages of the same producer (the colours follow the base map: thlPaint runs again in applyTheme).
+const PHL = ["boolean", ["feature-state", "phl"], false];
+const byRank = (top, pc, none) => ["case", ["in", ["coalesce", ["get", "rank"], ""], ["literal", TOP]], top, ["==", ["get", "rank"], "premier_cru"], pc, none];
+const thlFill = () => ["case", THL, C.gold, byRank(P.gold, P.copper, P.parchment)], thlLine = () => ["case", THL, "#f2d48a", byRank(P.gold, P.copper, P.parchment)];
 function addTreeHl(src, sourceLayers, zoom, before) {
   sourceLayers.forEach((sl) => {
     const id = src + "-thl-" + sl;
     if (map.getLayer(id)) return;
-    map.addLayer({ id: id + "-f", type: "fill", source: src, "source-layer": sl, ...zoom, paint: { "fill-color": C.gold, "fill-opacity": ["case", THL, 0.18, 0] } }, before);
+    map.addLayer({ id: id + "-f", type: "fill", source: src, "source-layer": sl, ...zoom, paint: { "fill-color": thlFill(), "fill-opacity": ["case", THL, 0.18, PHL, byRank(0.45, 0.28, 0.2), 0] } }, before);
     // study progress (feature-state "sp"): 2 = strong in green, 1 = learning in gold
     map.addLayer({ id: id + "-sp", type: "fill", source: src, "source-layer": sl, ...zoom,
       paint: { "fill-color": ["case", ["==", ["coalesce", ["feature-state", "sp"], 0], 2], C.vine, C.gold],
         "fill-opacity": ["case", ["==", ["coalesce", ["feature-state", "sp"], 0], 2], 0.55, ["==", ["coalesce", ["feature-state", "sp"], 0], 1], 0.42, 0] } }, before);
     map.addLayer({ id, type: "line", source: src, "source-layer": sl, ...zoom,
-      paint: { "line-color": "#f2d48a", "line-opacity": ["case", THL, 1, 0], "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.4, 12, 2.6] } }, before);
+      layout: { "line-sort-key": byRank(2, 1, 0) },
+      paint: { "line-color": thlLine(), "line-opacity": ["case", THL, 1, PHL, byRank(1, 1, 0.85), 0],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 4, ["case", THL, 1.4, byRank(1.8, 1.3, 1)], 12, ["case", THL, 2.6, byRank(2.8, 2, 1.4)]] } }, before);
     // the place of a quiz question: a gold fill, a dark halo and a thick bright line, readable on every base map
     const QZS = ["boolean", ["feature-state", "qz"], false];
     map.addLayer({ id: id + "-qzf", type: "fill", source: src, "source-layer": sl, ...zoom, paint: { "fill-color": QZ_C, "fill-opacity": ["case", QZS, 0.32, 0] } }, before);
@@ -2261,6 +2268,8 @@ function applyTheme() {
     if (/-sub-line$/.test(id)) setP(id, "line-color", ["case", ["==", ["get", "rank"], "premier_cru"], P.copper, P.parchment]);
     else if (/-sub-fill$/.test(id)) setP(id, "fill-color", P.parchment);
     else if (/-gl-line$/.test(id)) setP(id, "line-color", P.slate);
+    else if (/-thl-[a-z]+-f$/.test(id)) setP(id, "fill-color", thlFill());
+    else if (/-thl-[a-z]+$/.test(id)) setP(id, "line-color", thlLine());
     else if (/-fill$/.test(id)) setP(id, "fill-color", rc);
     else if (/-line$/.test(id)) setP(id, "line-color", rc);
     else if (id === "ov-labels") { setP(id, "text-color", ["case", ["in", ["get", "rank"], ["literal", TOP]], P.gold, P.label]); setP(id, "text-halo-color", P.halo); }
@@ -2271,6 +2280,7 @@ function applyTheme() {
   setP("wineries", "circle-color", P.winery); setP("wineries", "circle-stroke-color", P.night);
   setP("winery-labels", "text-color", P.wlabel); setP("winery-labels", "text-halo-color", P.night);
   deepStyleLayers();
+  if (SET) markSet();
   setP("relief", "hillshade-shadow-color", P.shade[0]); setP("relief", "hillshade-highlight-color", P.shade[1]); setP("relief", "hillshade-accent-color", P.shade[2]);
   ["sat-eox", "sat-es", "sat-fr", "sat-ch"].forEach((id) => setVis(id, baseMap === "satellite"));
   setVis("topo", baseMap === "topo");
@@ -4285,6 +4295,8 @@ const TW = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><
 
 function indexTree() {
   TPARENT.clear();
+  // a grand cru of several communes (Corton): its path shows the village with the largest part of it
+  Object.entries(TREE.main || {}).forEach(([c, p]) => TPARENT.set(c, p));
   const seen = new Set();
   const visit = (k, p) => {
     if (p && !TPARENT.has(k)) TPARENT.set(k, p);
@@ -4704,7 +4716,7 @@ async function openSet(spec, fly = true) {
   }
 }
 function clearSet() {
-  setMarks.forEach((f) => { try { map.setFeatureState(f, { rhl: false }); } catch (e) {} });
+  setMarks.forEach((f) => { try { map.setFeatureState(f, { rhl: false, phl: false }); } catch (e) {} });
   setMarks = [];
   SET = null;
   const src = map.getSource("setlabels");
@@ -4714,9 +4726,11 @@ function clearSet() {
 function markSet() {
   if (!SET) return;
   const have = new Set(setMarks.map((f) => f.source + "|" + f.sourceLayer + "|" + f.id));
-  featureRefs(SET.ids).forEach((f) => {
+  // a producer opened from one of its wines lights up the place of that wine only
+  const recs = SET.mark ? SET.recs.filter((r) => r[1] === SET.mark) : SET.recs, prod = SET.kind === "producer" && !SET.mark;
+  featureRefs(recs.map((r) => r[1])).forEach((f) => {
     if (have.has(f.source + "|" + f.sourceLayer + "|" + f.id)) return;
-    try { map.setFeatureState(f, { rhl: true }); setMarks.push(f); } catch (e) {}
+    try { map.setFeatureState(f, prod ? { phl: true } : { rhl: true }); setMarks.push(f); } catch (e) {}
   });
   if (!map.getSource("setlabels")) {
     map.addSource("setlabels", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -4724,12 +4738,14 @@ function markSet() {
       layout: { "text-field": ["format", ["get", "name"], {}, ["case", ["==", ["get", "ha"], ""], "", "\n"], {}, ["get", "ha"], { "font-scale": 0.8 }],
         "text-font": ["noto-medium"], "text-size": ["interpolate", ["linear"], ["zoom"], 3, 11, 12, 13.5], "text-max-width": 9, "text-padding": 3,
         "symbol-sort-key": ["get", "order"] },
-      paint: { "text-color": C.gold, "text-halo-color": "rgba(11,11,13,.92)", "text-halo-width": 1.5 } });
+      paint: { "text-halo-width": 1.5 } });
   }
-  map.getSource("setlabels").setData({ type: "FeatureCollection", features: SET.recs.map((r, i) => {
-    const d = SET.ds[i], b = r[6];
+  setP("set-labels", "text-color", rankColorP(P)); setP("set-labels", "text-halo-color", P.halo);
+  map.moveLayer("set-labels");   // these names come first when there is no room for all
+  map.getSource("setlabels").setData({ type: "FeatureCollection", features: recs.map((r) => {
+    const i = SET.recs.indexOf(r), d = SET.ds[i], b = r[6], rk = TOP.includes(r[4]) ? 0 : r[4] === "premier_cru" ? 1 : 2;
     return { type: "Feature", geometry: { type: "Point", coordinates: d.lon != null ? [d.lon, d.lat] : [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] },
-      properties: { name: setName(r), ha: d.area_ha != null ? haTxt(d.area_ha) : "", order: i } };
+      properties: { name: setName(r), ha: d.area_ha != null ? haTxt(d.area_ha) : "", order: prod ? rk * 1000 + i : i, rank: prod ? r[4] : "grand_cru" } };
   }) });
 }
 const setName = (r) => (SET && SET.labels[r[1]]) || shortName(r[0], r[5]);
@@ -4919,19 +4935,22 @@ async function openProducer(i, wi = null, fly = true) {
   clearSet();
   CURRENT = null;
   const keys = x[2].map(([pi, n]) => [pj.places[pi], n]);
+  // the place of the wine somebody picked in the search
+  const wineAt = wi != null && WINES && WINES[wi] && WINES[wi][2] >= 0 ? pj.places[WINES[wi][2]] : null;
   const recs = keys.map(([k]) => byId.get(k)).filter(Boolean);
   const ds = await Promise.all(recs.map((r) => getDetails(r[2]).then((all) => all[r[1]] || {})));
   if (tok !== sheetToken) return;
   if (recs.length) {
-    SET = { hash: "producer:" + x._s, kind: "producer", ids: recs.map((r) => r[1]), recs, ds, labels: {}, title: x[0] };
+    SET = { hash: "producer:" + x._s, kind: "producer", ids: recs.map((r) => r[1]), recs, ds, labels: {}, title: x[0], mark: byId.has(wineAt) ? wineAt : null };
     markSet();
   }
   renderProducerSheet(x, keys, wi);
   // the wines (wines.json) can take a moment the first time: the sheet opens first and lists them when they are in
   if (!WINES) loadWines().then(() => { if (tok === sheetToken) renderProducerSheet(x, keys, wi); });
   setActive(null);
-  const boxes = keys.map(([k]) => placeBox(k)).filter(Boolean);
-  if (fly && boxes.length) {
+  const boxes = keys.map(([k]) => placeBox(k)).filter(Boolean), wineBox = wineAt && placeBox(wineAt);
+  if (fly && wineBox) fitTo(wineBox, byId.has(wineAt) ? byId.get(wineAt)[3] : "appellation");
+  else if (fly && boxes.length) {
     const b = boxes.reduce((a, c) => [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[2]), Math.max(a[3], c[3])]);
     const one = keys.length === 1 && byId.get(keys[0][0]);
     fitTo(b, one ? one[3] : "appellation");
@@ -4942,9 +4961,13 @@ async function openProducer(i, wi = null, fly = true) {
 function renderProducerSheet(x, keys, wi) {
   const list = (winesOf && winesOf.get(x._i)) || [];
   const max = Math.max(1, ...keys.map(([, n]) => n));
+  // opened from a wine: its name, the place it comes from and the rank of that place first
+  const W = wi != null && WINES ? WINES[wi] : null, wk = W && W[2] >= 0 ? PROD.places[W[2]] : "", wr = wk && byId.get(wk);
+  const wineLine = !W ? "" : '<div class="crumbs wine-at"><b>' + esc(W[0] || x[0]) + "</b>" + (wk ? " · <button " + (wr ? "data-goto" : "data-open") + '="' + esc(wk) + '">' + esc(placeLabel(wk)) + "</button>" : "") +
+    (wr && RANK_LABEL[wr[4]] ? ' <span class="badge ' + (wr[4] === "premier_cru" ? "pc" : "top") + '">' + esc(RANK_LABEL[wr[4]]) + "</span>" : "") + "</div>";
   $("sh-head").innerHTML =
     '<div class="eyebrow"><span>' + esc(cname(x[1])) + "</span><span>·</span><span>" + t_("Producer") + "</span></div>" +
-    "<h2>" + esc(x[0]) + "</h2>" +
+    "<h2>" + esc(x[0]) + "</h2>" + wineLine +
     (keys.length ? '<div class="crumbs">' + t_("Wines from") + " " + keys.slice(0, 3).map(([k]) => '<button ' + (byId.has(k) ? "data-goto" : "data-open") + '="' + esc(k) + '">' + esc(placeLabel(k)) + "</button>").join(", ") +
       (keys.length > 3 ? " " + t_("and {n} more", { n: keys.length - 3 }) : "") + "</div>" : "");
   let html = '<div class="gtiles n2"><div><b>' + fmt(x[3]) + "</b><span>" + t_(x[3] === 1 ? "wine" : "wines") + "</span></div><div><b>" + fmt(keys.length) + "</b><span>" +
