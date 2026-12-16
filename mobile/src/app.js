@@ -80,6 +80,8 @@ if (native) {
 // ---------- the app's shell
 window.OWA_APP = { platform, native, site: SITE };
 if (native) {
+  // the map somebody chose before Topo left the apps (runs before the page reads it)
+  try { if (localStorage.getItem("owa.base") === "topo") localStorage.removeItem("owa.base"); } catch (e) {}
   document.documentElement.classList.add("owa-app", "owa-" + platform);
   // Founding membership is an offer of the website, paid there. Apple and Google do not allow an app to lead to it.
   // Apple also sends back apps that announce what is not there yet: no "Coming soon" in the list of regions.
@@ -88,6 +90,9 @@ if (native) {
   // theme behind them, and their own colour goes with the theme.
   css.textContent = ".owa-app .fm-link, .owa-app .fm-card, .owa-app .fm-reserve, .owa-app #openStudyDash:not([hidden]):has(#studyDashPill:not([hidden])) { display: none !important; }" +
     ".owa-app body::before { content: ''; position: fixed; z-index: 2; left: 0; right: 0; top: 0; height: var(--sat, 0px); background: color-mix(in srgb, var(--night) 78%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); pointer-events: none; }" +
+    // Topo comes from OpenTopoMap, a free-time project on a small server without any promise: fine as an extra on the site,
+    // not for an app people pay for. Atlas, Paper and Satellite stay.
+    ".owa-app [data-base='topo'] { display: none !important; }" +
     // with the keyboard open a phone has little room left: it goes to what is being written
     "@media (max-width: 760px) { .owa-kb .dash-tabs, .owa-kb .dash-sub { display: none !important; } }";
   document.head.appendChild(css);
