@@ -689,8 +689,9 @@
    "series": "",
    "not_before": "2026-12-16",
    "why": "Loire study path: dry Chenin Blanc on schist slopes above the Loire, Coulée de Serrant and Roche aux Moines",
-   "status": "planned",
-   "note": "Added 2026-12-10 to keep 6+ planned and 4+ classics. Slot 17:50. Source rules from the INAO specification; Angers-Beaucouzé station for Météo-France normals."
+   "status": "posted",
+   "note": "Made 2026-12-16. Hook: why from sweet to dry (1952 decree mainly for wines with residual sugar, INAO; ten years to amend it, Vins de Loire). Sun and heat dropped. New spec keys hl (tint an appellation) and hideIds (hide a misleading outline) in deep_map.mjs; fr-eupdo-PDO-FR-A0983 outline (2,138 ha) is the commune area, not the vineyard.",
+   "slot": "2026-12-16T17:50+01:00"
   },
   {
    "slug": "deep-bolgheri",
@@ -751,6 +752,16 @@
    "why": "Rhône study path: the large appellation around the Hermitage hill, Syrah, compare with Hermitage",
    "status": "planned",
    "note": "Added 2026-12-15 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges and the nearest Météo-France 1991-2020 fiche."
+  },
+  {
+   "slug": "deep-morey-saint-denis",
+   "place": "Morey-Saint-Denis",
+   "atlas_id": "fr-inao-a208",
+   "series": "",
+   "not_before": "2026-12-23",
+   "why": "Burgundy study path: the Côte de Nuits village between Gevrey-Chambertin and Chambolle-Musigny, home of Clos de la Roche, Clos Saint-Denis and Clos de Tart",
+   "status": "planned",
+   "note": "Added 2026-12-16 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Dijon-Longvic Météo-France normals."
   }
  ]
 }

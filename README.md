@@ -24,6 +24,7 @@ Chromium at /opt/pw-browsers/chromium-1194. Terrain tiles come from tiles.mapter
   `layers` {`alt` altitude tint, `altOpacity`, `slope`, `aspect`, `markers`, `wineries`}, `labels`, `pad` {top, bottom} in 540x960 px.
   Shots cross-fade by `xfade` (0.5 s), so shot k starts at sum(previous durations) minus k x 0.5.
 - `markers[]`: {lng, lat, label, shots:[indexes]}.
+- `hl[]`: {source (e.g. fr-angers), id, color, fill, line, shots} tints one appellation; `hideIds[]` hides outlines that mislead. Both optional.
 - `segments[]`: `title`, `chips` (layer progress), `card` (kicker, n, u, count {v, d}, c, nt, chart, src), `note`, `outro`.
   Charts: `months` (a, optional b to compare, bands, hot, labels), `range` (min, max, hl), `compare` (rows), `shares` (rows in %).
 - Text stays out of the app UI zones: top 250 px, bottom 470 px, right 150 px.

@@ -939,6 +939,27 @@
     "https://decanter.com/learn/what-is-sur-lie-ageing-and-what-does-it-do-to-wine-ask-decanter-465202/",
     "Open Wine Atlas (web/data/details-fr.json)"
    ]
+  },
+  {
+   "slug": "deep-savennieres",
+   "place": "Savennières",
+   "slot": "2026-12-16T17:50+01:00",
+   "hook": "Why did this wine turn from sweet to dry?",
+   "classic": true,
+   "style": "Savennières tinted gold on every shot (new hl key); 2 s push-in from the Anjou side (zoom 10.5 to 11.6, no globe, labels off); layers Place, Style, Terrain, Rock, Rain, Crus; style shot flies north across the Loire at pitch 48-40 from the sweet Quarts de Chaume and Coteaux du Layon (tinted copper) to dry Savennières (gold), the sweet versus dry comparison; 3D shot terrain 3.2 from the south bank looking NW (bearing -62 to -28) with Aspect; rock shot close over the side valleys looking NE pitched 44-50 with Slope; rain zooms out to the Angers-Beaucouzé marker, months chart vs Nantes; crus shot tints Roche aux Moines and Coulée de Serrant, compare chart in ha; quiz on a calm wide flat shot; 58.2 s; cover from the 3D shot; music dusk seed 44 (waltz); voice af_heart (female, en-us), music ducked 6 dB under voice.",
+   "music": "waltz",
+   "voice": "af_heart",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-4538569941546547418",
+   "sources": [
+    "https://extranet.inao.gouv.fr/fichier/CDCSAVENNIERESCOULEEDESERRANT.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_49020001.pdf",
+    "https://openwineatlas.com",
+    "https://openwineatlas.com/places/france/savennieres",
+    "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf",
+    "https://www.inao.gouv.fr/node/29061/printable/pdf",
+    "https://www.vinsdeloire.fr/en/loire-wines/savennieres/all-about-savennieres"
+   ]
   }
  ]
 }

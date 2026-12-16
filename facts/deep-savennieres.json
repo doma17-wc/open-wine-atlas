@@ -1,0 +1,240 @@
+{
+ "slug": "deep-savennieres",
+ "place": "Savennières",
+ "atlas_id": "fr-inao-a112",
+ "made": "2026-12-16",
+ "hook": {
+  "text": "Why did this wine turn from sweet to dry?",
+  "answer": "The AOC decree of 8 December 1952 mainly defined wines with fermentable (residual) sugar; the market increasingly demanded dry wines and growers spent ten years getting the decree amended.",
+  "source": "INAO cahier des charges Savennières (décret 2011-1099, copy hosted by a third party) X.1.b; Vins de Loire",
+  "url": [
+   "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf",
+   "https://www.vinsdeloire.fr/en/loire-wines/savennieres/all-about-savennieres"
+  ]
+ },
+ "station": {
+  "name": "Angers-Beaucouzé",
+  "id": "49020001",
+  "height_m": 50,
+  "lat": 47.4789,
+  "lon": -0.6142,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_49020001.pdf"
+ },
+ "comparison_station": {
+  "name": "Nantes-Bouguenais",
+  "id": "44020001",
+  "height_m": 26,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf"
+ },
+ "monthly": {
+  "angers_precip_mm": [
+   69.9,
+   54.4,
+   52.8,
+   54.7,
+   59.4,
+   48.7,
+   45,
+   48.2,
+   56.5,
+   71.9,
+   72.9,
+   74.9
+  ],
+  "nantes_precip_mm": [
+   87.9,
+   67.5,
+   58.4,
+   58.3,
+   61,
+   48.5,
+   44.2,
+   50.3,
+   59.5,
+   88.8,
+   94.1,
+   101
+  ]
+ },
+ "derived": {
+  "angers_sum": 709.3,
+  "nantes_sum": 819.5,
+  "difference": 110.2
+ },
+ "derived_code": "sum(a); sum(n); sum(n)-sum(a)",
+ "facts": [
+  {
+   "claim": "12 km south-west of Angers",
+   "value": 12,
+   "unit": "km",
+   "source": "Open Wine Atlas near_city",
+   "url": "https://openwineatlas.com/places/france/savennieres"
+  },
+  {
+   "claim": "North (right) bank of the Loire",
+   "value": null,
+   "unit": null,
+   "source": "INAO; atlas Study lesson 'The western Loire'",
+   "url": "https://www.inao.gouv.fr/node/29061/printable/pdf"
+  },
+  {
+   "claim": "140 ha in production",
+   "value": 140,
+   "unit": "ha",
+   "source": "Vins de Loire (InterLoire)",
+   "url": "https://www.vinsdeloire.fr/en/loire-wines/savennieres/all-about-savennieres"
+  },
+  {
+   "claim": "Three communes: Savennières, Bouchemaine, La Possonnière",
+   "value": 3,
+   "unit": null,
+   "source": "INAO cahier des charges Savennières (décret 2011-1099, copy hosted by a third party) IV.1",
+   "url": "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf"
+  },
+  {
+   "claim": "Chenin only",
+   "value": "Chenin B",
+   "unit": null,
+   "source": "INAO cahier des charges Savennières (décret 2011-1099, copy hosted by a third party) V",
+   "url": "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf"
+  },
+  {
+   "claim": "1952 decree mainly for wines with fermentable sugars",
+   "value": 1952,
+   "unit": null,
+   "source": "INAO cahier des charges Savennières (décret 2011-1099, copy hosted by a third party) X.1.b",
+   "url": "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf"
+  },
+  {
+   "claim": "Market increasingly demanding dry wines; ten years to amend the decree",
+   "value": 10,
+   "unit": "years",
+   "source": "Vins de Loire",
+   "url": "https://www.vinsdeloire.fr/en/loire-wines/savennieres/all-about-savennieres"
+  },
+  {
+   "claim": "Sweet styles still allowed (demi-sec, moelleux, doux)",
+   "value": null,
+   "unit": null,
+   "source": "INAO cahier des charges Savennières (décret 2011-1099, copy hosted by a third party) XII.2.c",
+   "url": "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf"
+  },
+  {
+   "claim": "Sweet wines across the river (Coteaux du Layon, Quarts de Chaume)",
+   "value": null,
+   "unit": null,
+   "source": "Open Wine Atlas Study lesson 'The western Loire'",
+   "url": "https://openwineatlas.com"
+  },
+  {
+   "claim": "Height 17 to 80 m in the delimited area",
+   "value": [
+    17,
+    80
+   ],
+   "unit": "m",
+   "source": "Open Wine Atlas terrain e",
+   "url": "https://openwineatlas.com/places/france/savennieres"
+  },
+  {
+   "claim": "Slopes facing south to south-east, about 6 km along the Loire",
+   "value": 6,
+   "unit": "km",
+   "source": "INAO cahier des charges Savennières (décret 2011-1099, copy hosted by a third party) X.1.a",
+   "url": "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf"
+  },
+  {
+   "claim": "Schist and sandstone-schist, rhyolite veins",
+   "value": null,
+   "unit": null,
+   "source": "INAO cahier des charges Savennières (décret 2011-1099, copy hosted by a third party) X.1.a",
+   "url": "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf"
+  },
+  {
+   "claim": "Thin soils (0.15 m) on schist, high drainage, low water reserve (Coulée de Serrant)",
+   "value": 15,
+   "unit": "cm",
+   "source": "INAO specification Savennières Coulée de Serrant X.1.a (2014 opposition text)",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCSAVENNIERESCOULEEDESERRANT.pdf"
+  },
+  {
+   "claim": "Rain 709.3 mm a year at Angers-Beaucouzé",
+   "value": 709.3,
+   "unit": "mm",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_49020001.pdf"
+  },
+  {
+   "claim": "Rain 819.5 mm a year at Nantes-Bouguenais",
+   "value": 819.5,
+   "unit": "mm",
+   "source": "Météo-France 1991-2020 (values reused from facts/deep-muscadet.json)",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf"
+  },
+  {
+   "claim": "Foehn effect from the Mauges hills",
+   "value": null,
+   "unit": null,
+   "source": "INAO cahier des charges Savennières (décret 2011-1099, copy hosted by a third party) X.1.a",
+   "url": "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf"
+  },
+  {
+   "claim": "Delimited areas: Coulée de Serrant 6.8 ha, Roche aux Moines 34.6 ha, Savennières 349.9 ha",
+   "value": [
+    6.8,
+    34.6,
+    349.9
+   ],
+   "unit": "ha",
+   "source": "Open Wine Atlas area_ha (INAO geodata)",
+   "url": "https://openwineatlas.com/places/france/savennieres"
+  },
+  {
+   "claim": "Both crus have their own appellation",
+   "value": null,
+   "unit": null,
+   "source": "INAO; atlas Study lesson",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCSAVENNIERESCOULEEDESERRANT.pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "On which bank of the Loire is Savennières?",
+   "options": [
+    "North",
+    "South",
+    "Both"
+   ],
+   "answer": "A, the north bank",
+   "source": "https://www.inao.gouv.fr/node/29061/printable/pdf"
+  },
+  {
+   "q": "Which grape makes Savennières?",
+   "options": [
+    "Sauvignon Blanc",
+    "Melon",
+    "Chenin Blanc"
+   ],
+   "answer": "C, Chenin Blanc",
+   "source": "https://sommelier-academy.de/wp-content/uploads/2019/09/AOC_CDC_Savennieres.pdf"
+  },
+  {
+   "q": "Which cru is the smallest?",
+   "options": [
+    "Roche aux Moines",
+    "Coulée de Serrant",
+    "They are equal"
+   ],
+   "answer": "B, Coulée de Serrant (6.8 ha)",
+   "source": "https://openwineatlas.com/places/france/savennieres"
+  }
+ ],
+ "dropped": [
+  "No sunshine or heat layer (the story is style and crus)",
+  "INAO rainfall of 650 mm on the slopes not shown (no period given)"
+ ]
+}

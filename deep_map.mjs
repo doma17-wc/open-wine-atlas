@@ -29,6 +29,23 @@ if (spec.markers && spec.markers.length) {
   }, spec.markers);
 }
 
+// highlights: spec.hl = [{source, id, color, fill, line, shots}] tints one appellation of an atlas source; spec.hideIds removes outlines that mislead (e.g. a whole-commune register outline)
+// the atlas adds its regional sources only when they come into view, so this runs again for every shot
+const applyHl = () => (spec.hl || spec.hideIds) ? page.evaluate((hl, hide) => {
+  const m = window.__map;
+    if (hide.length) for (const l of m.getStyle().layers) if (l["source-layer"] === "appellations" && !l.id.startsWith("dd-")) {
+    if (JSON.stringify(m.getFilter(l.id) || "").includes(JSON.stringify(hide))) continue; // the app may rewrite its filters, so check each time
+    const ex = ["!", ["in", ["get", "id"], ["literal", hide]]], f = m.getFilter(l.id);
+    try { m.setFilter(l.id, f ? ["all", f, ex] : ex); } catch (e) {}
+  }
+  hl.forEach((h, i) => {
+    if (m.getLayer("dd-hl-f" + i) || !m.getSource(h.source)) return;
+    const base = { source: h.source, "source-layer": "appellations", filter: ["==", ["get", "id"], h.id], layout: { visibility: "none" } };
+    m.addLayer({ id: "dd-hl-f" + i, type: "fill", ...base, paint: { "fill-color": h.color, "fill-opacity": h.fill ?? 0.3 } }, m.getLayer("dd-mk-halo") ? "dd-mk-halo" : undefined);
+    m.addLayer({ id: "dd-hl-l" + i, type: "line", ...base, paint: { "line-color": h.color, "line-width": h.line ?? 1.6 } }, m.getLayer("dd-mk-halo") ? "dd-mk-halo" : undefined);
+  });
+}, spec.hl || [], spec.hideIds || []) : null;
+
 // wait until every tile of the view is in and drawn (much faster than the map's own idle event, which also waits for fades)
 async function settle(timeout = 30000) {
   await page.evaluate((timeout) => new Promise((res) => {
@@ -55,7 +72,8 @@ function cam(K, t) {
 
 const LAYER_IDS = { alt: ["alt"], slope: ["slope"], aspect: ["aspect"] };
 async function setLayers(shot, idx) {
-  await page.evaluate((L, labels, idx, ids) => {
+  await applyHl();
+  await page.evaluate((L, labels, idx, ids, hl) => {
     const m = window.__map;
     for (const [k, list] of Object.entries(ids)) for (const id of list) if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", L[k] ? "visible" : "none");
     if (L.altOpacity != null && m.getLayer("alt")) m.setPaintProperty("alt", "color-relief-opacity", L.altOpacity);
@@ -73,7 +91,8 @@ async function setLayers(shot, idx) {
       m.setLayoutProperty(id, "visibility", show ? "visible" : "none");
       m.setFilter(id, ["any", ["==", ["get", "shot"], ""], ["in", String(idx), ["get", "shot"]]]);
     }
-  }, shot.layers || {}, shot.labels !== false, idx, LAYER_IDS);
+    (hl || []).forEach((h, i) => { for (const id of ["dd-hl-f" + i, "dd-hl-l" + i]) if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", h.shots.includes(idx) ? "visible" : "none"); });
+  }, shot.layers || {}, shot.labels !== false, idx, LAYER_IDS, spec.hl || []);
 }
 
 const t0 = Date.now();

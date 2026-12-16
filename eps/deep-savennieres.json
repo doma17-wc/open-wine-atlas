@@ -1,0 +1,712 @@
+{
+ "slug": "deep-savennieres",
+ "id": "fr-inao-a112",
+ "duration": 58.2,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "dusk",
+  44
+ ],
+ "markers": [
+  {
+   "lng": -0.6458,
+   "lat": 47.3204,
+   "label": "Quarts de Chaume · sweet",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": -0.654,
+   "lat": 47.3896,
+   "label": "Savennières · dry",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": -0.6142,
+   "lat": 47.4789,
+   "label": "Angers-Beaucouzé · 50 m",
+   "shots": [
+    5
+   ]
+  },
+  {
+   "lng": -0.63746,
+   "lat": 47.39226,
+   "label": "Coulée de Serrant",
+   "shots": [
+    6
+   ]
+  },
+  {
+   "lng": -0.6468,
+   "lat": 47.392,
+   "label": "Roche aux Moines",
+   "shots": [
+    6
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 380,
+    "bottom": 140
+   },
+   "cam": [
+    [
+     0,
+     -0.6,
+     47.375,
+     10.5,
+     16,
+     0
+    ],
+    [
+     2.0,
+     -0.654,
+     47.389,
+     11.6,
+     0,
+     8
+    ]
+   ],
+   "layers": {
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.1,
+   "fps": 6,
+   "pad": {
+    "top": 380,
+    "bottom": 140
+   },
+   "cam": [
+    [
+     0,
+     -0.654,
+     47.389,
+     11.6,
+     0,
+     8
+    ],
+    [
+     1.7,
+     -0.654,
+     47.389,
+     11.62,
+     -1,
+     8
+    ],
+    [
+     3.6,
+     -0.654,
+     47.353,
+     11.7,
+     -4,
+     12
+    ],
+    [
+     7.1,
+     -0.654,
+     47.355,
+     11.8,
+     -8,
+     14
+    ]
+   ],
+   "layers": {
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "style",
+   "dur": 9.4,
+   "fps": 6,
+   "pad": {
+    "top": 60,
+    "bottom": 440
+   },
+   "cam": [
+    [
+     0,
+     -0.65,
+     47.322,
+     11.9,
+     -22,
+     48
+    ],
+    [
+     4.2,
+     -0.65,
+     47.338,
+     11.9,
+     -14,
+     48
+    ],
+    [
+     9.4,
+     -0.648,
+     47.3955,
+     12.4,
+     4,
+     40
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.4,
+    "pts": false,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     -0.645,
+     47.389,
+     13.2,
+     -62,
+     64
+    ],
+    [
+     6.3,
+     -0.645,
+     47.389,
+     13.45,
+     -28,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "aspect": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 3.2
+  },
+  {
+   "name": "rock",
+   "dur": 6.7,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 460
+   },
+   "cam": [
+    [
+     0,
+     -0.641,
+     47.391,
+     13.7,
+     40,
+     44
+    ],
+    [
+     6.7,
+     -0.639,
+     47.3915,
+     14.2,
+     62,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rain",
+   "dur": 6.7,
+   "fps": 6,
+   "pad": {
+    "top": 250,
+    "bottom": 580
+   },
+   "cam": [
+    [
+     0,
+     -0.645,
+     47.4,
+     11.1,
+     0,
+     0
+    ],
+    [
+     4.2,
+     -0.68,
+     47.445,
+     10.0,
+     0,
+     0
+    ],
+    [
+     6.7,
+     -0.69,
+     47.45,
+     9.85,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "crus",
+   "dur": 7.1,
+   "fps": 6,
+   "pad": {
+    "top": 250,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -0.6415,
+     47.3915,
+     13.9,
+     0,
+     30
+    ],
+    [
+     7.1,
+     -0.6412,
+     47.3918,
+     14.1,
+     -10,
+     36
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 11.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -0.654,
+     47.389,
+     11.5,
+     0,
+     0
+    ],
+    [
+     11.6,
+     -0.654,
+     47.389,
+     11.75,
+     6,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.3,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "<span style='font-size:138px'>Savennières</span>",
+   "sub": "Why did this wine<br>turn from sweet to dry?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.4,
+   "t1": 41.7,
+   "items": [
+    "Place",
+    "Style",
+    "Terrain",
+    "Rock",
+    "Rain",
+    "Crus"
+   ],
+   "spans": [
+    [
+     3.4,
+     8.4
+    ],
+    [
+     8.4,
+     17.2
+    ],
+    [
+     17.2,
+     23
+    ],
+    [
+     23,
+     29.2
+    ],
+    [
+     29.2,
+     35.4
+    ],
+    [
+     35.4,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.5,
+   "t1": 5.8,
+   "kicker": "Layer 1 · The place",
+   "n": "12",
+   "u": "km",
+   "c": "south-west of Angers, on the north bank of the Loire.",
+   "src": "Open Wine Atlas",
+   "count": {
+    "v": 12,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 5.9,
+   "t1": 8.2,
+   "kicker": "Layer 1 · The place",
+   "n": "140",
+   "u": "ha",
+   "c": "in production today, in three communes. One grape: Chenin Blanc.",
+   "src": "Vins de Loire · INAO rules",
+   "count": {
+    "v": 140,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 8.5,
+   "t1": 12.6,
+   "kicker": "Layer 2 · Style",
+   "n": "1952",
+   "u": "",
+   "c": "The first AOC decree is written mainly for wines with residual sugar, like those across the river.",
+   "src": "INAO rules"
+  },
+  {
+   "kind": "card",
+   "t0": 12.7,
+   "t1": 17.1,
+   "kicker": "Layer 2 · Style",
+   "n": "Dry",
+   "u": "",
+   "c": "Buyers asked for dry wine. Growers spent ten years getting the decree changed. Sweet is still allowed.",
+   "src": "Vins de Loire · INAO rules"
+  },
+  {
+   "kind": "card",
+   "t0": 17.3,
+   "t1": 22.9,
+   "kicker": "Layer 3 · Terrain",
+   "n": "80",
+   "u": "m",
+   "c": "at the top, 17&nbsp;m at the foot. The slopes face south to south-east and run along the Loire for about 6&nbsp;km.",
+   "src": "Open Wine Atlas terrain · INAO",
+   "count": {
+    "v": 80,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 23.1,
+   "t1": 26.0,
+   "kicker": "Layer 4 · Rock",
+   "n": "Schist",
+   "u": "",
+   "c": "with sandstone, cut by veins of volcanic rhyolite.",
+   "src": "INAO rules"
+  },
+  {
+   "kind": "card",
+   "t0": 26.1,
+   "t1": 29.1,
+   "kicker": "Layer 4 · Rock",
+   "n": "15",
+   "u": "cm",
+   "c": "of soil over schist in Coulée de Serrant. It drains fast and holds little water.",
+   "src": "INAO, Coulée de Serrant text",
+   "count": {
+    "v": 15,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 29.3,
+   "t1": 35.3,
+   "kicker": "Layer 5 · Rain",
+   "n": "709",
+   "u": "mm",
+   "c": "of rain a year at Angers, 820&nbsp;mm at Nantes. The Mauges hills shelter these slopes.",
+   "src": "Météo-France normals 1991–2020 · INAO",
+   "chart": {
+    "type": "months",
+    "a": [
+     69.9,
+     54.4,
+     52.8,
+     54.7,
+     59.4,
+     48.7,
+     45,
+     48.2,
+     56.5,
+     71.9,
+     72.9,
+     74.9
+    ],
+    "b": [
+     87.9,
+     67.5,
+     58.4,
+     58.3,
+     61,
+     48.5,
+     44.2,
+     50.3,
+     59.5,
+     88.8,
+     94.1,
+     101
+    ],
+    "max": 115,
+    "bands": [],
+    "hot": [
+     5,
+     6,
+     7
+    ],
+    "labels": [
+     {
+      "m": 6,
+      "v": 45,
+      "text": "45"
+     },
+     {
+      "m": 11,
+      "v": 74.9,
+      "text": "75"
+     }
+    ],
+    "legend": "<span style='color:#e2b45f'>■</span> Angers-Beaucouzé 50&nbsp;m &nbsp; ▢ Nantes-Bouguenais 26&nbsp;m "
+   },
+   "count": {
+    "v": 709.3,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 35.5,
+   "t1": 41.6,
+   "kicker": "Layer 6 · Crus",
+   "n": "2",
+   "u": "crus",
+   "c": "inside Savennières have their own appellation.",
+   "src": "Open Wine Atlas · INAO geodata · delimited area",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Coulée de Serrant, ha",
+      "v": 6.8,
+      "d": 1
+     },
+     {
+      "label": "Roche aux Moines, ha",
+      "v": 34.6,
+      "d": 1
+     },
+     {
+      "label": "Savennières, ha",
+      "v": 349.9,
+      "d": 1
+     }
+    ]
+   },
+   "count": {
+    "v": 2,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 41.9,
+   "t1": 45.3,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "On which bank of the Loire is Savennières?<br>A&nbsp;&nbsp;North<br>B&nbsp;&nbsp;South<br>C&nbsp;&nbsp;Both",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 45.4,
+   "t1": 48.8,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "Which grape makes Savennières?<br>A&nbsp;&nbsp;Sauvignon Blanc<br>B&nbsp;&nbsp;Melon<br>C&nbsp;&nbsp;Chenin Blanc",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 48.9,
+   "t1": 52.3,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "Which cru is the smallest?<br>A&nbsp;&nbsp;Roche aux Moines<br>B&nbsp;&nbsp;Coulée de Serrant<br>C&nbsp;&nbsp;They are equal",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 52.4,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Savennières",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for 4,600 wine places",
+   "next": "Follow for the next one: Bolgheri",
+   "srcs": "Sources: INAO · Vins de Loire · Météo-France normals 1991–2020 · Open Wine Atlas"
+  }
+ ],
+ "hideIds": [
+  "fr-eupdo-PDO-FR-A0983"
+ ],
+ "hl": [
+  {
+   "source": "fr-angers",
+   "id": "fr-inao-a88",
+   "color": "#c9825a",
+   "fill": 0.22,
+   "line": 0.8,
+   "shots": [
+    2
+   ]
+  },
+  {
+   "source": "fr-angers",
+   "id": "fr-inao-a112",
+   "color": "#efc96f",
+   "fill": 0.34,
+   "line": 1.6,
+   "shots": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "source": "fr-angers",
+   "id": "fr-inao-a112",
+   "color": "#efc96f",
+   "fill": 0.06,
+   "line": 1.8,
+   "shots": [
+    3,
+    4
+   ]
+  },
+  {
+   "source": "fr-angers",
+   "id": "fr-inao-a112",
+   "color": "#efc96f",
+   "fill": 0.08,
+   "line": 1.2,
+   "shots": [
+    6
+   ]
+  },
+  {
+   "source": "fr-angers",
+   "id": "fr-inao-a1034",
+   "color": "#d9ad57",
+   "fill": 0.35,
+   "line": 1.8,
+   "shots": [
+    6
+   ]
+  },
+  {
+   "source": "fr-angers",
+   "id": "fr-inao-a1164",
+   "color": "#ffe7a8",
+   "fill": 0.6,
+   "line": 2.2,
+   "shots": [
+    6
+   ]
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Savennières",
+  "size": 160,
+  "sub": "Why did it turn<br>from sweet to dry?"
+ }
+}
