@@ -35,20 +35,22 @@ const fmtDate = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateStri
 // one tasting note, as a card
 function noteCard(n, opts = {}) {
   const title = [n.wine, n.vintage].filter(Boolean).join(" ") || n.place || "";
-  const where = whereTxt(n);
+  const where = whereTxt(n), long = (n.note || "").length > 420;
   return '<div class="pp-note">' +
-    '<div class="pp-note-top">' + (n.score ? '<span class="sc">' + esc(n.score) + "</span>" : "") + "<b>" + esc(title) + "</b></div>" +
-    '<div class="pp-note-meta">' +
+    '<div class="pp-note-top">' + (n.score ? '<span class="sc">' + esc(n.score) + "</span>" : "") +
+      (n.wine ? '<button class="pp-wine" data-wine-notes="' + esc(n.lwin || n.wine) + '" data-label="' + esc(n.wine) + '" title="' + esc(t_("All notes on this wine")) + '">' + esc(title) + "</button>" : "<b>" + esc(title) + "</b>") + "</div>" +
+    '<div class="pp-note-meta">' + (n.flawed ? '<span class="pp-flaw">' + t_("Flawed bottle") + "</span>" : "") +
       (n.place_id && !opts.noPlace ? '<button class="pp-origin" data-goto="' + esc(n.place_id) + '">' + esc(n.place) + "</button>" : "") +
       (where ? "<span>" + esc(t_("Tasted at {where}", { where })) + "</span>" : "") +
       (n.date ? "<span>" + esc(fmtDate(n.date)) + "</span>" : "") + "</div>" +
-    (n.note ? "<p>" + esc(n.note) + "</p>" : "") +
+    (n.note ? "<p" + (long ? ' class="cut"' : "") + ">" + esc(n.note) + "</p>" + (long ? '<button class="pp-report pp-read" data-pp-read>' + t_("Read more") + "</button>" : "") : "") +
     '<div class="pp-note-foot">' +
       (opts.byline && n.handle ? '<button class="pp-by" data-passport="' + esc(n.handle) + '">' + esc(n.name || "@" + n.handle) + "</button>" : "<span></span>") +
       '<button class="pp-report" data-report="tasting" data-h="' + esc(n.handle) + '" data-i="' + esc(n.id) + '">' + t_("Report") + "</button></div></div>";
 }
 
 // ---------- the Passport, in the side panel, with its map
+const STEP = 30;   // a Passport can hold thousands of notes: so many cards at a time
 let SHOWN = null;
 async function open(handle) {
   handle = String(handle || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
@@ -90,7 +92,7 @@ async function open(handle) {
   const favs = (P.favourites || []).map((id) => O.placeOf(id)).filter(Boolean);
   if (favs.length) html += '<div class="sec"><h3>' + t_("Favourite places") + '</h3><div class="chips">' + favs.map((f) => '<button data-goto="' + esc(f.id) + '">' + esc(f.name) + "</button>").join("") + "</div></div>";
   html += '<div class="sec"><h3>' + t_("Tasting notes · {n}", { n: notes.length }) + "</h3>" +
-    (notes.length ? '<div class="pp-notes">' + notes.map((n) => noteCard(n)).join("") + "</div>" : '<p class="pp-empty">' + t_("No shared tasting notes yet.") + "</p>") + "</div>";
+    (notes.length ? '<div class="pp-notes">' + notes.slice(0, STEP).map((n) => noteCard(n)).join("") + "</div>" + (notes.length > STEP ? '<p class="pp-cta"><button class="mini-btn" data-pp-more>' + t_("Show more") + "</button></p>" : "") : '<p class="pp-empty">' + t_("No shared tasting notes yet.") + "</p>") + "</div>";
   html += '<div class="sec pp-actions"><button class="primary" data-pp-share="' + esc(P.handle) + '">' + t_("Share this Passport") + "</button>" +
     (mine(P.handle) ? "" : '<button class="pp-report" data-report="profile" data-h="' + esc(P.handle) + '">' + t_("Report this Passport") + "</button>") + "</div>";
   html += '<div class="source">' + t_("Member since {date}. Tasting notes are the member's own and are shown as written. Towns from GeoNames.", { date: fmtDate(P.since) }) + "</div>";
@@ -100,7 +102,7 @@ async function open(handle) {
 const mine = (h) => { const A = window.OWA_ACCOUNT, p = A && A.profile && A.profile(); return !!(p && p.handle === h); };
 
 // the map: origins in gold, towns in parchment, a fine line from where it was tasted to where it comes from
-function drawMap(notes) {
+function drawMap(notes, stay) {
   const map = O.map; if (!map) return;
   const feats = [], seen = new Set(), pts = [];
   notes.forEach((n) => {
@@ -124,13 +126,15 @@ function drawMap(notes) {
       layout: { "text-field": ["get", "name"], "text-font": ["noto-medium"], "text-size": 11.5, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true },
       paint: { "text-color": ["case", ["==", ["get", "k"], "o"], GOLD, PARCH], "text-halo-color": "rgba(11,11,13,.92)", "text-halo-width": 1.4 } });
   } else map.getSource("passport").setData(data);
-  if (pts.length) {
+  if (pts.length && !stay) {
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     // the atlas' own framing, which leaves room for the rail and this panel; a margin so the dots do not touch the edge
     const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), m = Math.max(0.6, Math.max(w, h) * 0.12);
     try { O.fitTo([Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m]); } catch (e) { console.warn(e); }
   }
 }
+// the page of all tasting notes (notes.js): the same dots, the map stays where the reader left it
+function mapNotes(notes) { SHOWN = { tastings: [] }; drawMap(notes.map((n) => ({ ...n, city_lat: null })), true); }
 function clearMap() { const s = O.map && O.map.getSource("passport"); if (s) s.setData({ type: "FeatureCollection", features: [] }); SHOWN = null; }
 // the panel closed or shows something else: the Passport leaves the map
 new MutationObserver(() => { if (SHOWN && !$("sheet").classList.contains("open")) clearMap(); }).observe($("sheet"), { attributes: true, attributeFilter: ["class"] });
@@ -185,9 +189,21 @@ document.addEventListener("click", (e) => {
     if (navigator.share) navigator.share({ url }).catch(() => {}); else navigator.clipboard.writeText(url).then(() => O.toast(t_("Link copied.")));
     return;
   }
+  const wn = e.target.closest("[data-wine-notes]");
+  if (wn) { e.preventDefault(); O.openNotes({ wine: wn.dataset.wineNotes, label: wn.dataset.label }); return; }
+  const rd = e.target.closest("[data-pp-read]");
+  if (rd) { e.preventDefault(); const cut = rd.previousElementSibling.classList.toggle("cut"); rd.textContent = cut ? t_("Read more") : t_("Read less"); return; }
+  const mo = e.target.closest("[data-pp-more]");
+  if (mo && SHOWN && SHOWN.tastings) {
+    e.preventDefault();
+    const box = mo.closest(".sec").querySelector(".pp-notes"), at = box.children.length;
+    box.insertAdjacentHTML("beforeend", SHOWN.tastings.slice(at, at + STEP).map((n) => noteCard(n)).join(""));
+    if (box.children.length >= SHOWN.tastings.length) mo.parentElement.remove();
+    return;
+  }
   const th = e.target.closest("[data-taste-here]");
   if (th) { e.preventDefault(); O.openDash("journal", th.dataset.tasteHere); }
 });
 
-window.OWA_PASSPORT = { open, placeNotes, report, noteCard };
+window.OWA_PASSPORT = { open, placeNotes, report, noteCard, mapNotes, rpc };
 })();

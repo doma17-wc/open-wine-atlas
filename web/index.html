@@ -620,6 +620,20 @@ body.maponly .deep-key { display: none !important; }
 .pp-note-top { display: flex; gap: 8px; align-items: baseline; }
 .pp-note-top b { font: 600 16px/1.25 var(--f-display); color: var(--parchment); }
 .pp-note-top .sc { font: 600 12px var(--f-mono); color: var(--night); background: var(--gold); border-radius: 4px; padding: 1px 6px; flex: none; }
+.pp-wine { all: unset; cursor: pointer; font: 600 16px/1.25 var(--f-display); color: var(--parchment); overflow-wrap: anywhere; min-width: 0; }
+.pp-wine:hover, .pp-wine:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.pp-flaw { color: var(--copper); }
+.pp-note p.cut { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.pp-read { justify-self: start; }
+.no-bar { display: grid; gap: 8px; }
+.no-bar input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg3); color: var(--parchment); font: 16px var(--f-body); }
+.no-bar input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.no-bar small { color: var(--muted); font: 500 10px var(--f-mono); }
+#no-list[aria-busy] { opacity: .5; }
+#no-cc { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -18px; padding: 2px 18px; }
+#no-cc::-webkit-scrollbar { display: none; }
+#no-cc .mini-btn { flex: none; white-space: nowrap; }
+@media (pointer: fine) { #no-cc { scrollbar-width: thin; padding-bottom: 8px; } #no-cc::-webkit-scrollbar { display: block; height: 6px; } }
 .pp-note-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
 .pp-note p { margin: 0; color: var(--text2); font-size: 13.5px; line-height: 1.55; white-space: pre-line; }
 .pp-note-foot { display: flex; justify-content: space-between; align-items: center; }
@@ -1108,6 +1122,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
       <button class="xrow web-only" id="openStudy" type="button" hidden><span data-i18n>Study and quiz</span><i aria-hidden="true">→</i></button>
       <button class="xrow web-only" id="openStudyDash" type="button" hidden><span data-i18n>Study dashboard</span><em class="xsoon" id="studyDashPill" data-i18n>Coming soon</em></button>
       <button class="xrow web-only" id="openForum" type="button" hidden><span data-i18n>Forum</span><i aria-hidden="true">→</i></button>
+      <button class="xrow web-only" id="openNotes" type="button" data-open-notes hidden><span data-i18n>Tasting notes</span><i aria-hidden="true">→</i></button>
     </div>
     <div class="ex-head"><span class="hd" data-i18n>Wine regions of the world</span><button class="ex-world" id="exWorld" title="Show the whole world" data-i18n-title="Show the whole world" data-i18n>World view</button></div>
     <div class="tree" id="tree" role="tree" aria-label="Countries, regions and appellations" data-i18n-aria="Countries, regions and appellations"><p class="note ex-wait" data-i18n>Loading the regions…</p></div>
@@ -1320,7 +1335,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "790c5d6818";
+const DATA_V = "de525a7003";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -5746,7 +5761,7 @@ function jGrouped(list, shareOk) {
   }).join("");
 }
 // what happens to the note: a published note shows on a public Passport only, so a private Passport is said here
-const jPrivHint = (priv) => priv ? t_("Only you can read it.") : (window.OWA_ACCOUNT.profile() || {}).is_public ? t_("Off: members can read it on the place and on your Passport.") : t_("Off: the note is published as soon as your Wine Passport is public. It is private now.");
+const jPrivHint = (priv) => priv ? t_("Only you can read it.") : (window.OWA_ACCOUNT.profile() || {}).is_public ? t_("Off: everyone can read it on the place, on your Passport and under Tasting notes.") : t_("Off: the note is published as soon as your Wine Passport is public. It is private now.");
 function dashJournal() {
   const pre = dashPrefill ? placeOf(dashPrefill) : null;
   const list = [...MY.journal].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
@@ -6304,6 +6319,16 @@ function loadForum() {
 }
 function openCommunity(opts) { loadForum().then(() => window.OWA_FORUM && window.OWA_FORUM.openFeed(opts || {})); }
 function openThread(id) { loadForum().then(() => window.OWA_FORUM && window.OWA_FORUM.openThread(id)); }
+// the public page of tasting notes lives in /notes.js, loaded the first time it is opened
+let noLoading = null;
+function loadNotes() {
+  if (!WEB || window.OWA_NOTES) return Promise.resolve();
+  return noLoading || (noLoading = new Promise((ok) => {
+    const sc = document.createElement("script"); sc.src = jsUrl("/notes.js"); sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
+  }));
+}
+function openNotes(opts) { loadNotes().then(() => window.OWA_NOTES && window.OWA_NOTES.open(opts || {})); }
+document.addEventListener("click", (e) => { if (e.target.closest("[data-open-notes]")) { e.preventDefault(); openNotes(); } });
 if (WEB) $("openForum").onclick = () => openCommunity({ place: null, room: null });
 // the two things that open on demand: the regions in depth and the rest of the links
 function disclose(btn, box, key) {
@@ -6358,7 +6383,7 @@ if (WEB) {
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
     get preview() { return PREVIEW; }, setPreview, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for forum.js
-    loadPassport, loadForum, openCommunity, openThread,
+    loadPassport, loadForum, openCommunity, openThread, openNotes,
     // for import.js
     norm, openModal, closeModal, COUNTRY_EN,
     setClassroom,
@@ -6447,6 +6472,8 @@ map.on("load", async () => {
     // the forum: /forum, /community and /t/<id> redirect to /?c=<all, a place or a room> and /?t=<id> (vercel.json)
     // a link from the Atlas Letter: /?study=1 opens the study tools
     if (WEB && QS.has("study")) openDash("study");
+    // the tasting notes: /notes redirects to /?n=all, one wine is /?n=<LWIN number>; a place in the address comes first
+    if (WEB && QS.get("n") && !hid) openNotes(/^\d{7}$/.test(QS.get("n")) ? { wine: QS.get("n") } : {});
     // an invitation to a class: /?class=VOUGEOT-K7M2A
     if (WEB && QS.get("class")) loadClassroom().then(() => { if (window.OWA_CLASSROOM) { window.OWA_CLASSROOM.join(QS.get("class")); openDash("classroom"); } });
     if (WEB && QS.get("t")) openThread(QS.get("t"));

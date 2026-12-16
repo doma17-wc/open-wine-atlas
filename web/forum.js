@@ -136,7 +136,7 @@ async function extras(tk) {
     await (O.loadPassport ? O.loadPassport() : Promise.resolve());
     const P = window.OWA_PASSPORT;
     if (tk !== V.token || !$("fo-extra")) return;
-    if (P && P.noteCard) html += '<div class="sec"><h3>' + t_("Latest tasting notes from Wine Passports") + '</h3><div class="pp-notes">' + notes.map((n) => P.noteCard(n, { byline: true })).join("") + "</div></div>";
+    if (P && P.noteCard) html += '<div class="sec"><h3>' + t_("Latest tasting notes from Wine Passports") + '</h3><div class="pp-notes">' + notes.map((n) => P.noteCard(n, { byline: true })).join("") + '</div><p class="pp-cta"><button class="mini-btn" data-open-notes>' + t_("All tasting notes") + "</button></p></div>";
   }
   box.innerHTML = html;
 }
