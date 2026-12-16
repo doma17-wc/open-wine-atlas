@@ -95,3 +95,10 @@ templates; both switches are on. The steps, for a new project:
   filter on forum posts (`moderation_words`, error `words`, admin list `admin_words()`), store subscriptions
   (`store_subscriptions`, written by the `revenuecat` webhook, read by `my_entitlement()`) and push tokens of the apps
   (`register_push()`). Deploy `revenuecat` with verify_jwt = false and the secret `REVENUECAT_WEBHOOK_AUTH`.
+
+* `migrations/20261216000000_long_notes.sql` (applied 16 December 2026): shared tasting notes up to 6,000
+  characters instead of 3,000, with the LWIN of the wine and the flawed mark.
+
+* `migrations/20261216120000_import_for_member.sql` (not applied yet on 16 December 2026): the atlas team loads a
+  member's tasting notes from the file the member sent (`admin_import_member()`, `admin_import_tastings()`, import dialog
+  in My atlas, admins only). It only adds, skips what is there or was deleted, and every note arrives private.
