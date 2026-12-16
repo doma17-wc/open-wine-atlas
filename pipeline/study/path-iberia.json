@@ -164,7 +164,7 @@
         {
           "id": "q15",
           "q": "Can a wine made with the help of oak chips be labelled Crianza?",
-          "options": ["Yes, if it is aged for 24 months", "Yes, but only white wines", "No, the ageing terms are barred for wines made with oak pieces", "Only as a Vino de la Tierra"],
+          "options": ["Yes, if it is aged for 24 months", "Yes, but only white wines", "No, ageing terms are barred for it", "Only if it is sold as Vino de la Tierra"],
           "answer": 2,
           "explain": "Spanish rules do not allow Crianza, Reserva or Gran Reserva on wines made with pieces of oak wood. These terms require ageing in barrel."
         }
@@ -329,7 +329,7 @@
         {
           "id": "q12",
           "q": "What is the minimum ageing for a red Rioja Reserva?",
-          "options": ["Two years, one of them in oak", "Three years, with at least one in oak and six months in bottle", "Five years, two in oak and two in bottle", "18 months, six of them in oak"],
+          "options": ["Two years, one of them in oak", "Three years, at least one in oak", "Five years, two in oak and two in bottle", "18 months, six of them in oak"],
           "answer": 1,
           "explain": "A red Rioja Reserva needs three years, including at least a year in oak and six months in bottle. Five years is the Gran Reserva rule.",
           "place": "es-eupdo-PDO-ES-A0117"
@@ -337,7 +337,7 @@
         {
           "id": "q13",
           "q": "Why does Rioja grow warmer and drier towards the east?",
-          "options": ["The vineyards rise in altitude", "The Ebro widens into a delta", "Snowmelt from the Pyrenees cools the west", "Atlantic influence fades and Mediterranean influence grows"],
+          "options": ["The vineyards rise steadily in altitude", "The Ebro widens into a delta", "Snowmelt from the Pyrenees cools the west", "The influence of the Atlantic fades"],
           "answer": 3,
           "explain": "Moving east down the Ebro, Atlantic influence weakens and the Mediterranean takes over, so the climate is warmer and drier."
         },
@@ -462,14 +462,14 @@
         {
           "id": "q4",
           "q": "Why do many Rueda producers harvest at night?",
-          "options": ["To keep the grapes cool and protect the juice from oxidation", "To raise sugar levels in the grapes", "To extract more colour from the skins", "To lower yields"],
+          "options": ["To protect the juice from oxidation", "To raise the sugar levels in the grapes", "To extract more colour from the skins", "To lower yields"],
           "answer": 0,
           "explain": "Night harvesting keeps the grapes cool, which protects the fresh aromas of Verdejo from oxidation."
         },
         {
           "id": "q5",
           "q": "Why are vines in Rías Baixas often trained on high pergolas?",
-          "options": ["To shade the grapes from strong sun", "To let air move around the grapes and reduce rot", "To allow machine harvesting", "To protect the vines from winter frost"],
+          "options": ["To shade the grapes from strong sun", "To let air reduce rot", "To allow machine harvesting", "To protect the vines from winter frost"],
           "answer": 1,
           "explain": "In this wet Atlantic climate, high pergolas improve airflow around the bunches and reduce the risk of rot.",
           "place": "es-eupdo-PDO-ES-A1119"
@@ -555,7 +555,7 @@
         {
           "id": "q16",
           "q": "Why does Toro make more powerful reds than Ribera del Duero?",
-          "options": ["It uses only Garnacha", "It has an Atlantic climate", "It is lower and hotter, so the grapes ripen to higher sugar", "Its wines are fortified"],
+          "options": ["It uses only Garnacha", "It has an Atlantic climate", "It is lower and hotter", "Its wines are lightly fortified"],
           "answer": 2,
           "explain": "Toro is lower and hotter than Ribera del Duero. Riper Tinta de Toro grapes give full-bodied, high-alcohol reds.",
           "place": "es-eupdo-PDO-ES-A0886"
@@ -857,7 +857,7 @@
         {
           "id": "q2",
           "q": "What is albariza?",
-          "options": ["A dark slate soil", "A red sandy soil", "A granite soil", "A white soil rich in calcium carbonate"],
+          "options": ["A dark, flaky slate soil", "A red, sandy coastal soil", "A hard granite soil", "A white, chalky soil"],
           "answer": 3,
           "explain": "Albariza is the bright white soil of Jerez. It stores winter rain and forms a crust in summer.",
           "place": "es-eupdo-PDO-ES-A1483"
@@ -893,14 +893,14 @@
         {
           "id": "q7",
           "q": "How is amontillado made?",
-          "options": ["It is aged oxidatively from the start", "It is a sweetened blend of oloroso and PX", "It is aged entirely under flor", "It starts under flor, then ages in contact with oxygen"],
+          "options": ["With oxygen from the very start", "By sweetening oloroso with PX", "Under flor from start to finish", "First under flor, then with oxygen"],
           "answer": 3,
           "explain": "Amontillado begins as a fino under flor. When the flor fades it continues ageing oxidatively, becoming amber and nutty."
         },
         {
           "id": "q8",
           "q": "What is asoleo?",
-          "options": ["Drying grapes in the sun to concentrate sugar", "Adding grape spirit to the base wine", "Drawing wine from the oldest tier", "Fermenting wine in clay jars"],
+          "options": ["Drying grapes in the sun", "Adding grape spirit to the base wine", "Drawing wine from the oldest tier", "Fermenting wine in clay jars"],
           "answer": 0,
           "explain": "Asoleo is the practice of laying grapes, usually Pedro Ximénez, in the sun to dry before pressing."
         },
@@ -1071,7 +1071,7 @@
         {
           "id": "q4",
           "q": "Why is Port sweet?",
-          "options": ["Grape spirit is added during fermentation, stopping it before all the sugar is used", "Sugar is added after fermentation", "The grapes are dried in the sun before pressing", "A sweetened wine is blended in before bottling"],
+          "options": ["Spirit stops the fermentation early", "Sugar is added after fermentation", "The grapes are dried in the sun first", "A sweet wine is blended in before bottling"],
           "answer": 0,
           "explain": "Adding aguardente at about 77% abv stops fermentation and leaves some of the grape sugar in the wine.",
           "place": "pt-eupdo-PDO-PT-A1540"
@@ -1087,7 +1087,7 @@
         {
           "id": "q6",
           "q": "What is a Colheita Port?",
-          "options": ["A ruby blend from several years", "A white Port aged in large vats", "A tawny from a single harvest aged at least seven years in wood", "A Vintage Port from a single estate"],
+          "options": ["A ruby blend from several years", "A white Port aged in large vats", "A tawny from a single harvest", "A Vintage Port from a single estate"],
           "answer": 2,
           "explain": "Colheita is a single-harvest tawny that must spend at least seven years in wood."
         },
@@ -1118,7 +1118,7 @@
         {
           "id": "q10",
           "q": "What is a Crusted Port?",
-          "options": ["A single-harvest tawny", "A blend of years kept at least three years in bottle before sale", "A white Port aged in cask", "A Vintage Port from one quinta"],
+          "options": ["A tawny from a single harvest", "A blend of years matured in bottle", "A white Port aged for years in cask", "A Vintage Port from a single quinta"],
           "answer": 1,
           "explain": "Crusted Port is a blend of years that ages in bottle, where it throws a crust of sediment. A single-harvest tawny is a Colheita.",
           "place": "pt-eupdo-PDO-PT-A1540"
@@ -1157,7 +1157,7 @@
         {
           "id": "q15",
           "q": "Why must colour and tannin be extracted fast when making Port?",
-          "options": ["The grapes have thin skins", "The must is heated in estufas", "The wine goes straight into bottle", "Fortification stops the fermentation early"],
+          "options": ["The grapes have very thin skins", "The must is heated in estufas", "The wine goes straight into bottle", "The fermentation is very short"],
           "answer": 3,
           "explain": "Grape spirit is added part way through fermentation, so there is little time on the skins. Treading in lagares speeds up extraction.",
           "place": "pt-eupdo-PDO-PT-A1540"

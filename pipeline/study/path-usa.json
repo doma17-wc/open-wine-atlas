@@ -55,7 +55,7 @@
         {
           "id": "q1",
           "q": "Which body approves new AVAs?",
-          "options": ["The California Wine Institute", "The Alcohol and Tobacco Tax and Trade Bureau (TTB)", "The US Department of Agriculture", "Each state's wine commission"],
+          "options": ["The California Wine Institute", "The federal TTB", "The US Department of Agriculture", "Each state's wine commission"],
           "answer": 1,
           "explain": "AVAs are federal. The TTB, part of the US Treasury, approves them and controls wine labels."
         },
@@ -164,7 +164,7 @@
         {
           "id": "q16",
           "q": "A US label reads Cabernet Sauvignon and Merlot, with neither at 75%. What must it show?",
-          "options": ["The percentage of each variety, with all grapes from those two varieties", "Nothing more, as long as Cabernet Sauvignon leads", "Only the vintage", "The word Meritage"],
+          "options": ["The percentage of each variety", "Nothing more, if Cabernet Sauvignon leads", "Only the vintage", "The word Meritage"],
           "answer": 0,
           "explain": "When two or more varieties are named, all grapes must be of those varieties and each percentage must appear on the label."
         }
@@ -352,7 +352,7 @@
         {
           "id": "q14",
           "q": "Why does Napa Valley grow warmer from south to north?",
-          "options": ["The valley floor rises steeply to the north", "The north is furthest from the fog and cool air of San Pablo Bay", "Volcanic soils in the north store heat", "The Vaca Range blocks wind in the north"],
+          "options": ["The valley floor rises steeply to the north", "The north is furthest from the cool bay", "Volcanic soils in the north store heat", "The Vaca Range blocks wind in the north"],
           "answer": 1,
           "explain": "Fog and cool air come up from San Pablo Bay in the south, so their effect weakens towards Calistoga."
         },
@@ -478,7 +478,7 @@
         {
           "id": "q4",
           "q": "Why were smaller AVAs such as Fort Ross-Seaview created within Sonoma Coast?",
-          "options": ["Sonoma Coast was too small to be known abroad", "Sonoma Coast included warmer inland sites as well as the true coast", "Sonoma Coast crossed into Oregon", "Sonoma Coast did not allow Pinot Noir"],
+          "options": ["It was too small to be known abroad", "It also included warmer inland sites", "It crossed the state line into Oregon", "It did not allow any Pinot Noir"],
           "answer": 1,
           "explain": "Sonoma Coast is very large and includes warmer inland areas. Fort Ross-Seaview and West Sonoma Coast define the cool coastal sites.",
           "place": "us-ava-fort_ross_seaview"
@@ -572,7 +572,7 @@
         {
           "id": "q16",
           "q": "Which is NOT typical of the true Sonoma Coast?",
-          "options": ["Cool, windy sites", "Pinot Noir with high acidity", "Peppery cool-climate Syrah", "Ripe Zinfandel from warm valley benches"],
+          "options": ["Cool, windy sites near the ocean", "Pinot Noir with high acidity", "Peppery cool-climate Syrah", "Ripe, jammy Zinfandel"],
           "answer": 3,
           "explain": "Ripe Zinfandel on warm benches is typical of Dry Creek Valley, not the cool coast.",
           "place": "us-ava-fort_ross_seaview"
@@ -691,7 +691,7 @@
         {
           "id": "q5",
           "q": "Why can ocean air travel far inland in Santa Barbara County?",
-          "options": ["The vineyards are at very high altitude", "Large lakes cool the valleys", "The mountain ranges run east to west and the valleys open onto the Pacific", "The county lies further north than Napa"],
+          "options": ["The vineyards are at very high altitude", "Large lakes cool the valleys", "Its valleys open onto the Pacific", "The county lies further north than Napa"],
           "answer": 2,
           "explain": "Unlike most of the coast, Santa Barbara's ranges run east to west, so fog and wind flow straight up the valleys.",
           "place": "us-ava-santa_ynez_valley"
@@ -699,7 +699,7 @@
         {
           "id": "q6",
           "q": "Where is the Sta. Rita Hills AVA?",
-          "options": ["At the warm eastern end of the Santa Ynez Valley", "At the cool western end of the Santa Ynez Valley, between Lompoc and Buellton", "Within the Paso Robles AVA", "On the terraces of the Santa Lucia Range"],
+          "options": ["At the warm eastern end of the Santa Ynez Valley", "At the cool western end of the Santa Ynez Valley", "Within the Paso Robles AVA", "On the terraces of the Santa Lucia Range"],
           "answer": 1,
           "explain": "Sta. Rita Hills is at the cool western end of the Santa Ynez Valley. Happy Canyon is at the warm eastern end.",
           "place": "us-ava-sta__rita_hills"
@@ -707,7 +707,7 @@
         {
           "id": "q7",
           "q": "What cools Lodi in the afternoon?",
-          "options": ["Fog from Monterey Bay", "Winds through the Templeton Gap", "Its high altitude in the Sierra Nevada", "Breezes from the delta of the Sacramento and San Joaquin rivers"],
+          "options": ["Fog rolling in from Monterey Bay", "Winds through the Templeton Gap", "Its high altitude in the Sierra Nevada", "Breezes from the river delta"],
           "answer": 3,
           "explain": "Lodi, at the northern end of the Central Valley, gets cooling afternoon breezes from the delta.",
           "place": "us-ava-lodi"
@@ -876,7 +876,7 @@
         {
           "id": "q2",
           "q": "What is the Jory soil of the Dundee Hills?",
-          "options": ["Marine sedimentary soil", "Red volcanic soil formed from basalt", "Windblown loess", "Limestone"],
+          "options": ["Marine sedimentary soil", "Red volcanic soil", "Windblown loess", "Limestone and chalk"],
           "answer": 1,
           "explain": "Jory is a red volcanic soil from basalt. Willakenzie in Yamhill-Carlton is sedimentary, and Laurelwood is loess.",
           "place": "us-ava-dundee_hills"
@@ -900,7 +900,7 @@
         {
           "id": "q5",
           "q": "Why do vines in the Columbia Valley need irrigation?",
-          "options": ["Autumn rain washes the soils away", "The sandy soils hold too much water", "Fog from the Pacific blocks the sun", "The region lies in the rain shadow of the Cascades"],
+          "options": ["Autumn rain washes the soils away", "The sandy soils hold too much water", "Fog from the Pacific blocks the sun", "The Cascades block the rain"],
           "answer": 3,
           "explain": "The Cascade Mountains block Pacific rain, leaving the Columbia Valley semi-desert. Water comes from the Columbia River and its tributaries.",
           "place": "us-ava-columbia_valley"
@@ -932,7 +932,7 @@
         {
           "id": "q9",
           "q": "Which soils are typical of Yamhill-Carlton?",
-          "options": ["Red volcanic Jory", "Marine sedimentary soils such as Willakenzie", "Basalt cobblestones", "Windblown loess"],
+          "options": ["Red volcanic Jory soils", "Marine sedimentary soils", "Basalt cobblestones", "Windblown loess soils"],
           "answer": 1,
           "explain": "Yamhill-Carlton is known for marine sedimentary soils. Jory is the volcanic soil of the Dundee Hills.",
           "place": "us-ava-yamhill_carlton"
@@ -956,7 +956,7 @@
         {
           "id": "q12",
           "q": "What left the sandy, silty soils of the Columbia Valley?",
-          "options": ["Eruptions of Mount St. Helens", "The Missoula Floods at the end of the last ice age", "Marine sediments from the Pacific", "Glaciers that carved deep lakes"],
+          "options": ["The eruptions of Mount St. Helens in 1980", "Great floods at the end of the ice age", "Marine sediments left by the Pacific", "Glaciers that carved deep lakes"],
           "answer": 1,
           "explain": "The Missoula Floods spread sand and silt over the basalt bedrock. Glacial lakes are the story of the Finger Lakes.",
           "place": "us-ava-columbia_valley"
@@ -980,7 +980,7 @@
         {
           "id": "q15",
           "q": "How does Southern Oregon differ from the Willamette Valley?",
-          "options": ["It is cooler and wetter, with mainly sparkling wine", "It lies inside the Columbia Valley AVA", "It is warmer and drier, growing Syrah, Tempranillo and Bordeaux varieties", "It is planted only with hybrids"],
+          "options": ["It is cooler and wetter", "It lies inside the Columbia Valley AVA", "It is warmer and drier", "It is planted only with hybrid grapes"],
           "answer": 2,
           "explain": "The Umpqua and Rogue valleys are warmer and drier and grow a wider range of grapes.",
           "place": "us-ava-southern_oregon"

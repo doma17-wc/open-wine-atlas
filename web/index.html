@@ -1301,7 +1301,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "3b1bb5be55";
+const DATA_V = "498f402b5a";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -3672,7 +3672,7 @@ function fitTo(b, level) {
   applyLayout(); // a sheet that has just opened changes the free part of the map
   // from far out, or to the other side of the earth, the flight takes longer so the turn of the globe reads
   const km = map.getCenter().distanceTo(new maplibregl.LngLat((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)) / 1000;
-  const far = map.getZoom() < 4 || km > 2500 ? Math.min(3600, 2200 + km / 10) : 1400;
+  const far = QUIZ_ON ? (km > 300 ? 1100 : 650) : map.getZoom() < 4 || km > 2500 ? Math.min(3600, 2200 + km / 10) : 1400;
   const z = fitZoom(b, level);
   map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPad(), maxZoom: fitMaxZ(b, level), pitch: Math.min(map.getPitch(), pitchCap(z)),
     duration: REDUCED ? 0 : far, essential: true });
@@ -3897,7 +3897,7 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   if (wines?.length) {
     html += '<div class="sec"><h3>' + (d.wines ? t_("Wines in the specification · {n}", { n: wines.length }) : t_("Wines of {name} · {n}", { name: esc(p.parent), n: wines.length })) + "</h3>" +
       (d.wines ? "" : '<p class="note">' + t_("This place follows the rules of its appellation.") + "</p>") + wineTable(wines.slice(0, 30)) + "</div>";
-  } else if (d.grapes) {
+  } else if (d.grapes && d.grapes !== "na") { // "na": the register names no grape
     const g = String(d.grapes).split("/").map((s) => s.trim()).filter(Boolean);
     html += '<div class="sec"><h3>' + t_("Authorised grapes · {n}", { n: g.length }) + '</h3><div class="grapes">' + g.slice(0, 40).map(grape).join("") +
       (g.length > 40 ? "<span>+" + (g.length - 40) + "</span>" : "") + "</div></div>";

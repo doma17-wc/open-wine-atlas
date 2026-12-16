@@ -67,7 +67,7 @@
         {
           "id": "q2",
           "q": "What does the name Entre-deux-Mers refer to?",
-          "options": ["Two Atlantic bays on either side of the Médoc", "The land between the Garonne and the Dordogne, two tidal rivers", "The gap between the Gironde and the Landes forest", "Two lakes in the south of the Graves"],
+          "options": ["Two Atlantic bays on either side of the Médoc peninsula", "The land between the Garonne and the Dordogne", "The gap between the Gironde and the Landes forest", "Two lakes in the south of the Graves"],
           "answer": 1,
           "explain": "Entre-deux-Mers means 'between two seas' and is the land between the tidal Garonne and Dordogne.",
           "place": "fr-inao-a32"
@@ -82,7 +82,7 @@
         {
           "id": "q4",
           "q": "Why do Bordeaux growers plant several grape varieties rather than one?",
-          "options": ["Appellation rules forbid single-variety wines", "Only Merlot can be used for rosé", "Each variety is legally tied to one bank of the river", "Varieties flower and ripen at different times, which spreads weather risk in a maritime climate"],
+          "options": ["The rules forbid single-variety wines", "Only Merlot can be used for rosé", "Each variety is legally tied to one bank", "It spreads the weather risk"],
           "answer": 3,
           "explain": "Rain at flowering or harvest can hit one variety hard. Grapes that flower and ripen at different times give growers a safety net."
         },
@@ -133,7 +133,7 @@
         {
           "id": "q11",
           "q": "What causes coulure and millerandage in Bordeaux?",
-          "options": ["Hail in summer", "Botrytis at harvest", "Drought in August", "Cool, wet weather at flowering"],
+          "options": ["Hail storms in the middle of summer", "Botrytis arriving at harvest time", "Drought in August", "Cool, wet weather at flowering"],
           "answer": 3,
           "explain": "Cool, wet weather at flowering leads to poor fruit set, known as coulure and millerandage."
         },
@@ -161,7 +161,7 @@
         {
           "id": "q15",
           "q": "What does 'en primeur' mean in Bordeaux?",
-          "options": ["Wine from the first pressing", "A château's leading wine", "Wine sold as futures in the spring after the harvest", "A tasting held after bottling"],
+          "options": ["Wine made from the first pressing", "A château's leading wine, or grand vin", "Wine sold before it is bottled", "A tasting held just after bottling"],
           "answer": 2,
           "explain": "Many leading wines are first offered en primeur, as futures, in the spring after the harvest and long before bottling."
         },
@@ -254,7 +254,7 @@
         {
           "id": "q1",
           "q": "What does 'haut' in Haut-Médoc refer to?",
-          "options": ["Higher altitude vineyards", "A higher quality tier fixed in 1855", "The upstream part of the peninsula, nearer the city", "Vineyards furthest from the estuary"],
+          "options": ["Vineyards planted at a higher altitude", "A higher quality tier fixed by law in 1855", "The part nearer the city, upstream", "Vineyards furthest from the estuary"],
           "answer": 2,
           "explain": "Haut-Médoc is the southern, upstream part of the Médoc, closer to the city of Bordeaux. The name says nothing about altitude.",
           "place": "fr-inao-a39"
@@ -270,21 +270,21 @@
         {
           "id": "q3",
           "q": "Why does Cabernet Sauvignon do so well on the gravel of the Médoc?",
-          "options": ["Gravel drains freely and warms up, helping a late-ripening variety reach maturity", "Gravel holds water, protecting the vines from drought", "Gravel is rich in nutrients, which raises yields", "Gravel soils delay budbreak and avoid all frost"],
+          "options": ["Gravel warms up and helps a late grape ripen", "Gravel holds water, protecting the vines from drought", "Gravel is rich in nutrients, which raises yields", "Gravel soils delay budbreak and avoid all frost"],
           "answer": 0,
           "explain": "Free drainage and heat retention help Cabernet Sauvignon, which ripens late, to ripen fully in a maritime climate."
         },
         {
           "id": "q4",
           "q": "On what basis did the brokers rank the wines in the 1855 Classification?",
-          "options": ["Soil analysis of each vineyard", "The prices the wines had fetched over many years", "A blind tasting held in Paris", "The age of each estate"],
+          "options": ["A soil analysis of each vineyard", "Their prices over many years", "A blind tasting held in Paris that year", "The age of each estate"],
           "answer": 1,
           "explain": "The brokers drew up the 1855 ranking from the long-term market prices of each château's wine."
         },
         {
           "id": "q5",
           "q": "Which change was made to the first growths of the 1855 Classification in 1973?",
-          "options": ["Haut-Brion was removed", "Château Margaux was demoted", "Mouton Rothschild was promoted from second to first growth", "Lafite Rothschild was split into two estates"],
+          "options": ["Haut-Brion was removed", "Château Margaux was demoted", "Mouton Rothschild was promoted", "Lafite Rothschild was split into two"],
           "answer": 2,
           "explain": "In 1973 Mouton Rothschild became a first growth, the one major change to the ranking.",
           "place": "fr-inao-a59"
@@ -361,7 +361,7 @@
         {
           "id": "q15",
           "q": "Why do the finest Médoc sites tend to lie close to the estuary?",
-          "options": ["They are higher and cooler", "The soil there is richer in clay", "The estuary softens temperature swings, on gravel sloping gently to the water", "Only there may vines be irrigated"],
+          "options": ["They are the highest and coolest sites of all", "The soil there is richer in clay", "The water softens the temperature swings", "Only there may the vines legally be irrigated"],
           "answer": 2,
           "explain": "Gravel slopes near the water drain well, and the estuary softens temperature swings."
         },
@@ -479,7 +479,7 @@
         {
           "id": "q4",
           "q": "What local feature encourages noble rot in Sauternes?",
-          "options": ["Hot winds from the Pyrenees", "Morning mists where the cool Ciron meets the warmer Garonne", "Heavy summer rain from the Atlantic", "Frost in early autumn"],
+          "options": ["Hot winds from the Pyrenees", "Morning mists from the Ciron", "Heavy summer rain from the Atlantic", "Frost in early autumn"],
           "answer": 1,
           "explain": "The cool Ciron meeting the warmer Garonne creates autumn morning mist; dry afternoons then let botrytis develop in its noble form.",
           "place": "fr-inao-a75"
@@ -495,7 +495,7 @@
         {
           "id": "q6",
           "q": "In Sauternes, what are 'tries'?",
-          "options": ["Successive passes through the vineyard to pick only botrytised grapes", "Barrels used for fermentation", "Tasting panels that approve each vintage", "Terraces cut into the slopes"],
+          "options": ["Several passes to pick only the botrytised grapes", "Small barrels of new oak used for the fermentation", "Tasting panels that approve each vintage before sale", "Terraces cut into the slopes"],
           "answer": 0,
           "explain": "Because noble rot spreads unevenly, pickers make several passes, called tries, to harvest only affected grapes.",
           "place": "fr-inao-a75"
@@ -543,7 +543,7 @@
         {
           "id": "q12",
           "q": "What does noble rot do to the grapes?",
-          "options": ["It adds colour to the skins", "It turns the whole bunch to grey rot", "It pierces the skins, so water evaporates and sugar, acidity and flavour concentrate", "It stops the grapes ripening early"],
+          "options": ["It adds a deep golden colour to the skins of the berry", "It turns the whole bunch to grey rot within a few days", "Water evaporates and the sugar concentrates", "It stops the grapes ripening early"],
           "answer": 2,
           "explain": "In its noble form Botrytis pierces the skins. Water evaporates and sugar, acidity and flavour are concentrated."
         },
@@ -573,7 +573,7 @@
         {
           "id": "q16",
           "q": "Why do some vintages give little or no Sauternes?",
-          "options": ["The rules allow it only one year in three", "The vines are replanted every few years", "Noble rot may not develop well, and yields are very low", "Growers must sell the grapes for dry white"],
+          "options": ["The rules allow it only one year in three", "The vines are replanted every few years", "Noble rot does not always develop", "Growers must sell the grapes for dry white"],
           "answer": 2,
           "explain": "Noble rot spreads unevenly and depends on the weather. Yields are very low, so poor autumns give little sweet wine.",
           "place": "fr-inao-a75"
@@ -660,7 +660,7 @@
         {
           "id": "q1",
           "q": "Why does Merlot dominate on the Right Bank?",
-          "options": ["It is the only red grape allowed there", "It ripens early and suits the cool, water-retentive clay soils", "It needs hot gravel to ripen", "It resists noble rot better than other grapes"],
+          "options": ["It is the only red grape the rules allow there", "It ripens early and suits cool clay soils", "It needs hot gravel to ripen", "It resists noble rot better than the other grapes"],
           "answer": 1,
           "explain": "Merlot ripens early and thrives on cool clay, where late-ripening Cabernet Sauvignon struggles."
         },
@@ -675,7 +675,7 @@
         {
           "id": "q3",
           "q": "A label reads 'Saint-Émilion Grand Cru'. What does this tell you?",
-          "options": ["The wine comes from the Saint-Émilion Grand Cru appellation, which has stricter rules", "The château is a Premier Grand Cru Classé A", "The wine is from the Pomerol border gravels", "The château is in the 1855 Classification"],
+          "options": ["Its appellation has stricter rules than Saint-Émilion", "The château is ranked as a Premier Grand Cru Classé A", "The wine is from the Pomerol border gravels", "The château is one of those in the 1855 Classification"],
           "answer": 0,
           "explain": "Saint-Émilion Grand Cru is an appellation. Only a 'Grand Cru Classé' or 'Premier Grand Cru Classé' is ranked in the classification.",
           "place": "fr-inao-a68"
@@ -683,7 +683,7 @@
         {
           "id": "q4",
           "q": "Which wines are eligible for the Saint-Émilion classification?",
-          "options": ["Any wine from the Libournais", "Wines from the four satellite appellations", "Wines of the Saint-Émilion AOC only", "Wines of the Saint-Émilion Grand Cru appellation only"],
+          "options": ["Any wine from around the Libournais", "Wines from the four satellite appellations", "Wines of the Saint-Émilion AOC only", "Saint-Émilion Grand Cru wines only"],
           "answer": 3,
           "explain": "Only châteaux producing Saint-Émilion Grand Cru can be classified.",
           "place": "fr-inao-a68"
@@ -698,7 +698,7 @@
         {
           "id": "q6",
           "q": "How are the leading estates of Pomerol officially classified?",
-          "options": ["They are not: Pomerol has no official classification", "In the 1855 Classification", "In the Saint-Émilion classification", "In the Cru Bourgeois classification"],
+          "options": ["Pomerol has no official classification", "In the 1855 Classification", "In the Saint-Émilion classification", "In the Cru Bourgeois classification"],
           "answer": 0,
           "explain": "Pomerol has never had an official classification. Its reputation rests on the wines and their prices.",
           "place": "fr-inao-a62"
@@ -714,7 +714,7 @@
         {
           "id": "q8",
           "q": "Where is Fronsac?",
-          "options": ["On the Left Bank, south of Margaux", "Inside the Graves, next to Pessac", "Across the Gironde from the Médoc, next to Blaye", "West of Libourne, on clay-limestone hills above the Dordogne and the Isle"],
+          "options": ["On the Left Bank, south of Margaux", "Inside the Graves, next to Pessac", "Across the Gironde from the Médoc, beside Blaye", "West of Libourne, above the Dordogne"],
           "answer": 3,
           "explain": "Fronsac and Canon Fronsac sit on hills west of Libourne, where the Isle meets the Dordogne.",
           "place": "fr-inao-a33"
@@ -769,14 +769,14 @@
         {
           "id": "q15",
           "q": "Why are Right Bank reds often softer and rounder in youth than Left Bank reds?",
-          "options": ["They are aged without oak", "They are led by Merlot rather than Cabernet Sauvignon", "They contain white grapes", "The law requires younger vines"],
+          "options": ["They are aged without any oak", "They are led by Merlot", "They contain some white grapes", "The law requires younger vines"],
           "answer": 1,
           "explain": "Right Bank blends are Merlot-led. Merlot gives softer, rounder wines than Cabernet Sauvignon."
         },
         {
           "id": "q16",
           "q": "What are the côtes of Saint-Émilion?",
-          "options": ["Sandy flats by the Dordogne", "Gravel mounds near Pomerol", "Steep clay-limestone slopes edging the plateau", "Terraces on the banks of the Garonne"],
+          "options": ["Sandy flats beside the Dordogne", "Gravel mounds on the Pomerol side", "Steep slopes edging the plateau", "Terraces on the banks of the Garonne"],
           "answer": 2,
           "explain": "The côtes are the steep clay-limestone slopes around the limestone plateau of Saint-Émilion.",
           "place": "fr-inao-a67"
@@ -880,7 +880,7 @@
         {
           "id": "q3",
           "q": "How is sweet Jurançon mainly made?",
-          "options": ["By passerillage: grapes shrivel on the vine in dry autumn weather", "By noble rot encouraged by river mists", "By adding grape spirit during fermentation", "By freezing the grapes on the vine"],
+          "options": ["From grapes that shrivel on the vine", "From noble rot brought by river mists", "By adding grape spirit during fermentation", "By freezing the grapes on the vine"],
           "answer": 0,
           "explain": "Jurançon relies mostly on passerillage, the drying of late-harvested Manseng grapes on the vine, rather than on botrytis.",
           "place": "fr-inao-a42"

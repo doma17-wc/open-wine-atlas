@@ -108,8 +108,8 @@
           "id": "q3",
           "q": "What is the main difference between cane and spur pruning?",
           "options": [
-            "Cane pruning is done in summer, spur pruning in winter",
-            "Cane pruning keeps one or two long canes; spur pruning keeps short spurs on a permanent cordon",
+            "Cane pruning is done in summer, spur pruning in deepest winter",
+            "Cane pruning keeps long canes, spur pruning short stubs",
             "Spur pruning is only used for white grapes",
             "Cane pruning removes all of last year's wood"
           ],
@@ -169,10 +169,10 @@
           "id": "q8",
           "q": "How do growers in the coldest regions protect vines through winter?",
           "options": [
-            "By spraying copper",
+            "They spray the trunks with copper",
             "By green harvesting",
-            "By hilling soil over the base of the vine, or burying it",
-            "By removing the leaves early"
+            "They cover the base with soil",
+            "They remove the leaves early in autumn"
           ],
           "answer": 2,
           "explain": "Soil insulates the graft and buds from deep freezes that can kill a vine."
@@ -217,10 +217,10 @@
           "id": "q12",
           "q": "Why is an early autumn frost a risk in Central Otago?",
           "options": [
-            "It causes coulure",
+            "It causes coulure at flowering",
             "It brings noble rot",
-            "It splits the berries like hail",
-            "It can end ripening before the grapes are ready"
+            "It splits the berries like summer hail",
+            "It can end ripening too soon"
           ],
           "answer": 3,
           "explain": "In inland, continental regions an early frost can kill the leaves and stop ripening.",
@@ -230,10 +230,10 @@
           "id": "q13",
           "q": "What is millerandage?",
           "options": [
-            "Many flowers fail to set",
+            "Many flowers fail to set, leaving gaps in the bunch",
             "Berries freeze on the vine",
-            "Grapes shrivel after harvest",
-            "A bunch sets berries of very different sizes"
+            "Grapes shrivel on mats after the harvest",
+            "Berries of very different sizes in a bunch"
           ],
           "answer": 3,
           "explain": "Millerandage gives bunches with large and small, often seedless, berries. Coulure is the failure to set."
@@ -255,9 +255,9 @@
           "q": "What do the vine's stored carbohydrate reserves mainly feed?",
           "options": [
             "The sugar in the grapes at harvest",
-            "The first weeks of shoot growth in spring",
+            "The first shoots in spring",
             "The growth of noble rot",
-            "The roots of the rootstock only"
+            "Only the roots of the American rootstock"
           ],
           "answer": 1,
           "explain": "Young shoots live on reserves stored in the wood and roots until their leaves can photosynthesise."
@@ -267,8 +267,8 @@
           "q": "What happens to the green shoots after véraison?",
           "options": [
             "They flower a second time",
-            "They shed all their buds",
-            "They turn into brown wood, ready for winter",
+            "They shed all their buds and leaves",
+            "They turn into brown wood",
             "They grow new roots"
           ],
           "answer": 2,
@@ -461,9 +461,9 @@
           "q": "What does continentality measure?",
           "options": [
             "Height above sea level",
-            "The gap between the average temperatures of the warmest and coldest months",
+            "The gap between the warmest and coldest months",
             "The difference between day and night temperatures",
-            "The rainfall of the growing season"
+            "The total rainfall of the whole growing season"
           ],
           "answer": 1,
           "explain": "Continentality compares the warmest and coldest months. Diurnal range is the day to night gap."
@@ -472,10 +472,10 @@
           "id": "q2",
           "q": "Why do most Rheingau vineyards face south?",
           "options": [
-            "The Rhine flows west for a stretch, so its north bank faces south",
-            "The Mosel joins the Rhine there",
+            "The Rhine flows west there for a stretch",
+            "The Mosel joins the Rhine there from the south",
             "The vineyards lie on islands in the river",
-            "The Taunus hills block the northern sun"
+            "The Taunus hills block the light from the north"
           ],
           "answer": 0,
           "explain": "Between Wiesbaden and Rüdesheim the Rhine runs west, giving the vineyards of its north bank a southern aspect.",
@@ -498,8 +498,8 @@
           "q": "How do deep lakes such as Seneca Lake help Finger Lakes vineyards?",
           "options": [
             "They raise the sugar of the grapes",
-            "They soften winter cold and delay budburst in spring",
-            "They cause noble rot every year",
+            "They soften the winter cold",
+            "They bring noble rot every single year",
             "They block all wind"
           ],
           "answer": 1,
@@ -549,10 +549,10 @@
           "id": "q8",
           "q": "Why does a slope facing the sun receive more heat than flat land?",
           "options": [
-            "The sun's rays strike it at a steeper angle, so each square metre gets more energy",
-            "Its soil is always darker",
+            "The sun's rays strike it more directly",
+            "Its soil is always darker and stonier",
             "It is always higher",
-            "It holds more water"
+            "It holds more water through the summer"
           ],
           "answer": 0,
           "explain": "The more directly the rays strike the ground, the more energy each square metre receives."
@@ -561,9 +561,9 @@
           "id": "q9",
           "q": "Which of these lowers frost risk from the start, before any frost night?",
           "options": [
-            "Planting on slopes and choosing late-budding grapes",
+            "Planting on slopes",
             "Picking early",
-            "Green harvesting",
+            "Green harvesting in July",
             "Ageing the wine in new oak"
           ],
           "answer": 0,
@@ -573,10 +573,10 @@
           "id": "q10",
           "q": "How does strong sunlight at high altitude tend to affect black grapes?",
           "options": [
-            "It lowers their sugar",
-            "It tends to give thicker skins and deep colour",
-            "It stops photosynthesis",
-            "It causes coulure"
+            "Less sugar and much lighter colour",
+            "Thicker skins and deeper colour",
+            "Photosynthesis stops during the day",
+            "Flowers fail to set into berries"
           ],
           "answer": 1,
           "explain": "Thin mountain air lets intense sunlight through, which tends to thicken skins and deepen colour."
@@ -634,9 +634,9 @@
           "id": "q15",
           "q": "Where is diurnal range usually largest?",
           "options": [
-            "Close to the sea",
-            "On small islands",
-            "In high, dry, inland places such as Mendoza",
+            "On flat land close to the sea",
+            "On small islands in the ocean",
+            "In high, dry, inland places",
             "Under coastal fog"
           ],
           "answer": 2,
@@ -883,10 +883,10 @@
           "id": "q4",
           "q": "Why do the vines of Colares in Portugal still grow on their own roots?",
           "options": [
-            "They grow in deep sand, where phylloxera cannot thrive",
-            "They are sprayed with copper",
+            "Phylloxera cannot live in deep sand",
+            "They are sprayed with copper every spring",
             "They are grafted onto Vitis berlandieri",
-            "The climate is too hot for the insect"
+            "The climate is far too hot for the insect"
           ],
           "answer": 0,
           "explain": "Phylloxera cannot spread through deep sand, so Colares escaped it.",
@@ -959,10 +959,10 @@
           "id": "q10",
           "q": "What does a split canopy such as the Lyre or the Geneva Double Curtain do?",
           "options": [
-            "Shades all the fruit",
+            "It keeps all of the fruit in the shade all day long",
             "Removes the need for pruning",
-            "Divides a vigorous vine so that light and air reach more fruit",
-            "Protects the vine from phylloxera"
+            "It lets light and air reach more of the fruit",
+            "It protects the roots of the vine from phylloxera"
           ],
           "answer": 2,
           "explain": "Splitting the canopy spreads a vigorous vine's leaves so the fruit is not over-shaded."
@@ -1032,8 +1032,8 @@
           "id": "q16",
           "q": "Why do growers in hot places leave more leaves on the sunny side of the vine?",
           "options": [
-            "To raise yields",
-            "To make the wine sweeter",
+            "To raise the yield of every single vine",
+            "To make the finished wine taste sweeter",
             "To keep birds away",
             "To protect the berries from sunburn"
           ],
@@ -1226,10 +1226,10 @@
           "id": "q1",
           "q": "Why is whole-bunch pressing used for Champagne and fine sparkling wine?",
           "options": [
-            "It extracts more colour",
-            "It is gentle and gives clear juice low in phenolics",
+            "It extracts more colour from the skins",
+            "It gives clear juice low in phenolics",
             "It raises the sugar",
-            "It speeds up malolactic conversion"
+            "It speeds up the malolactic conversion"
           ],
           "answer": 1,
           "explain": "Pressing whole bunches gently limits phenolics and colour, which matters when black grapes are pressed for white sparkling wine.",
@@ -1239,10 +1239,10 @@
           "id": "q2",
           "q": "What is débourbage?",
           "options": [
-            "Stirring the lees in barrel",
+            "Stirring the lees while the wine is in barrel",
             "Adding sugar before fermentation",
             "Removing the yeast after the second fermentation",
-            "Letting chilled juice settle so solids sink before fermentation"
+            "Letting juice settle before fermentation"
           ],
           "answer": 3,
           "explain": "Settling clarifies the juice so that a clean fermentation follows."
@@ -1265,8 +1265,8 @@
           "options": [
             "It ages in new oak for two years",
             "It is fermented on its skins",
-            "It is sweetened with grape must",
-            "It stays on its fine lees through the winter and is bottled from them"
+            "It is sweetened with fresh grape must",
+            "It is bottled from its fine lees"
           ],
           "answer": 3,
           "explain": "The wine is not racked off its fine lees before bottling, which adds texture and a yeasty note.",
@@ -1302,9 +1302,9 @@
           "id": "q7",
           "q": "What is saignée?",
           "options": [
-            "Pressing black grapes at once",
-            "Bleeding off some juice from a tank of black grapes",
-            "Blending red and white wine",
+            "Pressing black grapes as soon as they arrive",
+            "Bleeding off juice from a red wine tank",
+            "Blending a little red wine into a white wine",
             "Ageing rosé on its lees"
           ],
           "answer": 1,
@@ -1339,10 +1339,10 @@
           "id": "q10",
           "q": "How long do juice and skins usually stay together for short-maceration rosé?",
           "options": [
-            "A few seconds",
-            "Several months",
-            "A few hours to about two days",
-            "Two to four weeks"
+            "A few seconds in the press",
+            "Several months over winter",
+            "A few hours to two days",
+            "Two to four weeks in tank"
           ],
           "answer": 2,
           "explain": "After a few hours to about two days the juice is drawn off and fermented like a white."
@@ -1364,9 +1364,9 @@
           "q": "What does bâtonnage add to a white wine?",
           "options": [
             "Body and a creamy texture",
-            "Tannin and colour",
+            "Tannin and a deeper colour",
             "Sweetness",
-            "Carbon dioxide"
+            "Bubbles of carbon dioxide"
           ],
           "answer": 0,
           "explain": "Stirring the fine lees back into the wine gives more body and a creamy texture."
@@ -1603,9 +1603,9 @@
           "q": "What is délestage?",
           "options": [
             "Punching down the cap",
-            "Draining all the juice into another tank and pouring it back over the cap",
+            "Draining the juice and pouring it back over the cap",
             "Spraying juice over the cap with a pump",
-            "Keeping crushed grapes cold before fermentation"
+            "Keeping crushed grapes cold for days before fermentation"
           ],
           "answer": 1,
           "explain": "Délestage, rack and return, is vigorous and also cools and aerates the ferment. Pigeage is punching down and remontage is pumping over."
@@ -1676,9 +1676,9 @@
           "id": "q7",
           "q": "What is the purpose of cold stabilisation?",
           "options": [
-            "To stop malolactic conversion",
-            "To extract colour before fermentation",
-            "To make tartrate crystals form in the tank instead of the bottle",
+            "To stop the malolactic conversion",
+            "To extract more colour before fermentation",
+            "To remove tartrate crystals early",
             "To kill wild yeast on the grapes"
           ],
           "answer": 2,
@@ -1688,10 +1688,10 @@
           "id": "q8",
           "q": "How does the colour of a red wine change with age in bottle?",
           "options": [
-            "From brick to purple",
-            "It turns greenish",
-            "It does not change",
-            "From purple through ruby and garnet to brick"
+            "From brick to garnet to purple",
+            "From garnet to a greenish tint",
+            "It stays the same for decades",
+            "From purple to garnet to brick"
           ],
           "answer": 3,
           "explain": "As pigments and tannins bind and drop out, red wine loses its purple and moves towards garnet and brick."
@@ -1725,10 +1725,10 @@
           "id": "q11",
           "q": "What can a fine membrane filter achieve?",
           "options": [
-            "Add tannin",
-            "Raise acidity",
-            "Remove only the colour pigments",
-            "Make a wine microbiologically stable"
+            "It adds tannin and structure",
+            "It raises the total acidity",
+            "It removes only the colour pigments",
+            "It removes yeast and bacteria"
           ],
           "answer": 3,
           "explain": "Fine membrane filters remove yeast and bacteria; coarse depth filters catch larger particles."
@@ -1774,10 +1774,10 @@
           "id": "q15",
           "q": "In semi-carbonic maceration in Beaujolais, what happens to the lower bunches in the vat?",
           "options": [
-            "They are crushed by the weight above and ferment normally",
-            "They freeze",
+            "They are crushed and ferment normally",
+            "They freeze under the carbon dioxide",
             "They are removed and pressed at once",
-            "They dry into raisins"
+            "They slowly dry out and turn into raisins"
           ],
           "answer": 0,
           "explain": "The lower bunches break and ferment with yeast, while the upper ones undergo carbonic maceration.",
@@ -1787,9 +1787,9 @@
           "id": "q16",
           "q": "What happens if the cap is not kept wet during red fermentation?",
           "options": [
-            "It turns into lees",
-            "It dries out and can spoil, and extraction stops",
-            "It starts malolactic conversion",
+            "It turns into a layer of lees",
+            "It dries out and can spoil",
+            "It starts the malolactic conversion",
             "It sinks and blocks the press"
           ],
           "answer": 1,

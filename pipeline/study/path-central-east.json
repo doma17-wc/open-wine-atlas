@@ -189,7 +189,7 @@
           "q": "Where does the name Müller-Thurgau come from?",
           "options": [
             "A village on Lake Zürich",
-            "Its breeder Hermann Müller, from the canton of Thurgau",
+            "The man who bred it",
             "A monastery in Thurgau",
             "Two grapes called Müller and Thurgau"
           ],
@@ -200,7 +200,7 @@
           "id": "q9",
           "q": "What is Oeil de Perdrix?",
           "options": [
-            "A pale rosé from Pinot Noir, linked to Neuchâtel",
+            "A pale rosé from Pinot Noir",
             "A sweet wine from dried Chasselas",
             "A red blend from Ticino",
             "A sparkling wine from Valais"
@@ -227,8 +227,8 @@
           "q": "Why did Valais growers build bisses?",
           "options": [
             "To drain heavy rain off the terraces",
-            "The valley is very dry, sheltered from rain by high mountains",
-            "To protect vines from spring frost",
+            "To bring water to a very dry valley",
+            "To protect the vines from spring frost",
             "To carry grapes down to the cellars"
           ],
           "answer": 1,
@@ -535,7 +535,7 @@
           "id": "q5",
           "q": "What is Tokaji Eszencia?",
           "options": [
-            "Free-run juice from aszú berries, with at least 450 g/l of sugar",
+            "Free-run juice from aszú berries",
             "Aszú with a puttonyos number of 6",
             "A dry wine aged under a film of yeast",
             "Wine poured over pressed aszú paste"
@@ -548,10 +548,10 @@
           "id": "q6",
           "q": "Which statement about Szamorodni is correct?",
           "options": [
-            "It is made only from individually picked aszú berries",
+            "It is made only from individually picked berries",
             "It must always be sweet",
             "It is a sparkling wine from Furmint",
-            "It is made from whole bunches with their botrytised berries, dry or sweet"
+            "It is made from whole bunches"
           ],
           "answer": 3,
           "explain": "Szamorodni means as it comes: the bunches are not sorted. It can be száraz (dry) or édes (sweet).",
@@ -640,9 +640,9 @@
           "q": "Why does noble rot develop so regularly in Tokaj?",
           "options": [
             "The region is cooled by the sea",
-            "Morning mists from the rivers are followed by warm, dry afternoons",
+            "Misty mornings and dry afternoons",
             "The grapes are picked very early",
-            "The cellars are humid"
+            "The cellars stay humid all year"
           ],
           "answer": 1,
           "explain": "Moisture lets Botrytis start; dry, warm afternoons stop grey rot and shrivel the berries.",
@@ -890,8 +890,8 @@
           "options": [
             "A volcanic soil type",
             "A terrace wall built of pumice",
-            "A vine trained into a low basket of woven canes",
-            "A clay jar for ageing Vinsanto"
+            "A vine woven into a low basket",
+            "A clay jar used for ageing Vinsanto"
           ],
           "answer": 2,
           "explain": "The kouloura shelters the grapes inside a crown of canes, out of the wind and blowing sand.",
@@ -915,8 +915,8 @@
           "q": "Why are Santorini's vines own-rooted?",
           "options": [
             "Grafting is forbidden by EU law",
-            "Phylloxera never reached the island's sandy volcanic soil",
-            "American rootstocks cannot survive the heat",
+            "Phylloxera never took hold there",
+            "American roots cannot survive the heat",
             "The vines are replanted from seed"
           ],
           "answer": 1,
@@ -1056,8 +1056,8 @@
           "id": "q15",
           "q": "Why is Mantinia so fresh for a Greek wine?",
           "options": [
-            "It is cooled by the Atlantic",
-            "Its vineyards lie on a plateau at about 660 m, one of the coldest Greek PDOs",
+            "It is cooled by winds from the Atlantic",
+            "Its vineyards lie on a high plateau",
             "It lies on a small island in the Aegean",
             "The grapes are picked in July"
           ],
@@ -1069,9 +1069,9 @@
           "id": "q16",
           "q": "Which description fits Xinomavro best?",
           "options": [
-            "Low acidity and very deep colour",
+            "Low acidity, soft tannins, very deep colour",
             "An aromatic pink-skinned white grape",
-            "High acidity and firm tannins with a fairly pale colour",
+            "High acidity, firm tannins, pale colour",
             "A sweet grape used for fortified wine"
           ],
           "answer": 2,
@@ -1364,7 +1364,7 @@
           "id": "q8",
           "q": "What is Teran?",
           "options": [
-            "A red wine from Refošk grown on the red soils of the Kras",
+            "A red wine from the Kras",
             "A white wine from the Vipava valley",
             "An orange wine from Brda",
             "A sweet wine from Prekmurje"
@@ -1403,9 +1403,9 @@
           "id": "q11",
           "q": "Why does Plavac Mali on Dingač ripen to such power?",
           "options": [
-            "The vines are irrigated by the bora wind",
+            "The vines are watered by the bora wind",
             "The grapes are dried on mats after picking",
-            "Steep slopes face the sea and get strong direct and reflected sun",
+            "Steep slopes catch sun from sky and sea",
             "The vineyards are on cool, deep clay"
           ],
           "answer": 2,
@@ -1416,7 +1416,7 @@
           "id": "q12",
           "q": "What soil do Brda and the Collio share?",
           "options": [
-            "Layers of marl and sandstone, called opoka and ponca",
+            "Layers of marl and sandstone",
             "Red terra rossa over limestone",
             "Volcanic sand",
             "Granite and gneiss"
@@ -1471,7 +1471,7 @@
             "A sparkling Rebula from Brda",
             "A sweet Furmint from Prekmurje",
             "A Teran aged in oak",
-            "A light Slovenian blend of red and white grapes from Dolenjska"
+            "A light blend of red and white grapes"
           ],
           "answer": 3,
           "explain": "Cviček is a light, low-alcohol blend from Dolenjska in the Posavje region.",
@@ -1672,9 +1672,9 @@
           "q": "What is a qvevri?",
           "options": [
             "An oak cask of 225 litres",
-            "A large clay vessel buried in the ground for fermenting and ageing wine",
+            "A large clay vessel buried in the ground",
             "A Georgian red grape",
-            "A stone press used in the vineyard"
+            "A stone press used beside the vineyard"
           ],
           "answer": 1,
           "explain": "The egg-shaped, beeswax-lined qvevri is buried up to its neck so the wine stays cool.",
@@ -1713,7 +1713,7 @@
             "It has a white skin and red flesh",
             "It can only be made sweet",
             "It is a crossing bred in the 20th century",
-            "It is a teinturier, with red flesh as well as dark skin"
+            "Its flesh is red as well as its skin"
           ],
           "answer": 3,
           "explain": "Saperavi has coloured flesh, so its wines are very deep in colour, with high acidity.",
@@ -1776,9 +1776,9 @@
           "q": "Where was the oldest known winery, dated to about 4100 BC, found?",
           "options": [
             "In Gadachrili Gora, Georgia",
-            "On Santorini, Greece",
+            "On the island of Santorini, Greece",
             "In Tokaj, Hungary",
-            "In the Areni-1 cave in Vayots Dzor, Armenia"
+            "In the Areni-1 cave, Armenia"
           ],
           "answer": 3,
           "explain": "Areni-1 held a wine press, a fermentation vat and storage jars. Georgian sites show older wine residues but no winery.",
@@ -1788,7 +1788,7 @@
           "id": "q10",
           "q": "How does the Kakhetian method differ from the Imeretian method?",
           "options": [
-            "Kakhetian uses all the skins, seeds and often stems for months; Imeretian uses only part of the skins",
+            "Kakhetian keeps far more skins, seeds and stems in the wine",
             "Kakhetian uses oak barrels; Imeretian uses qvevri",
             "Kakhetian is for red wine only",
             "Imeretian ferments in steel and adds sugar"
@@ -1854,8 +1854,8 @@
           "q": "Why are Kakhetian qvevri whites amber and tannic?",
           "options": [
             "They are aged in new oak barrels",
-            "They are blended with Saperavi",
-            "They ferment and rest for months with their skins, seeds and stems",
+            "They are blended with red Saperavi",
+            "They rest for months on the skins",
             "They are made from red-skinned grapes"
           ],
           "answer": 2,
