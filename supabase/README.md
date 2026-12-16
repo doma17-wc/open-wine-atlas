@@ -24,7 +24,7 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   the item `thread:<id>` or `comment:<id>`; a blocked member can no longer post). The atlas writes under four desks
   (`forum_desk_post()`, `forum_desk_reply()`, admin only): a desk post has no author and shows an "Atlas team" badge.
   Addresses: `/forum` (and the older `/community`) and `/t/<id>` redirect to `/?c=…` and `/?t=<id>`.
-* `migrations/20261216180000_public_notes.sql` (not applied yet on 16 December 2026) and `web/notes.js`: the public page
+* `migrations/20261216161211_public_notes.sql` and `web/notes.js`: the public page
   of tasting notes (`/notes`, redirected to `/?n=all`; one wine is `/?n=<LWIN number>`). `public_notes()` returns the
   notes members published, with a search, a country filter and paging, under the same rules as the Passport and the
   place pages. At most three notes of one member come before the next member's turn.

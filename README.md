@@ -13,11 +13,11 @@ Live: https://www.openwineatlas.com
 | Country | Detail | Source | Licence |
 |---|---|---|---|
 | France | Every AOC at parcel level, plus premiers crus, grand cru climats and other complementary names (356 appellations, 916 dénominations) | INAO, Délimitation parcellaire des AOC viticoles, 2026-08-31 | Licence Ouverte 2.0 |
-| Italy | 408 DOC/DOCG outlines (by commune), 73 flagged DOCG | Candiago et al. 2022, EU wine PDO inventory | CC BY 4.0 |
-| Spain | 99 DO/DOCa/Vino de Pago outlines (by commune) | Candiago et al. 2022 | CC BY 4.0 |
+| Italy | All 411 DOC/DOCG (by commune), 79 of them DOCG, checked against the Masaf list of 18 March 2026 | Candiago et al. 2022, EU wine PDO inventory; newer ones from their legal texts and ISTAT boundaries (pipeline/lists/register_updates.json) | CC BY 4.0 |
+| Spain | All 106 DO/DOCa/Vino de Pago (by commune), 27 of them Pagos, checked against the MAPA list of 2 July 2026 | Candiago et al. 2022; newer ones from their specifications and IGN boundaries (pipeline/lists/register_updates.json) | CC BY 4.0 |
 | Germany | 13 Anbaugebiete and 6 single-site PDOs; 1,586 Einzellagen and 84 Großlagen for Mosel, Rheinhessen, Pfalz, Nahe, Mittelrhein and Ahr | Candiago et al. 2022; Landwirtschaftskammer Rheinland-Pfalz | CC BY 4.0; dl-de/by-2-0 |
 | 17 more EU countries | 337 PDO outlines: Austria, Portugal, Greece, Hungary, Romania, Bulgaria, Croatia, Slovenia, Czechia, Slovakia, Belgium, Cyprus, the Netherlands, UK, Malta, Denmark, Luxembourg | Candiago et al. 2022 | CC BY 4.0 |
-| United States | 276 AVAs with legal text, hierarchy, states and counties | UC Davis Library AVA project (27 CFR part 9) | CC0 1.0 |
+| United States | All 281 AVAs with hierarchy, states and counties, checked against the TTB layer of 16 December 2026 | UC Davis Library AVA project (27 CFR part 9); the five newest from the TTB AVA Map Explorer | CC0 1.0; public domain |
 | Switzerland | All 26 cantons: the 13 cantonal AOC outlines of the first build plus 13 more cantons with vines (Bern, Fribourg, Schwyz, Zug, Basel-Stadt, Solothurn, Jura and the small ones); below them 248 regional AOCs, wine areas, districts, lieux de production, commune designations and grands crus (Dézaley, Calamin, the Valais grands crus), drawn by commune, with planted area, grape mix, label rules and legal basis; the 23 Geneva premiers crus listed | BFS GEOSTAT / swisstopo; OpenStreetMap; cantonal wine laws and vineyard statistics, BLW Das Weinjahr 2025 (pipeline/lists/ch_regions.json) | Open use with attribution; ODbL; CC BY 4.0 |
 | Australia | 100 GIs: zones, regions, subregions; the 14 subregions from the official Wine Australia layer, the rest via adynak/WineRegions; Tasmania from the state outline | Wine Australia; geoBoundaries | CC BY 4.0 (Wine Australia) |
 | Chile | 117 DOs: 6 regions, 18 subregions, 8 zones, areas, by comuna | Decreto 464/1994 (consolidated 2026) + geoBoundaries CHL ADM3 | CC BY 3.0 IGO |
@@ -38,6 +38,20 @@ Live: https://www.openwineatlas.com
 | All | Close up (zoom 9 and more): small rivers, streams, lakes, villages and peaks, read live | OpenStreetMap via OpenFreeMap vector tiles (OpenMapTiles schema) | ODbL; CC BY 4.0 |
 | All | Elevation, slope and aspect of every outline, measured ahead of time (for records, pages and when the live measurement cannot run) | Mapterhorn terrain tiles | Open licences, see mapterhorn.com/attribution |
 | All | Relief, 3D terrain, and per place elevation, slope and aspect (measured live in the browser) | Mapterhorn terrain tiles: IGN RGE ALTI, German DGM1, swissALTI3D, IGN MDT, Copernicus GLO-30 | Open licences, see mapterhorn.com/attribution |
+
+## Denominations that came later
+
+The base data has a date: 2022 for the EU inventory, November 2024 for the AVAs, 31 August 2026 for the INAO parcels.
+`pipeline/lists/register_updates.json` lists what was registered, renamed, upgraded or moved after that, each entry with
+its legal text, and `pipeline/register_updates.py` writes it into `web/data` (outlines, sheets, search, tree, tiles).
+To check for news: the Masaf list (PDO file numbers), the MAPA list and the TTB layer named there. Known gap: Montpeyroux
+(AOC since August 2026) still shows the parcels of the former Languedoc Montpeyroux, until a newer INAO file is used.
+
+```bash
+python pipeline/register_updates.py && python pipeline/context.py --missing \
+  && python pipeline/terrain_stats.py --ids-from pipeline/lists/register_updates.json && python pipeline/records.py \
+  && python pipeline/study_build.py && python web/build_web.py
+```
 
 ## Where it is, terrain and records
 

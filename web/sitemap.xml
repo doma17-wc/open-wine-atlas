@@ -164,7 +164,6 @@
 <url><loc>https://www.openwineatlas.com/places/united-states/area/tn</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/area/va</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/area/mo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/area/washington</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/area/md</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/area/nj</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/area/pa</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -193,7 +192,6 @@
 <url><loc>https://www.openwineatlas.com/places/united-states/area/ri</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/area/ma</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/area/hi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/area/tennessee</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/austria/area/burgenland</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/austria/area/niederosterreich</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://www.openwineatlas.com/places/austria/area/karnten</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -389,6 +387,7 @@
 <url><loc>https://www.openwineatlas.com/places/switzerland/aoc-zug</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/aoc-zurich</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/aoc-zurichsee</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/spain/abadia-retuerta</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/abona</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/abruzzo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/netherlands/achterhoek-winterswijk</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -498,6 +497,7 @@
 <url><loc>https://www.openwineatlas.com/places/spain/arribes</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/portugal/arruda</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/asolo-montello</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/asolo-prosecco</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/assisi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/asti</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/georgia/asuretuli-shala</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -546,11 +546,9 @@
 <url><loc>https://www.openwineatlas.com/places/argentina/belen</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/australia/bendigo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/bergerac</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/beverly-washington</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/bianchello-del-metauro</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/bianco-capena</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/bianco-dell-empolese</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/italy/bianco-di-custoza</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/bianco-di-pitigliano</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/bienvenues-batard-montrachet</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/bierzo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -567,6 +565,7 @@
 <url><loc>https://www.openwineatlas.com/places/france/blaye</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/boca</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/romania/bohotin</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/spain/bolandin</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/bolgheri</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/bolgheri-sassicaia</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/georgia/bolnisi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -622,10 +621,12 @@
 <url><loc>https://www.openwineatlas.com/places/italy/campi-flegrei</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/campidano-di-terralba</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/campo-de-borja</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/spain/campo-de-calatrava</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/campo-de-la-guardia</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/canavese</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/australia/canberra-district</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/candia-dei-colli-apuani</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/canelli</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/cangas</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/cannellino-di-frascati</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/cannonau-di-sardegna</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -645,6 +646,7 @@
 <url><loc>https://www.openwineatlas.com/places/austria/carnuntum</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/carso</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/casa-del-blanco</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/casauria</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/casavecchia-di-pontelatone</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/cassis</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/casteggio</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -707,6 +709,7 @@
 <url><loc>https://www.openwineatlas.com/places/italy/cinque-terre</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/circeo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/ciro</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/ciro-classico</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/cisterna-d-asti</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/south-africa/citrusdal-valley</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/clairette-de-bellegarde</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -723,10 +726,9 @@
 <url><loc>https://www.openwineatlas.com/places/portugal/colares</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-albani</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-altotiberini</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/italy/colli-asolani-prosecco</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-berici</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-bolognesi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/italy/colli-bolognesi-classico-pignoletto</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/colli-bolognesi-pignoletto</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-etruschi-viterbesi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-euganei</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-euganei-fior-d-arancio</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -747,7 +749,6 @@
 <url><loc>https://www.openwineatlas.com/places/italy/colli-di-faenza</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-di-luni</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-di-parma</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/italy/colli-di-rimini</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colli-di-scandiano-e-di-canossa</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/collina-torinese</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/colline-joniche-tarantine</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -768,7 +769,6 @@
 <url><loc>https://www.openwineatlas.com/places/italy/contea-di-sclafani</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/contessa-entellina</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/conthey-grand-cru</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/contra-costa</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/controguerra</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/australia/coonawarra</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/copertino</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -824,6 +824,7 @@
 <url><loc>https://www.openwineatlas.com/places/united-states/cumberland-valley</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/australia/currency-creek</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/curtefranca</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/custoza</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/cerons</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/conero</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/cote-rotie</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -899,6 +900,7 @@
 <url><loc>https://www.openwineatlas.com/places/italy/elba-aleatico-passito</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/south-africa/elgin</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/eloro</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/emilia-romagna</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/emporda</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/portugal/encostas-daire</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-kingdom/english</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -949,7 +951,6 @@
 <url><loc>https://www.openwineatlas.com/places/serbia/fruska-gora</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/fully-grand-cru</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/gabiano</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/gabilan-mountains</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/gaillac</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/gaillac-premieres-cotes</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/galatina</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1092,7 +1093,6 @@
 <url><loc>https://www.openwineatlas.com/places/united-states/lake-erie</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/canada/lake-erie-north-shore</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/lake-michigan-shore</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/lake-wisconsin</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/lalande-de-pomerol</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/lambrusco-grasparossa-di-castelvetro</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/lambrusco-mantovano</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1137,7 +1137,6 @@
 <url><loc>https://www.openwineatlas.com/places/united-states/lodi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/loess-hills-district</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/long-island</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/long-valley-lake-county</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/loramie-creek</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/los-balagueses</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/los-cerrillos</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1238,6 +1237,7 @@
 <url><loc>https://www.openwineatlas.com/places/united-states/monticello</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/montilla-moriles</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/montlouis-sur-loire</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/france/montpeyroux</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/montrachet</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/montravel</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/montsant</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1288,6 +1288,7 @@
 <url><loc>https://www.openwineatlas.com/places/italy/nardo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/nasco-di-cagliari</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/india/nashik-valley</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/nashoba-valley</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/navarra</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/nebbiolo-d-alba</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/serbia/negotin</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1301,6 +1302,7 @@
 <url><loc>https://www.openwineatlas.com/places/canada/niagara-peninsula</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/romania/nicoresti</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/austria/niederosterreich</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/nine-lakes-of-east-tennessee</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/slovakia/nitrianska</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/nizza</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/north-coast</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1442,6 +1444,7 @@
 <url><loc>https://www.openwineatlas.com/places/spain/ribera-del-jucar</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/richebourg</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/riesi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/rimini</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/rioja</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/argentina/rivadavia-mendoza</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/argentina/rivadavia-san-juan</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1450,7 +1453,7 @@
 <url><loc>https://www.openwineatlas.com/places/australia/riverland</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/rivesaltes</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/riviera-del-brenta</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/italy/riviera-del-garda-bresciano</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/riviera-del-garda-classico</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/riviera-ligure-di-ponente</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/australia/robe</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/south-africa/robertson</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1461,6 +1464,7 @@
 <url><loc>https://www.openwineatlas.com/places/italy/romagna-albana</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/romanee-conti</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/romanee-saint-vivant</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/spain/rosalejo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/rosazzo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/rosette</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/rossese-di-dolceacqua</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1483,6 +1487,7 @@
 <url><loc>https://www.openwineatlas.com/places/australia/rutherglen</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/regnie</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/rias-baixas</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/spain/rio-negro</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/s-anna-di-isola-capo-rizzuto</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/sable-de-camargue</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/saillon-grand-cru</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1652,6 +1657,7 @@
 <url><loc>https://www.openwineatlas.com/places/united-states/texas-high-plains</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/texas-hill-country</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/texoma</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/spain/tharsys</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/austria/thermenregion</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/canada/thompson-valley</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/georgia/tibaani</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1677,6 +1683,7 @@
 <url><loc>https://www.openwineatlas.com/places/italy/trentino</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/trento</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/trinity-lakes</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/tryon-foothills</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/portugal/tras-os-montes</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/georgia/tsarapi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/georgia/tsinandali</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1697,6 +1704,7 @@
 <url><loc>https://www.openwineatlas.com/places/united-states/upper-hiwassee-highlands</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/upper-hudson</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/upper-mississippi-river-valley</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/spain/urbezo</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/uruena</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/utiel-requena</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/vacqueyras</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1749,7 +1757,6 @@
 <url><loc>https://www.openwineatlas.com/places/italy/valtellina-superiore</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/valtellina-rosso</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/spain/valtiendas</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/italy/valtenesi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/moldova/valul-lui-traian</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/canada/vancouver-island</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/georgia/vazisubani</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1817,7 +1824,6 @@
 <url><loc>https://www.openwineatlas.com/places/south-africa/wellington</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-kingdom/welsh</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/west-elks</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/west-sonoma-coast</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/western-connecticut-highlands</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/austria/weststeiermark</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/austria/wien</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -2082,6 +2088,7 @@
 <url><loc>https://www.openwineatlas.com/places/france/bertignolles</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/bethon</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/bevaix</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/beverly-washington</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/bex</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/bezannes</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/biasca</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -2245,11 +2252,14 @@
 <url><loc>https://www.openwineatlas.com/places/france/colombe-la-fosse</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/colombe-le-sec</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/chile/coltauco</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/columbia-hills</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/comptche</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/congy</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/conneaut-creek</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/connigis</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/south-africa/constantia</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/conthey</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/contra-costa</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/coombsville</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/corcelles-cormondreche</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/cormicy</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -2402,6 +2412,7 @@
 <url><loc>https://www.openwineatlas.com/places/france/ferebrianges</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/fechy</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/furstenland</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/gabilan-mountains</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/gaiole</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/gampelen</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/germany/gedeonseck</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -2511,6 +2522,7 @@
 <url><loc>https://www.openwineatlas.com/places/france/lagery</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/germany/lahntal</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/lake-chelan</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/lake-wisconsin</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/italy/lamole</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/lamorinda</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/chile/lampa</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -2519,7 +2531,6 @@
 <url><loc>https://www.openwineatlas.com/places/france/languedoc-rouge-et-rose</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/languedoc-cabrieres</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/languedoc-la-mejanelle</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/france/languedoc-montpeyroux</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/languedoc-quatourze</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/languedoc-saint-christol</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/languedoc-saint-drezery</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -2557,6 +2568,7 @@
 <url><loc>https://www.openwineatlas.com/places/france/loisy-en-brie</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/loisy-sur-marne</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/chile/lolol</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/long-valley-lake-county</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/chile/longavi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/germany/loreleyfelsen</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/los-carneros</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -2607,7 +2619,7 @@
 <url><loc>https://www.openwineatlas.com/places/chile/melipilla</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/mels</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/mendocino</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.openwineatlas.com/places/united-states/mendocino-ridge</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/mendocino-coast-ridge</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/mendrisio</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/mercurey-premier-cru</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/merfy</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -3104,6 +3116,7 @@
 <url><loc>https://www.openwineatlas.com/places/chile/valle-del-tutuven</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/vallee-de-la-marne</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/vallees-en-champagne</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/italy/valtenesi</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/van-duzer-corridor</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/vanault-le-chatel</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/france/vandeuil</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -3198,6 +3211,7 @@
 <url><loc>https://www.openwineatlas.com/places/switzerland/warth-weiningen</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/germany/weinhex</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/weiningen</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.openwineatlas.com/places/united-states/west-sonoma-coast</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/wettingen</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/united-states/white-bluffs</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://www.openwineatlas.com/places/switzerland/wilchingen</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

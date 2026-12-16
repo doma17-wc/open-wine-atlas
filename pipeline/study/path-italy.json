@@ -749,7 +749,7 @@
         {
           "h": "Chianti and Chianti Classico",
           "p": [
-            "Chianti DOCG covers a large area of central Toscana. Its rules ask for at least 70% Sangiovese; a change proposed in 2026 would lower this to 60%. It has subzones that may appear on the label, among them Rufina and Colli Senesi. Chianti Classico is the historic zone between Florence and Siena. It has been a separate DOCG since 1996, and its symbol is the black rooster (Gallo Nero).",
+            "Chianti DOCG covers a large area of central Toscana. Its rules ask for at least 60% Sangiovese since the 2026 harvest; before that it was 70%, the figure most textbooks still give. Since 2026 there is also a Chianti rosé. It has eight subzones that may appear on the label, among them Rufina and Colli Senesi. Chianti Classico is the historic zone between Florence and Siena. It has been a separate DOCG since 1996, and its symbol is the black rooster (Gallo Nero).",
             "Chianti Classico needs at least 80% Sangiovese, and white grapes are no longer allowed. Riserva must age at least 24 months, including 3 in bottle. Gran Selezione, introduced in 2014, is the top tier: estate-grown grapes, at least 80% Sangiovese (90% from the 2027 vintage), and at least 30 months of ageing, including 3 in bottle. Eleven village areas, the UGA (Unità Geografiche Aggiuntive), were later approved for Gran Selezione labels."
           ],
           "places": [
@@ -783,7 +783,7 @@
         }
       ],
       "key": [
-        "Chianti DOCG needs at least 70% Sangiovese (a 2026 proposal would lower it to 60%); Chianti Classico DOCG at least 80%, and it has been a separate DOCG since 1996.",
+        "Chianti DOCG needs at least 60% Sangiovese since the 2026 harvest (70% before); Chianti Classico DOCG at least 80%, and it has been a separate DOCG since 1996.",
         "Chianti Classico Riserva needs 24 months; Gran Selezione (2014) needs 30 months and estate grapes.",
         "Brunello di Montalcino is 100% Sangiovese, released no earlier than 1 January of the fifth year after harvest, with at least two years in wood.",
         "Vino Nobile di Montepulciano needs at least 70% Sangiovese (Prugnolo Gentile); Montepulciano here is a town, not the grape.",
@@ -930,7 +930,7 @@
             "Gaiole"
           ],
           "answer": 0,
-          "explain": "Rufina is one of the seven Chianti subzones. Panzano, Radda and Gaiole are UGAs inside Chianti Classico.",
+          "explain": "Rufina is one of the eight Chianti subzones. Panzano, Radda and Gaiole are UGAs inside Chianti Classico.",
           "place": "it-eupdo-PDO-IT-A1228"
         },
         {
@@ -1017,12 +1017,12 @@
         },
         {
           "f": "Chianti DOCG: Sangiovese minimum",
-          "b": "At least 70% Sangiovese.",
+          "b": "At least 60% since the 2026 harvest. It was 70% before, and many textbooks still say so.",
           "place": "it-eupdo-PDO-IT-A1228"
         },
         {
           "f": "Chianti DOCG subzones",
-          "b": "Seven: Colli Aretini, Colli Fiorentini, Colli Senesi, Colline Pisane, Montalbano, Montespertoli and Rufina.",
+          "b": "Eight: Colli Aretini, Colli Fiorentini, Colli Senesi, Colline Pisane, Montalbano, Montespertoli, Rufina and, since 2026, Terre di Vinci.",
           "place": "it-eupdo-PDO-IT-A1228"
         },
         {
