@@ -9,6 +9,9 @@ source, and anyone who reuses it must give the attribution shown here.
 |---|---|---|
 | France appellations and dénominations | Licence Ouverte 2.0 | Institut national de l'origine et de la qualité (INAO), Délimitation parcellaire des AOC viticoles, 2026-08-31 |
 | Italy, Spain, Germany appellation outlines | CC BY 4.0 | Candiago et al. (2022), A geospatial inventory of regulatory information for wine protected designations of origin in Europe, Scientific Data |
+| Italian denominations registered or redrawn since 2022 | CC BY 4.0 | ISTAT municipal boundaries, via openpolis/geojson-italy |
+| Spanish denominations registered since 2022 | CC BY 4.0 | © Instituto Geográfico Nacional de España, municipal boundaries via geoBoundaries (Runfola et al. 2020) |
+| United States AVAs established since 2025 | Public domain | Alcohol and Tobacco Tax and Trade Bureau (TTB), AVA Map Explorer |
 | Germany Einzellagen and Großlagen | dl-de/by-2-0 | © Landwirtschaftskammer Rheinland-Pfalz |
 | Switzerland cantonal outlines | Open use with attribution | Bundesamt für Statistik (BFS), GEOSTAT / swisstopo |
 | Wineries, Swiss vineyard areas, rivers, lakes | ODbL 1.0 | © OpenStreetMap contributors |

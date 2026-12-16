@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
 <title>Open Wine Atlas: the interactive wine map of the world</title>
-<meta name="description" content="Interactive wine map of the world's appellations, crus and vineyards: 5,407 places in 46 countries with official outlines, grape rules, terrain and vintages.">
+<meta name="description" content="Interactive wine map of the world's appellations, crus and vineyards: 5,423 places in 46 countries with official outlines, grape rules, terrain and vintages.">
 <link rel="canonical" href="https://www.openwineatlas.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Wine Atlas">
@@ -1237,6 +1237,7 @@ const VIEWS = { FR: [[-5.2, 42.3], [8.3, 51.1]], IT: [[6.6, 36.6], [18.6, 47.1]]
 const SOURCES = {
   inao: { name: "INAO, Délimitation parcellaire des AOC viticoles (2026-08-31)", license: "Licence Ouverte 2.0", url: "https://www.data.gouv.fr/datasets/5aaf6b7ec751df67b0d7a87f" },
   eupdo: { name: "Candiago et al. 2022, A geospatial inventory of regulatory information for wine PDOs in Europe", license: "CC BY 4.0", url: "https://www.nature.com/articles/s41597-022-01513-0" },
+  regup: { name: "Legal texts of the EU, Italy, Spain and the US named on each sheet; outlines from ISTAT, IGN España and the TTB", license: "CC BY 4.0; public domain", url: "https://github.com/doma17-wc/open-wine-atlas/blob/main/pipeline/lists/register_updates.json" },
   rlp: { name: "Landwirtschaftskammer Rheinland-Pfalz, Weinbergsrolle (2021-10-06)", license: "dl-de/by-2-0", url: "https://www.lwk-rlp.de/weinbau/rebflaechen/weinlagen" },
   champ: { name: "Champagne AOC product specification (communes) and the Comité Champagne; échelle des crus ratings; commune outlines from IGN ADMIN EXPRESS (france-geojson)", license: "Licence Ouverte 2.0 (boundaries); CC BY 4.0 (editorial)", url: "https://github.com/doma17-wc/open-wine-atlas/blob/main/pipeline/lists/champagne.json" },
   bxcc: { name: "Official classifications of Bordeaux: 1855 (Médoc, Sauternes and Barsac), Graves 1959, Saint-Émilion 2022; locations from Wikipedia and OpenStreetMap", license: "CC BY 4.0 (editorial); ODbL 1.0 (OpenStreetMap locations)", url: "https://github.com/doma17-wc/open-wine-atlas/blob/main/pipeline/lists/bordeaux_classified.json" },
@@ -1319,7 +1320,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "896d3de46a";
+const DATA_V = "790c5d6818";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -3845,7 +3846,7 @@ function wineTable(wines) {
 let sheetToken = 0;
 function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   sheetToken++;
-  const src = SOURCES[p.src === "world" ? (d.outline_quality === "point" ? "marker" : p.country === "AU" && d.state ? (d.gi_url ? "wao" : "wa") : "geob") : p.src] || {};
+  const src = SOURCES[p.src === "world" ? (d.outline_quality === "point" ? "marker" : p.country === "AU" && d.state ? (d.gi_url ? "wao" : "wa") : "geob") : d.outline_source && /^(eupdo|ava)$/.test(p.src) ? "regup" : p.src] || {}; // regup: registered after the base data
   $("sh-head").innerHTML =
     '<div class="eyebrow"><span>' + esc(cname(p.country)) + "</span><span>·</span><span>" + esc(d.type ? t_(d.type) : LEVEL_LABEL[p.level]) + "</span></div>" +
     "<h2>" + esc(p.name) + "</h2><div>" + badgeFor(p, d) + "</div>" +
@@ -3862,7 +3863,7 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   // key facts
   const rows = [];
   const area = d.area_ha ?? d.outline_area_ha;
-  const areaHtml = area == null ? null : '<span class="num">' + fmtN(area, 1) + " ha</span>" + (d.outline_area_ha && !d.area_ha ? ' <span class="note">' + t_(d.admin_units ? N_("outline of the administrative units") : d.outline_quality && !((p.src === "chreg" || p.src === "champ" || p.src === "itdeep") && d.communes) ? N_("registered outline") : N_("outline of listed communes")) + "</span>" : "") +
+  const areaHtml = area == null ? null : '<span class="num">' + fmtN(area, 1) + " ha</span>" + (d.outline_area_ha && !d.area_ha ? ' <span class="note">' + t_(d.admin_units ? N_("outline of the administrative units") : d.outline_quality && !((p.src === "chreg" || p.src === "champ" || p.src === "itdeep" || p.src === "eupdo") && d.communes) ? N_("registered outline") : N_("outline of listed communes")) + "</span>" : "") +
     (d.area_note ? '<div class="note">' + esc(t_(d.area_note)) + "</div>" : "");
   if (liveVines(d)) rows.push([N_("Vineyard area"), '<span id="vine-ha"><span class="note">' + t_("Measuring the vineyards…") + "</span></span>"]);
   else if (areaHtml) rows.push([N_("Area"), areaHtml]);
@@ -5188,6 +5189,7 @@ function openData() {
   openModal("<h2>" + esc(t_("Open data & sources")) + "</h2><p>" + t_("Every outline on this map comes from an official or community register published under an open licence. The atlas keeps one simple schema for all countries, so anyone can add a region by converting one more dataset.") + "</p>" +
     '<div class="tbl"><table><tr><th>' + t_("Layer") + '</th><th>' + t_("Source") + '</th><th>' + t_("Licence") + '</th></tr>' +
     [[N_("France: AOC, premiers crus, climats (parcel level)"), "inao"], [N_("Italy, Spain, Germany and 17 more EU countries: PDO outlines (communes)"), "eupdo"],
+     [N_("Italy, Spain and the United States: registered or redrawn since the sources above"), "regup"],
      [N_("Piemonte and Toscana in depth: cru communes, sub-zones, UGA and Pievi"), "itdeep"],
      [N_("Germany: Einzellagen and Großlagen"), "rlp"], [N_("Switzerland: cantonal AOC outlines"), "bfs"], [N_("Wineries, Swiss vineyards, rivers, lakes"), "osm"]]
       .concat([[N_("United States: AVAs"), "ava"], [N_("Australia: GI zones, regions and subregions"), "wa"],

@@ -81,6 +81,9 @@ MAIN_VILLAGE = {
     "fr-inao-a165": "fr-inao-a126",  # Corton: Aloxe-Corton
     "fr-inao-a166": "fr-inao-a126",  # Corton-Charlemagne: Aloxe-Corton
     "fr-inao-a137": "fr-inao-a150",  # Bonnes-Mares: Chambolle-Musigny
+    # the same for an AVA of several states
+    "us-ava-columbia_valley": "g:US/WA",
+    "us-ava-upper_mississippi_river_valley": "g:US/WI",
 }
 
 

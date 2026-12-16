@@ -1,0 +1,1301 @@
+{
+ "_note": "Denominations registered, renamed, upgraded or moved since the base data was compiled (Candiago et al. 2022, UC Davis AVA project, INAO August 2026). Checked on 16 December 2026 against the Masaf list of 18 March 2026, the MAPA list of 2 July 2026 and the TTB AVA layer. Every entry names its legal text. Read by pipeline/register_updates.py.",
+ "checked": "2026-12-16",
+ "pago_outline": "A Vino de Pago is a single estate. The map shows the whole municipality it lies in, not the estate itself.",
+ "new": [
+  {
+   "id": "it-eupdo-PDO-IT-02810",
+   "name": "Canelli",
+   "country": "IT",
+   "level": "appellation",
+   "rank": "docg",
+   "parent": "",
+   "under": [
+    "g:IT/piemonte/asti-and-monferrato"
+   ],
+   "communes": [
+    "Calamandrana",
+    "Calosso",
+    "Canelli",
+    "Cassinasco",
+    "Coazzolo",
+    "Bubbio",
+    "Castagnole delle Lanze",
+    "Costigliole d'Asti",
+    "Loazzolo",
+    "Moasca",
+    "San Marzano Oliveto",
+    "Castiglione Tinella",
+    "Santo Stefano Belbo",
+    "Cossano Belbo",
+    "Neive",
+    "Neviglie",
+    "Mango"
+   ],
+   "details": {
+    "type": "DOP (DOC/DOCG)",
+    "official_name": "Canelli",
+    "registered": "2023-06-23",
+    "category": "Wine",
+    "grapes": "Moscato Bianco B",
+    "max_yield_kg_ha": "9500",
+    "wines": [
+     {
+      "wine": "Canelli",
+      "colour": "White",
+      "category": "Wine",
+      "main": [
+       "Moscato Bianco B"
+      ],
+      "yield_kg": "9500",
+      "registered": "2023-06-23"
+     },
+     {
+      "wine": "Canelli Riserva",
+      "colour": "White",
+      "category": "Wine",
+      "main": [
+       "Moscato Bianco B"
+      ],
+      "yield_kg": "9500",
+      "registered": "2023-06-23"
+     }
+    ],
+    "partial_communes": [
+     "Bubbio",
+     "Castagnole delle Lanze",
+     "Costigliole d'Asti",
+     "Loazzolo",
+     "Moasca",
+     "San Marzano Oliveto",
+     "Cossano Belbo",
+     "Neive",
+     "Neviglie",
+     "Mango"
+    ],
+    "refs": [
+     [
+      "Regulation (EU) 2023/1327, Canelli PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2023/1327/oj"
+     ],
+     [
+      "Canelli, single document, OJ C 43, 6 February 2023",
+      "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=uriserv:OJ.C_.2023.043.01.0005.01.ITA"
+     ],
+     [
+      "Masaf, alphabetical list of Italian PDO wines (18 March 2026)",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625"
+     ]
+    ],
+    "atlas_note": "A DOCG of its own since 2023, before that a sub-zone of Asti. Only Moscato Bianco, grown in 17 communes around Canelli, partly in the province of Asti and partly in that of Cuneo.",
+    "outline": "The communes of the specification are drawn whole, but some of them are only partly inside the area.",
+    "outline_quality": "approx"
+   }
+  },
+  {
+   "id": "it-eupdo-PDO-IT-02972",
+   "name": "Casauria",
+   "country": "IT",
+   "level": "appellation",
+   "rank": "docg",
+   "parent": "",
+   "under": [
+    "g:IT/abruzzo"
+   ],
+   "communes": [
+    "Bolognano",
+    "Castiglione a Casauria",
+    "Cugnoli",
+    "Pietranico",
+    "Scafa",
+    "San Valentino in Abruzzo Citeriore",
+    "Torre de' Passeri",
+    "Turrivalignani",
+    "Alanno",
+    "Bussi sul Tirino",
+    "Brittoli",
+    "Corvara",
+    "Lettomanoppello",
+    "Manoppello",
+    "Pescosansonesco",
+    "Popoli Terme",
+    "Serramonacesca",
+    "Tocco da Casauria"
+   ],
+   "details": {
+    "type": "DOP (DOC/DOCG)",
+    "official_name": "Casauria",
+    "registered": "2025-11-04",
+    "category": "Wine",
+    "grapes": "Montepulciano N",
+    "max_yield_hl_ha": "63",
+    "max_yield_kg_ha": "9000",
+    "min_planting_density": "3500",
+    "wines": [
+     {
+      "wine": "Casauria",
+      "colour": "Red",
+      "category": "Wine",
+      "main": [
+       "Montepulciano N"
+      ],
+      "yield_hl": "63",
+      "yield_kg": "9000",
+      "density": "3500",
+      "registered": "2025-11-04"
+     },
+     {
+      "wine": "Casauria Riserva",
+      "colour": "Red",
+      "category": "Wine",
+      "main": [
+       "Montepulciano N"
+      ],
+      "yield_hl": "63",
+      "yield_kg": "9000",
+      "density": "3500",
+      "registered": "2025-11-04"
+     }
+    ],
+    "partial_communes": [
+     "Alanno",
+     "Bussi sul Tirino",
+     "Brittoli",
+     "Corvara",
+     "Lettomanoppello",
+     "Manoppello",
+     "Pescosansonesco",
+     "Popoli Terme",
+     "Serramonacesca",
+     "Tocco da Casauria"
+    ],
+    "refs": [
+     [
+      "Regulation (EU) 2025/2261, Casauria PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2025/2261/oj"
+     ],
+     [
+      "Casauria, single document, OJ C/2025/4081",
+      "https://eur-lex.europa.eu/eli/C/2025/4081/oj"
+     ],
+     [
+      "Masaf, alphabetical list of Italian PDO wines (18 March 2026)",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625"
+     ]
+    ],
+    "atlas_note": "Abruzzo's third DOCG, registered in November 2025 and before that a sub-zone of Montepulciano d'Abruzzo. Reds with at least 90% Montepulciano, from hills at 200 to 600 m between the Gran Sasso and the Maiella.",
+    "outline": "The communes of the specification are drawn whole, but some of them are only partly inside the area.",
+    "outline_quality": "approx"
+   }
+  },
+  {
+   "id": "it-eupdo-PDO-IT-03209",
+   "name": "Cirò Classico",
+   "country": "IT",
+   "level": "appellation",
+   "rank": "docg",
+   "parent": "",
+   "under": [
+    "g:IT/calabria"
+   ],
+   "communes": [
+    "Cirò",
+    "Cirò Marina"
+   ],
+   "details": {
+    "type": "DOP (DOC/DOCG)",
+    "official_name": "Cirò Classico",
+    "registered": "2025-07-18",
+    "category": "Wine",
+    "grapes": "Gaglioppo N/Greco Nero N/Magliocco Canino N",
+    "max_yield_kg_ha": "8000",
+    "wines": [
+     {
+      "wine": "Cirò Classico",
+      "colour": "Red",
+      "category": "Wine",
+      "main": [
+       "Gaglioppo N"
+      ],
+      "secondary": [
+       "Greco Nero N",
+       "Magliocco Canino N"
+      ],
+      "secondary_total": 2,
+      "yield_kg": "8000",
+      "registered": "2025-07-18"
+     }
+    ],
+    "refs": [
+     [
+      "Regulation (EU) 2025/1518, Cirò Classico PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2025/1518/oj"
+     ],
+     [
+      "Cirò Classico, single document, OJ C/2025/1933",
+      "https://eur-lex.europa.eu/eli/C/2025/1933/oj"
+     ],
+     [
+      "Masaf, alphabetical list of Italian PDO wines (18 March 2026)",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625"
+     ]
+    ],
+    "atlas_note": "Calabria's first DOCG, registered in July 2025. Red only, with at least 90% Gaglioppo and at least three years of ageing, from the communes of Cirò and Cirò Marina."
+   }
+  },
+  {
+   "id": "it-eupdo-PDO-IT-02770",
+   "name": "Emilia-Romagna",
+   "country": "IT",
+   "level": "appellation",
+   "rank": "",
+   "parent": "",
+   "under": [
+    "g:IT/emilia-romagna"
+   ],
+   "communes": [
+    "Anzola dell'Emilia",
+    "Argelato",
+    "Bentivoglio",
+    "Bologna",
+    "Borgo Tossignano",
+    "Budrio",
+    "Calderara di Reno",
+    "Casalecchio di Reno",
+    "Casalfiumanese",
+    "Castel Guelfo di Bologna",
+    "Castel Maggiore",
+    "Castel San Pietro Terme",
+    "Castello d'Argile",
+    "Castenaso",
+    "Crevalcore",
+    "Dozza",
+    "Fontanelice",
+    "Granarolo dell'Emilia",
+    "Imola",
+    "Loiano",
+    "Marzabotto",
+    "Medicina",
+    "Minerbio",
+    "Monte San Pietro",
+    "Monterenzio",
+    "Monzuno",
+    "Mordano",
+    "Ozzano dell'Emilia",
+    "Pianoro",
+    "Pieve di Cento",
+    "Sala Bolognese",
+    "San Giorgio di Piano",
+    "San Giovanni in Persiceto",
+    "San Lazzaro di Savena",
+    "San Pietro in Casale",
+    "Sant'Agata Bolognese",
+    "Sasso Marconi",
+    "Valsamoggia",
+    "Zola Predosa",
+    "Bastiglia",
+    "Bomporto",
+    "Campogalliano",
+    "Camposanto",
+    "Carpi",
+    "Castelfranco Emilia",
+    "Castelnuovo Rangone",
+    "Castelvetro di Modena",
+    "Cavezzo",
+    "Concordia sulla Secchia",
+    "Finale Emilia",
+    "Fiorano Modenese",
+    "Formigine",
+    "Guiglia",
+    "Maranello",
+    "Marano sul Panaro",
+    "Medolla",
+    "Mirandola",
+    "Modena",
+    "Nonantola",
+    "Novi di Modena",
+    "Prignano sulla Secchia",
+    "Ravarino",
+    "San Cesario sul Panaro",
+    "San Felice sul Panaro",
+    "San Possidonio",
+    "San Prospero",
+    "Sassuolo",
+    "Savignano sul Panaro",
+    "Serramazzoni",
+    "Soliera",
+    "Spilamberto",
+    "Vignola",
+    "Zocca",
+    "Faenza",
+    "Brisighella",
+    "Riolo Terme",
+    "Castel Bolognese"
+   ],
+   "details": {
+    "type": "DOP (DOC/DOCG)",
+    "official_name": "Emilia-Romagna",
+    "registered": "2023-12-11",
+    "category": "Quality Sparkling Wine/Semi-Sparkling Wine/Sparkling Wine/Wine",
+    "grapes": "Pignoletto B",
+    "max_yield_hl_ha": "147",
+    "wines": [
+     {
+      "wine": "Emilia-Romagna Pignoletto",
+      "colour": "White",
+      "category": "Wine",
+      "main": [
+       "Pignoletto B"
+      ],
+      "yield_hl": "147",
+      "registered": "2023-12-11"
+     },
+     {
+      "wine": "Emilia-Romagna Pignoletto Frizzante",
+      "colour": "White",
+      "category": "Semi-Sparkling Wine",
+      "main": [
+       "Pignoletto B"
+      ],
+      "yield_hl": "147",
+      "registered": "2023-12-11"
+     },
+     {
+      "wine": "Emilia-Romagna Pignoletto Spumante",
+      "colour": "White",
+      "category": "Sparkling Wine",
+      "main": [
+       "Pignoletto B"
+      ],
+      "yield_hl": "147",
+      "registered": "2023-12-11"
+     },
+     {
+      "wine": "Emilia-Romagna Pignoletto Passito",
+      "colour": "White",
+      "category": "Wine",
+      "main": [
+       "Pignoletto B"
+      ],
+      "yield_hl": "45",
+      "registered": "2023-12-11"
+     },
+     {
+      "wine": "Emilia-Romagna Pignoletto Vendemmia Tardiva",
+      "colour": "White",
+      "category": "Wine",
+      "main": [
+       "Pignoletto B"
+      ],
+      "yield_hl": "54",
+      "registered": "2023-12-11"
+     }
+    ],
+    "refs": [
+     [
+      "Regulation (EU) 2023/2824, Emilia-Romagna PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2023/2824/oj"
+     ],
+     [
+      "Emilia-Romagna, single document, OJ C 305, 29 August 2023",
+      "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=uriserv:OJ.C_.2023.305.01.0009.01.ITA"
+     ],
+     [
+      "Masaf, alphabetical list of Italian PDO wines (18 March 2026)",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625"
+     ]
+    ],
+    "atlas_note": "The former Pignoletto DOC, under a new name since December 2023 so that Pignoletto can stay the name of the grape (Grechetto Gentile). White wines only, still, frizzante and spumante, from 77 communes in the provinces of Bologna, Modena and Ravenna."
+   },
+   "alt": "Pignoletto"
+  },
+  {
+   "id": "es-eupdo-PDO-ES-02481",
+   "name": "Abadía Retuerta",
+   "country": "ES",
+   "level": "appellation",
+   "rank": "pago",
+   "parent": "",
+   "under": [
+    "g:ES/castilla-y-leon"
+   ],
+   "municipalities": [
+    "Sardón de Duero"
+   ],
+   "details": {
+    "type": "DOP",
+    "official_name": "Abadía Retuerta",
+    "registered": "2022-05-24",
+    "category": "Wine",
+    "grapes": "Albillo Mayor B/Cabernet Franc N/Cabernet Sauvignon N/Garnacha Tinta N/Gewürztraminer B/Godello B/Graciano N/Malbec N/Merlot N/Petit Verdot N/Pinot Noir N/Riesling B/Sauvignon Blanc B/Syrah N/Tempranillo N/Verdejo B",
+    "max_yield_hl_ha": "60",
+    "max_yield_kg_ha": "8000",
+    "min_planting_density": "1000",
+    "refs": [
+     [
+      "Regulation (EU) 2022/842, Abadía Retuerta PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2022/842/oj"
+     ],
+     [
+      "Abadía Retuerta, single document, OJ C 4, 5 January 2023",
+      "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=uriserv:OJ.C_.2023.004.01.0012.01.SPA"
+     ],
+     [
+      "MAPA, Spanish PDO wines and their specifications",
+      "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/dop-igp"
+     ]
+    ],
+    "atlas_note": "A single estate of 560 ha at Sardón de Duero, just west of the Ribera del Duero DO. Vino de Pago since 2022, for reds and whites from 16 permitted grapes.",
+    "outline": "A Vino de Pago is a single estate. The map shows the whole municipality it lies in, not the estate itself.",
+    "outline_quality": "approx",
+    "rules": [
+     [
+      "Estate",
+      "560 ha"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "es-eupdo-PDO-ES-02585",
+   "name": "Urbezo",
+   "country": "ES",
+   "level": "appellation",
+   "rank": "",
+   "parent": "",
+   "under": [
+    "g:ES/aragon"
+   ],
+   "municipalities": [
+    "Cariñena"
+   ],
+   "details": {
+    "type": "DOP",
+    "official_name": "Urbezo",
+    "registered": "2024-10-18",
+    "category": "Wine",
+    "grapes": "Cabernet Sauvignon N/Chardonnay B/Garnacha Blanca B/Garnacha Tinta N/Mazuela N/Merlot N/Moscatel De Alejandria B/Syrah N/Tempranillo N",
+    "max_yield_hl_ha": "59.5",
+    "max_yield_kg_ha": "8500",
+    "refs": [
+     [
+      "Regulation (EU) 2024/2742, Urbezo PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2024/2742/oj"
+     ],
+     [
+      "Gobierno de Aragón, Urbezo and its specification",
+      "https://www.aragon.es/-/denominacion-origen-protegida-urbezo"
+     ],
+     [
+      "MAPA, Spanish PDO wines and their specifications",
+      "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/dop-igp"
+     ]
+    ],
+    "atlas_note": "A single estate of 232 ha at Cariñena, farmed organically, with a PDO of its own since October 2024. The ministry announced it as a Vino de Pago, but its specification does not use that term.",
+    "outline": "The whole municipality is drawn. The estate covers only a small part of it.",
+    "outline_quality": "approx",
+    "rules": [
+     [
+      "Estate",
+      "232 ha"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "es-eupdo-PDO-ES-02870",
+   "name": "Campo de Calatrava",
+   "country": "ES",
+   "level": "appellation",
+   "rank": "",
+   "parent": "",
+   "under": [
+    "g:ES/castilla-la-mancha"
+   ],
+   "municipalities": [
+    "Aldea del Rey",
+    "Almagro",
+    "Argamasilla de Calatrava",
+    "Ballesteros de Calatrava",
+    "Bolaños de Calatrava",
+    "Calzada de Calatrava",
+    "Cañada de Calatrava",
+    "Carrión de Calatrava",
+    "Granátula de Calatrava",
+    "Miguelturra",
+    "Moral de Calatrava",
+    "Pozuelo de Calatrava",
+    "Torralba de Calatrava",
+    "Valenzuela de Calatrava",
+    "Villanueva de San Carlos",
+    "Villar del Pozo"
+   ],
+   "details": {
+    "type": "DOP",
+    "official_name": "Campo de Calatrava",
+    "registered": "2024-02-14",
+    "category": "Liqueur Wine/Quality Sparkling Wine/Wine",
+    "grapes": "Airén B/Albariño B/Bobal N/Cabernet Franc N/Cabernet Sauvignon N/Chardonnay B/Garnacha Tintoréra N/Gewürztraminer B/Graciano N/Macabeo B/Malbec N/Merlot N/Moscatel De Alejandria B/Moscatel De Grano Menudo B/Petit Verdot N/Riesling B/Sauvignon Blanc B/Syrah N/Tempranillo N/Verdejo B/Viognier B",
+    "max_yield_hl_ha": "96.2",
+    "max_yield_kg_ha": "13000",
+    "refs": [
+     [
+      "Regulation (EU) 2024/625, Campo de Calatrava PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2024/625/oj"
+     ],
+     [
+      "Castilla-La Mancha, specification of Campo de Calatrava",
+      "https://apliagri.castillalamancha.es/sites/default/files/2025-08/Pliego_Condic_CAMPO_DE_CALATRAVA_definitivo.pdf"
+     ],
+     [
+      "MAPA, Spanish PDO wines and their specifications",
+      "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/dop-igp"
+     ]
+    ],
+    "atlas_note": "A DO since 2024 for 16 municipalities of Ciudad Real around Almagro, on one of the main areas of old volcanoes of the Iberian peninsula. Old bush vines are mostly Airén and Cencibel (Tempranillo)."
+   }
+  },
+  {
+   "id": "es-eupdo-PDO-ES-03003",
+   "name": "Río Negro",
+   "country": "ES",
+   "level": "appellation",
+   "rank": "pago",
+   "parent": "",
+   "under": [
+    "g:ES/castilla-la-mancha"
+   ],
+   "municipalities": [
+    "Cogolludo",
+    "San Andrés del Congosto",
+    "Membrillera"
+   ],
+   "details": {
+    "type": "DOP",
+    "official_name": "Río Negro",
+    "registered": "2025-03-20",
+    "category": "Wine",
+    "grapes": "Cabernet Sauvignon N/Gewürztraminer B/Merlot N/Syrah N/Tempranillo N/Tinto Fragoso N",
+    "max_yield_hl_ha": "63",
+    "max_yield_kg_ha": "9000",
+    "min_planting_density": "2500",
+    "refs": [
+     [
+      "MAPA, registration of the PDO Río Negro, 20 March 2025",
+      "https://www.mapa.gob.es/es/prensa/ultimas-noticias/detalle_noticias/la-uni-n-europea-registra-la-nueva-denominaci-n-de-origen-protegida-de-vino-de-pago-r-o-negro/b133dff2-de57-4c25-a6fa-a20677a2f2f2"
+     ],
+     [
+      "MAPA, specification of Río Negro",
+      "https://www.mapa.gob.es/dam/mapa/contenido/alimentacion/temas/calidad-agroalimentaria/2017-calidad-diferenciada/nuevo_denominaciones/pliegos-de-condiciones/pliego-condiciones-vinos/dops/rio_negro_2024_11_21.pdf"
+     ]
+    ],
+    "atlas_note": "A single estate of 473 ha near Cogolludo in Guadalajara, on a plateau at 940 to 1,000 m. Vino de Pago since 2025. One of its red grapes, Tinto Fragoso, is not known from anywhere else.",
+    "outline": "A Vino de Pago is a single estate. The map shows the whole municipality it lies in, not the estate itself.",
+    "outline_quality": "approx",
+    "rules": [
+     [
+      "Estate",
+      "473 ha"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "es-eupdo-PDO-ES-02880",
+   "name": "Rosalejo",
+   "country": "ES",
+   "level": "appellation",
+   "rank": "pago",
+   "parent": "",
+   "under": [
+    "g:ES/castilla-la-mancha"
+   ],
+   "municipalities": [
+    "Anchuras",
+    "Sevilleja de la Jara"
+   ],
+   "details": {
+    "type": "DOP",
+    "official_name": "Rosalejo",
+    "registered": "2024-03-15",
+    "category": "Wine",
+    "grapes": "Garnacha Tinta N/Syrah N/Tempranillo N",
+    "max_yield_hl_ha": "54.4",
+    "max_yield_kg_ha": "8000",
+    "min_planting_density": "2000",
+    "refs": [
+     [
+      "Regulation (EU) 2024/905, Rosalejo PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2024/905/oj"
+     ],
+     [
+      "MAPA, specification of Rosalejo",
+      "https://www.mapa.gob.es/dam/mapa/contenido/alimentacion/temas/calidad-agroalimentaria/2017-calidad-diferenciada/nuevo_denominaciones/pliegos-de-condiciones/pliego-condiciones-vinos/dops/rosalejo_2023_05_09.pdf"
+     ]
+    ],
+    "atlas_note": "A single estate of 1,339 ha at Anchuras, on the border of Ciudad Real and Toledo, at about 650 m. Vino de Pago since 2024, for reds from Syrah, Tempranillo and Garnacha.",
+    "outline": "A Vino de Pago is a single estate. The map shows the whole municipality it lies in, not the estate itself.",
+    "outline_quality": "approx",
+    "rules": [
+     [
+      "Estate",
+      "1,339 ha"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "es-eupdo-PDO-ES-N1876",
+   "name": "Bolandin",
+   "country": "ES",
+   "level": "appellation",
+   "rank": "pago",
+   "parent": "",
+   "under": [
+    "g:ES/navarra"
+   ],
+   "municipalities": [
+    "Ablitas"
+   ],
+   "details": {
+    "type": "DOP",
+    "official_name": "Bolandin",
+    "registered": "2022-05-24",
+    "category": "Wine/Wine Of Overripe Grapes",
+    "grapes": "Cabernet Sauvignon N/Chardonnay B/Merlot N/Moscatel De Grano Menudo B/Sauvignon Blanc B/Syrah N/Tempranillo N",
+    "max_yield_hl_ha": "52",
+    "max_yield_kg_ha": "7500",
+    "min_planting_density": "2400",
+    "irrigation": "Allowed",
+    "refs": [
+     [
+      "Regulation (EU) 2022/841, Bolandin PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2022/841/oj"
+     ],
+     [
+      "MAPA, Bolandin and its specification",
+      "https://www.mapa.gob.es/es/alimentacion/temas/calidad-diferenciada/dop-igp/detalle/vcprd/dop_bolandin"
+     ]
+    ],
+    "eu_register": "https://ec.europa.eu/info/food-farming-fisheries/food-safety-and-quality/certification/quality-labels/geographical-indications-register/details/EUGI00000012282",
+    "atlas_note": "A single site of about 170 ha at Ablitas in the far south of Navarra, the home of Pago de Cirsus. Vino de Pago since 2022.",
+    "outline": "A Vino de Pago is a single estate. The map shows the whole municipality it lies in, not the estate itself.",
+    "outline_quality": "approx",
+    "rules": [
+     [
+      "Estate",
+      "170 ha"
+     ]
+    ]
+   },
+   "alt": "Pago de Cirsus"
+  },
+  {
+   "id": "es-eupdo-PDO-ES-02086",
+   "name": "Tharsys",
+   "country": "ES",
+   "level": "appellation",
+   "rank": "pago",
+   "parent": "",
+   "under": [
+    "g:ES/comunitat-valenciana"
+   ],
+   "municipalities": [
+    "Requena"
+   ],
+   "details": {
+    "type": "DOP",
+    "official_name": "Tharsys",
+    "registered": "2025-09-25",
+    "category": "Quality Sparkling Wine/Wine",
+    "grapes": "Albariño B/Bobal N/Cabernet Franc N/Chardonnay B/Garnacha Tinta N/Merlot N/Xarello B",
+    "max_yield_hl_ha": "75",
+    "max_yield_kg_ha": "10500",
+    "refs": [
+     [
+      "Regulation (EU) 2025/1994, Tharsys PDO",
+      "https://eur-lex.europa.eu/eli/reg_impl/2025/1994/oj"
+     ],
+     [
+      "MAPA, specification of Tharsys",
+      "https://www.mapa.gob.es/dam/mapa/contenido/alimentacion/temas/calidad-agroalimentaria/2017-calidad-diferenciada/nuevo_denominaciones/pliegos-de-condiciones/pliego-condiciones-vinos/dops/tharsis_2025_10_02.pdf"
+     ]
+    ],
+    "atlas_note": "A single site with 19.5 ha of vines beside the town of Requena, at about 690 m. Vino de Pago since 2025, for still and sparkling wines.",
+    "outline": "A Vino de Pago is a single estate. The map shows the whole municipality it lies in, not the estate itself.",
+    "outline_quality": "approx",
+    "rules": [
+     [
+      "Estate",
+      "19.5 ha of vines"
+     ]
+    ]
+   },
+   "alt": "Pago de Tharsys"
+  },
+  {
+   "id": "us-ava-columbia_hills",
+   "name": "Columbia Hills",
+   "country": "US",
+   "level": "subzone",
+   "rank": "",
+   "parent": "Columbia Valley",
+   "under": [
+    "us-ava-columbia_valley"
+   ],
+   "ttb": "Columbia Hills",
+   "details": {
+    "type": "AVA (American Viticultural Area)",
+    "official_name": "Columbia Hills viticultural area",
+    "registered": "2026-08-17",
+    "states": [
+     "WA"
+    ],
+    "counties": [
+     "Klickitat"
+    ],
+    "within": [
+     "Columbia Valley"
+    ],
+    "area_ha": 11893,
+    "cfr": "27 CFR 9.301",
+    "cfr_url": "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/subpart-C/section-9.301",
+    "refs": [
+     [
+      "Federal Register 2026-16701",
+      "https://www.federalregister.gov/d/2026-16701"
+     ]
+    ],
+    "atlas_note": "An AVA of 29,387 acres (11,893 ha) in Klickitat County, Washington, inside the Columbia Valley. In force since 16 September 2026."
+   }
+  },
+  {
+   "id": "us-ava-conneaut_creek",
+   "name": "Conneaut Creek",
+   "country": "US",
+   "level": "subzone",
+   "rank": "",
+   "parent": "Lake Erie",
+   "under": [
+    "us-ava-lake_erie"
+   ],
+   "ttb": "Conneaut Creek",
+   "details": {
+    "type": "AVA (American Viticultural Area)",
+    "official_name": "Conneaut Creek viticultural area",
+    "registered": "2026-12-07",
+    "states": [
+     "OH"
+    ],
+    "counties": [
+     "Ashtabula"
+    ],
+    "within": [
+     "Lake Erie"
+    ],
+    "area_ha": 15020,
+    "cfr": "27 CFR 9.302",
+    "cfr_url": "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/subpart-C/section-9.302",
+    "refs": [
+     [
+      "Federal Register 2026-24738",
+      "https://www.federalregister.gov/d/2026-24738"
+     ]
+    ],
+    "atlas_note": "An AVA of about 37,100 acres (15,020 ha) along Conneaut Creek in Ashtabula County, Ohio, inside Lake Erie. The rule came out in December 2026 and the name may be used from 6 January 2027."
+   }
+  },
+  {
+   "id": "us-ava-nashoba_valley",
+   "name": "Nashoba Valley",
+   "country": "US",
+   "level": "appellation",
+   "rank": "",
+   "parent": "",
+   "under": [
+    "g:US/MA"
+   ],
+   "ttb": "Nashoba Valley",
+   "details": {
+    "type": "AVA (American Viticultural Area)",
+    "official_name": "Nashoba Valley viticultural area",
+    "registered": "2026-03-24",
+    "states": [
+     "MA"
+    ],
+    "counties": [
+     "Worcester"
+    ],
+    "area_ha": 7433,
+    "cfr": "27 CFR 9.299",
+    "cfr_url": "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/subpart-C/section-9.299",
+    "refs": [
+     [
+      "Federal Register 2026-05730",
+      "https://www.federalregister.gov/d/2026-05730"
+     ]
+    ],
+    "atlas_note": "An AVA of about 18,400 acres (7,433 ha) in Worcester County, Massachusetts. In force since 23 April 2026."
+   }
+  },
+  {
+   "id": "us-ava-nine_lakes_of_east_tennessee",
+   "name": "Nine Lakes of East Tennessee",
+   "country": "US",
+   "level": "appellation",
+   "rank": "",
+   "parent": "",
+   "under": [
+    "g:US/TN"
+   ],
+   "ttb": "Nine Lakes of East Tennessee",
+   "details": {
+    "type": "AVA (American Viticultural Area)",
+    "official_name": "Nine Lakes of East Tennessee viticultural area",
+    "registered": "2026-03-24",
+    "states": [
+     "TN"
+    ],
+    "counties": [
+     "Anderson",
+     "Blount",
+     "Campbell",
+     "Claiborne",
+     "Cocke",
+     "Grainger",
+     "Hamblen",
+     "Jefferson",
+     "Knox",
+     "Loudon",
+     "Monroe",
+     "Roane",
+     "Sevier",
+     "Union"
+    ],
+    "area_ha": 1052571,
+    "cfr": "27 CFR 9.300",
+    "cfr_url": "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/subpart-C/section-9.300",
+    "refs": [
+     [
+      "Federal Register 2026-05731",
+      "https://www.federalregister.gov/d/2026-05731"
+     ]
+    ],
+    "atlas_note": "A large AVA of about 4,060 square miles (10,530 km²) around Knoxville in East Tennessee. In force since 23 April 2026."
+   }
+  },
+  {
+   "id": "us-ava-tryon_foothills",
+   "name": "Tryon Foothills",
+   "country": "US",
+   "level": "appellation",
+   "rank": "",
+   "parent": "",
+   "under": [
+    "g:US/NC"
+   ],
+   "ttb": "Tryon Foothills",
+   "details": {
+    "type": "AVA (American Viticultural Area)",
+    "official_name": "Tryon Foothills viticultural area",
+    "registered": "2025-09-29",
+    "states": [
+     "NC"
+    ],
+    "counties": [
+     "Polk"
+    ],
+    "area_ha": 45584,
+    "cfr": "27 CFR 9.298",
+    "cfr_url": "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-9/subpart-C/section-9.298",
+    "refs": [
+     [
+      "Federal Register 2025-18879",
+      "https://www.federalregister.gov/d/2025-18879"
+     ]
+    ],
+    "atlas_note": "An AVA of about 176 square miles (456 km²) in Polk County, North Carolina, on the state line with South Carolina. In force since 29 October 2025."
+   }
+  }
+ ],
+ "redraw": [
+  {
+   "id": "it-eupdo-PDO-IT-A0284",
+   "communes": [
+    "Marzabotto",
+    "Monte San Pietro",
+    "Pianoro",
+    "Sasso Marconi",
+    "Bologna",
+    "Casalecchio di Reno",
+    "Monterenzio",
+    "San Lazzaro di Savena",
+    "Valsamoggia",
+    "Zola Predosa",
+    "Savignano sul Panaro"
+   ]
+  }
+ ],
+ "change": [
+  {
+   "id": "it-eupdo-PDO-IT-A0284",
+   "name": "Colli Bolognesi Pignoletto",
+   "rank": "docg",
+   "alt": "Colli Bolognesi Classico Pignoletto",
+   "details": {
+    "official_name": "Colli Bolognesi Pignoletto",
+    "category": "Quality Sparkling Wine/Semi-Sparkling Wine/Sparkling Wine/Wine",
+    "max_yield_hl_ha": "84",
+    "outline": "The communes of the specification are drawn whole, but some of them are only partly inside the area.",
+    "outline_quality": "approx",
+    "refs": [
+     [
+      "Regulation (EU) 2023/445, change of name to Colli Bolognesi Pignoletto",
+      "https://eur-lex.europa.eu/eli/reg_impl/2023/445/oj"
+     ],
+     [
+      "Colli Bolognesi Pignoletto, single document, OJ C 379, 3 October 2022",
+      "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=uriserv:OJ.C_.2022.379.01.0041.01.ITA"
+     ],
+     [
+      "Masaf, alphabetical list of Italian PDO wines (18 March 2026)",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625"
+     ]
+    ],
+    "atlas_note": "DOCG since 2010. In 2023 Classico left the name and the area grew to 11 communes, with frizzante and spumante next to the still wine. Classico is now kept for the Superiore from the historic hills. At least 85% Grechetto Gentile, the grape also called Pignoletto."
+   },
+   "wines": [
+    {
+     "wine": "Colli Bolognesi Pignoletto Superiore",
+     "colour": "White",
+     "category": "Wine",
+     "main": [
+      "Pignoletto B"
+     ],
+     "yield_hl": "77"
+    },
+    {
+     "wine": "Colli Bolognesi Pignoletto Superiore Classico",
+     "colour": "White",
+     "category": "Wine",
+     "main": [
+      "Pignoletto B"
+     ],
+     "yield_hl": "58.5"
+    },
+    {
+     "wine": "Colli Bolognesi Pignoletto Frizzante",
+     "colour": "White",
+     "category": "Semi-Sparkling Wine",
+     "main": [
+      "Pignoletto B"
+     ],
+     "yield_hl": "84"
+    },
+    {
+     "wine": "Colli Bolognesi Pignoletto Spumante",
+     "colour": "White",
+     "category": "Sparkling Wine",
+     "main": [
+      "Pignoletto B"
+     ],
+     "yield_hl": "84"
+    }
+   ]
+  },
+  {
+   "id": "it-eupdo-PDO-IT-A0742",
+   "rank": "docg",
+   "alt": "Tullum",
+   "details": {
+    "refs": [
+     [
+      "Masaf, decree of 18 June 2019, DOCG Terre Tollesi or Tullum",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/13676"
+     ],
+     [
+      "Masaf, alphabetical list of Italian PDO wines (18 March 2026)",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625"
+     ]
+    ],
+    "atlas_note": "One of the smallest Italian DOCGs, in the single commune of Tollo in the province of Chieti. DOC since 2008, DOCG since 2019."
+   }
+  },
+  {
+   "id": "it-eupdo-PDO-IT-A0514",
+   "name": "Asolo Prosecco",
+   "alt": "Colli Asolani",
+   "details": {
+    "official_name": "Asolo Prosecco / Asolo"
+   }
+  },
+  {
+   "id": "it-eupdo-PDO-IT-A0468",
+   "name": "Custoza",
+   "alt": "Bianco di Custoza",
+   "details": {
+    "official_name": "Custoza"
+   }
+  },
+  {
+   "id": "it-eupdo-PDO-IT-A0297",
+   "name": "Rimini",
+   "alt": "Colli di Rimini",
+   "details": {
+    "official_name": "Rimini"
+   }
+  },
+  {
+   "id": "it-eupdo-PDO-IT-A1137",
+   "name": "Riviera del Garda Classico",
+   "alt": "Garda Bresciano",
+   "details": {
+    "official_name": "Riviera del Garda Classico",
+    "refs": [
+     [
+      "Masaf, specification of Riviera del Garda Classico",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/17140"
+     ],
+     [
+      "Masaf, alphabetical list of Italian PDO wines (18 March 2026)",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/4625"
+     ]
+    ],
+    "atlas_note": "The DOC of the Lombard shore of Lake Garda, formerly Riviera del Garda Bresciano. Since 2017 it also covers Valtènesi, once a DOC of its own, as a sub-zone."
+   }
+  },
+  {
+   "id": "it-eupdo-PDO-IT-A1188",
+   "level": "subzone",
+   "parent": "Riviera del Garda Classico",
+   "under": [
+    "it-eupdo-PDO-IT-A1137"
+   ],
+   "details": {
+    "type": "Sub-zone",
+    "appellation_of": "Riviera del Garda Classico",
+    "refs": [
+     [
+      "Masaf, specification of Riviera del Garda Classico with the sub-zone Valtènesi",
+      "https://www.masaf.gov.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/17140"
+     ]
+    ],
+    "atlas_note": "A DOC of its own from 2011 to 2017, now a sub-zone of Riviera del Garda Classico, best known for pale rosé (Chiaretto) from Groppello."
+   }
+  },
+  {
+   "id": "es-eupdo-PDO-ES-N1634",
+   "rank": "pago",
+   "alt": "Pago del Vicario"
+  },
+  {
+   "id": "es-eupdo-PDO-ES-N1637",
+   "rank": "pago"
+  },
+  {
+   "id": "es-eupdo-PDO-ES-A0183",
+   "rank": "pago"
+  },
+  {
+   "id": "es-eupdo-PDO-ES-A0184",
+   "rank": "pago"
+  },
+  {
+   "id": "us-ava-mendocino_ridge",
+   "name": "Mendocino Coast Ridge",
+   "alt": "Mendocino Ridge",
+   "details": {
+    "official_name": "Mendocino Coast Ridge viticultural area",
+    "refs": [
+     [
+      "Federal Register 2026-24737, renaming of the Mendocino Ridge viticultural area",
+      "https://www.federalregister.gov/d/2026-24737"
+     ]
+    ],
+    "atlas_note": "Called Mendocino Ridge until December 2026, when the TTB approved the new name. It applies from 6 January 2027, and the old name may still be used on labels. Only land at 1,200 feet (366 m) or higher belongs to the AVA."
+   }
+  },
+  {
+   "id": "us-ava-upper_cumberland",
+   "under": [
+    "g:US/TN"
+   ],
+   "details": {
+    "states": [
+     "TN"
+    ],
+    "counties": [
+     "Cumberland",
+     "Fentress",
+     "Macon",
+     "Overton",
+     "Putnam",
+     "Smith",
+     "Warren",
+     "White"
+    ]
+   }
+  },
+  {
+   "id": "us-ava-beverly_washington",
+   "level": "subzone",
+   "parent": "Columbia Valley",
+   "under": [
+    "us-ava-columbia_valley"
+   ],
+   "details": {
+    "states": [
+     "WA"
+    ],
+    "counties": [
+     "Grant"
+    ],
+    "within": [
+     "Columbia Valley"
+    ]
+   }
+  },
+  {
+   "id": "us-ava-lake_wisconsin",
+   "level": "subzone",
+   "parent": "Upper Mississippi River Valley",
+   "under": [
+    "us-ava-upper_mississippi_river_valley"
+   ],
+   "details": {
+    "within": [
+     "Upper Mississippi River Valley"
+    ]
+   }
+  },
+  {
+   "id": "us-ava-gabilan_mountains",
+   "level": "subzone",
+   "parent": "Central Coast",
+   "under": [
+    "us-ava-central_coast"
+   ],
+   "details": {
+    "within": [
+     "Central Coast"
+    ]
+   }
+  },
+  {
+   "id": "us-ava-west_sonoma_coast",
+   "level": "subzone",
+   "parent": "Sonoma Coast",
+   "under": [
+    "us-ava-sonoma_coast"
+   ],
+   "details": {
+    "within": [
+     "Sonoma Coast",
+     "North Coast"
+    ]
+   }
+  },
+  {
+   "id": "us-ava-long_valley-lake_county",
+   "level": "subzone",
+   "parent": "North Coast",
+   "under": [
+    "us-ava-north_coast"
+   ],
+   "details": {
+    "within": [
+     "North Coast"
+    ]
+   }
+  },
+  {
+   "id": "us-ava-contra_costa",
+   "level": "subzone",
+   "parent": "San Francisco Bay",
+   "under": [
+    "us-ava-san_francisco_bay"
+   ],
+   "details": {
+    "within": [
+     "San Francisco Bay",
+     "Central Coast"
+    ]
+   }
+  },
+  {
+   "id": "fr-inao-d1313",
+   "name": "Montpeyroux",
+   "level": "appellation",
+   "parent": "",
+   "under": [
+    "g:FR/languedoc"
+   ],
+   "after": "fr-inao-a1042",
+   "tile_layer": [
+    "crus",
+    "appellations"
+   ],
+   "overview": true,
+   "alt": "Languedoc Montpeyroux",
+   "drop": [
+    "appellation",
+    "share_of_parent",
+    "area_ha"
+   ],
+   "details": {
+    "type": "AOC",
+    "official_name": "Montpeyroux",
+    "registered": "2026-08-11",
+    "outline_area_ha": 956.2,
+    "communes": [
+     "Arboras",
+     "Lagamas",
+     "Montpeyroux",
+     "Saint-Jean-de-Fos"
+    ],
+    "outline": "These are the plots of the former Languedoc Montpeyroux. The new AOC is smaller, about 600 ha in four communes; its own plots will replace them here.",
+    "outline_quality": "approx",
+    "refs": [
+     [
+      "Order of 11 August 2026, specification of the Montpeyroux AOC",
+      "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054683406"
+     ]
+    ],
+    "atlas_note": "An AOC of its own since August 2026, after some thirty years as a named part of Languedoc. Red wines only, mainly from Grenache, Mourvèdre, Syrah and Carignan, below the edge of the Larzac plateau.",
+    "grapes": "Grenache N/Mourvèdre N/Syrah N/Carignan N/Cinsaut N/Counoise N/Morrastel N",
+    "max_yield_hl_ha": "45",
+    "min_planting_density": "4400"
+   },
+   "wines": [
+    {
+     "wine": "Montpeyroux",
+     "colour": "Red",
+     "category": "Wine",
+     "main": [
+      "Carignan N",
+      "Grenache N",
+      "Mourvèdre N",
+      "Syrah N"
+     ],
+     "secondary": [
+      "Cinsaut N",
+      "Counoise N",
+      "Morrastel N"
+     ],
+     "secondary_total": 3,
+     "yield_hl": "45",
+     "density": "4400",
+     "registered": "2026-08-11"
+    }
+   ]
+  }
+ ],
+ "main": {
+  "us-ava-columbia_valley": "g:US/WA",
+  "us-ava-upper_mississippi_river_valley": "g:US/WI"
+ },
+ "remove_groups": {
+  "g:US/Tennessee": "g:US/TN",
+  "g:US/Washington": "g:US/WA"
+ }
+}
