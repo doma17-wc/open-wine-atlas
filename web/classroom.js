@@ -40,6 +40,13 @@ const box = (title, html, side) => '<section class="cr-box"><div class="cr-boxh"
 const classOf = (id) => ((S.me && S.me.classes) || []).find((c) => c.id === id);
 const courseOf = (id) => ((S.me && S.me.courses) || []).find((c) => c.id === id);
 
+// the region of an answer, kept by its English or local name, as the reader's language writes it
+let CC = null;
+const regionName = (r) => {
+  if (/^en/.test(O.LOCALE)) return r;
+  if (!CC) { CC = new Map(); const A = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"]; A.forEach((a) => A.forEach((b) => { const n = O.tnode("g:" + a + b); if (n && n[0]) CC.set(n[0], a + b); })); }
+  return CC.has(r) ? O.cname(CC.get(r)) : t_(r);
+};
 // ---------- the data: the database, or the example class on this device
 const api = (name, args = {}) => (S.demo ? Promise.resolve().then(() => DEMO[name](args)) : A().rpc("classroom_" + name, args));
 const isMissing = (e) => e && (e.code === "PGRST202" || e.code === "42883" || /could not find the function/i.test(e.message || ""));
@@ -174,7 +181,7 @@ function classView() {
   const cell = (x) => { if (!x) return '<td class="cr-c"><span>–</span></td>'; const p = pct(x); return '<td class="cr-c"><span class="' + (p < 50 ? "lo" : p < 65 ? "mid" : "") + '" title="' + esc(t_("{a} of {b}", { a: x[0], b: x[1] })) + '">' + p + "</span></td>"; };
   const avg = (r) => { const s = [0, 0]; T.per.forEach((m) => { const x = m.get(r); if (x) { s[0] += x[0]; s[1] += x[1]; } }); return s[1] ? pct(s) : "–"; };
   const knows = !ms.length ? "" : box(t_("What the class knows"), (T.regions.length ? "" : '<p class="note">' + t_("This fills in when the first student finishes a piece of work.") + "</p>") +
-    '<div class="cr-scroll"><table class="cr-t cr-know"><thead><tr><th scope="col">' + t_("Student") + "</th>" + T.regions.map((r) => '<th scope="col" class="cr-c">' + esc(r) + "</th>").join("") + '<th scope="col">' + t_("Last here") + "</th><th></th></tr></thead><tbody>" +
+    '<div class="cr-scroll"><table class="cr-t cr-know"><thead><tr><th scope="col">' + t_("Student") + "</th>" + T.regions.map((r) => '<th scope="col" class="cr-c">' + esc(regionName(r)) + "</th>").join("") + '<th scope="col">' + t_("Last here") + "</th><th></th></tr></thead><tbody>" +
       ms.map((m) => '<tr><th scope="row">' + esc(m.name) + "</th>" + T.regions.map((r) => cell(T.per.get(m.id).get(r))).join("") + "<td>" + esc(ago(m.seen_at)) + "</td><td>" + btn("removestudent", "✕", { id: m.id, cls: "cr-x", aria: t_("Remove {name}", { name: m.name }) }) + "</td></tr>").join("") +
       (T.regions.length ? '</tbody><tfoot><tr><th scope="row">' + t_("Class average") + "</th>" + T.regions.map((r) => '<td class="cr-c">' + avg(r) + "</td>").join("") + "<td></td><td></td></tr></tfoot>" : "</tbody>") + "</table></div>",
     T.regions.length ? '<small>' + t_("Right answers in %. The stronger the colour, the more help is needed.") + "</small>" : "");
@@ -326,7 +333,7 @@ function joinHtml(code) {
   const p = (A() && A().profile && A().profile()) || {};
   return '<form class="cr-form" data-crf="join"><h2>' + esc(l.name) + "</h2>" + (l.teacher ? '<p class="lead">' + t_("Your teacher: {name}", { name: esc(l.teacher) }) + "</p>" : "") +
     "<label>" + t_("Your name in this class") + '<input name="name" required maxlength="60" value="' + esc(p.display_name || "") + '"></label>' +
-    '<p class="note">' + t_("Your teacher sees this name, when you were last here and your answers to the work of this class. Your notes, tastings and everything else in your atlas stay private. You can leave at any time, and your answers are deleted with it.") + "</p>" +
+    '<p class="note">' + t_("Your teacher sees this name, when you were last here and your answers to the work of this class. Your notes, tastings and everything else in your atlas stay private. You can leave at any time, and your answers are deleted with it.") + ' <a href="/privacy#classroom" target="_blank" rel="noopener">' + t_("Privacy") + "</a></p>" +
     '<div class="cr-row"><button class="' + P + '" type="submit">' + t_("Join the class") + "</button>" + btn("nocode", t_("Cancel")) + "</div></form>";
 }
 const codeForm = () => '<form class="cr-inline" data-crf="code"><input name="code" required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="' + esc(t_("Class code")) + '" placeholder="VOUGEOT-K7M2A"><button class="' + P + '" type="submit">' + t_("Join") + "</button></form>";
@@ -527,8 +534,8 @@ async function demoReady() {
   if (DB && DB.v === 1) return;
   await O.loadStudy();
   const X = window.OWA_STUDY, sc = await X.workScopes(), all = sc.regions.flatMap((r) => [r, ...r.kids]);
-  const find = (re) => (all.find((x) => re.test(x.name)) || {}).k;
-  const L = [["Côte de Nuits", /^c[oô]te de nuits/i], ["Bordeaux", /^bordeaux/i], ["Champagne", /^champagne/i], ["Piedmont", /^(piemonte|piedmont)/i], ["Spain", /^spain/i], ["Mosel", /^mosel/i]].map(([t, re]) => [t, find(re)]).filter((x) => x[1]);
+  const L = [/^c[oô]te de nuits/i, /^bordeaux/i, /^champagne/i, /^(piemonte|piedmont)/i, "g:ES", /^mosel/i]
+    .map((m) => all.find((x) => (typeof m === "string" ? x.k === m : m.test(x.name)))).filter(Boolean).map((x) => [x.name, x.k]);
   const works = [], course = uid(), now0 = new Date();
   for (const [i, [title, k]] of L.entries()) {
     const qs = await X.makeWork({ scopes: [k], kinds: ["map", "data", "lessons"], n: 12, diff: "medium" });
@@ -538,7 +545,7 @@ async function demoReady() {
   const at = (days, h) => { const d = new Date(now0); d.setDate(d.getDate() + days); d.setHours(h, 30, 0, 0); return d.toISOString(); }, day = (n) => plusDays(today(), n);
   const A1 = { id: uid(), name: t_("Thursday evening class"), code: "VOUGEOT-K7M2A", next_at: at(thu, 18), exam_on: day(86), course_id: course }, B1 = { id: uid(), name: t_("Weekend intensive"), code: "BAROLO-P4T8W", next_at: at(sat, 9), exam_on: null, course_id: course };
   DB = { v: 1, classes: [A1, B1], courses: [{ id: course, name: t_("Classic regions") }], works, dates: [], members: {}, results: [],
-    questions: [{ id: uid(), own: true, kind: "mc", q: "Which of these Grands Crus lies in Vosne-Romanée?", options: ["Chambertin", "La Tâche", "Musigny", "Corton"], answer: 1, explain: "La Tâche is in Vosne-Romanée. Chambertin is in Gevrey-Chambertin, Musigny in Chambolle-Musigny and Corton in the Côte de Beaune.", src: "INAO", place: "", r: "Bourgogne" }] };
+    questions: [{ id: uid(), own: true, kind: "mc", q: t_("Which of these Grands Crus lies in Vosne-Romanée?"), options: ["Chambertin", "La Tâche", "Musigny", "Corton"], answer: 1, explain: t_("La Tâche is in Vosne-Romanée. Chambertin is in Gevrey-Chambertin, Musigny in Chambolle-Musigny and Corton in the Côte de Beaune."), src: "INAO", place: "", r: "Bourgogne" }] };
   // a generator with a fixed start, so the example looks the same each time
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   works.forEach((w, i) => { DB.dates.push({ c: A1.id, w: w.id, due: day(thu - 7 * (3 - i)) }, { c: B1.id, w: w.id, due: day(sat + 7 * i) }); });

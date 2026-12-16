@@ -2232,6 +2232,8 @@ function regionOf(id) {
   const p = (id && O.byId.has(id) && O.pathOf(id)) || [];
   return p.length ? nameOf(p[Math.min(1, p.length - 1)]) : "";
 }
+// a region as the reader's language writes it (nameOf gives the English or local name)
+const shownOf = (k) => (/^g:[A-Z]{2}$/.test(k) && !/^en/.test(O.LOCALE) ? O.cname(k.slice(2)) : t_(nameOf(k)));
 // what a teacher can choose from: every region of the paths with the larger areas inside it, and the general subjects
 async function workScopes() {
   await loadData();
@@ -2239,7 +2241,7 @@ async function workScopes() {
   const list = [];
   DATA.paths.filter((p) => p.scope && p.scope.length).forEach((p) => p.scope.forEach((k) => {
     if (!O.tnode(k)) return;
-    list.push({ k, name: nameOf(k), kids: (O.kidsOf(k) || []).filter((c) => cnt(c) >= 3 && O.tnode(c)).sort((a, b) => cnt(b) - cnt(a)).slice(0, 24).map((c) => ({ k: c, name: nameOf(c) })) });
+    list.push({ k, name: shownOf(k), kids: (O.kidsOf(k) || []).filter((c) => cnt(c) >= 3 && O.tnode(c)).sort((a, b) => cnt(b) - cnt(a)).slice(0, 24).map((c) => ({ k: c, name: shownOf(c) })) });
   }));
   return { regions: list, subjects: DATA.paths.filter((p) => !(p.scope && p.scope.length)).map((p) => ({ k: "p:" + p.id, name: p.title })) };
 }
