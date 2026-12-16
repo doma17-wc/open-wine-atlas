@@ -236,7 +236,7 @@ jobs:
             xcrun simctl install "$ID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
             xcrun simctl launch --stdout="$RUNNER_TEMP/$kind.log" --stderr="$RUNNER_TEMP/$kind.err" "$ID" com.openwineatlas.app
             # the tour changes the screen every 8 seconds; a picture every 3 or 4 catches each of them
-            for i in $(seq -w 1 50); do sleep 1; xcrun simctl io "$ID" screenshot --type=jpeg "$RUNNER_TEMP/shots/$kind-$i.jpg" > /dev/null 2>&1 || true; done
+            for i in $(seq -w 1 62); do sleep 1; xcrun simctl io "$ID" screenshot --type=jpeg "$RUNNER_TEMP/shots/$kind-$i.jpg" > /dev/null 2>&1 || true; done
             grep -h "TOUR" "$RUNNER_TEMP/$kind.log" "$RUNNER_TEMP/$kind.err" | cut -c1-600 | tee "$RUNNER_TEMP/shots/$kind.txt" || true
             xcrun simctl shutdown "$ID"
           done

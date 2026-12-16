@@ -2,6 +2,7 @@
 # On a pull request that touches the app: an unsigned bundle, to check that it builds.
 # By hand (Actions > Android app > Run workflow): signed with the upload key, ready for Play Console.
 #   Repository secrets: ANDROID_UPLOAD_KEYSTORE_B64 (the key file, base64) and ANDROID_UPLOAD_PASSWORD.
+#   With "to_play" it also goes to the internal test of Google Play. That needs the secret PLAY_SERVICE_ACCOUNT_JSON.
 name: Android app
 
 on:
@@ -13,6 +14,10 @@ on:
         description: Version shown to users
         default: "1.0"
         required: true
+      to_play:
+        description: Send it to the internal test of Google Play
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -100,3 +105,25 @@ jobs:
           path: mobile/android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
+
+  # a job of its own: no package from npm or Maven runs where the key to Google Play is
+  play:
+    if: github.event_name == 'workflow_dispatch' && inputs.to_play
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        with:
+          name: open-wine-atlas-android-${{ github.run_number }}
+          path: aab
+      - name: Send to the internal test
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: node mobile/android/play.mjs aab/app-release.aab
