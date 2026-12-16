@@ -166,6 +166,11 @@
       "permanent": false
     },
     {
+      "source": "/notes",
+      "destination": "/?n=all",
+      "permanent": false
+    },
+    {
       "source": "/forum",
       "destination": "/?c=all",
       "permanent": false
