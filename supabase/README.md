@@ -53,7 +53,7 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   derives from the answers. Today puts tastings, notes and compare before Study for a member who is here for work and
   not for an exam. The admin page reads the totals from `admin_purposes()`.
 
-* `migrations/20261216132726_classroom.sql` (not applied yet on 16 December 2026) and `web/classroom.js`: the Classroom.
+* `migrations/20261216132726_classroom.sql` (applied on 16 December 2026) and `web/classroom.js`: the Classroom.
   A teacher (the atlas team, or an email in `classroom_teachers`) makes classes; students join with a code or the link
   `/?class=<code>`; work holds its questions, so every student answers the same ones; a course is work used in several
   classes, each with its own days (`class_dates`); `class_results` keeps what a student answered. Teachers write their
