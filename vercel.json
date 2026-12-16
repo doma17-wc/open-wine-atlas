@@ -169,6 +169,51 @@
       "source": "/forum",
       "destination": "/?c=all",
       "permanent": false
+    },
+    {
+      "source": "/places/france/languedoc-montpeyroux",
+      "destination": "/places/france/montpeyroux",
+      "permanent": true
+    },
+    {
+      "source": "/places/italy/bianco-di-custoza",
+      "destination": "/places/italy/custoza",
+      "permanent": true
+    },
+    {
+      "source": "/places/italy/colli-asolani-prosecco",
+      "destination": "/places/italy/asolo-prosecco",
+      "permanent": true
+    },
+    {
+      "source": "/places/italy/colli-bolognesi-classico-pignoletto",
+      "destination": "/places/italy/colli-bolognesi-pignoletto",
+      "permanent": true
+    },
+    {
+      "source": "/places/italy/colli-di-rimini",
+      "destination": "/places/italy/rimini",
+      "permanent": true
+    },
+    {
+      "source": "/places/italy/riviera-del-garda-bresciano",
+      "destination": "/places/italy/riviera-del-garda-classico",
+      "permanent": true
+    },
+    {
+      "source": "/places/united-states/mendocino-ridge",
+      "destination": "/places/united-states/mendocino-coast-ridge",
+      "permanent": true
+    },
+    {
+      "source": "/places/united-states/area/tennessee",
+      "destination": "/places/united-states/area/tn",
+      "permanent": true
+    },
+    {
+      "source": "/places/united-states/area/washington",
+      "destination": "/places/united-states/area/wa",
+      "permanent": true
     }
   ]
 }

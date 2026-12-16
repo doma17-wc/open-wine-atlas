@@ -585,7 +585,7 @@ def main():
         add("Category", esc(d.get("category", "")))
         add("Protected since", esc(d.get("registered", "")))
         outline_kind = ("outline of the administrative units" if d.get("admin_units") else
-                        "registered outline" if d.get("outline_quality") and not ((pid.startswith("ch-reg-") or pid.startswith("fr-champ-") or pid.startswith("it-deep-")) and d.get("communes"))
+                        "registered outline" if d.get("outline_quality") and not ((pid.startswith("ch-reg-") or pid.startswith("fr-champ-") or pid.startswith("it-deep-") or "-eupdo-" in pid) and d.get("communes"))
                         else "outline of listed communes")
         add("Area", (f"{fmt_n(d['area_ha'], 1)} ha" if d.get("area_ha") else
                      (f"{fmt_n(d['outline_area_ha'])} ha {outline_kind}" if d.get("outline_area_ha") else ""))
@@ -749,7 +749,7 @@ def main():
             src.append("INAO, Délimitation parcellaire des AOC viticoles (Licence Ouverte 2.0)")
         if pid.startswith("de-rlp"):
             src.append("Landwirtschaftskammer Rheinland-Pfalz, Weinbergslagen (dl-de/by-2-0)")
-        if pid.startswith("us-ava"):
+        if pid.startswith("us-ava") and not d.get("outline_source"):
             src.append("UC Davis Library AVA project (CC0)")
         for t, u in d.get("refs", []):
             src.append(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(t)}</a>')

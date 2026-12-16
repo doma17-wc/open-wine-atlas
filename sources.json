@@ -135,5 +135,17 @@
   "license": "facts; CC BY 4.0 for the compilation",
   "used_for": "pipeline/lists/bordeaux_classified.json, pipeline/bordeaux_deep.py",
   "locations": "Wikipedia article coordinates (CC BY-SA) and OpenStreetMap winery points (ODbL)"
+ },
+ "register_updates": {
+  "name": "Denominations registered, renamed or moved after the base data",
+  "version": "2026-12-16",
+  "license": "CC BY 4.0 (ISTAT, IGN España); public domain (TTB)",
+  "list": "pipeline/lists/register_updates.json",
+  "downloads_used": [
+   "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson/limits_IT_municipalities.geojson",
+   "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/ESP/ADM3/geoBoundaries-ESP-ADM3.geojson",
+   "https://services7.arcgis.com/ykuAbKu9MbV93nAe/arcgis/rest/services/AVAs_Production/FeatureServer/0"
+  ],
+  "notes": "Each entry of the list names its legal text."
  }
 }

@@ -19,12 +19,14 @@ Raw files (not committed, see sources.json):
   raw/ne/ne_10m_*.geojson        Natural Earth 1:10m vector (github.com/nvkelso/natural-earth-vector)
 
 Run:  python pipeline/context.py      (then python web/build_web.py)
+      python pipeline/context.py --missing   only the places that have no figures yet, the others stay as they are
 """
 import glob
 import json
 import math
 import os
 import re
+import sys
 
 import numpy as np
 from shapely.geometry import Point, shape
@@ -163,13 +165,15 @@ def main():
         score = (2 if d.get("atlas_note") else 0) + (1 if rank in ("docg", "doca", "grand_cru", "pago") else 0) + (1 if level == "region" else 0)
         twin_pool.append((lat, score, pid, cc))
 
-    n = 0
+    n, missing = 0, "--missing" in sys.argv
     for r in index:
         pid, cc, bbox = r[1], r[2], r[6]
         f = where.get(pid)
         if not f:
             continue
         d = details[f][pid]
+        if missing and "near_town" in d:
+            continue
         lat, lon = d.get("lat"), d.get("lon")
         if lat is None or lon is None:
             lat, lon = (bbox[1] + bbox[3]) / 2, (bbox[0] + bbox[2]) / 2

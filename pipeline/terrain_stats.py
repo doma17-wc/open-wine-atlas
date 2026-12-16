@@ -17,6 +17,7 @@ Slope and aspect are only stored when the cells are 35 m or finer; on coarser gr
 
 Run:  python pipeline/terrain_stats.py           (tiles are cached in raw/dem/, so a rerun is quick)
       python pipeline/terrain_stats.py --only FR  (one country)
+      python pipeline/terrain_stats.py --ids-from pipeline/lists/register_updates.json  (the new places)
 """
 import argparse
 import glob
@@ -276,10 +277,15 @@ def work_chunk(chunk, threads):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="country code")
+    ap.add_argument("--ids-from", help="only the new and redrawn places of this list")
     ap.add_argument("--workers", type=int, default=8, help="threads per process (downloads)")
     ap.add_argument("--procs", type=int, default=os.cpu_count() or 4)
     args = ap.parse_args()
     index = json.load(open(os.path.join(DATA, "search.json"), encoding="utf-8"))
+    if args.ids_from:
+        spec = json.load(open(args.ids_from, encoding="utf-8"))
+        only = {x["id"] for x in spec["new"] + spec["redraw"]}
+        index = [r for r in index if r[1] in only]
     files = sorted(glob.glob(os.path.join(DATA, "details-*.json")))
     details = {f: json.load(open(f, encoding="utf-8")) for f in files}
     where = {pid: f for f, dd in details.items() for pid in dd}

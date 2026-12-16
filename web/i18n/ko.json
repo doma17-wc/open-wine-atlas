@@ -1865,5 +1865,11 @@
  "In {parent}:": "{parent}:",
  "From north to south": "북쪽에서 남쪽으로",
  "From west to east": "서쪽에서 동쪽으로",
- "Show it": "보기"
+ "Show it": "보기",
+ "A Vino de Pago is a single estate. The map shows the whole municipality it lies in, not the estate itself.": "비노 데 파고는 단일 농장입니다. 지도에는 농장 자체가 아니라 농장이 있는 지방자치단체 전체가 표시됩니다.",
+ "The whole municipality is drawn. The estate covers only a small part of it.": "지방자치단체 전체를 그렸습니다. 농장은 그중 작은 일부입니다.",
+ "The communes of the specification are drawn whole, but some of them are only partly inside the area.": "생산 규정에 있는 코무네를 전체로 그렸지만, 일부 코무네는 구역에 일부만 포함됩니다.",
+ "These are the plots of the former Languedoc Montpeyroux. The new AOC is smaller, about 600 ha in four communes; its own plots will replace them here.": "이것은 이전 랑그도크 몽페루의 필지입니다. 새 AOC는 네 코무네에 걸쳐 약 600 ha로 더 작으며, 앞으로 새 필지로 바뀝니다.",
+ "Italy, Spain and the United States: registered or redrawn since the sources above": "이탈리아, 스페인, 미국: 위 출처 이후에 등록되거나 다시 그린 것",
+ "Estate": "농장"
 }
