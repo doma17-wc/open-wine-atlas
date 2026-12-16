@@ -105,6 +105,11 @@ async function onSession(session, ev) {
       if (!error && data) return O.setPreview(data.access === true, data.unread || 0);
       return S.sb.rpc("is_admin").then(({ data: a }) => O.setPreview(a === true, 0));
     }, () => {});
+    // the Classroom tab: teachers and members of a class; until it is in the database, the atlas team only
+    if (O.setClassroom) S.sb.rpc("classroom_access").then(({ data, error }) => {
+      if (!error && data) return O.setClassroom(data.teacher === true || data.member === true);
+      return S.sb.rpc("is_admin").then(({ data: a }) => O.setClassroom(a === true));
+    }, () => {});
     rerender();
     touchSeen();
     // two quick questions the first time: what you study, and your Passport
@@ -119,6 +124,7 @@ async function onSession(session, ev) {
   } else if (!u && S.user) {
     S.user = null; S.profile = null; S.founding = null; S.sync = "idle"; stopPolling(); rerender();
     if (O.setPreview) O.setPreview(false);
+    if (O.setClassroom) O.setClassroom(false);
     window.dispatchEvent(new CustomEvent("owa:auth", { detail: { signedIn: false } }));
   } else if (ev === "INITIAL_SESSION") rerender();
 }

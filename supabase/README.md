@@ -53,6 +53,18 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   derives from the answers. Today puts tastings, notes and compare before Study for a member who is here for work and
   not for an exam. The admin page reads the totals from `admin_purposes()`.
 
+* `migrations/20261216180000_classroom.sql` (not applied yet on 16 December 2026) and `web/classroom.js`: the Classroom.
+  A teacher (the atlas team, or an email in `classroom_teachers`) makes classes; students join with a code or the link
+  `/?class=<code>`; work holds its questions, so every student answers the same ones; a course is work used in several
+  classes, each with its own days (`class_dates`); `class_results` keeps what a student answered. Teachers write their
+  own questions (`class_questions`), for their classes only. Every table is closed to the browser; the page calls the
+  `classroom_*` functions, which check who is asking. A teacher sees the name a student chose for the class, when the
+  student was last there and the answers to the work, nothing else; leaving a class deletes the student's results.
+  `classroom_access()` tells `web/account.js` whether to show the tab. Until the migration is applied only the team sees
+  it, with the example class, which lives on the device. Before it opens to teachers: translate the texts of
+  `web/classroom.js` (it is not in `pipeline/i18n_extract.py` yet), add the Classroom to the privacy page and the terms,
+  and decide the price for schools.
+
 **Preview features (3 December 2026).** The study plan (exam, exam date, daily plan), practice tests, levels,
 study progress on the map, the event and structured part of a tasting note, notebook folders and question reports
 show only while `OWA.preview` is on. `web/account.js` turns it on after sign-in when `study_preview()` answers
