@@ -3,7 +3,7 @@
 // A teacher makes classes, students join with a code, the teacher sets work (questions from the atlas, from the lessons
 // or written by the teacher) and sees what the class knows. A course is work prepared once and used in several classes,
 // each with its own days. Every student of every class answers the same questions; study.js makes them and plays them.
-// The data lives in supabase/migrations/20261216180000_classroom.sql, behind functions that check who is asking.
+// The data lives in supabase/migrations/20261216132726_classroom.sql, behind functions that check who is asking.
 //
 // In private preview: the tab shows for the atlas team, for the teachers it invited, and for members who joined a class.
 // The example class (DEMO) lives on the device only: the same screens with invented students, to try everything without
