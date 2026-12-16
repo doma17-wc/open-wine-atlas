@@ -66,6 +66,35 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   until it opens, planned for 12 January 2027. On the admin page the team gives single teachers access by email
   (`admin_classroom_teacher_add`) and opens it to every signed-in member (`admin_classroom_open`). Before opening:
   "Teachers we invite" in `web/terms.html`, "by invitation" in `web/privacy.html`, and the price for schools.
+
+**Preview features (3 December 2026).** The study plan (exam, exam date, daily plan), practice tests, levels,
+study progress on the map, the event and structured part of a tasting note, notebook folders and question reports
+show only while `OWA.preview` is on. `web/account.js` turns it on after sign-in when `study_preview()` answers
+access (the invited testers and `public.admins`), and off at sign-out. Everyone else sees the dashboard as coming soon. Everything they save lives in the existing
+`atlas_items` rows (kind `study`, item `plan`; extra fields on `tasting` and `note` items), so they need no change
+to the database, except the question reports above. To open them to every member, replace the `preview()` and
+`PREVIEW` checks in `web/study.js` and `web/index.src.html`, translate the new texts and add the reports to the
+privacy page.
+
+The browser reads the project URL and the publishable key from `web/config.js`, with two switches: `accountsOpen`
+(sign-in, profile, sync) and `foundingOpen` (the Founding form). Both stay `false` until the email settings below
+are done; meanwhile My atlas, the notebook and the study work on the device, and /founding says it opens soon.
+
+## Status (21 October 2026, opened the same evening)
+
+Project `budizvexjzlbzzcmlaey` ("Open Wine Atlas", Zurich). Applied: the waitlist, accounts and study migrations;
+the `founding` function is deployed with JWT verification off. Done since: delete_my_account(), Resend domain and key, the function secret, SMTP, URL configuration and email
+templates; both switches are on. The steps, for a new project:
+
+1. In the SQL editor, run the `delete_my_account()` part of `20261018010000_accounts.sql` (the API refused to apply
+   a statement that deletes from `auth.users` without a confirmation, so it was left out).
+2. Resend: verify `openwineatlas.com` (DNS records at GoDaddy) and create an API key.
+3. Edge Functions > Secrets: `RESEND_API_KEY`.
+4. The Authentication settings below.
+5. `web/config.js`: `accountsOpen: true`, `foundingOpen: true`, then rebuild and deploy.
+
+## Settings made in the Supabase dashboard
+
 * Authentication > URL configuration: Site URL `https://openwineatlas.com`; redirect URLs
   `https://openwineatlas.com/**`, `https://open-wine-atlas.vercel.app/**`, `https://open-wine-atlas-*-wncr.vercel.app/**`.
 * Authentication > Emails > SMTP: Resend (`smtp.resend.com`, port 465, user `resend`, password = Resend API key),
