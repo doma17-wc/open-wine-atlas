@@ -105,6 +105,11 @@ async function onSession(session, ev) {
       if (!error && data) return O.setPreview(data.access === true, data.unread || 0);
       return S.sb.rpc("is_admin").then(({ data: a }) => O.setPreview(a === true, 0));
     }, () => {});
+    // the Classroom tab: teachers and members of a class; until it is in the database, the atlas team only
+    if (O.setClassroom) S.sb.rpc("classroom_access").then(({ data, error }) => {
+      if (!error && data) return O.setClassroom(data.teacher === true || data.member === true);
+      return S.sb.rpc("is_admin").then(({ data: a }) => O.setClassroom(a === true));
+    }, () => {});
     rerender();
     touchSeen();
     // two quick questions the first time: what you study, and your Passport
@@ -119,6 +124,7 @@ async function onSession(session, ev) {
   } else if (!u && S.user) {
     S.user = null; S.profile = null; S.founding = null; S.sync = "idle"; stopPolling(); rerender();
     if (O.setPreview) O.setPreview(false);
+    if (O.setClassroom) O.setClassroom(false);
     window.dispatchEvent(new CustomEvent("owa:auth", { detail: { signedIn: false } }));
   } else if (ev === "INITIAL_SESSION") rerender();
 }
@@ -490,8 +496,10 @@ function wire() {
   };
   const cc = $("acct-clear-cancel");
   if (cc) cc.onclick = () => { S.confirmClear = false; rerender(); };
-  $("acct-export").onclick = () => {
-    const blob = new Blob([JSON.stringify({ app: "Open Wine Atlas", exported: new Date().toISOString(), kind: "backup", version: 1, profile: S.profile, saved: MY.saved, journal: MY.journal, notes: MY.notes, compare: MY.compare, study: MY.study, tools: MY.tools }, null, 1)], { type: "application/json" });
+  $("acct-export").onclick = async () => {
+    // the Classroom lives in the database only: the classes, the results in them, and a teacher's courses and questions
+    let classroom; if (O.store.get("classroom") === "1") try { const { data } = await S.sb.rpc("classroom_me"); classroom = data || undefined; } catch (e) {}
+    const blob = new Blob([JSON.stringify({ app: "Open Wine Atlas", exported: new Date().toISOString(), kind: "backup", version: 1, profile: S.profile, saved: MY.saved, journal: MY.journal, notes: MY.notes, compare: MY.compare, study: MY.study, tools: MY.tools, classroom }, null, 1)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "open-wine-atlas.json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   };
   const del = $("acct-delete"), delEmail = $("acct-del-email");

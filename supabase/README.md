@@ -57,6 +57,20 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   derives from the answers. Today puts tastings, notes and compare before Study for a member who is here for work and
   not for an exam. The admin page reads the totals from `admin_purposes()`.
 
+* `migrations/20261216132726_classroom.sql` (applied on 16 December 2026) and `web/classroom.js`: the Classroom.
+  A teacher (the atlas team, or an email in `classroom_teachers`) makes classes; students join with a code or the link
+  `/?class=<code>`; work holds its questions, so every student answers the same ones; a course is work used in several
+  classes, each with its own days (`class_dates`); `class_results` keeps what a student answered. Teachers write their
+  own questions (`class_questions`), for their classes only. Every table is closed to the browser; the page calls the
+  `classroom_*` functions, which check who is asking. A teacher sees the name a student chose for the class, when the
+  student was last there and the answers to the work, nothing else; leaving a class deletes the student's results.
+  `classroom_access()` tells `web/account.js` whether to show the tab. When the database does not know
+  the functions, the team gets the example class, which lives on the device.
+* `migrations/20261216143448_classroom_invite.sql` (applied on 16 December 2026): the Classroom is hidden from members
+  until it opens, planned for 12 January 2027. On the admin page the team gives single teachers access by email
+  (`admin_classroom_teacher_add`) and opens it to every signed-in member (`admin_classroom_open`). Before opening:
+  "Teachers we invite" in `web/terms.html`, "by invitation" in `web/privacy.html`, and the price for schools.
+
 **Preview features (3 December 2026).** The study plan (exam, exam date, daily plan), practice tests, levels,
 study progress on the map, the event and structured part of a tasting note, notebook folders and question reports
 show only while `OWA.preview` is on. `web/account.js` turns it on after sign-in when `study_preview()` answers

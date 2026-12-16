@@ -229,6 +229,13 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       <div class="sp-chat"><div id="fbThreads" class="sp-threads"></div><div id="fbThread" class="sp-thread"><p class="sub" style="margin:0">Choose a conversation.</p></div></div>
     </section>
 
+    <section class="sec card" id="cls">
+      <div class="sec-h"><h2>Classroom <span id="clCount" style="color:var(--muted)"></span></h2><p>For teachers and their classes. While it is hidden, only the people listed here, the students who joined with their class code, and the atlas team see it. Add an email before or after the person creates an account. No email is sent.</p></div>
+      <div class="sp-t" id="clState" style="border-top:0;padding-top:0"></div>
+      <form class="sp-add" id="clAdd"><input type="email" id="clEmail" required maxlength="254" placeholder="teacher@example.com" aria-label="Email of the teacher"><input id="clNote" maxlength="200" placeholder="Note, e.g. name of the school" aria-label="Note"><button type="submit">Give access</button><span id="clSay" class="sub" role="status"></span></form>
+      <div id="clTeachers"></div>
+    </section>
+
     <section class="sec card">
       <div class="sec-h"><h2>Question reports <span id="qrepCount" style="color:var(--muted)"></span></h2><p>Study questions a member reported as wrong. Check the question against its source, then mark it fixed or dismiss it.</p></div>
       <div id="qreports"></div>
@@ -358,7 +365,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     if (e1 || e2) { $("updated").textContent = "could not load"; console.warn(e1 || e2); return; }
     USERS = users || [];
     renderKpis(o); renderChart(o); renderActive(o); renderFunnel(o); renderLists(o, await names()); renderUsers();
-    loadReports(); loadPosts(); loadQuestionReports(); loadTesters(); loadThreads();
+    loadReports(); loadPosts(); loadQuestionReports(); loadTesters(); loadThreads(); loadClassroom();
     sb.rpc("admin_purposes").then(({ data, error }) => renderPurposes(error ? null : data), () => renderPurposes(null));
     $("updated").textContent = "updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
@@ -503,6 +510,44 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       '<button data-sp-del="' + esc(t.email) + '">Remove access</button></span></div>').join("")
       : '<p class="sub" style="margin:0">No testers yet.</p>';
   }
+  // ---------- the Classroom: hidden or open, and the teachers who see it while it is hidden
+  async function loadClassroom() {
+    const { data, error } = await sb.rpc("admin_classroom");
+    if (error) { $("clTeachers").innerHTML = '<p class="sub" style="margin:0">The Classroom is not in the database yet.</p>'; $("clState").innerHTML = ""; $("clCount").textContent = ""; return; }
+    const list = data.teachers || [], many = (k, one) => n(k) + " " + one + (k === 1 ? "" : one === "class" ? "es" : "s");
+    $("clCount").textContent = "· " + many(data.classes, "class") + ", " + many(data.students, "student");
+    $("clState").innerHTML = data.open
+      ? '<span class="pill">Open</span><span>Every signed-in member sees the Classroom and can make classes.</span><span class="rep-acts"><button data-cl-open="0">Hide it again</button></span>'
+      : '<span class="pill w">Hidden</span><span>Members do not see the Classroom.</span><span class="rep-acts"><button data-cl-open="1">Open to everyone</button></span>';
+    $("clTeachers").innerHTML = list.length ? list.map((t) => '<div class="sp-t"><b>' + esc(t.email) + "</b>" +
+      (t.name ? '<span class="sub">' + esc(t.name) + "</span>" : "") +
+      (t.user_id ? '<span class="pill">' + (t.last_seen ? "seen " + ago(t.last_seen) : "has an account") + "</span>" : '<span class="pill w">no account yet</span>') +
+      (t.classes ? '<span class="sub">' + many(t.classes, "class") + ", " + many(t.students, "student") + "</span>" : "") +
+      (t.note ? '<span class="sub">' + esc(t.note) + "</span>" : "") +
+      '<span class="rep-acts"><button data-cl-del="' + esc(t.email) + '">Remove access</button></span></div>').join("")
+      : '<p class="sub" style="margin:0">No teachers yet.</p>';
+  }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-cl-open], [data-cl-del]"); if (!b) return;
+    const opens = b.dataset.clOpen, label = b.textContent;
+    if (b.dataset.confirm !== "1") {
+      b.dataset.confirm = "1"; b.textContent = opens === "1" ? "Click again: all members will see it" : opens === "0" ? "Click again to hide it" : "Click again to remove";
+      setTimeout(() => { if (b.isConnected && !b.disabled) { b.dataset.confirm = ""; b.textContent = label; } }, 6000); return;
+    }
+    b.disabled = true;
+    const { error } = opens != null ? await sb.rpc("admin_classroom_open", { p_open: opens === "1" }) : await sb.rpc("admin_classroom_teacher_remove", { p_email: b.dataset.clDel });
+    if (error) { b.textContent = "Could not save"; return; }
+    loadClassroom();
+  });
+  document.addEventListener("submit", async (e) => {
+    if (e.target.id !== "clAdd") return;
+    e.preventDefault();
+    const em = $("clEmail").value.trim().toLowerCase(), say = $("clSay");
+    say.textContent = "Adding…";
+    const { error } = await sb.rpc("admin_classroom_teacher_add", { p_email: em, p_note: $("clNote").value.trim() });
+    if (error) { say.textContent = /check|violates/.test(error.message) ? "That email does not look right." : "Could not add: " + error.message; return; }
+    say.textContent = em + " sees the Classroom after signing in, or after reloading the page."; $("clEmail").value = ""; $("clNote").value = ""; loadClassroom();
+  });
   async function loadThreads() {
     const { data, error } = await sb.rpc("admin_study_threads");
     if (error) { $("fbThreads").innerHTML = ""; $("fbThread").innerHTML = SP_OFF; $("fbCount").textContent = ""; return; }

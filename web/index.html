@@ -874,6 +874,8 @@ body.quizzing .mcrumbs, body.quizzing .sheet, body.quizzing #tag, body.quizzing 
   .dash-head .dash-ctl { margin: 0 52px 0 0; gap: 4px; }
   .dash-head .dash-tabs { order: 3; flex: 1 0 100%; flex-wrap: nowrap; gap: 4px; }
   .dash-head .dash-tabs button { flex: 1 1 0; min-width: 0; box-sizing: border-box; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* four sections: each as wide as its word */
+  .dash-head .dash-tabs:has(button:nth-child(4)) button { flex: 1 1 auto; padding-left: 8px; padding-right: 8px; }
   .dash-card > .x { top: calc(8px + var(--sat)); right: 12px; }
   .dash-sub { padding: 10px 16px 0; }
   .today-go b { font-size: 22px; }
@@ -1332,7 +1334,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "b62a6699b7";
+const DATA_V = "aab6a17aa6";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -5496,10 +5498,14 @@ const TOOLS = [
   { id: "records", sec: "today", name: N_("Records"), desc: N_("The highest, steepest, largest and northernmost wine places."), on: false },
   { id: "vintages", sec: "today", name: N_("Vintage chart"), desc: N_("Vintage scores for the classic regions."), on: false, modal: true },
 ].filter((t) => WEB || !t.web);
-const SECTIONS = [["today", N_("Today")], ["library", N_("Library")], ["study", N_("Study")]];
+const SECTIONS = [["today", N_("Today")], ["library", N_("Library")], ["study", N_("Study")], ["classroom", N_("Classroom")]];
+// the Classroom (classroom.js) is in private preview: the atlas team, the teachers it invited and the members of a class
+// (account.js asks the database after sign-in)
+let CLASSROOM = store.get("classroom") === "1";
+function setClassroom(on) { on = !!on; if (on === CLASSROOM) return; CLASSROOM = on; store.set("classroom", on ? "1" : "0"); if (!$("dash").hidden) renderHead(); }
 const toolOn = (t) => (MY.tools && typeof MY.tools[t.id] === "boolean" ? MY.tools[t.id] : t.on);
 const toolsIn = (sec) => TOOLS.filter((t) => t.sec === sec && toolOn(t));
-const secOf = (v) => ({ saved: "library", journal: "library", notebook: "library", compare: "library", study: "study", account: "account" }[v] || "today");
+const secOf = (v) => ({ saved: "library", journal: "library", notebook: "library", compare: "library", study: "study", classroom: "classroom", account: "account" }[v] || "today");
 let dashTab = "overview", dashPrefill = null, libLast = "saved";
 const EXP = { q: "", cc: "", level: "", top: false, sort: "name", dir: 1, limit: 150 };
 function openDash(tab, prefillId) {
@@ -5526,7 +5532,7 @@ $("dashTabs").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-sec]"); if (!b) return;
   const sec = b.dataset.sec;
   if (sec === "today") return goView("overview");
-  if (sec === "study") return goView("study");
+  if (sec === "study" || sec === "classroom") return goView(sec);
   const lib = toolsIn("library");
   goView(lib.some((t) => t.id === libLast) ? libLast : (lib[0] || TOOLS[0]).id);
 });
@@ -5565,7 +5571,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-th
 // the head: sections with at least one tool on, the tools of the open section, the tool picker and the account
 function renderHead() {
   const sec = secOf(dashTab);
-  const secs = SECTIONS.filter(([k]) => k === "today" || toolsIn(k).length || k === sec);
+  const secs = SECTIONS.filter(([k]) => k === "today" || (k === "classroom" ? CLASSROOM && WEB : toolsIn(k).length) || k === sec);
   $("dashTabs").innerHTML = secs.map(([k, l]) => '<button role="tab" data-sec="' + k + '" aria-selected="' + (k === sec) + '">' + esc(t_(l)) + "</button>").join("");
   const sub = $("dashSub");
   if (sec === "library") {
@@ -5589,7 +5595,7 @@ function renderDash() {
   if (secOf(dashTab) === "library") libLast = dashTab;
   renderHead();
   const body = $("dashBody");
-  body.innerHTML = ({ overview: dashToday, tools: dashTools, saved: dashSaved, journal: dashJournal, notebook: dashNotebook, compare: dashCompare, explore: dashExplore, records: dashRecords, account: dashAccount, study: dashStudy }[dashTab] || dashToday)();
+  body.innerHTML = ({ overview: dashToday, tools: dashTools, saved: dashSaved, journal: dashJournal, notebook: dashNotebook, compare: dashCompare, explore: dashExplore, records: dashRecords, account: dashAccount, study: dashStudy, classroom: dashClassroom }[dashTab] || dashToday)();
   if (dashTab === "study" && window.OWA_STUDY) window.OWA_STUDY.wire();
   if (dashTab === "records") wireRecords();
   if (dashTab === "journal") wireJournal();
@@ -6325,6 +6331,19 @@ function dashStudy() {
   loadStudy().then(() => { if (dashTab === "study" && !$("dash").hidden) renderDash(); });
   return '<p class="lead">' + t_("Loading…") + "</p>";
 }
+// the Classroom lives in /classroom.js, loaded the first time it is opened
+let crLoading = null;
+function loadClassroom() {
+  if (!WEB || window.OWA_CLASSROOM) return Promise.resolve();
+  return crLoading || (crLoading = new Promise((ok) => {
+    const sc = document.createElement("script"); sc.src = jsUrl("/classroom.js"); sc.async = true; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc);
+  }));
+}
+function dashClassroom() {
+  if (window.OWA_CLASSROOM) return window.OWA_CLASSROOM.render();
+  loadClassroom().then(() => { if (window.OWA_CLASSROOM && dashTab === "classroom" && !$("dash").hidden) renderDash(); });
+  return '<p class="lead">' + t_("Loading…") + "</p>";
+}
 function dashAccount() {
   if (window.OWA_ACCOUNT) return window.OWA_ACCOUNT.render();
   loadAccount().then(() => { if (dashTab === "account" && !$("dash").hidden) renderDash(); });
@@ -6342,6 +6361,7 @@ if (WEB) {
     loadPassport, loadForum, openCommunity, openThread, openNotes,
     // for import.js
     norm, openModal, closeModal, COUNTRY_EN,
+    setClassroom,
     NOTE_MAX, labelOf, loadWines, get PROD() { return PROD; }, get WINES() { return WINES; }, get winesOf() { return winesOf; },
     // the panel now shows something else: late answers for the place that was open are dropped
     sheetChanged: () => { sheetToken++; } };
@@ -6429,6 +6449,8 @@ map.on("load", async () => {
     if (WEB && QS.has("study")) openDash("study");
     // the tasting notes: /notes redirects to /?n=all, one wine is /?n=<LWIN number>; a place in the address comes first
     if (WEB && QS.get("n") && !hid) openNotes(/^\d{7}$/.test(QS.get("n")) ? { wine: QS.get("n") } : {});
+    // an invitation to a class: /?class=VOUGEOT-K7M2A
+    if (WEB && QS.get("class")) loadClassroom().then(() => { if (window.OWA_CLASSROOM) { window.OWA_CLASSROOM.join(QS.get("class")); openDash("classroom"); } });
     if (WEB && QS.get("t")) openThread(QS.get("t"));
     else if (WEB && QS.get("c")) { const c = QS.get("c"); openCommunity(byId.has(c) ? { place: c } : ["study", "grapes", "vintages", "trade"].includes(c) ? { room: c } : { place: null, room: null }); }
     // a link to #<place id> followed inside the open map (or an edited address) flies there too;

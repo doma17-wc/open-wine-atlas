@@ -59,6 +59,8 @@ function countAnswer(key, ok) {
   s.today.n++;
   s.stats.answered++; if (ok) s.stats.right++;
   if (s.stats.days[s.stats.days.length - 1] !== today) { s.stats.days.push(today); if (s.stats.days.length > 400) s.stats.days = s.stats.days.slice(-400); }
+  // a question a teacher wrote for a class (classroom.js) is not in the atlas: it counts for the day, not for the review
+  if (/^c:/.test(key)) { save(); return; }
   const c = s.cards[key] || { b: 0, n: 0, ok: 0 };
   c.n++; if (ok) c.ok++;
   c.b = ok ? Math.min(BOX_DAYS.length - 1, c.b + 1) : 1;
@@ -492,6 +494,8 @@ async function start(title, qs, back, opts) {
   if (!qs.length) { O.toast(t_("Not enough data here for a quiz yet. Try a larger region.")); return; }
   QZ = { title, qs, i: 0, right: 0, missed: [], back, answered: false };
   clearInterval(ticker);
+  // the work of a class: the same questions for everyone, each answer kept in its place, and the result handed back
+  if (opts && opts.cls) { QZ.cls = opts.cls; QZ.log = opts.cls.rights; }
   if (opts && opts.minutes) { QZ.test = { t0: Date.now(), ends: Date.now() + opts.minutes * 60e3 }; ticker = setInterval(tick, 1000); }
   if (opts && opts.game) {
     QZ.game = Object.assign({ score: 0, streak: 0, best: 0 }, opts.game);
@@ -509,7 +513,8 @@ function stop(toStudy) {
   O.quizMode(false);
   window.OWA_QUIZ_CLICK = null;
   const el = $("quiz"); if (el) el.hidden = true;
-  const back = QZ && QZ.back; QZ = null;
+  const back = QZ && QZ.back, cls = QZ && QZ.cls; QZ = null;
+  if (toStudy && cls) return cls.back();
   if (toStudy) { VIEW = back || VIEW; O.openDash("study"); }
 }
 function frameFor(q) {
@@ -632,6 +637,8 @@ function slowMap() {
 }
 function skipQ() {
   clearTimeout(mapWatch);
+  // class work keeps all its questions: a skipped one comes back at the end
+  if (QZ.cls) { QZ.qs.push(QZ.qs.splice(QZ.i, 1)[0]); return show(); }
   QZ.qs.splice(QZ.i, 1);
   if (!QZ.qs.length) return stop(true);
   if (QZ.i >= QZ.qs.length) return finish();
@@ -642,6 +649,7 @@ function answer(ok, chosen, pts, note) {
   QZ.answered = true;
   clearTimeout(mapWatch); { const s = $("qz-slow"); if (s) s.remove(); }
   const q = QZ.qs[QZ.i], el = card(), G = QZ.game;
+  if (QZ.cls && q.at != null) QZ.log[q.at] = !!ok;
   if (G) { gameCount(ok); G.streak = ok ? G.streak + 1 : 0; G.score += pts != null ? pts : ok ? 1 : 0; if (ok) QZ.right++; save(); }
   else { countAnswer(q.key, ok); if (ok) QZ.right++; else QZ.missed.push(q.key); }
   if (q.kind === "clues") { QZ.cl = q.clues.length; const l = $("qz-cl"); if (l) l.innerHTML = cluesHtml(q); const c = el.querySelector('[data-qz="clue"]'); if (c) c.remove(); }
@@ -690,7 +698,7 @@ function answer(ok, chosen, pts, note) {
     '<div class="qz-row"><button class="primary" data-qz="next">' + (last ? t_("See your score") : t_("Next")) + " →</button>" +
     // in a new tab: the quiz stays where it is, and the places opened are there to read afterwards
     (name ? '<a class="ghost" href="' + esc(location.pathname + location.search + "#" + encodeURIComponent(q.place)) + '" target="_blank" rel="noopener">' + t_("Open {name}", { name: esc(name) }) + " ↗</a>" : "") + "</div>" +
-    (preview() && !G ? '<button type="button" class="qz-rep" data-qz="report">' + t_("Report an error in this question") + "</button>" : "");
+    (preview() && !G && !/^c:/.test(q.key) ? '<button type="button" class="qz-rep" data-qz="report">' + t_("Report an error in this question") + "</button>" : "");
   el.classList.add("answered");
   f.querySelector('[data-qz="next"]').focus({ preventScroll: true });
   // one movement at most, and only now that the card has its final height
@@ -732,6 +740,14 @@ function finish() {
   hud(null);
   if (QZ.game) return gameEnd();
   const el = card(), n = QZ.qs.length, pct = Math.round(100 * QZ.right / n);
+  if (QZ.cls) {
+    el.innerHTML = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + '</span><button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' +
+      '<div class="qz-end"><b>' + QZ.right + " / " + n + '</b><span id="qz-cls" role="status"></span></div>' +
+      '<div class="qz-row"><button class="primary" data-qz="study">' + t_("Back to your class") + "</button>" +
+      (QZ.missed.length ? '<button class="ghost" data-qz="missed">' + t_("Try the {n} misses again", { n: QZ.missed.length }) + "</button>" : "") + "</div>";
+    if (!QZ.cls.over) { QZ.cls.over = true; Promise.resolve(QZ.cls.done(QZ.log.slice())).then((txt) => { const x = $("qz-cls"); if (x && txt) x.textContent = txt; }, () => {}); }
+    return;
+  }
   // a practice test: questions left unanswered count as missed, and the result is kept with the study plan
   if (QZ.test) {
     const pl = ST().plan;
@@ -760,6 +776,10 @@ function paywallHtml() {
     t_("An account opens the full study: every lesson, every quiz and the full review, without a daily limit."), "study_limit");
 }
 async function missedAgain() {
+  if (QZ.cls) {
+    const miss = new Set(QZ.missed), again = QZ.qs.filter((q) => miss.has(q.key)).map(mixed), cls = QZ.cls, t = QZ.title;
+    QZ = null; return start(t, again, null, { cls });
+  }
   const keys = QZ.missed.slice(), title = QZ.title, back = QZ.back;
   const qs = (await Promise.all(keys.map(fromKey))).filter(Boolean);
   QZ = null; start(title, qs, back);
@@ -963,7 +983,8 @@ const topKey = (k) => !k || /^g:[A-Z]{2}$/.test(k);
 // hard = premier cru climats and single vineyards too, closer values to compare, options from the same area.
 // Each level falls back to the next when a region has too few places for it.
 const DIFFS = [["easy", N_("Easy")], ["medium", N_("Medium")], ["hard", N_("Hard")]];
-const diff = () => { const d = ST().plan.diff; return d === "easy" || d === "hard" ? d : "medium"; };
+let DIFF_SET = null; // the level a teacher picked for a piece of class work, while its questions are made
+const diff = () => { const d = DIFF_SET || ST().plan.diff; return d === "easy" || d === "hard" ? d : "medium"; };
 const SEP = () => ({ easy: 2, medium: 1, hard: 0.6 })[diff()];
 let FOCUS = new Set();
 function levelPool(recs, min) {
@@ -2199,7 +2220,80 @@ window.addEventListener("owa:auth", () => {
   VIEW = Object.assign({}, VIEW, { pay: false });
   if (O.tab === "study") O.renderDash();
 });
-window.OWA_STUDY = { render, wire, loadData, member, get quiz() { return QZ; },
+// ---------- for the Classroom (classroom.js)
+// the options of a question in a new order
+function mixed(q) {
+  if (q.kind !== "mc" || q.two) return Object.assign({}, q);
+  const right = q.options[q.answer], options = shuffle(q.options.slice());
+  return Object.assign({}, q, { options, answer: options.indexOf(right) });
+}
+// the region a question belongs to, for the teacher's table: Burgundy, Piedmont, the country when it has no regions
+function regionOf(id) {
+  const p = (id && O.byId.has(id) && O.pathOf(id)) || [];
+  return p.length ? nameOf(p[Math.min(1, p.length - 1)]) : "";
+}
+// a region as the reader's language writes it (nameOf gives the English or local name)
+const shownOf = (k) => (/^g:[A-Z]{2}$/.test(k) && !/^en/.test(O.LOCALE) ? O.cname(k.slice(2)) : t_(nameOf(k)));
+// what a teacher can choose from: every region of the paths with the larger areas inside it, and the general subjects
+async function workScopes() {
+  await loadData();
+  const cnt = (k) => (O.tnode(k) || [])[4] || 0;
+  const list = [];
+  DATA.paths.filter((p) => p.scope && p.scope.length).forEach((p) => p.scope.forEach((k) => {
+    if (!O.tnode(k)) return;
+    list.push({ k, name: shownOf(k), kids: (O.kidsOf(k) || []).filter((c) => cnt(c) >= 3 && O.tnode(c)).sort((a, b) => cnt(b) - cnt(a)).slice(0, 24).map((c) => ({ k: c, name: shownOf(c) })) });
+  }));
+  return { regions: list, subjects: DATA.paths.filter((p) => !(p.scope && p.scope.length)).map((p) => ({ k: "p:" + p.id, name: p.title })) };
+}
+// questions for a piece of class work: { scopes: tree keys and "p:" subjects, kinds: map | data | lessons, n, diff, not: keys already used }
+async function makeWork({ scopes, kinds, n, diff: level, not }) {
+  await loadData();
+  const keys = scopes.filter((k) => !/^p:/.test(k)), subj = new Set(scopes.filter((k) => /^p:/.test(k)).map((k) => k.slice(2))), used = new Set(not || []);
+  const recs = keys.length ? placesIn(keys) : [], inside = new Set(recs.map((r) => r[1]));
+  await detailsFor(recs);
+  const plainQ = (q, r) => { const o = { k: q.key, kind: q.kind, q: q.q, r: r || regionOf(q.place) }; ["options", "answer", "explain", "place", "frame", "map"].forEach((f) => { if (q[f] != null && q[f] !== "") o[f] = q[f]; }); return o; };
+  const piles = [];
+  // the data questions: with the places the lessons talk about first, at the level the teacher picked
+  const focus = new Set(); DATA.paths.forEach((p) => focusOf(p).forEach((id) => { if (inside.has(id)) focus.add(id); }));
+  const was = FOCUS;
+  DIFF_SET = level || "medium"; FOCUS = focus;
+  try {
+    const pool = recs.length ? levelPool(recs, 12) : [];
+    const drill = (ks) => (pool.length ? buildDrill(pool, ks, n + used.size + 4, focus).filter((q) => !used.has(q.key)).map((q) => plainQ(q)) : []);
+    if (kinds.includes("map")) piles.push(drill(MAP_KINDS));
+    if (kinds.includes("data")) piles.push(drill(ALL_KINDS.filter((k) => !MAP_KINDS.includes(k))));
+  } finally { DIFF_SET = null; FOCUS = was; }
+  // the written questions: those about a place inside the regions, and all of a general subject
+  if (kinds.includes("lessons") || !recs.length) {
+    const qs = [];
+    DATA.paths.forEach((p) => p.lessons.forEach((l) => l.questions.forEach((q) => {
+      if (used.has("l:" + l.id + ":" + q.id)) return;
+      if (subj.has(p.id)) qs.push(plainQ(lessonQ(l, q), p.title));
+      else if (q.place && inside.has(q.place)) qs.push(plainQ(lessonQ(l, q)));
+    })));
+    piles.push(shuffle(qs));
+  }
+  const out = [], seen = new Set();
+  for (let any = true; any && out.length < n;) {
+    any = false;
+    for (const p of piles) {
+      while (p.length && out.length < n) { const q = p.shift(); any = true; if (seen.has(q.k) || seen.has(q.q + (q.place || ""))) continue; seen.add(q.k); seen.add(q.q + (q.place || "")); out.push(q); break; }
+    }
+  }
+  return out;
+}
+// play the work of a class: done(rights) gets one true or false per question, in the order given, and answers with
+// the line to show under the score; back() returns to the class. A map question whose place is no longer in the
+// atlas is not asked and counts as right.
+function playWork(title, questions, { done, back }) {
+  const rights = questions.map((q) => q.kind === "find" && !O.byId.has(q.place));
+  const qs = questions.map((q, i) => {
+    const r = q.place && O.byId.has(q.place) ? q.place : null;
+    return mixed({ key: q.k || "c:" + i, kind: q.kind, q: q.q, options: q.options, answer: q.answer, explain: q.explain || (r && q.kind === "find" ? lies(O.byId.get(r)) : ""), place: r, frame: q.frame, map: r ? q.map || (q.kind === "find" ? "find" : undefined) : undefined, at: i });
+  }).filter((q, i) => !rights[i]);
+  detailsFor(qs.map((q) => O.byId.get(q.place)).filter(Boolean)).catch(() => {}).then(() => start(title, qs, null, { cls: { rights, done, back, over: false } }));
+}
+window.OWA_STUDY = { render, wire, loadData, member, get quiz() { return QZ; }, workScopes, makeWork, playWork, regionOf,
   // for the tests of the question builders
   _test: { GEN, buildDrill, testQs, drillQs, typedOk, placesIn, detailsFor, tfQs, sigQ, get DATA() { return DATA; } } };
 loadData().catch(() => {});
