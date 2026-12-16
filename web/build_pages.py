@@ -236,7 +236,7 @@ def main():
             children_by_name.setdefault(norm(r[5]), []).append(r)
 
     nodes = tree["nodes"]
-    parent_of = {}
+    parent_of = dict(tree.get("main", {}))  # a grand cru of several communes: the village with the largest part
     for k, v in nodes.items():
         for c in v[3] or []:
             parent_of.setdefault(c, k)
