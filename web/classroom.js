@@ -168,6 +168,9 @@ function classForm() {
     '<div class="cr-row"><button class="' + P + '" type="submit">' + (c.id ? t_("Save") : t_("Make the class")) + "</button>" + btn("cancel", t_("Cancel")) + (c.id ? btn("delclass", t_("Delete this class"), { id: c.id, cls: L + " cr-danger" }) : "") + "</div></form>";
 }
 
+// the message a teacher sends to the class. "Your place is paid" only when a school has Premium for this teacher.
+const invite = (c) => [t_("Hello everyone,"), t_("our class is now on Open Wine Atlas. Open this link and join with your name:"), location.origin + "/?class=" + c.code,
+  (O.plan && O.plan.open && O.plan.why === "class" ? t_("Your place is paid, you only need an account.") : t_("You only need an account.")) + " " + t_("You must be 18 or over.")].join("\n\n");
 // --- one class
 function classView() {
   const c = classOf(S.id); if (!c) { S.view = "home"; return home(); }
@@ -175,9 +178,10 @@ function classView() {
   if (S.form && S.form.kind === "usecourse") return back("class", esc(c.name), c.id) + useCourseForm(c);
   const h = back("home", t_("All classes")) + head(esc(c.name), [nStudents(c.students) + ".", c.next_at ? t_("Next class: {day}.", { day: fmtDT(c.next_at) }) : "", c.exam_on ? t_("Exam: {day}.", { day: fmtD(c.exam_on) }) : ""].filter(Boolean).map(esc).join(" "),
     btn("editclass", t_("Change"), { id: c.id }) + btn("usecourse", t_("Use a course"), { id: c.id }) + btn("setwork", t_("Set work"), { id: c.id, cls: P }));
-  const share = box(t_("Join code"), '<p class="cr-code">' + esc(c.code) + '</p><p class="note">' + t_("Students open My atlas, Classroom, and type the code. Or send them the link.") + '</p><div class="cr-row">' + btn("copylink", t_("Copy the link"), { id: c.id }) + (S.demo ? "" : btn("newcode", t_("Make a new code"), { id: c.id, cls: L })) + "</div>");
+  const ms = S.cls ? S.cls.members : [];
+  const share = box(t_("Join code"), '<p class="cr-code">' + esc(c.code) + '</p><p class="note">' + t_("Students open My atlas, Classroom, and type the code. Or send them the link.") + '</p><div class="cr-row">' + (S.demo ? "" : btn("copymsg", t_("Copy a message for the class"), { id: c.id, cls: ms.length ? "" : P })) + btn("copylink", t_("Copy the link"), { id: c.id }) + (S.demo ? "" : btn("newcode", t_("Make a new code"), { id: c.id, cls: L })) + "</div>");
   if (!S.cls) return h + '<p class="lead">' + t_("Loading…") + "</p>";
-  const T = tally(S.cls), ms = S.cls.members;
+  const T = tally(S.cls);
   const cell = (x) => { if (!x) return '<td class="cr-c"><span>–</span></td>'; const p = pct(x); return '<td class="cr-c"><span class="' + (p < 50 ? "lo" : p < 65 ? "mid" : "") + '" title="' + esc(t_("{a} of {b}", { a: x[0], b: x[1] })) + '">' + p + "</span></td>"; };
   const avg = (r) => { const s = [0, 0]; T.per.forEach((m) => { const x = m.get(r); if (x) { s[0] += x[0]; s[1] += x[1]; } }); return s[1] ? pct(s) : "–"; };
   const knows = !ms.length ? "" : box(t_("What the class knows"), (T.regions.length ? "" : '<p class="note">' + t_("This fills in when the first student finishes a piece of work.") + "</p>") +
@@ -401,6 +405,7 @@ const ACT = {
   cancel: () => { S.form = null; draw(); },
   delclass: (b, id) => sure(b, id, () => { S.form = null; S.view = "home"; act(() => api("delete_class", { p_class: id }), t_("Class deleted.")); }),
   copylink: (b, id) => copy(location.origin + "/?class=" + classOf(id).code, t_("Link copied.")),
+  copymsg: (b, id) => copy(invite(classOf(id)), t_("Message copied.")),
   newcode: (b, id) => sure(b, "code" + id, () => act(() => api("new_class_code", { p_class: id }), t_("New code. The old one no longer works."))),
   removestudent: (b, id) => sure(b, id, () => act(() => api("remove", { p_class: S.id, p_user: id }))),
   side: (b, id) => { S.side = S.side === id ? "" : id; draw(); },

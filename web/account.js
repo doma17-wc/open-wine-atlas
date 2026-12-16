@@ -105,6 +105,7 @@ async function onSession(session, ev) {
       if (!error && data) return O.setPreview(data.access === true, data.unread || 0);
       return S.sb.rpc("is_admin").then(({ data: a }) => O.setPreview(a === true, 0));
     }, () => {});
+    planRefresh();
     // the Classroom tab: teachers and members of a class; until it is in the database, the atlas team only
     if (O.setClassroom) S.sb.rpc("classroom_access").then(({ data, error }) => {
       if (!error && data) return O.setClassroom(data.teacher === true || data.member === true);
@@ -124,6 +125,7 @@ async function onSession(session, ev) {
   } else if (!u && S.user) {
     S.user = null; S.profile = null; S.founding = null; S.sync = "idle"; stopPolling(); rerender();
     if (O.setPreview) O.setPreview(false);
+    planRefresh();
     if (O.setClassroom) O.setClassroom(false);
     window.dispatchEvent(new CustomEvent("owa:auth", { detail: { signedIn: false } }));
   } else if (ev === "INITIAL_SESSION") rerender();
@@ -148,7 +150,7 @@ function nudge() {
   try { n = JSON.parse(localStorage.getItem(NUDGE_KEY)) || {}; } catch (e) {}
   if (Date.now() - (n.t || 0) < 14 * 864e5) return;
   const kinds = [];
-  if (!S.founding && !(window.OWA_APP && window.OWA_APP.native)) kinds.push("founding"); // not in the store apps
+  if (!S.founding && !(O.plan && O.plan.open) && !(window.OWA_APP && window.OWA_APP.native)) kinds.push("founding"); // not in the store apps
   if (!S.profile.studying) kinds.push("study");
   if (!kinds.length) return;
   const k = kinds.find((x) => x !== n.k) || kinds[0];
@@ -172,6 +174,21 @@ async function loadProfile() {
   if (error) ({ data, error } = await S.sb.from("profiles").select(cols + ",newsletter,newsletter_at").eq("id", S.user.id).maybeSingle());
   if (error) ({ data, error } = await S.sb.from("profiles").select(cols).eq("id", S.user.id).maybeSingle());
   if (!error) { S.profile = data || {}; S.fav = [...(S.profile.favourite_places || [])]; S.why = null; S.pfPur = null; }
+}
+// the plan on the account page
+function planLine() {
+  const P = O.plan || {}; if (!P.open) return "";
+  const day = P.until ? O.planDay(P.until) : "";
+  const txt = P.why === "launch" ? t_("Premium is open for you until {day}.", { day })
+    : P.why === "paid" ? (P.renews ? t_("You have Premium. It renews on {day}.", { day }) : t_("You have Premium until {day}.", { day }))
+    : P.why === "class" ? t_("You have Premium through your class until {day}.", { day })
+    : P.why === "team" ? t_("You have Premium by invitation.") : t_("You are on the Atlas plan.");
+  return '<div class="fm-reserve"><div><b>' + t_("Your plan") + "</b><span>" + esc(txt) + "</span></div>" + (O.NATIVE ? "" : '<a class="mini-btn" href="/premium?from=account">' + t_("See Premium") + "</a>") + "</div>";
+}
+// Premium: open or not, and whether this member has it
+function planRefresh() {
+  if (!O.setPlan || !S.sb) return;
+  S.sb.rpc("premium_status").then(({ data, error }) => { if (!error && data) O.setPlan(data); }, () => {});
 }
 async function loadFounding() {
   const { data } = await S.sb.rpc("my_founding");
@@ -381,7 +398,8 @@ function signedIn() {
   const favs = S.fav.map((id) => O.placeOf(id)).filter(Boolean);
   return '<div class="acct-card"><div class="acct-who"><span class="acct-av">' + esc(initial()) + "</span><div><b>" + esc(p.display_name || t_("Your profile")) + "</b><span>" + esc(S.user.email) + "</span></div>" +
     (S.founding ? '<span class="badge-f">' + (S.founding.founding ? t_("Founding Member · spot {n}", { n: S.founding.spot }) : t_("On the list")) + "</span>" : "") + "</div>" +
-    (S.founding ? "" : '<div class="fm-reserve"><div><b>' + t_("Become a Founding Member") + "</b><span>" +
+    planLine() +
+    (S.founding || (O.plan && O.plan.open) ? "" : '<div class="fm-reserve"><div><b>' + t_("Become a Founding Member") + "</b><span>" +
       t_("For the first 1,000. Reserve your spot with this account: a numbered Founding badge and first access to every new tool. We email you about them, and you can leave the list at any time.") +
       '</span></div><button class="primary" id="acct-founding">' + t_("Reserve my spot") + "</button></div>") +
     '<div class="row"><span class="acct-sync' + (S.sync === "error" ? " err" : "") + '" id="acct-sync">' + esc(syncText()) + '</span><button class="mini-btn" id="acct-syncnow">' + t_("Sync now") + "</button>" +

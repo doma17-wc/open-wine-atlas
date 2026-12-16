@@ -229,6 +229,13 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       <div class="sp-chat"><div id="fbThreads" class="sp-threads"></div><div id="fbThread" class="sp-thread"><p class="sub" style="margin:0">Choose a conversation.</p></div></div>
     </section>
 
+    <section class="sec card" id="prem">
+      <div class="sec-h"><h2>Premium</h2><p>The Premium and Classroom pages, the gold buttons and the 10 answers a day. While it is hidden, only the atlas team sees them.</p></div>
+      <div class="sp-t" id="prState" style="border-top:0;padding-top:0"></div>
+      <p class="sub" id="prInfo" style="margin:8px 0 0"></p>
+      <p class="sub" style="margin:12px 0 0">See it yourself: <a href="/premium">the Premium page</a>, <a href="/classroom">the Classroom page</a>, <a href="/?plan=launch">the map between 12 and 25 January</a>, <a href="/?plan=free">the map as a free member after that</a>, <a href="/?plan=off">back to normal</a>.</p>
+    </section>
+
     <section class="sec card" id="cls">
       <div class="sec-h"><h2>Classroom <span id="clCount" style="color:var(--muted)"></span></h2><p>For teachers and their classes. While it is hidden, only the people listed here, the students who joined with their class code, and the atlas team see it. Add an email before or after the person creates an account. No email is sent.</p></div>
       <div class="sp-t" id="clState" style="border-top:0;padding-top:0"></div>
@@ -365,7 +372,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     if (e1 || e2) { $("updated").textContent = "could not load"; console.warn(e1 || e2); return; }
     USERS = users || [];
     renderKpis(o); renderChart(o); renderActive(o); renderFunnel(o); renderLists(o, await names()); renderUsers();
-    loadReports(); loadPosts(); loadQuestionReports(); loadTesters(); loadThreads(); loadClassroom();
+    loadReports(); loadPosts(); loadQuestionReports(); loadTesters(); loadThreads(); loadClassroom(); loadPremium();
     sb.rpc("admin_purposes").then(({ data, error }) => renderPurposes(error ? null : data), () => renderPurposes(null));
     $("updated").textContent = "updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
@@ -524,9 +531,30 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
       (t.user_id ? '<span class="pill">' + (t.last_seen ? "seen " + ago(t.last_seen) : "has an account") + "</span>" : '<span class="pill w">no account yet</span>') +
       (t.classes ? '<span class="sub">' + many(t.classes, "class") + ", " + many(t.students, "student") + "</span>" : "") +
       (t.note ? '<span class="sub">' + esc(t.note) + "</span>" : "") +
+      (t.premium_until ? '<span class="pill' + (t.premium_until < new Date().toISOString().slice(0, 10) ? " w" : "") + '">Premium until ' + esc(t.premium_until) + ", " + (t.seats ? n(t.seats) + " students" : "all students") + "</span>" : "") +
+      '<form class="sp-add" data-cl-prem="' + esc(t.email) + '" style="margin:0"><input type="date" name="until" aria-label="Premium until" value="' + esc(t.premium_until || "") + '"><input type="number" name="seats" min="1" max="5000" placeholder="Students" aria-label="Number of students paid for" value="' + esc(t.seats || "") + '" style="width:110px"><button type="submit">Save Premium</button></form>' +
       '<span class="rep-acts"><button data-cl-del="' + esc(t.email) + '">Remove access</button></span></div>').join("")
       : '<p class="sub" style="margin:0">No teachers yet.</p>';
   }
+  // Premium: hidden, opens by itself on its date, or open now. The database refuses to open it while nobody can pay.
+  async function loadPremium() {
+    const { data: p, error } = await sb.rpc("admin_premium");
+    if (error) { $("prState").innerHTML = '<p class="sub" style="margin:0">Premium is not in the database yet.</p>'; return; }
+    const d = (x) => x ? new Date(x).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" }) : "no date";
+    const btns = [["hidden", "Hide it"], ["auto", "Open on " + d(p.opens_at)], ["open", "Open now"]].filter(([k]) => k !== p.mode);
+    $("prState").innerHTML = '<span class="pill' + (p.phase === "closed" ? " w" : "") + '">' + (p.phase !== "closed" ? "Open" : p.mode === "auto" ? "Opens on " + d(p.opens_at) : "Hidden") + "</span>" +
+      "<span>" + (p.phase === "launch" ? "Open to every account until " + d(new Date(new Date(p.launch_until) - 1000)) + "." : p.phase === "regular" ? "Normal price." : "Visitors see nothing of it.") + "</span>" +
+      '<span class="rep-acts">' + btns.map(([k, t]) => '<button data-pr-mode="' + k + '"' + (k !== "hidden" && !p.pay_ready ? " disabled" : "") + ">" + t + "</button>").join("") + "</span>";
+    $("prInfo").textContent = (p.pay_ready ? "" : "It cannot open yet: payment is not connected. ") + n(p.paying || 0) + " paying member" + (p.paying === 1 ? "" : "s") + ".";
+  }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-pr-mode]"); if (!b) return;
+    if (b.dataset.confirm !== "1") { const t = b.textContent; b.dataset.confirm = "1"; b.textContent = "Click again to confirm"; setTimeout(() => { if (b.isConnected && !b.disabled) { b.dataset.confirm = ""; b.textContent = t; } }, 6000); return; }
+    b.disabled = true;
+    const { error } = await sb.rpc("admin_premium_set", { p_mode: b.dataset.prMode });
+    if (error) { b.textContent = /payment/.test(error.message) ? "Payment is not connected yet" : "Could not save"; return; }
+    loadPremium();
+  });
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-cl-open], [data-cl-del]"); if (!b) return;
     const opens = b.dataset.clOpen, label = b.textContent;
@@ -540,6 +568,14 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
     loadClassroom();
   });
   document.addEventListener("submit", async (e) => {
+    const pf = e.target.closest("[data-cl-prem]");
+    if (pf) {
+      e.preventDefault();
+      const b = pf.querySelector("button"); b.disabled = true;
+      const { error } = await sb.rpc("admin_classroom_teacher_premium", { p_email: pf.dataset.clPrem, p_until: pf.elements.until.value || null, p_seats: +pf.elements.seats.value || null });
+      if (error) { b.disabled = false; b.textContent = "Could not save"; return; }
+      return loadClassroom();
+    }
     if (e.target.id !== "clAdd") return;
     e.preventDefault();
     const em = $("clEmail").value.trim().toLowerCase(), say = $("clSay");
