@@ -42,6 +42,11 @@ html = html.replace(/<!-- Vercel Web Analytics -->\s*<script>window\.va[^\n]*\n<
   .replace(/<link rel="canonical"[^>]*>\n?/, "");
 if (/_vercel\/insights|analytics\.ahrefs/.test(html)) throw new Error("analytics still in the page: check the HEAD in web/build_web.py");
 
+// only the map zooms, as in any app: two fingers on a panel, or a tap in a text field, must not enlarge the whole page
+const view = /<meta name="viewport" content="([^"]*)">/;
+if (!view.test(html)) throw new Error("viewport line not found");
+html = html.replace(view, '<meta name="viewport" content="$1, maximum-scale=1, user-scalable=no">');
+
 // the app shell runs before everything else on the page
 const shell = '<script src="app.js"></script>\n';
 html = html.replace(/(<meta charset="utf-8">\n)/, "$1" + shell);
