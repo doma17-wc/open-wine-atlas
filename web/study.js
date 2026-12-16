@@ -172,10 +172,10 @@ const plain = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g
 const givesAway = (name, ans) => { const a = plain(ans); return a.length > 2 && plain(name).includes(a); };
 const grapeName = (g) => String(g).replace(/\s+(N|B|G|Rs|Rg)$/, "").trim();
 function mainGrapes(d) {
-  const w = Array.isArray(d.wines) ? d.wines : [];
-  const set = [...new Set(w.flatMap((x) => x.main || []).map(grapeName))];
+  const w = Array.isArray(d.wines) ? d.wines : [], real = (g) => g && !/^(na|n\/a|-)$/i.test(g); // "na": the register names no grape
+  const set = [...new Set(w.flatMap((x) => x.main || []).map(grapeName).filter(real))];
   if (set.length) return set;
-  if (d.grapes && !/\//.test(d.grapes)) return [grapeName(d.grapes)];
+  if (d.grapes && !/\//.test(d.grapes) && real(grapeName(d.grapes))) return [grapeName(d.grapes)];
   return [];
 }
 
@@ -194,12 +194,15 @@ const GEN = {
   },
   find(r) {
     if (!isArea(r)) return null;
-    const par = parentKey(r[1]);
+    const par = parentKey(r[1]), fr = par && (O.byId.get(par) || (O.tnode(par) && { 6: O.tnode(par)[2] }));
+    // too small to tap when its surroundings are on the screen: asked by its outline instead
+    if (fr && fr[6] && Math.max((r[6][2] - r[6][0]) / ((fr[6][2] - fr[6][0]) || 1), (r[6][3] - r[6][1]) / ((fr[6][3] - fr[6][1]) || 1)) < 0.05) return null;
     return { key: "g:find:" + r[1], kind: "find", q: t_("Find {name} on the map.", { name: nm(r) }), place: r[1], map: "find", frame: par, explain: lies(r) };
   },
   grape(r, pool) {
     const g = mainGrapes(det(r[1]));
-    if (!g.length || g.length > 2) return null;
+    // "Barbera d'Asti", "Bourgogne aligoté": the name of the wine already says the grape
+    if (!g.length || g.length > 2 || g.some((x) => givesAway(r[0], x))) return null;
     const right = g.join(" and ");
     const whose = new Map();
     const wrong = byNear(r, pool).map((x) => [x, mainGrapes(det(x[1]))]).filter(([, x]) => x.length && x.length <= 2 && !x.some((y) => g.includes(y))).map(([x, gs]) => { const o = gs.join(" and "); if (!whose.has(o)) whose.set(o, x); return o; });
@@ -364,15 +367,21 @@ function buildDrill(recs, kinds, n, focus = new Set()) {
   pool.forEach((r) => { tot += weightOf(r) * (focus.has(r[1]) ? 8 : 1); cum.push(tot); });
   const pickW = () => { const x = Math.random() * tot; let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < x) lo = m + 1; else hi = m; } return pool[lo]; };
   const out = [], tried = new Set(), cards = ST().cards, now = Date.now();
+  // a session that does not repeat itself: a place once, the same answer twice at most, no kind of question more than its share
+  const perKind = Math.max(2, Math.ceil(n / Math.min(kinds.length, 5)) + 1), count = (f) => out.filter(f).length;
   for (let guard = 0; out.length < n && guard < n * 40; guard++) {
     const r = pickW(), k = pick1(kinds), id = k + r[1];
     if (tried.has(id)) continue;
     // a question already answered right and not yet due waits for its day in the review: the drill covers new ground first
     const c = cards["g:" + k + ":" + r[1]];
     if (c && c.b >= 2 && c.due > now && guard < n * 25 && Math.random() < 0.8) continue;
+    const strict = guard < n * 25;
+    if (strict && (out.some((x) => x.place === r[1]) || count((x) => x.key.split(":")[1] === k) >= perKind)) continue;
     tried.add(id);
     const q = GEN[k](r, pool);
-    if (q && !out.some((x) => x.key === q.key)) out.push(q);
+    if (!q || out.some((x) => x.key === q.key)) continue;
+    if (strict && q.options) { const a = plain(q.options[q.answer]); if (count((x) => x.options && plain(x.options[x.answer]) === a) >= 2) { tried.delete(id); continue; } }
+    out.push(q);
   }
   return out;
 }
@@ -403,7 +412,9 @@ async function fromKey(key) {
   }
   return null;
 }
-const lessonQ = (l, q) => ({ key: "l:" + l.id + ":" + q.id, kind: "mc", q: q.q, options: q.options, answer: q.answer, explain: q.explain, place: q.place && O.byId.has(q.place) ? q.place : null, from: l.title });
+// the options in a new order each time, so that the answer is remembered and not its position
+const lessonQ = (l, q) => { const options = shuffle(q.options.slice()); return lessonQOf(l, q, options); };
+const lessonQOf = (l, q, options) => ({ key: "l:" + l.id + ":" + q.id, kind: "mc", q: q.q, options, answer: options.indexOf(q.options[q.answer]), explain: q.explain, place: q.place && O.byId.has(q.place) ? q.place : null, from: l.title });
 
 // ---------- the quiz card over the map
 let QZ = null;
@@ -461,7 +472,7 @@ document.addEventListener("click", (e) => {
 const BASES = [["dark", N_("Atlas")], ["light", N_("Paper")], ["satellite", N_("Satellite")], ["topo", N_("Topo")]];
 function stylesHtml() {
   const cur = O.baseMap;
-  return '<div class="qz-styles" role="radiogroup" aria-label="' + esc(t_("Map style")) + '">' + BASES.map(([b, l]) => '<button type="button" role="radio" data-qz-base="' + b + '" aria-checked="' + (cur === b) + '">' + t_(l) + "</button>").join("") + "</div>";
+  return '<div class="qz-styles" role="radiogroup" aria-label="' + esc(t_("Map style")) + '">' + BASES.map(([b, l]) => '<button type="button" role="radio" data-qz-base="' + b + '" aria-checked="' + (cur === b) + '">' + t_(l) + "</button>").join("") + '</div><label class="qz-autol"><input type="checkbox" data-qz-auto' + (autoOn() ? " checked" : "") + ">" + t_("Go to the next question by itself after a right answer") + "</label>";
 }
 function card() {
   let el = $("quiz");
@@ -492,7 +503,7 @@ async function start(title, qs, back, opts) {
   show();
 }
 function stop(toStudy) {
-  clearInterval(ticker); clearTimeout(mapWatch);
+  clearInterval(ticker); clearTimeout(mapWatch); clearTimeout(autoT);
   if (O.quizMark) O.quizMark(null);
   pinsOff(); hud(null);
   O.quizMode(false);
@@ -512,8 +523,34 @@ function frameFor(q) {
     b = [r[6][0] - w, r[6][1] - h, r[6][2] + w, r[6][3] + h]; }
   return b;
 }
+// The map moves only when it has to: is this box inside the free part of the map (under the banner, beside or above the
+// card) and large enough to read? Then it stays where it is.
+function inView(b, min = 0) {
+  const m = O.map; if (!m || !b || !m.project) return false;
+  const c = m.getContainer().getBoundingClientRect(), k = card().getBoundingClientRect(), h = $("qz-hud"), wide = window.innerWidth > 760;
+  const A = m.project([b[0], b[3]]), B = m.project([b[2], b[1]]), top = !wide && h && !h.hidden ? h.getBoundingClientRect().bottom : c.top;
+  const x0 = A.x + c.left, x1 = B.x + c.left, y0 = A.y + c.top, y1 = B.y + c.top;
+  return x0 >= c.left && y0 >= top && x1 <= (wide ? k.left : c.right) && y1 <= (wide ? c.bottom : k.top) && Math.max(x1 - x0, y1 - y0) >= min;
+}
+// the next question on a place: no flight when its surroundings are already on the screen at a useful size
+function frameMap(q) {
+  const r = O.byId.get(q.place), b = r && frameFor(q); if (!b) return;
+  if (r[6] && inView(b, Math.min(window.innerWidth, 900) * 0.45) && inView(r[6], isArea(r) ? 16 : 0)) return;
+  O.fitTo(b, q.map ? "appellation" : r[3]);
+}
+// after a right answer the quiz moves on by itself, unless the member turned that off or touches the answer to read it
+const AUTO_MS = 2400;
+let autoT = 0;
+const autoOn = () => ST().plan.auto !== false;
+function autoStop() { clearTimeout(autoT); autoT = 0; const b = card().querySelector(".qz-auto"); if (b) b.classList.remove("qz-auto"); }
+function autoNext() {
+  const me = QZ, i = QZ.i, b = card().querySelector('#qz-f [data-qz="next"]'); if (!b) return;
+  b.classList.add("qz-auto");
+  autoT = setTimeout(() => { autoT = 0; if (QZ === me && QZ.i === i && QZ.answered && !QZ.ended && !document.hidden) next(); }, AUTO_MS);
+}
 function show() {
   const q = QZ.qs[QZ.i], el = card();
+  clearTimeout(autoT); el.classList.remove("answered"); el.scrollTop = 0;
   QZ.answered = false;
   clearTimeout(mapWatch);
   O.quizMode(q.map === "find" ? "find" : true);
@@ -556,15 +593,15 @@ function show() {
   hud(q);
   // the map: an outlined place for "identify", the area around for "find", the place itself for other questions about a place
   if (q.map) {
-    const b = frameFor(q); if (b) O.fitTo(b, "appellation");
+    frameMap(q);
     if (q.map === "identify") { setTimeout(() => mark(q.place), 50); watchMap(q); }
   }
   // the options of a question on the map, numbered like the buttons
   else if (q.optIds) setTimeout(() => showOptions(q), 30);
   // a question about a place: show the place while the question is read, in its surroundings
   else if (q.place && subjectQ(q)) {
-    const r = O.byId.get(q.place), b = r && frameFor(q);
-    if (b) O.fitTo(b, r[3]);
+    const r = O.byId.get(q.place);
+    frameMap(q);
     if (r) setTimeout(() => mark(q.place), 50);
   }
 }
@@ -627,7 +664,8 @@ function answer(ok, chosen, pts, note) {
   }
   O.quizMode(true);
   if (q.optIds) pinsOff();
-  if (q.place) { mark(q.place); const r = O.byId.get(q.place); if (r && q.map !== "identify" && isArea(r)) O.fitTo(frameFor(q) || r[6], r[3]); }
+  if (q.place) mark(q.place);
+  let look = null; // where the map should go once the answer is written, if the place (and the one chosen) cannot be seen then
   // a wrong answer: say what the chosen option is, so the two can be told apart next time
   let whyNot = "";
   if (!ok && chosen >= 0) {
@@ -637,7 +675,7 @@ function answer(ok, chosen, pts, note) {
       const at = ctrOf(pid), a = O.byId.get(q.place);
       if (at && O.quizPins) {
         O.quizPins([{ n: "✕", at }]);
-        if (a && a[6] && pr[6]) { const b = [Math.min(a[6][0], pr[6][0]), Math.min(a[6][1], pr[6][1]), Math.max(a[6][2], pr[6][2]), Math.max(a[6][3], pr[6][3])], w = Math.max(b[2] - b[0], 0.04) * 0.2, h = Math.max(b[3] - b[1], 0.03) * 0.2; O.fitTo([b[0] - w, b[1] - h, b[2] + w, b[3] + h], "appellation"); }
+        if (a && a[6] && pr[6]) { const b = [Math.min(a[6][0], pr[6][0]), Math.min(a[6][1], pr[6][1]), Math.max(a[6][2], pr[6][2]), Math.max(a[6][3], pr[6][3])], w = Math.max(b[2] - b[0], 0.04) * 0.2, h = Math.max(b[3] - b[1], 0.03) * 0.2; look = { see: [a[6], [at[0], at[1], at[0], at[1]]], to: [b[0] - w, b[1] - h, b[2] + w, b[3] + h], lv: "appellation" }; }
         whyNot = t_("Your answer, {name}, is marked ✕ on the map.", { name: nm(pr) });
       }
     }
@@ -653,9 +691,18 @@ function answer(ok, chosen, pts, note) {
     // in a new tab: the quiz stays where it is, and the places opened are there to read afterwards
     (name ? '<a class="ghost" href="' + esc(location.pathname + location.search + "#" + encodeURIComponent(q.place)) + '" target="_blank" rel="noopener">' + t_("Open {name}", { name: esc(name) }) + " ↗</a>" : "") + "</div>" +
     (preview() && !G ? '<button type="button" class="qz-rep" data-qz="report">' + t_("Report an error in this question") + "</button>" : "");
-  f.querySelector('[data-qz="next"]').focus();
+  el.classList.add("answered");
+  f.querySelector('[data-qz="next"]').focus({ preventScroll: true });
+  // one movement at most, and only now that the card has its final height
+  if (q.place && !ok) {
+    const r = O.byId.get(q.place);
+    if (!look && r && isArea(r)) look = { see: [r[6]], to: frameFor(q) || r[6], lv: r[3] };
+    if (look && !look.see.every((b, i) => inView(b, i ? 0 : 12))) O.fitTo(look.to, look.lv);
+  }
+  if (ok && autoOn() && !last) autoNext();
 }
 function next() {
+  clearTimeout(autoT);
   QZ.flip = false;
   if (QZ.i < QZ.qs.length - 1) {
     if (!QZ.game && leftToday() <= 0) return paywall();
@@ -732,6 +779,8 @@ function onMapClick(e) {
   if (!ids.length) return O.toast(t_("Tap inside an outline."));
   answer(ok, -1);
 }
+document.addEventListener("change", (e) => { const c = e.target.closest && e.target.closest("[data-qz-auto]"); if (c) { ST().plan.auto = c.checked; save(); if (!c.checked) autoStop(); } });
+document.addEventListener("pointerdown", (e) => { if (autoT && e.target.closest && e.target.closest("#quiz") && !e.target.closest('[data-qz="next"]')) autoStop(); }, true);
 document.addEventListener("click", (e) => {
   const sb = e.target.closest("#quiz [data-qz-base]");
   if (sb && O.setBase) { O.setBase(sb.dataset.qzBase); card().querySelectorAll("[data-qz-base]").forEach((x) => x.setAttribute("aria-checked", String(x === sb))); return; }
@@ -755,14 +804,14 @@ document.addEventListener("click", (e) => {
   else if (a === "map-retry" && !QZ.answered) {
     const q = QZ.qs[QZ.i], s = $("qz-slow"); if (s) s.remove();
     if (O.refreshTiles) O.refreshTiles();
-    const bb = frameFor(q); if (bb) O.fitTo(bb, "appellation");
+    const bb = frameFor(q); if (bb) O.fitTo(bb, "appellation"); // asked for: always
     setTimeout(() => mark(q.place), 300); watchMap(q);
   }
   else if (a === "missed") missedAgain();
   else if (a === "mapstyle") {
     QZ.styles = !QZ.styles; b.setAttribute("aria-expanded", String(QZ.styles));
-    const row = card().querySelector(".qz-styles");
-    if (row) row.remove(); else card().querySelector(".qz-h").insertAdjacentHTML("afterend", stylesHtml());
+    const row = card().querySelector(".qz-styles"), al = card().querySelector(".qz-autol");
+    if (row) { row.remove(); if (al) al.remove(); } else card().querySelector(".qz-h").insertAdjacentHTML("afterend", stylesHtml());
   }
   else if (a === "again" && QZ.game) { const G = QZ.game; stop(false); startGame(G.id, G.path); }
   else if (a === "clue") { const q = QZ.qs[QZ.i]; if (QZ.cl < q.clues.length) { QZ.cl++; $("qz-cl").innerHTML = cluesHtml(q); } if (QZ.cl >= q.clues.length) b.disabled = true; }
@@ -1954,6 +2003,14 @@ css.textContent = `
 .qz-o button.ghost, .qz-row .ghost { background: none; color: var(--muted, #8d877c); }
 .qz-f { margin-top: 12px; padding: 10px 12px; border-radius: 10px; border-left: 3px solid var(--line, #2a2a31); background: var(--bg2); font-size: 13.5px; }
 .qz-f.ok { border-left-color: #6f9d5a; } .qz-f.no { border-left-color: #b45f4f; }
+/* phones: the options that were neither chosen nor right step aside, so the question, the answer and the map stay in sight */
+@media (max-width: 760px) { .quiz.answered { max-height: 60vh; } .quiz.answered .qz-o button[data-opt]:not(.right):not(.wrong) { display: none; } .quiz.answered .qz-hint { display: none; }
+  .quiz.answered .qz-q { font-size: 17px; margin-bottom: 8px; } .quiz.answered .qz-o button { padding: 7px 12px; } .quiz.answered .qz-o { gap: 6px; }
+  .quiz.answered .qz-f { margin-top: 8px; padding: 9px 12px; } .qz-f .qz-row { flex-wrap: nowrap; } .qz-f .qz-row > * { min-height: 44px; display: flex; align-items: center; }
+  .qz-f .qz-row .primary { flex: 1 0 auto; justify-content: center; } .qz-f .qz-row a { flex: 0 1 auto; min-width: 0; } }
+.qz-auto { position: relative; overflow: hidden; } .qz-auto::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: currentColor; opacity: .55; transform-origin: left; animation: qz-auto ${AUTO_MS}ms linear both; }
+@keyframes qz-auto { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.qz-autol { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 0 8px; font-size: 13px; color: var(--text2); cursor: pointer; } .qz-autol input { width: 18px; height: 18px; accent-color: var(--gold); }
 .qz-why { margin: 6px 0 0; color: var(--muted, #8d877c); }
 .qz-type { display: flex; gap: 8px; } .qz-type input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line, #2a2a31); background: var(--bg3); color: inherit; font: inherit; }
 .qz-slow { margin: 10px 0 12px; padding: 10px 12px; border: 1px solid var(--gold-line); border-radius: 10px; font-size: 13px; } .qz-slow p { margin: 0 0 8px; } .qz-slow .qz-row { margin: 0; }

@@ -192,10 +192,10 @@
           "id": "q9",
           "q": "What does a gyropalette do?",
           "options": [
-            "Disgorges the bottles",
-            "Adds the dosage",
-            "Riddles hundreds of bottles at once",
-            "Presses whole bunches"
+            "It disgorges the bottles",
+            "It adds the dosage to each bottle",
+            "It turns the bottles for riddling",
+            "It presses the whole bunches"
           ],
           "answer": 2,
           "explain": "Gyropalettes do the work of hand riddling on pupitres, day and night."
@@ -216,7 +216,7 @@
           "id": "q11",
           "q": "What is the taille in Champagne pressing?",
           "options": [
-            "The last 500 litres of juice, fruitier and less fine",
+            "The last part of the juice",
             "The first 2,050 litres of juice",
             "The yeast sediment in the neck",
             "The sugar added at dosage"
@@ -499,7 +499,7 @@
             "A sweet style of Prosecco",
             "A wine aged three years on its lees",
             "The steep hill of Cartizze",
-            "Wine from one commune or one of its hamlets"
+            "Wine from a single commune"
           ],
           "answer": 3,
           "explain": "There are 43 Rive, each a commune or hamlet within the DOCG.",
@@ -510,8 +510,8 @@
           "q": "How does Asti differ from most Prosecco in the way it is made?",
           "options": [
             "It uses the traditional method",
-            "It has a single fermentation of grape must, stopped by chilling",
-            "It is fortified",
+            "It has only one fermentation",
+            "It is fortified with spirit",
             "It is made from dried grapes"
           ],
           "answer": 1,
@@ -548,8 +548,8 @@
           "options": [
             "The second fermentation happens in tank",
             "No yeast is added",
-            "Carbon dioxide is injected",
-            "The lees are removed by filtering in tank, not by disgorgement"
+            "The carbon dioxide is injected at the end",
+            "The wine is filtered, not disgorged"
           ],
           "answer": 3,
           "explain": "The traditional method term requires disgorgement. Transfer method wine may be called bottle-fermented."
@@ -610,10 +610,10 @@
           "id": "q13",
           "q": "Why does tank method wine keep fresh fruit aromas?",
           "options": [
-            "It spends little or no time on its lees",
-            "It is fortified",
-            "It ages in new oak",
-            "It is made from dried grapes"
+            "It spends little time on its lees",
+            "It is fortified with grape spirit",
+            "It ages for months in new oak",
+            "It is made from grapes dried on mats"
           ],
           "answer": 0,
           "explain": "With little lees contact there is little autolysis, so primary fruit leads."
@@ -901,7 +901,7 @@
           "id": "q5",
           "q": "What are caratelli?",
           "options": [
-            "Small sealed barrels used to age Vin Santo",
+            "Small barrels for Vin Santo",
             "Drying racks for Amarone",
             "Baskets for aszú berries",
             "Straw mats used in the Jura"
@@ -940,7 +940,7 @@
           "q": "What is Süssreserve?",
           "options": [
             "A noble rot wine from Austria",
-            "Unfermented grape juice added to sweeten a wine",
+            "Grape juice added to sweeten wine",
             "Grape spirit added during fermentation",
             "The syrup that runs from aszú berries"
           ],
@@ -1030,8 +1030,8 @@
           "options": [
             "A style of Tokaji",
             "A German Prädikat",
-            "A rosé Vin Santo from Sangiovese",
-            "A Jura straw wine"
+            "A rosé Vin Santo",
+            "A straw wine from the Jura"
           ],
           "answer": 2,
           "explain": "Occhio di Pernice is the rosé version of Vin Santo, made mainly from Sangiovese.",
@@ -1323,7 +1323,7 @@
           "options": [
             "A five year old blend",
             "A Madeira heated in an estufa",
-            "Vintage Madeira aged at least 20 years in cask",
+            "Vintage Madeira aged in cask",
             "An unfortified wine of the island"
           ],
           "answer": 2,
@@ -1335,9 +1335,9 @@
           "q": "What is a lagar?",
           "options": [
             "A Port lodge in Vila Nova de Gaia",
-            "A shallow granite trough for treading grapes",
+            "A shallow trough for treading grapes",
             "A cask for tawny Port",
-            "A rack for drying grapes"
+            "A wooden rack for drying the grapes"
           ],
           "answer": 1,
           "explain": "Treading in lagares extracts colour and tannin quickly during the short fermentation."
@@ -1348,7 +1348,7 @@
           "options": [
             "Heating the wine in tanks at 45 to 50°C",
             "Fortifying with spirit of about 77%",
-            "Ageing in casks in warm lofts, heated only by the sun",
+            "Ageing in casks warmed by the sun",
             "Blending several years in a solera"
           ],
           "answer": 2,
@@ -1359,10 +1359,10 @@
           "id": "q11",
           "q": "When may an unfiltered LBV be labelled bottle matured?",
           "options": [
-            "Straight after bottling",
-            "After one year in cask",
+            "Straight after the bottling",
+            "After one year in a small cask",
             "After seven years in wood",
-            "After at least three years in bottle"
+            "After three years in bottle"
           ],
           "answer": 3,
           "explain": "Under IVDP rules the term needs at least three years of ageing in bottle.",
@@ -1617,10 +1617,10 @@
           "id": "q1",
           "q": "Why is Oloroso fortified to about 17% or more?",
           "options": [
-            "To stop flor growing, so the wine ages oxidatively",
-            "To make it sweet",
+            "To stop flor from growing",
+            "To make it sweet and round",
             "To start a second fermentation",
-            "To feed the flor"
+            "To feed the layer of flor"
           ],
           "answer": 0,
           "explain": "Flor cannot survive at that strength, so Oloroso ages in contact with oxygen."
@@ -1682,8 +1682,8 @@
           "options": [
             "Topping up a scale with younger wine",
             "The layer of flor",
-            "The wine drawn from the oldest scale for bottling",
-            "Sun-drying PX grapes"
+            "Drawing wine from the oldest scale",
+            "Drying PX grapes in the sun"
           ],
           "answer": 2,
           "explain": "The saca is drawn from the solera; the rocío is the topping up from the criadera above."

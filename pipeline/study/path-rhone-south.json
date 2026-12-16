@@ -79,7 +79,7 @@
         {
           "id": "q3",
           "q": "What makes Château-Grillet unusual among French appellations?",
-          "options": ["It is the only Rhône appellation for sweet wine", "It is planted only with Marsanne", "It is on the east bank opposite Hermitage", "It is a small Viognier appellation owned by a single estate"],
+          "options": ["It is the only Rhône appellation for sweet wine", "It is planted only with Marsanne", "It is on the east bank opposite Hermitage", "It belongs to a single estate"],
           "answer": 3,
           "explain": "Château-Grillet lies inside the Condrieu area, grows Viognier and belongs to one estate.",
           "place": "fr-inao-a266"
@@ -95,7 +95,7 @@
         {
           "id": "q5",
           "q": "What style of wine does Saint-Péray produce?",
-          "options": ["Red only, from Syrah", "White only, still and sparkling, from Marsanne and Roussanne", "Rosé only, from Syrah", "Sweet white only, from Viognier"],
+          "options": ["Red only, from Syrah", "White only, still and sparkling", "Rosé only, still, from Syrah", "Sweet white only, from Viognier"],
           "answer": 1,
           "explain": "Saint-Péray, the southernmost Northern Rhône appellation, makes only white wine, both still and traditional-method sparkling.",
           "place": "fr-inao-a285"
@@ -342,14 +342,14 @@
         {
           "id": "q1",
           "q": "What is the mistral?",
-          "options": ["A warm, humid wind from the sea", "A cold, dry wind blowing from the north down the valley", "An autumn rain pattern", "A local name for bush-trained vines"],
+          "options": ["A warm, humid wind from the sea", "A cold, dry wind from the north", "An autumn rain pattern", "A local name for bush-trained vines"],
           "answer": 1,
           "explain": "The mistral is a cold, dry northerly wind. It limits rot and mildew but can break shoots."
         },
         {
           "id": "q2",
           "q": "What are galets roulés?",
-          "options": ["Terraces built on steep granite slopes", "Wooden stakes used to train vines", "Large rounded stones that store heat by day and release it at night", "Clay pots used for ageing wine"],
+          "options": ["Terraces built on steep granite slopes", "Wooden stakes used to train the vines", "Large rounded stones that store heat", "Clay pots used for ageing wine"],
           "answer": 2,
           "explain": "Galets roulés are large rounded stones found in parts of Châteauneuf-du-Pape that hold the day's heat.",
           "place": "fr-inao-a267"
@@ -381,7 +381,7 @@
         {
           "id": "q6",
           "q": "On a label, what sits directly above plain Côtes du Rhône Villages in the pyramid?",
-          "options": ["IGP Méditerranée", "Côtes du Rhône Villages with a geographical name, such as Plan de Dieu", "Côtes du Rhône", "Vin de France"],
+          "options": ["IGP Méditerranée with the name of a grape variety", "Villages with a place name, such as Plan de Dieu", "Côtes du Rhône with the name of the producer", "Vin de France"],
           "answer": 1,
           "explain": "Some villages and named areas may add their name, such as Plan de Dieu, Séguret or Sablet. The crus sit above them.",
           "place": "fr-inao-d1709"
@@ -389,7 +389,7 @@
         {
           "id": "q7",
           "q": "Muscat de Beaumes-de-Venise is best described as:",
-          "options": ["A dry white from Viognier", "A traditional-method sparkling wine", "A dry red cru from Grenache", "A vin doux naturel from Muscat à Petits Grains"],
+          "options": ["A dry white from Viognier", "A traditional-method sparkling wine", "A dry red cru from Grenache", "A vin doux naturel from Muscat"],
           "answer": 3,
           "explain": "It is a sweet wine fortified during fermentation, made from Muscat à Petits Grains. The dry red of the village is sold as Beaumes de Venise.",
           "place": "fr-inao-a308"
@@ -649,7 +649,7 @@
         {
           "id": "q5",
           "q": "What does the coastal appellation of Cassis mainly produce?",
-          "options": ["Red wine from Mourvèdre", "Sweet Muscat", "White wine from Marsanne and Clairette", "Sparkling wine from Mauzac"],
+          "options": ["Red wine from Mourvèdre", "Sweet Muscat", "Dry white wine", "Sparkling wine from Mauzac"],
           "answer": 2,
           "explain": "Cassis makes mainly white wine, with Marsanne and Clairette as the leading grapes.",
           "place": "fr-eupdo-PDO-FR-A0396"
@@ -679,7 +679,7 @@
         {
           "id": "q9",
           "q": "How do Provence producers keep their rosé pale?",
-          "options": ["Long maceration on the skins", "Blending red and white wine", "Direct pressing or a short skin contact", "Ageing in new oak"],
+          "options": ["Long maceration on the skins", "Blending red and white wine", "Short contact with the skins", "Ageing in new oak"],
           "answer": 2,
           "explain": "Direct pressing or only a short skin contact limits colour. Early picking and cool fermentation keep the aromas fresh."
         },
@@ -694,7 +694,7 @@
         {
           "id": "q11",
           "q": "Where are crystalline rocks such as schist and granite found in Provence?",
-          "options": ["In the west around Aix", "In the east around the Maures hills", "At Cassis below the cliffs", "In the Alpilles at Les Baux"],
+          "options": ["In the west, around Aix", "In the east, in the Maures", "At Cassis, below the cliffs", "In the Alpilles, at Les Baux"],
           "answer": 1,
           "explain": "The east of Provence, around the Maures hills, has crystalline rocks. The west is mostly limestone."
         },
@@ -909,7 +909,7 @@
         {
           "id": "q4",
           "q": "Picpoul de Pinet is:",
-          "options": ["A sweet Muscat", "A crisp white from Piquepoul grown near the Étang de Thau", "A red from Carignan", "A sparkling wine from Mauzac"],
+          "options": ["A sweet, fortified Muscat", "A crisp white from Piquepoul", "A deep red from old Carignan", "A sparkling wine from Mauzac"],
           "answer": 1,
           "explain": "Picpoul de Pinet is a white wine from Piquepoul, grown beside the Étang de Thau lagoon.",
           "place": "fr-inao-a733"
@@ -941,7 +941,7 @@
         {
           "id": "q8",
           "q": "How is Blanquette méthode ancestrale made?",
-          "options": ["By a second fermentation in tank", "From pure Mauzac, bottled before the first fermentation ends", "By adding grape spirit during fermentation", "By blending still wine with Champagne"],
+          "options": ["By a second fermentation in a closed pressure tank", "It is bottled before the first fermentation ends", "By adding grape spirit while it ferments", "By blending still wine with a little Champagne"],
           "answer": 1,
           "explain": "It is pure Mauzac, bottled while still fermenting so that the fermentation finishes in bottle."
         },
@@ -1004,7 +1004,7 @@
         {
           "id": "q16",
           "q": "What marks the climate of Terrasses du Larzac?",
-          "options": ["Hot, humid sea air", "Frequent fog from the Étang de Thau", "Large differences between day and night temperatures", "The warmest summers in Languedoc"],
+          "options": ["Hot, humid air from the sea", "Frequent fog from the Étang de Thau", "Warm days and cool nights", "The warmest summers in Languedoc"],
           "answer": 2,
           "explain": "Terrasses du Larzac lies towards the Larzac plateau. It is cooler than most of Languedoc, with large day to night temperature swings.",
           "place": "fr-inao-a1042"
@@ -1164,7 +1164,7 @@
         {
           "id": "q1",
           "q": "What is mutage?",
-          "options": ["Drying grapes on straw mats", "Adding grape spirit during fermentation to keep natural sugar", "A second fermentation in bottle", "Adding sugar to the must before fermentation"],
+          "options": ["Drying grapes on straw mats", "Adding grape spirit during fermentation", "A second fermentation in bottle", "Adding sugar to the must before fermentation"],
           "answer": 1,
           "explain": "Mutage stops fermentation with high-strength grape spirit, leaving natural grape sugar in the wine."
         },
@@ -1270,7 +1270,7 @@
         {
           "id": "q15",
           "q": "What does Rimage mean on a bottle of Banyuls?",
-          "options": ["Aged at least 30 months in wood", "A vintage style bottled young to keep its fruit", "Made from white grapes only", "Aged in glass demijohns in the sun"],
+          "options": ["Aged at least 30 months in wood", "Bottled young to keep its fruit", "Made from white grapes only", "Aged in glass demijohns in the sun"],
           "answer": 1,
           "explain": "Rimage is a vintage, reductive style bottled young. 30 months in wood is the Grand Cru rule.",
           "place": "fr-inao-a302"

@@ -121,7 +121,7 @@
             "Grapes from the historic zone",
             "Lower yields and nothing else",
             "A sweet wine from dried grapes",
-            "A longer legal minimum ageing than the standard wine"
+            "A longer legal ageing"
           ],
           "answer": 3,
           "explain": "Riserva means a longer minimum ageing period than the standard wine of the same appellation. Each appellation sets its own figure."
@@ -156,7 +156,7 @@
           "q": "Why were the first Super Tuscans sold outside the DOC system?",
           "options": [
             "They came from outside Toscana",
-            "Their grapes or blends did not fit the DOC rules of the time",
+            "Their blends broke the DOC rules",
             "They were made from dried grapes",
             "They were sparkling wines"
           ],
@@ -220,7 +220,7 @@
             "Law 164 of 1992",
             "The 1963 DOC law",
             "The 1716 edict of Cosimo III",
-            "Law 238 of 2016, the Testo Unico del Vino"
+            "Law 238 of 2016"
           ],
           "answer": 3,
           "explain": "Law 238 of 2016, the Testo Unico del Vino, now governs Italian wine. Law 164 of 1992 created IGT."
@@ -229,7 +229,7 @@
           "id": "q14",
           "q": "How is the climate of the Po Valley best described?",
           "options": [
-            "Cold winters, hot summers and frequent fog",
+            "Cold winters, hot summers, fog",
             "Mediterranean with dry summers",
             "Cool maritime with mild winters",
             "Alpine with short, cool summers"
@@ -585,8 +585,8 @@
           "options": [
             "A sweet frizzante from Moscato",
             "A dry white from Cortese",
-            "A Nebbiolo red from the high Langhe",
-            "A traditional method sparkling wine from Pinot Nero and Chardonnay"
+            "A Nebbiolo red from the high Langhe hills",
+            "A traditional method sparkling wine"
           ],
           "answer": 3,
           "explain": "Alta Langa is Piemonte's traditional method sparkling wine, from Pinot Nero and Chardonnay, with at least 30 months of ageing.",
@@ -596,8 +596,8 @@
           "id": "q14",
           "q": "Why is Barbaresco often more approachable young than Barolo?",
           "options": [
-            "It is blended with Barbera",
-            "Its zone is lower and a little warmer, so Nebbiolo ripens slightly earlier",
+            "It is blended with some Barbera",
+            "Its zone is lower and warmer",
             "It must be aged in barrique",
             "It has no minimum ageing rule"
           ],
@@ -846,7 +846,7 @@
           "id": "q5",
           "q": "What made Bolgheri Sassicaia DOC notable in 2013?",
           "options": [
-            "It was the first Italian DOC dedicated to a single estate",
+            "It was the first DOC for a single estate",
             "It was the first DOCG in Toscana",
             "It was the first IGT in Italy",
             "It was the first DOC for white wine in Toscana"
@@ -1186,8 +1186,8 @@
           "options": [
             "Fermenting whole bunches under carbon dioxide",
             "Ageing wine under a layer of yeast",
-            "Drying grapes after harvest to concentrate sugar and flavour",
-            "Adding grape spirit to stop fermentation"
+            "Drying grapes after the harvest",
+            "Adding grape spirit to stop the fermentation"
           ],
           "answer": 2,
           "explain": "Appassimento dries the grapes in airy lofts for some months, concentrating sugar, acid and flavour."
@@ -1209,10 +1209,10 @@
           "id": "q4",
           "q": "How is Valpolicella Ripasso made?",
           "options": [
-            "By blending Valpolicella with finished Amarone",
-            "By drying grapes on the vine",
-            "By ageing in new barrique for three years",
-            "By refermenting Valpolicella on the pomace left from Amarone or Recioto"
+            "By blending it with finished Amarone",
+            "By drying the grapes on the vine",
+            "By ageing it in new barrique for three years",
+            "By refermenting it on Amarone skins"
           ],
           "answer": 3,
           "explain": "Young Valpolicella is passed over Amarone or Recioto skins and goes through a short second fermentation.",
@@ -1325,9 +1325,9 @@
           "id": "q13",
           "q": "Why do the Soave Classico hills give more concentrated wines than the flat land to the south?",
           "options": [
-            "They are hill sites on volcanic basalt and limestone",
-            "They are irrigated",
-            "They are planted only with Chardonnay",
+            "They lie on volcanic and limestone slopes",
+            "They are irrigated through the summer",
+            "They are planted only with Chardonnay grapes",
             "They lie on the shore of Lake Garda"
           ],
           "answer": 0,
@@ -1580,10 +1580,10 @@
           "id": "q4",
           "q": "What is ponca?",
           "options": [
-            "A sweet wine from dried grapes",
+            "A sweet wine made from dried grapes",
             "A type of cooperative winery",
-            "A cold wind from the Alps",
-            "The layered marl and sandstone soil of Collio and Colli Orientali"
+            "A cold wind blowing down from the Alps",
+            "A soil of marl and sandstone"
           ],
           "answer": 3,
           "explain": "Ponca is the layered marl and sandstone soil of Friuli's best hill sites.",
@@ -1619,8 +1619,8 @@
           "q": "Where is Teroldego Rotaliano grown?",
           "options": [
             "On steep terraces above Bolzano",
-            "In the Collio hills near Gorizia",
-            "On the Campo Rotaliano, a gravel plain north of Trento",
+            "In the Collio hills, near Gorizia",
+            "On a gravel plain north of Trento",
             "On the flat Grave plain of Friuli"
           ],
           "answer": 2,
@@ -1709,7 +1709,7 @@
           "id": "q14",
           "q": "Why do Alto Adige wines combine ripe fruit with fresh acidity?",
           "options": [
-            "Strong sunshine and warm days with cool nights",
+            "Sunny days and cool nights",
             "High yields on the valley floor",
             "Sea breezes from the Adriatic",
             "Volcanic soils"

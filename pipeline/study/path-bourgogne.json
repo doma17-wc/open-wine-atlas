@@ -134,7 +134,7 @@
         {
           "id": "q10",
           "q": "Why is the flat land at the foot of the Côte d'Or rated lower than mid-slope?",
-          "options": ["It faces north", "It is too steep to work", "It may only be planted with Gamay", "It has deeper, richer soils and more frost"],
+          "options": ["It faces north and stays in the shade", "It is too steep to be worked by tractor", "It may only be planted with Gamay grapes", "Its soils are deeper and richer"],
           "answer": 3,
           "explain": "The foot of the slope has richer soils and collects cold air, so it is more prone to frost. Mid-slope sites drain better and get more sun."
         },
@@ -148,7 +148,7 @@
         {
           "id": "q12",
           "q": "What is a négociant in Burgundy?",
-          "options": ["A grower who bottles only his own wine", "A firm that buys grapes, must or wine and sells under its own name", "A grower's cooperative cellar", "An official who tastes wine for the appellation"],
+          "options": ["A grower who bottles only the wine of his own vines", "A firm that buys grapes or wine to sell", "A grower's cooperative cellar", "An official who tastes wines for the appellation"],
           "answer": 1,
           "explain": "A négociant buys grapes, must or wine and sells it under its own name. A domaine grows and bottles its own wine."
         },
@@ -296,7 +296,7 @@
         {
           "id": "q5",
           "q": "Where do the Chablis grands crus lie?",
-          "options": ["On one south-west facing slope on the right bank of the Serein", "On the plateaux above the left bank", "Scattered across both banks", "On flat land beside the river"],
+          "options": ["On one slope on the right bank of the Serein", "On the plateaux high above the left bank of the Serein", "Scattered across both banks of the river", "On flat land beside the river"],
           "answer": 0,
           "explain": "All seven climats share a single hillside on the right bank, facing south-west over the town."
         },
@@ -319,7 +319,7 @@
         {
           "id": "q8",
           "q": "What is La Moutonne?",
-          "options": ["A monopole lying across Vaudésir and Preuses", "A premier cru on the left bank", "The eighth official grand cru climat", "A red wine appellation near Auxerre"],
+          "options": ["A monopole in Vaudésir and Preuses", "A premier cru on the left bank", "The eighth official grand cru climat", "A red wine appellation near Auxerre"],
           "answer": 0,
           "explain": "La Moutonne is not an official climat. It is a monopole that lies across the Vaudésir and Preuses grands crus.",
           "place": "fr-inao-d446"
@@ -342,14 +342,14 @@
         {
           "id": "q11",
           "q": "Which fossil is typical of Kimmeridgian marl?",
-          "options": ["Ammonites of the Lias", "Large sea urchins", "A small oyster, Exogyra virgula", "Coral reef fragments"],
+          "options": ["Large ammonites of the Lias", "Large sea urchins", "A small comma-shaped oyster", "Fragments of a coral reef"],
           "answer": 2,
           "explain": "Kimmeridgian marl is full of the fossils of a small oyster, Exogyra virgula."
         },
         {
           "id": "q12",
           "q": "Why do some Chablis growers spray water on the vines on frosty spring nights?",
-          "options": ["The ice coating shields the buds from colder air", "To wash off mildew spores", "To irrigate in dry springs", "To delay budbreak until summer"],
+          "options": ["The ice coating protects the buds", "It washes off the mildew spores", "It irrigates the vines in dry springs", "It delays budbreak until early summer"],
           "answer": 0,
           "explain": "Water freezes on the buds, and the ice coat protects them from the colder air around it."
         },
@@ -379,7 +379,7 @@
         {
           "id": "q16",
           "q": "Which statement about Chablis Grand Cru is true?",
-          "options": ["It is one appellation covering seven climats", "Each climat is a separate appellation", "It may include Pinot Noir", "It lies on the left bank of the Serein"],
+          "options": ["It is one appellation with seven climats", "Each climat is a separate appellation of its own", "It may include Pinot Noir", "It lies on the left bank of the Serein"],
           "answer": 0,
           "explain": "Chablis Grand Cru is a single appellation with seven climats on the right bank, all Chardonnay.",
           "place": "fr-inao-a147"
@@ -711,7 +711,7 @@
         {
           "id": "q5",
           "q": "How do Pommard and Volnay usually differ in style?",
-          "options": ["Pommard is white and Volnay is red", "Both are light and made for early drinking", "Volnay is the more tannic of the two", "Pommard is sturdier and more tannic, Volnay lighter and more perfumed"],
+          "options": ["Pommard is white and Volnay is red", "Both are light wines made for early release", "Volnay is the more tannic and darker of the two", "Pommard is sturdier, Volnay more perfumed"],
           "answer": 3,
           "explain": "Pommard, with more clay, gives sturdier reds. Volnay, with more limestone, gives lighter, perfumed reds.",
           "place": "fr-inao-a215"
@@ -743,7 +743,7 @@
         {
           "id": "q9",
           "q": "What is Corton-Charlemagne?",
-          "options": ["A red premier cru of Beaune", "A village appellation for red and white", "A blend of red and white grapes", "The white grand cru on the upper part of the hill of Corton"],
+          "options": ["A red premier cru in the commune of Beaune", "A village appellation for both red and white wine", "A blend of red and white grapes", "A white grand cru on the hill of Corton"],
           "answer": 3,
           "explain": "Corton-Charlemagne is a white grand cru from Chardonnay on the upper slopes of the hill of Corton.",
           "place": "fr-inao-a166"
@@ -775,7 +775,7 @@
         {
           "id": "q13",
           "q": "Who founded the Hospices de Beaune?",
-          "options": ["Nicolas Rolin, chancellor to the Duke of Burgundy", "The Cistercians of Cîteaux", "Napoleon Bonaparte", "The emperor Charlemagne"],
+          "options": ["Nicolas Rolin, a duke's chancellor", "The Cistercian monks of Cîteaux Abbey", "Napoleon Bonaparte", "The emperor Charlemagne"],
           "answer": 0,
           "explain": "Nicolas Rolin, chancellor to the Duke of Burgundy, founded the Hospices de Beaune in 1443.",
           "place": "fr-inao-a134"
@@ -942,7 +942,7 @@
         {
           "id": "q8",
           "q": "How does the landscape of the Côte Chalonnaise differ from the Côte d'Or?",
-          "options": ["It is one longer and steeper continuous slope", "It is a flat river plain", "Its vineyards sit on scattered hillsides among other farmland", "It is a high plateau of Portlandian limestone"],
+          "options": ["It is one longer, steeper and unbroken slope of vines", "It is a flat river plain", "Its vineyards are scattered among other farmland", "It is a high plateau of hard Portlandian limestone"],
           "answer": 2,
           "explain": "The Côte Chalonnaise is not a continuous escarpment. Its vineyards are spread over separate hillsides.",
           "place": "fr-inao-d365"
@@ -998,7 +998,7 @@
         {
           "id": "q15",
           "q": "Why are Mâconnais whites usually rounder and riper than those further north?",
-          "options": ["The Mâconnais is warmer and sunnier", "They are made from Aligoté", "They must be aged in new oak", "The soils are volcanic"],
+          "options": ["The Mâconnais is warmer and sunnier", "They are made from Aligoté", "They must all be aged in new oak barrels", "The soils are volcanic"],
           "answer": 0,
           "explain": "The warmer, sunnier Mâconnais gives Chardonnay rounder, riper fruit.",
           "place": "fr-inao-a583"

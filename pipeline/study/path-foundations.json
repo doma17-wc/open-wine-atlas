@@ -78,7 +78,7 @@
         {
           "id": "q4",
           "q": "What does a US AVA such as Napa Valley regulate?",
-          "options": ["The grape varieties that may be planted", "Only the area, with at least 85% of the grapes from it", "Maximum yields per hectare", "Minimum time in oak"],
+          "options": ["The grape varieties that may be planted there", "The area the grapes come from", "Maximum yields per hectare", "The minimum time the wine spends in oak"],
           "answer": 1,
           "explain": "An AVA is purely geographic. It sets no rules on varieties, yields or winemaking.",
           "place": "us-ava-napa_valley"
@@ -94,7 +94,7 @@
         {
           "id": "q6",
           "q": "Under Spanish national rules, what is the minimum ageing for a red Gran Reserva?",
-          "options": ["Two years, with six months in oak", "Three years, with one year in oak", "Five years, with at least 18 months in oak", "Ten years, with five years in oak"],
+          "options": ["Two years, with six months of them in oak", "Three years, with one year of them in oak", "Five years, 18 months of them in oak", "Ten years, with five years in oak"],
           "answer": 2,
           "explain": "A red Gran Reserva needs at least five years of ageing with at least 18 months in oak. Rioja asks for two years in oak.",
           "place": "es-eupdo-PDO-ES-A0117"
@@ -259,7 +259,7 @@
         {
           "id": "q1",
           "q": "Which description fits a continental climate?",
-          "options": ["Small annual temperature range and rain all year", "Large gap between summer and winter, short summers and spring frost risk", "Long dry summers with most rain in winter", "Warm temperatures with no winter at all"],
+          "options": ["Small annual temperature range with rain all year", "A large gap between summer and winter", "Long dry summers with most of the rain in winter", "Warm temperatures with no winter at all"],
           "answer": 1,
           "explain": "Continental climates have a large summer to winter range, short summers, quick autumn cooling and frost risk, as in Chablis.",
           "place": "fr-inao-a146"
@@ -283,7 +283,7 @@
         {
           "id": "q4",
           "q": "Why is a large diurnal range good for quality?",
-          "options": ["Warm nights raise alcohol", "It shortens the growing season", "Cool nights slow the loss of acidity and keep aromas fresh", "It removes the risk of spring frost"],
+          "options": ["Warm nights raise the alcohol and soften the tannins", "It shortens the growing season by several weeks", "Cool nights slow the loss of acidity", "It removes the risk of spring frost"],
           "answer": 2,
           "explain": "Warm days build sugar and colour while cool nights preserve acidity and aroma, as in Mendoza.",
           "place": "ar-world-mendoza"
@@ -291,7 +291,7 @@
         {
           "id": "q5",
           "q": "What makes Valle de Casablanca a cool-climate region?",
-          "options": ["The Humboldt Current with Pacific breezes and fog", "The mistral", "The Gulf Stream", "Shelter from a pine forest"],
+          "options": ["Pacific breezes and fog", "The mistral blowing down from the Andes", "The warm waters of the Gulf Stream", "Shelter from a pine forest"],
           "answer": 0,
           "explain": "The cold Humboldt Current, sea breezes and morning fog cool Casablanca.",
           "place": "cl-world-valle-de-casablanca"
@@ -329,7 +329,7 @@
         {
           "id": "q10",
           "q": "Why is vintage variation usually greatest in cool regions such as the Mosel?",
-          "options": ["Ripening is marginal, so small changes in weather matter a lot", "They have the longest growing seasons", "Irrigation is banned there", "They have Mediterranean climates"],
+          "options": ["Ripening there is only just possible", "They have the longest, hottest growing seasons", "Irrigation is banned there", "They have Mediterranean climates with dry summers"],
           "answer": 0,
           "explain": "In marginal climates a cooler or wetter year can stop grapes ripening fully, so vintages differ more.",
           "place": "de-eupdo-PDO-DE-A1270"
@@ -352,7 +352,7 @@
         {
           "id": "q13",
           "q": "Why do large lakes and rivers moderate vineyard temperatures?",
-          "options": ["They block all wind", "They raise humidity so no frost can form", "They reflect all sunlight away from the vines", "They warm slowly in spring and give back heat in autumn"],
+          "options": ["They block the wind from every side", "They raise humidity so that no frost can form", "They reflect all sunlight away from the vines", "They warm and cool slowly"],
           "answer": 3,
           "explain": "Water changes temperature slowly, so it softens both spring cold and autumn cooling. Rivers such as the Mosel also reflect light."
         },
@@ -373,7 +373,7 @@
         {
           "id": "q16",
           "q": "What style does a cool climate usually give?",
-          "options": ["High alcohol and low acidity", "Lighter body, high acidity and citrus or green fruit", "Deep colour and dried fruit", "Very high tannin and jammy fruit"],
+          "options": ["High alcohol and low acidity", "Light body and high acidity", "Deep colour and dried fruit aromas", "Very high tannin and jammy fruit"],
           "answer": 1,
           "explain": "Grapes ripen slowly in cool climates and keep their acidity, giving lighter wines with fresh fruit."
         }
@@ -468,7 +468,7 @@
         {
           "id": "q3",
           "q": "How do the galets roulés of Châteauneuf-du-Pape help the vines?",
-          "options": ["They add minerals to the wine", "They store heat by day and release it at night", "They hold large amounts of water", "They shelter the vines from the mistral"],
+          "options": ["They add flinty minerals to the taste of the wine", "They store heat and release it at night", "They hold large amounts of water", "They shelter the vines from the mistral wind"],
           "answer": 1,
           "explain": "The large rounded stones store the day's heat and give it back at night.",
           "place": "fr-inao-a267"
@@ -476,7 +476,7 @@
         {
           "id": "q4",
           "q": "How do sprinklers protect buds from spring frost in Chablis?",
-          "options": ["They wash the frost off the buds", "They warm the soil with heated water", "They blow warm air down into the rows", "Water gives off heat as it freezes, holding the bud near 0°C"],
+          "options": ["The water washes the frost off the buds", "They warm the soil with heated water from below", "They blow warm air down into the rows", "Water gives off heat as it freezes"],
           "answer": 3,
           "explain": "As the water freezes it releases heat, and the ice coat keeps the bud near 0°C.",
           "place": "fr-inao-a146"
@@ -484,7 +484,7 @@
         {
           "id": "q5",
           "q": "Why are mid-slope sites often the best in frost-prone areas?",
-          "options": ["They receive the most rain", "Cold air drains past them to the valley floor, and they are less exposed than the hilltop", "They have the richest soils", "They are easiest to harvest by machine"],
+          "options": ["They receive the most rain during the growing season", "Cold air drains past them to the valley floor", "They have the richest soils", "They are the easiest slopes to harvest by machine"],
           "answer": 1,
           "explain": "Cold air flows downhill and pools below, while the hilltop is exposed. Montrachet and Musigny lie mostly mid-slope.",
           "place": "fr-inao-a207"
@@ -508,7 +508,7 @@
         {
           "id": "q8",
           "q": "Why does albariza suit vines in the hot climate of Jerez?",
-          "options": ["It is dark and absorbs heat", "It is pure gravel and drains instantly", "It soaks up winter rain and forms a crust that slows evaporation", "It is volcanic and very fertile"],
+          "options": ["It is dark and absorbs the heat of the sun", "It is pure gravel and drains almost instantly", "It stores winter rain for the summer", "It is volcanic and very fertile"],
           "answer": 2,
           "explain": "Albariza stores winter rain and its baked crust limits water loss in summer.",
           "place": "es-eupdo-PDO-ES-A1483"
@@ -539,14 +539,14 @@
         {
           "id": "q12",
           "q": "Why do steep slopes raise the cost of growing grapes?",
-          "options": ["Vines need more irrigation", "Machines often cannot work them, so pruning and harvest are by hand", "Yields must legally be higher", "Slopes need heavier spraying"],
+          "options": ["The vines need far more irrigation", "Most of the work is done by hand", "Yields must legally be higher on a slope", "Slopes need heavier spraying"],
           "answer": 1,
           "explain": "Steep vineyards are mostly worked by hand, which takes far more labour."
         },
         {
           "id": "q13",
           "q": "How does deep gravel help Cabernet Sauvignon in Pauillac?",
-          "options": ["It is fertile and raises yields", "It holds water and keeps roots shallow", "It drains well and warms quickly, helping a late ripener", "It shades the bunches"],
+          "options": ["It is fertile and raises the yields", "It holds water and keeps the roots shallow", "It drains well and warms quickly", "It shades the bunches"],
           "answer": 2,
           "explain": "Gravel drains freely and warms fast, which helps late-ripening Cabernet Sauvignon in a maritime climate.",
           "place": "fr-inao-a59"
@@ -657,14 +657,14 @@
         {
           "id": "q1",
           "q": "What happens at véraison?",
-          "options": ["The buds open", "The flowers become berries", "The berries soften and change colour", "The grapes are picked"],
+          "options": ["The buds open and the first leaves appear", "The flowers are pollinated and become berries", "The berries soften and change colour", "The grapes are picked"],
           "answer": 2,
           "explain": "Véraison, in July or August in the north, is when berries soften and change colour."
         },
         {
           "id": "q2",
           "q": "What is coulure?",
-          "options": ["Many flowers fail to set into berries", "Berries split after a hail storm", "Grapes freeze on the vine", "Roots are attacked by a louse"],
+          "options": ["Many flowers fail to become berries", "Berries split open after a summer hail storm", "Grapes freeze on the vine", "The roots are attacked by a tiny louse"],
           "answer": 0,
           "explain": "Coulure is poor fruit set after bad weather at flowering. Grenache and Merlot are prone to it."
         },
@@ -679,7 +679,7 @@
         {
           "id": "q4",
           "q": "Which weather turns Botrytis cinerea into noble rot?",
-          "options": ["Constant heavy rain", "Hot, dry wind all day", "Frost soon after budburst", "Misty mornings followed by dry, sunny afternoons"],
+          "options": ["Constant heavy rain through the autumn", "Hot, dry wind blowing all day and night", "Frost soon after budburst", "Misty mornings and sunny afternoons"],
           "answer": 3,
           "explain": "Humid mornings let the fungus grow and dry afternoons stop it turning into grey rot, as in Sauternes.",
           "place": "fr-inao-a75"
@@ -701,7 +701,7 @@
         {
           "id": "q7",
           "q": "Which treatment controls downy mildew?",
-          "options": ["Copper sprays such as Bordeaux mixture", "Sulphur dust", "Grafting onto rootstock", "Sprinklers"],
+          "options": ["Copper sprays", "Sulphur dust", "Grafting onto American rootstock", "Sprinklers"],
           "answer": 0,
           "explain": "Downy mildew is controlled with copper. Sulphur is used against powdery mildew."
         },
@@ -737,14 +737,14 @@
         {
           "id": "q12",
           "q": "Why does a spring frost after budburst cut the crop?",
-          "options": ["Frozen shoots die and the secondary buds that replace them carry less fruit", "It kills the roots", "It stops véraison", "It causes millerandage"],
+          "options": ["The replacement shoots carry less fruit", "The cold kills the roots of the vine for good", "It stops véraison, so the berries stay green", "It causes millerandage"],
           "answer": 0,
           "explain": "The secondary buds that grow after a frost are less fruitful, so the crop falls."
         },
         {
           "id": "q13",
           "q": "Why does an open canopy reduce fungal disease?",
-          "options": ["It raises humidity around the bunches", "It lets air and sun reach the grapes, so the bunches dry faster", "It removes the need for pruning", "It keeps birds away"],
+          "options": ["It raises the humidity around the bunches", "The bunches dry faster after rain", "It removes the need for winter pruning", "It keeps birds away"],
           "answer": 1,
           "explain": "Fungi thrive in damp shade. Air and sunlight dry the bunches and lower the risk."
         },
@@ -758,7 +758,7 @@
         {
           "id": "q15",
           "q": "Why are Champagne grapes picked by hand?",
-          "options": ["The rules require whole bunches, which in practice means hand picking", "Machines are banned throughout France", "The vines are too tall for machines", "Hand picking raises the sugar level"],
+          "options": ["The rules require whole bunches", "Machines are banned throughout France", "The vines are too tall for the machines", "Hand picking raises the sugar level"],
           "answer": 0,
           "explain": "Champagne must be harvested as whole bunches, so black grapes can give clear juice.",
           "place": "fr-eupdo-PDO-FR-A1359"
@@ -848,7 +848,7 @@
         {
           "id": "q1",
           "q": "What is chaptalisation?",
-          "options": ["Adding sugar to make the wine sweeter", "Adding sugar before or during fermentation to raise alcohol", "Adding tartaric acid in hot regions", "Adding sulphur dioxide to protect the wine"],
+          "options": ["Adding sugar to make the finished wine sweeter", "Adding sugar to raise the alcohol", "Adding tartaric acid to wines from hot regions", "Adding sulphur dioxide to protect the wine"],
           "answer": 1,
           "explain": "The added sugar is fermented into alcohol, so the wine gains strength but not sweetness."
         },
@@ -885,7 +885,7 @@
         {
           "id": "q6",
           "q": "How is Amarone della Valpolicella made?",
-          "options": ["From grapes frozen on the vine", "From nobly rotten grapes", "From grapes dried after harvest, then fermented to dryness", "By adding grape spirit during fermentation"],
+          "options": ["From grapes frozen on the vine in winter", "From nobly rotten grapes", "From grapes dried after the harvest", "By adding grape spirit during the fermentation"],
           "answer": 2,
           "explain": "Amarone uses appassimento: grapes dried for months, then fermented dry for a full, high-alcohol red.",
           "place": "it-eupdo-PDO-IT-A0435"
@@ -925,21 +925,21 @@
         {
           "id": "q11",
           "q": "Which statement about press wine is true?",
-          "options": ["It is lighter than free-run wine", "It drains off the skins without any pressure", "It is usually deeper in colour and tannin than free-run wine", "It may only be used for rosé"],
+          "options": ["It is always lighter and softer than free-run wine", "It drains off the skins without any pressure at all", "It has more colour and tannin than free-run wine", "It may only be used for rosé"],
           "answer": 2,
           "explain": "Pressing squeezes more colour and tannin from the skins. Winemakers decide how much to blend back."
         },
         {
           "id": "q12",
           "q": "Why might a winemaker block malolactic conversion?",
-          "options": ["To raise the alcohol", "To add buttery notes", "To deepen the colour", "To keep crisp acidity and fresh fruit, as in many Rieslings"],
+          "options": ["To raise the alcohol", "To add buttery, creamy notes", "To deepen the colour", "To keep crisp acidity"],
           "answer": 3,
           "explain": "Malolactic conversion softens acidity and can add buttery notes, which crisp aromatic whites usually avoid."
         },
         {
           "id": "q13",
           "q": "What is Valpolicella Ripasso?",
-          "options": ["Valpolicella refermented on Amarone or Recioto skins", "A sweet sparkling Valpolicella", "A Valpolicella aged for ten years", "A rosé made from Corvina"],
+          "options": ["Valpolicella refermented on Amarone skins", "A sweet sparkling Valpolicella", "A Valpolicella aged for ten years in large casks", "A rosé made from Corvina"],
           "answer": 0,
           "explain": "Ripasso passes the wine over the dried-grape skins left from Amarone or Recioto, which gives more body.",
           "place": "it-eupdo-PDO-IT-A0446"
@@ -1066,7 +1066,7 @@
         {
           "id": "q3",
           "q": "What is the minimum cellar time for non-vintage Champagne?",
-          "options": ["9 months on the lees", "Three years after bottling", "15 months after bottling, 12 of them on the lees", "6 months on the lees"],
+          "options": ["Nine months after bottling", "Three years after bottling", "15 months after bottling", "Six months after bottling"],
           "answer": 2,
           "explain": "Non-vintage Champagne needs at least 15 months, 12 on the lees. Nine months is the Cava minimum.",
           "place": "fr-eupdo-PDO-FR-A1359"
@@ -1074,7 +1074,7 @@
         {
           "id": "q4",
           "q": "What creates the autumn mists that bring noble rot to Sauternes?",
-          "options": ["The cool Ciron river meeting the warmer Garonne", "The Gulf Stream along the Atlantic coast", "Snowmelt from the Pyrenees", "Fog from the Bay of Biscay"],
+          "options": ["The cool Ciron meeting the warmer Garonne", "The Gulf Stream passing along the Atlantic coast", "Snowmelt from the Pyrenees", "Fog drifting inland from the Bay of Biscay"],
           "answer": 0,
           "explain": "The cool Ciron meets the warmer Garonne, and the mists that form encourage botrytis.",
           "place": "fr-inao-a75"
@@ -1082,7 +1082,7 @@
         {
           "id": "q5",
           "q": "When is grape spirit added in Port making?",
-          "options": ["After fermentation is complete", "During fermentation, leaving natural grape sugar", "Before fermentation begins", "Only once the wine reaches the solera"],
+          "options": ["After the fermentation is complete", "During the fermentation", "Before fermentation begins", "Only once the wine reaches the solera"],
           "answer": 1,
           "explain": "Port is fortified part way through fermentation, which keeps natural sugar. In Sherry any spirit is added after the wine has fermented dry.",
           "place": "pt-eupdo-PDO-PT-A1540"
@@ -1090,7 +1090,7 @@
         {
           "id": "q6",
           "q": "What does flor do to Fino and Manzanilla?",
-          "options": ["It adds sweetness", "It raises the alcohol to 17%", "It protects the wine from oxygen and gives a tangy, bready character", "It gives a deep brown colour"],
+          "options": ["It adds sweetness and a syrupy texture", "It raises the alcohol to about 17%", "It protects the wine from oxygen", "It gives a deep brown colour"],
           "answer": 2,
           "explain": "Flor is a layer of yeast that shields the wine from oxygen. Oloroso is fortified to 17% to stop flor.",
           "place": "es-eupdo-PDO-ES-A1483"
@@ -1138,7 +1138,7 @@
         {
           "id": "q12",
           "q": "How does the making of Sherry differ from Port?",
-          "options": ["Sherry is fortified before fermentation starts", "Sherry is made only from black grapes", "Sherry is aged under flor in the bottle", "Sherry's base wine is fermented to dryness, and any spirit is added afterwards"],
+          "options": ["Sherry is fortified before the fermentation starts", "Sherry is made only from black grapes", "Sherry is aged under flor in the sealed bottle", "Sherry is fortified after fermentation"],
           "answer": 3,
           "explain": "Port is fortified part way through fermentation and stays sweet. Sherry's base wine is fermented dry first."
         },
@@ -1160,7 +1160,7 @@
         {
           "id": "q15",
           "q": "Why is Oloroso fortified to about 17%?",
-          "options": ["To stop flor growing, so the wine ages with oxygen", "To keep the wine pale", "To make the wine sweet", "To help flor grow thicker"],
+          "options": ["To stop flor from growing", "To keep the wine pale and fresh", "To make the wine sweet", "To help the flor grow thicker"],
           "answer": 0,
           "explain": "Flor cannot survive at about 17%, so Oloroso ages oxidatively and gains colour and nutty flavours.",
           "place": "es-eupdo-PDO-ES-A1483"

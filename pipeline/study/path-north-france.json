@@ -82,7 +82,7 @@
           "id": "q4",
           "q": "Why is chalk valued in Champagne's vineyards?",
           "options": [
-            "It drains well but stores water and releases it to the roots in dry spells",
+            "It drains well but stores water for dry spells",
             "It is rich in organic matter and supports high yields",
             "It is dark and absorbs heat, helping grapes ripen",
             "It stops vines from rooting deeply, which lowers acidity"
@@ -104,7 +104,7 @@
             "It has the highest natural acidity of the three main grapes",
             "It gives the most structured, long-lived base wines",
             "It is the only grape that can be machine harvested",
-            "It buds late and ripens early, avoiding spring frost and fitting a short season"
+            "It buds late and ripens early"
           ],
           "answer": 3,
           "explain": "Late budding protects Meunier from spring frost, and early ripening lets it reach maturity in cool sites."
@@ -175,7 +175,7 @@
         {
           "id": "q15",
           "q": "What does RC on a Champagne label mean?",
-          "options": ["A grower who sells Champagne made by a cooperative under their own label", "A house that buys grapes from growers", "A brand owned by a retailer", "A cooperative selling under its own name"],
+          "options": ["A grower selling Champagne made by a cooperative", "A large house that buys its grapes from many growers", "A brand owned by a retailer", "A cooperative selling under its own brand name"],
           "answer": 0,
           "explain": "RC is récoltant coopérateur. A house that buys grapes is NM, a retailer's brand is MA and a cooperative is CM."
         },
@@ -296,7 +296,7 @@
           "q": "What is rosé d'assemblage?",
           "options": [
             "Rosé made by leaving the juice briefly on black grape skins",
-            "Rosé made by blending a little still red wine with white base wine before the second fermentation",
+            "Rosé made by adding red wine to the base wine",
             "Rosé made by adding red wine in the dosage after disgorgement",
             "Rosé made by blending finished rosés from several vintages"
           ],
@@ -320,7 +320,7 @@
           "q": "What is Rosé des Riceys?",
           "options": [
             "A sparkling rosé made from Meunier",
-            "A still rosé made from Pinot Noir in the Aube",
+            "A still rosé from the Aube",
             "A still red wine from Bouzy",
             "A sweet rosé made from Pinot Gris"
           ],
@@ -351,7 +351,7 @@
         {
           "id": "q10",
           "q": "What is the taille?",
-          "options": ["The first and finest juice", "The last 500 litres of juice from a press load, fruitier and less fine", "The sediment removed at disgorgement", "The sugar added in the dosage"],
+          "options": ["The first and finest part of the juice", "The last, less fine part of the juice", "The sediment removed at disgorgement", "The sugar added in the dosage"],
           "answer": 1,
           "explain": "From 4,000 kg of grapes, the first 2,050 litres are the cuvée and the last 500 litres the taille."
         },
@@ -365,7 +365,7 @@
         {
           "id": "q12",
           "q": "Why do Champagne houses keep reserve wines?",
-          "options": ["To make rosé", "To raise the pressure in the bottle", "To keep a non-vintage house style consistent", "To replace the dosage"],
+          "options": ["To give the rosé its colour", "To raise the pressure in the bottle", "To keep the house style steady", "To replace sugar in the dosage"],
           "answer": 2,
           "explain": "Blending in wines from earlier harvests evens out vintage differences in non-vintage Champagne."
         },
@@ -605,7 +605,7 @@
         {
           "id": "q16",
           "q": "Why is Alsace Pinot Gris no longer labelled Tokay?",
-          "options": ["The grape was renamed by ampelographers", "Tokay was the old name for Gewurztraminer", "Alsace banned all grape synonyms in 1962", "The name is protected for the Hungarian Tokaj region"],
+          "options": ["The grape was renamed by ampelographers", "Tokay was the old name for Gewurztraminer", "Alsace banned all grape synonyms in 1962", "The name belongs to Hungary's Tokaj"],
           "answer": 3,
           "explain": "Tokay was phased out by 2007 to protect the name of Tokaj in Hungary."
         }
@@ -701,10 +701,10 @@
           "id": "q2",
           "q": "What does sur lie mean on a Muscadet label?",
           "options": [
-            "The wine stayed on its fine lees over winter and was bottled straight off them",
-            "The wine was aged in new oak barrels",
-            "The wine underwent a second fermentation in the bottle",
-            "The wine was made from grapes affected by noble rot"
+            "It was bottled straight off its fine lees",
+            "It was aged for a year in new oak barrels",
+            "It had a second fermentation in the bottle",
+            "It was made from grapes with noble rot"
           ],
           "answer": 0,
           "explain": "Sur lie Muscadet rests on its fine lees until at least the March after harvest and is bottled without racking, which adds texture."
@@ -809,7 +809,7 @@
         {
           "id": "q14",
           "q": "What does Anjou noir refer to?",
-          "options": ["The red wines of Anjou", "The dark schist soils of the Massif Armoricain in western Anjou", "Black grapes dried for sweet wine", "Cellars cut into tuffeau"],
+          "options": ["The full-bodied red wines of Anjou", "The dark schist of western Anjou", "Black grapes dried for sweet wine", "Cellars cut into the soft tuffeau"],
           "answer": 1,
           "explain": "Anjou noir is the dark schist of western Anjou. Anjou blanc is the pale tuffeau further east."
         },
@@ -921,10 +921,10 @@
           "id": "q2",
           "q": "Where does Montlouis-sur-Loire lie in relation to Vouvray?",
           "options": [
-            "North of Vouvray, on the Loir",
+            "North of Vouvray, on the banks of the Loir",
             "West of Vouvray, on the Vienne",
             "On the same bank, just upstream",
-            "On the south bank of the Loire, facing Vouvray"
+            "On the south bank, facing Vouvray"
           ],
           "answer": 3,
           "explain": "Montlouis-sur-Loire faces Vouvray across the Loire, on the south bank between the Loire and the Cher.",

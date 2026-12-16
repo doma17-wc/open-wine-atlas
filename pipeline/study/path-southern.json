@@ -106,7 +106,7 @@
         {
           "id": "q6",
           "q": "Which description fits classic Hunter Valley Semillon?",
-          "options": ["Late-picked, barrel-fermented and high in alcohol", "Botrytised and sweet", "Blended with Sauvignon Blanc and aged in new oak", "Picked early, unoaked and low in alcohol, gaining toasty notes with age"],
+          "options": ["Late-picked, barrel-fermented and high in alcohol", "Botrytised and sweet", "Blended with Sauvignon Blanc and aged in new oak", "Picked early, unoaked and low in alcohol"],
           "answer": 3,
           "explain": "Hunter Semillon is picked early to avoid harvest rain, made without oak, and develops toast and honey in bottle.",
           "place": "au-world-hunter"
@@ -122,7 +122,7 @@
         {
           "id": "q8",
           "q": "What shapes the climate of Margaret River?",
-          "options": ["Hot inland desert winds", "The Indian Ocean to the west and the Southern Ocean to the south", "High altitude in the Great Dividing Range", "Summer monsoon rain"],
+          "options": ["Hot desert winds blowing from inland", "Two oceans, to the west and south", "High altitude in the Great Dividing Range", "Summer monsoon rain"],
           "answer": 1,
           "explain": "Margaret River is maritime, bordered by the Indian Ocean to the west and the Southern Ocean to the south.",
           "place": "au-world-margaret-river"
@@ -288,7 +288,7 @@
         {
           "id": "q3",
           "q": "What are the Gimblett Gravels?",
-          "options": ["Stony soils on the former bed of the Ngaruroro River", "Volcanic soils on Waiheke Island", "Limestone hills in North Canterbury", "Schist slopes in Central Otago"],
+          "options": ["Stony soils on a former river bed", "Volcanic soils on Waiheke Island", "Limestone hills in North Canterbury", "Steep schist slopes in Central Otago"],
           "answer": 0,
           "explain": "The Gimblett Gravels is an area of deep, free-draining stones left by the Ngaruroro River in Hawke's Bay.",
           "place": "nz-world-hawke-s-bay"
@@ -375,7 +375,7 @@
         {
           "id": "q14",
           "q": "Which is NOT a typical feature of Central Otago?",
-          "options": ["Frost risk", "Schist-derived soils", "Hot, dry summers", "A humid climate moderated by the sea"],
+          "options": ["A real risk of spring frost", "Soils formed from schist", "Hot, dry summers", "A humid, maritime climate"],
           "answer": 3,
           "explain": "Central Otago lies inland among mountains. It is the only New Zealand region with a continental climate.",
           "place": "nz-world-central-otago"
@@ -502,7 +502,7 @@
         {
           "id": "q4",
           "q": "What is the main benefit of the Cape Doctor for vineyards?",
-          "options": ["It cools vines and keeps the canopy dry, reducing fungal disease", "It brings summer rain to dry areas", "It protects vines from spring frost", "It speeds up ripening in cool areas"],
+          "options": ["It keeps the canopy dry and healthy", "It brings summer rain to dry areas", "It protects the vines from spring frost", "It speeds up ripening in the cool areas"],
           "answer": 0,
           "explain": "The strong, dry south-easterly wind cools the vines and dries the canopy, although it can also damage leaves.",
           "place": "za-world-stellenbosch"
@@ -525,7 +525,7 @@
         {
           "id": "q7",
           "q": "Which description fits Swartland viticulture?",
-          "options": ["Old bush vines, often without irrigation, on granite and shale", "Irrigated vineyards on deep limestone", "Cool, wet vineyards near the south coast", "High-altitude vineyards above 1,000 m"],
+          "options": ["Old bush vines without irrigation", "Irrigated vineyards on deep limestone", "Cool, wet vineyards near the south coast", "High-altitude vineyards above 1,000 m"],
           "answer": 0,
           "explain": "Swartland is warm and dry, with many old, dry-farmed bush vines on granite and shale soils.",
           "place": "za-world-swartland"
@@ -580,7 +580,7 @@
         {
           "id": "q14",
           "q": "Which is NOT true of Swartland?",
-          "options": ["It is warm and dry", "Many old bush vines are dry-farmed", "Granite and shale soils are common", "Its cool, foggy south-coast climate is ideal for Pinot Noir"],
+          "options": ["It is a warm and dry region", "Many old bush vines are dry-farmed", "Granite and shale soils are common", "It has a cool, foggy climate"],
           "answer": 3,
           "explain": "Swartland lies north of Cape Town and is warm and dry. The cool south-coast areas are Elgin and Walker Bay.",
           "place": "za-world-swartland"
@@ -736,7 +736,7 @@
         {
           "id": "q8",
           "q": "Maule and Itata are known for which kind of vineyards?",
-          "options": ["Young irrigated Sauvignon Blanc on the coast", "Old, dry-farmed bush vines of País, Carignan and Cinsault", "High-altitude Malbec above 2,000 m", "Pergola-trained table grapes"],
+          "options": ["Young, irrigated vines on the coast", "Old, dry-farmed bush vines", "High-altitude Malbec above 2,000 m", "Pergola-trained table grapes"],
           "answer": 1,
           "explain": "These southern areas hold old, unirrigated bush vines of País, Carignan and Cinsault.",
           "place": "cl-world-valle-del-maule"
@@ -789,7 +789,7 @@
         {
           "id": "q15",
           "q": "Which is NOT a main feature of the Casablanca Valley?",
-          "options": ["Frost risk", "Scarce water", "Morning fog and sea breezes", "The heat of the Central Valley floor"],
+          "options": ["The risk of spring frost", "A lack of water for irrigation", "Morning fog and sea breezes", "Hot, still afternoons"],
           "answer": 3,
           "explain": "Casablanca is a cool coastal valley. Its main problems are frost and scarce water.",
           "place": "cl-world-valle-de-casablanca"
@@ -893,7 +893,7 @@
         {
           "id": "q2",
           "q": "Which effect does high altitude have on Argentine vineyards?",
-          "options": ["Higher rainfall and more disease", "Warmer nights and lower acidity", "Weaker sunlight and paler wines", "Cooler temperatures and a wide day to night range"],
+          "options": ["Higher rainfall and more disease", "Warmer nights and lower acidity", "Weaker sunlight and paler wines", "Cool nights after warm days"],
           "answer": 3,
           "explain": "Higher vineyards are cooler, with big day to night differences and intense sunlight, which keeps acidity and builds colour."
         },
@@ -984,7 +984,7 @@
         {
           "id": "q14",
           "q": "How does Valle de Uco Malbec usually differ from Primera Zona Malbec?",
-          "options": ["It is sweeter, with less colour", "It has higher alcohol and lower acidity", "It has fresher acidity, more floral notes and finer tannins", "It is always made without oak"],
+          "options": ["It is sweeter, with less colour", "It has higher alcohol and lower acidity", "It is fresher and more floral", "It is always made without oak"],
           "answer": 2,
           "explain": "Uco's higher, cooler vineyards give Malbec more freshness and finer tannins.",
           "place": "ar-world-valle-de-uco"
@@ -992,7 +992,7 @@
         {
           "id": "q15",
           "q": "Which is NOT a typical problem for Argentine vineyards?",
-          "options": ["Hail", "The hot, dry Zonda wind", "High fungal disease pressure from humid air", "Very low rainfall"],
+          "options": ["Hail storms in the summer", "The hot, dry Zonda wind", "Fungal disease in humid air", "Very low rainfall all year"],
           "answer": 2,
           "explain": "Dry air keeps disease pressure low. Hail, the Zonda and scarce rain, met by irrigation, are the real challenges."
         },
