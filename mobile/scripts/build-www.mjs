@@ -21,7 +21,7 @@ fs.mkdirSync(path.join(OUT, "vendor"), { recursive: true });
 const copy = (from, to = from) => fs.cpSync(path.join(WEB, from), path.join(OUT, to), { recursive: true });
 
 // the page's own files
-for (const f of ["account.js", "forum.js", "passport.js", "study.js", "config.js"]) copy(f);
+for (const f of ["account.js", "forum.js", "passport.js", "study.js", "classroom.js", "config.js"]) copy(f);
 copy("i18n");
 copy("icons");
 
