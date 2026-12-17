@@ -21,12 +21,15 @@ fs.mkdirSync(path.join(OUT, "vendor"), { recursive: true });
 const copy = (from, to = from) => fs.cpSync(path.join(WEB, from), path.join(OUT, to), { recursive: true });
 
 // the page's own files
-for (const f of ["account.js", "forum.js", "passport.js", "study.js", "classroom.js", "config.js"]) copy(f);
+let html = fs.readFileSync(path.join(WEB, "index.html"), "utf8");
+// every script the page loads by itself, read from the page: a new one can not be forgotten here
+const scripts = [...new Set([...html.matchAll(/jsUrl\("\/([\w-]+\.js)"\)/g)].map((m) => m[1]))];
+if (scripts.length < 6) throw new Error("the page's scripts were not found in index.html: " + scripts.join(", "));
+for (const f of scripts) copy(f);
 copy("i18n");
 copy("icons");
 
 // MapLibre and PMTiles, the versions the page asks the CDN for
-let html = fs.readFileSync(path.join(WEB, "index.html"), "utf8");
 const want = (name) => { const m = html.match(new RegExp("cdn\\.jsdelivr\\.net/npm/" + name + "@([0-9.]+)/")); if (!m) throw new Error(name + " not found in index.html"); return m[1]; };
 for (const [name, file] of [["maplibre-gl", "dist/maplibre-gl.js"], ["pmtiles", "dist/pmtiles.js"]]) {
   const have = JSON.parse(fs.readFileSync(nm(name + "/package.json"), "utf8")).version;

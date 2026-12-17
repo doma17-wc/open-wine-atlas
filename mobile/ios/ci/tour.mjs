@@ -4,7 +4,7 @@ import fs from "node:fs";
 const file = process.argv[2];
 const tour = `<script>(() => {
   const open = (t) => () => window.OWA.openDash(t), hash = (h) => () => { const x = document.getElementById("dashClose"); x.click(); location.hash = h; };
-  const steps = [["map", () => {}], ["list", () => document.querySelector(".rtabs button").click()], ["today", open("today")], ["journal", open("journal")], ["notebook", open("notebook")],
+  const steps = [["map", () => {}], ["list", () => document.querySelector(".rtabs button").click()], ["forum", () => window.OWA.openCommunity({ place: null, room: null })], ["tasting notes", () => window.OWA.openNotes()], ["study", open("study")], ["today", open("today")], ["journal", open("journal")], ["notebook", open("notebook")],
     ["place", hash("#us-ava-napa_valley")], ["sheet closed", () => document.getElementById("close").click()],
     ["note after the sheet", open("notebook")], ["keyboard", () => { const t = [...document.querySelectorAll("#dashBody textarea")].pop(); t.focus(); }],
     ["pushed", () => { document.scrollingElement.scrollTop = 500; document.body.scrollTop = 500; scrollTo(0, 500); document.getElementById("sheet").scrollIntoView(); }],

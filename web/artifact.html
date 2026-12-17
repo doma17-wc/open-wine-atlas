@@ -1346,6 +1346,89 @@ const DEM_URL = QS.get("dem") || "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"
 const DEM_TILE = 512, DEM_MAX = 14;
 if (WEB) document.querySelectorAll(".web-only").forEach((el) => { el.hidden = false; });
 
+// ---------- the back button (web): every place, region, forum page or window opened is one step in the browser's history
+// A step is { v: what the side panel shows, l: the windows open above it, bottom first }. Back closes the top window,
+// then returns to what was open before, with the map where it was; only the first step leaves the atlas.
+// A window that cannot come back by itself (a dialog, the quiz, the menu on a phone) is a passing one: once closed by
+// hand its step is used again by the next thing opened, so back never stops on something that is gone.
+const BACK = (() => {
+  const off = { to() {}, sync() {}, hand() {}, start() {}, handled: () => false };
+  if (!WEB) return off;
+  let cur = null, A = null, cam = null, touched = false, stale = false, byHand = false, busy = false, popped = "";
+  const kind = (id) => id.split(":")[0], passing = (id) => kind(id) !== "dash";
+  // the part of an address that says what is open: the place first, else a forum, notes or Passport page
+  const viewOf = (url) => {
+    const x = new URL(url, location.href);
+    let h = x.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {}
+    if (h) return "#" + h;
+    const k = ["t", "c", "n", "u"].find((q) => x.searchParams.get(q));
+    return k ? k + "=" + x.searchParams.get(k) : "";
+  };
+  // the address of a place ("" for none): what the forum or the notes had written in it goes
+  const addr = (hash) => {
+    const q = new URLSearchParams(location.search); ["t", "c", "n", "u", "study", "class"].forEach((k) => q.delete(k));
+    return location.pathname + (q.toString() ? "?" + q : "") + (hash ? "#" + hash : "");
+  };
+  const common = (a, b) => { let i = 0; while (i < a.length && i < b.length && kind(a[i]) === kind(b[i])) i++; return i; };
+  const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  function write(push, next, url) {
+    try {
+      if (push && cam) history.replaceState({ ...history.state, cam }, "");
+      history[push ? "pushState" : "replaceState"]({ owa: 1, ...next }, "", url);
+    } catch (e) {}
+    cur = next; stale = false;
+  }
+  function step(v, l, url) {
+    if (v === cur.v && same(l, cur.l)) return;
+    const n = common(cur.l, l), gone = cur.l.slice(n), passed = gone.every(passing);
+    if (v === cur.v && l.length === n && same(l, cur.l.slice(0, n))) { stale = passed || byHand; byHand = false; return; }
+    const push = touched && !stale && !(gone.length && passed);
+    write(push, { i: cur.i + (push ? 1 : 0), v, l }, url);
+  }
+  function onPop(e) {
+    const s = e.state, prev = cur;
+    if (!s || !s.owa) { // a link to #<place id> inside the page: the browser made the step, hashchange opens the place
+      cur = { i: prev.i + 1, v: viewOf(location.href), l: A.layers() }; stale = false;
+      try { history.replaceState({ owa: 1, ...cur }, ""); } catch (er) {}
+      return;
+    }
+    popped = location.href; stale = byHand = false;
+    cur = { i: s.i, v: s.v, l: s.l || [] };
+    let changed = false;
+    busy = true;
+    try {
+      for (let k = 0, l = A.layers(); k < 8 && l.length > common(l, cur.l); k++, l = A.layers()) { A.close(l[l.length - 1]); changed = true; }
+      if (s.v !== prev.v) { A.go(s.v, s.cam); changed = true; }
+      cur.l.forEach((id, i) => { if (!passing(id) && A.layers()[i] !== id) { A.reopen(id); changed = true; } });
+    } finally { busy = false; }
+    // a step whose window was closed by hand: nothing to see there, on to the one before
+    if (!changed && s.i < prev.i && s.i > 0) history.back();
+  }
+  return {
+    // the side panel shows something else: a place or region (its hash, "" when it closes) or a page ("?c=all")
+    to(where, replace) {
+      const url = where[0] === "?" ? "/" + where : addr(where);
+      if (!cur) { try { history.replaceState(history.state, "", url); } catch (e) {} return; }
+      const v = viewOf(url);
+      if (busy) return; // back is at work: the address is already the right one
+      if (replace) { if (v !== cur.v) write(false, { i: cur.i, v, l: cur.l }, url); return; }
+      step(v, A.layers(), url);
+    },
+    sync() { if (cur && !busy) step(cur.v, A.layers()); },
+    hand() { byHand = true; },
+    handled: () => { const h = popped === location.href; popped = ""; return h; },
+    start(api) {
+      A = api;
+      const s = history.state, n = { i: s && s.owa ? s.i : 0, v: viewOf(location.href), l: A.layers() };
+      write(false, n);
+      window.addEventListener("popstate", onPop);
+      // what opens by itself (a link with a place in it, the welcome) replaces the first step. The map before the click or
+      // the key that opens something is where back returns to: when the step is written the flight has already started
+      ["pointerdown", "keydown"].forEach((ev) => window.addEventListener(ev, () => { touched = true; cam = A.camera(); }, { capture: true }));
+    },
+  };
+})();
+
 // ---------- PMTiles kept in memory (each file is fetched once, then read by offset)
 class MemSource {
   constructor(key, buf) { this.key = key; this.buf = buf; }
@@ -1853,7 +1936,7 @@ function setHL(g, fly) {
   trackView("geo", g.gid);
   if (fly && g.bbox) flyToGeo(g);
   // the address names the river while no place sheet is open (a place keeps its own link)
-  if (WEB && !$("sheet").classList.contains("open")) try { history.replaceState(null, "", "#" + g.gid); } catch (e) {}
+  if (!$("sheet").classList.contains("open")) BACK.to(g.gid);
 }
 // OpenStreetMap often writes the article or the word river: La Saône, Le Rhône, Río Duero, Rio Douro
 function osmNames(list) {
@@ -1864,7 +1947,7 @@ function osmNames(list) {
 function clearHL() {
   if (!HL) return;
   HL = null; geoFilters(); geoPaint(); $("geoChip").hidden = true; markGeoLinks();
-  if (WEB && /^#(river|lake|peak|range):/.test(location.hash)) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  if (/^#(river|lake|peak|range):/.test(location.hash)) BACK.to("");
 }
 function flyToGeo(g) {
   const b = g.bbox, point = b[0] === b[2] && b[1] === b[3];
@@ -2231,15 +2314,14 @@ function deepGoLabel() {
 }
 // the way into a Deep Region: its sheet, and the map on its heart (the Côte d'Or for Burgundy, the whole country for Switzerland,
 // the Marne and the Aube for Champagne, the Médoc, Graves and Libournais for Bordeaux)
-function openDeep(key) {
+function openDeep(key, fly = true) {
   const R = deepReg(key);
   if (!R || !TREE || !tnode(R.root) || QUIZ_ON) return;
-  openGroup(R.root, false);
+  openGroup(R.root, false, R.hash);
   const bb = R.fit.map((k) => tnode(k) && tnode(k)[2]).filter(Boolean);
   const b = R.box ? R.box : bb.length ? [Math.min(...bb.map((x) => x[0])), Math.min(...bb.map((x) => x[1])), Math.max(...bb.map((x) => x[2])), Math.max(...bb.map((x) => x[3]))] : tnode(R.root)[2];
-  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPad(), maxZoom: R.fitZ, pitch: Math.min(map.getPitch(), pitchCap(10)), duration: REDUCED ? 0 : 2600, essential: true });
+  if (fly) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPad(), maxZoom: R.fitZ, pitch: Math.min(map.getPitch(), pitchCap(10)), duration: REDUCED ? 0 : 2600, essential: true });
   ensureDeepHa(key);
-  if (WEB) try { history.replaceState(null, "", "#" + R.hash); } catch (e) {}
   try { window.va && window.va("event", { name: "deep_open", data: { region: key } }); } catch (e) {}
   if (PHONE()) $("rail").classList.remove("open");
 }
@@ -3439,7 +3521,7 @@ map.on("click", (e) => {
   const gh = pickGeo(e.point);
   if (gh) { chooseGeoAt(gh, e.lngLat); return; }
   const f = pick(e.point);
-  if (!f) { closeSheet(); clearHL(); return; }
+  if (!f) { clearHL(); closeSheet(); return; }
   select(f.properties, f);
   // seen from far away (the globe, a whole country) the click flies in to the place; close up the map stays put
   const rec = byId.get(f.properties.id);
@@ -3664,13 +3746,14 @@ window.addEventListener("owa:auth", (e) => {
 });
 
 async function select(p, feature) {
-  const rec = byId.get(p.id);
+  const rec = byId.get(p.id), mine = ++sheetToken;
   markSelected(p.id);
   const all = await getDetails(p.country);
   const d = all[p.id] || {};
   // climats inherit the wine rules of their appellation
   const parentRec = p.parent ? byName.get(norm(p.parent)) : null;
   const pd = parentRec ? ((await getDetails(parentRec[2]))[parentRec[1]] || {}) : {};
+  if (mine !== sheetToken) return; // closed, or something else opened, while the details were loading
   renderSheet(p, d, rec, pd, parentRec);
   deepGate(p, d);
   // tasting notes members shared about wines from here (passport.js), under the place
@@ -3696,7 +3779,7 @@ async function select(p, feature) {
     fillSoil(p, d, rec, tok);
     fillWiki(p, tok);
     fillRecordBadges(p, tok);
-    try { history.replaceState(null, "", "#" + encodeURIComponent(p.id)); } catch (e) {}
+    BACK.to(encodeURIComponent(p.id));
   }
 }
 const fitMaxZ = (b, level) => b[0] === b[2] && b[1] === b[3] ? 10.5 : { vineyard: 15, subzone: 13.5, appellation: 12.5, region: 9, subregion: 11.5, state: 8, country: 6.5, group: 11.5 }[level] || 13;
@@ -4062,12 +4145,12 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   $("suggestHere").onclick = () => openSuggest(p);
   fillProducers(p.id, sheetToken);
 }
-function closeSheet() {
+function closeSheet(keepStep) {
   $("sheet").classList.remove("open"); clearSelected(); clearSet(); sheetToken++; deepForce(null);
   ACTIVE = null; document.querySelectorAll(".tr.on").forEach((r) => r.classList.remove("on")); renderMapCrumbs(null);
-  if (WEB) try { history.replaceState(null, "", location.pathname + location.search + (HL ? "#" + HL.gid : "")); } catch (e) {}
+  BACK.to(HL ? HL.gid : "", keepStep === true);
 }
-$("close").onclick = closeSheet;
+$("close").onclick = () => closeSheet();
 // Esc: close a dialog, else go up one level (Morey-Saint-Denis → Côte de Nuits → Bourgogne → France), else close
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || !$("dash").hidden || e.target.closest("input, textarea")) return;
@@ -4097,9 +4180,9 @@ function markGeoLinks() {
   const names = HL ? HL.names.map(norm) : [];
   document.querySelectorAll(".geo-link").forEach((b) => b.setAttribute("aria-pressed", String(!!HL && b.dataset.geoKind === HL.kind && names.includes(norm(b.dataset.geoName)))));
 }
-function goTo(r) {
+function goTo(r, fly = true) {
   const p = { name: r[0], id: r[1], country: r[2], level: r[3], rank: r[4], parent: r[5], src: srcOf(r[1]) };
-  select(p, null);
+  select(p, fly ? null : true);
 }
 const srcOf = (id) => id.split("-")[1] === "canton" ? "bfs" : id.startsWith("it-deep-") ? "itdeep" : id.split("-")[1];
 
@@ -4593,14 +4676,14 @@ function flyToNode(k) {
   if (n[1] === "country" && VIEWS[cc]) { map.fitBounds(VIEWS[cc], { padding: fitPad(), duration: REDUCED ? 0 : 1400, essential: true }); return; }
   if (n[2]) fitTo(n[2], n[1]);
 }
-function openGroup(k, fly = true) {
+function openGroup(k, fly = true, hash) {
   if (!tnode(k)) return;
   clearSelected();
   clearSet();
   if (fly) flyToNode(k);
   renderGroupSheet(k);
   setActive(k);
-  if (WEB) try { history.replaceState(null, "", "#" + encodeURIComponent(k)); } catch (e) {}
+  BACK.to(hash || encodeURIComponent(k));
   trackView("region", k);
 }
 function goUp() {
@@ -4713,10 +4796,10 @@ async function specOf(h) {
   return ids.length ? { hash: h, kind, ids, labels: {} } : null;
 }
 async function openSetHash(h, fly = true) {
-  if (PROD_HASH.test(h)) return openProducerHash(h);
+  if (PROD_HASH.test(h)) return openProducerHash(h, fly);
   const spec = await specOf(h);
   if (!spec || !spec.ids.length) return false;
-  if (spec.kind === "place") goTo(byId.get(spec.ids[0]));
+  if (spec.kind === "place") goTo(byId.get(spec.ids[0]), fly);
   else await openSet(spec, fly);
   return true;
 }
@@ -4748,7 +4831,7 @@ async function openSet(spec, fly = true) {
   setActive(null);
   markSet();
   if (fly) fitTo(boxOf(recs), recs.map((r) => r[3]).sort((a, b) => (LEVEL_ORDER[b] ?? 4) - (LEVEL_ORDER[a] ?? 4))[0]);
-  if (WEB) try { history.replaceState(null, "", "#" + spec.hash); } catch (e) {}
+  BACK.to(spec.hash);
   trackView(spec.slug ? "reel" : spec.kind, spec.slug || SET.ids.join(","));
   if (spec.kind === "vs" && !WEB) {
     // the outlines come from the tiles, so they are drawn once the map has them
@@ -4958,13 +5041,13 @@ function prodMeta(x) {
   const top = x[2][0] ? placeLabel(PROD.places[x[2][0][0]]) : "";
   return t_("Producer") + (top ? " · " + top + (x[2].length > 1 ? " +" + (x[2].length - 1) : "") : "") + " · " + t_(x[3] === 1 ? "1 wine" : "{n} wines", { n: fmt(x[3]) });
 }
-async function openProducerHash(h) {
+async function openProducerHash(h, fly = true) {
   const pj = await loadProducers();
   if (!pj) return false;
   const slug = h.slice(h.indexOf(":") + 1);
   const x = pj.p.find((y) => y._s === slug);
   if (!x) return false;
-  openProducer(x._i);
+  openProducer(x._i, null, fly);
   return true;
 }
 async function openProducer(i, wi = null, fly = true) {
@@ -4996,7 +5079,7 @@ async function openProducer(i, wi = null, fly = true) {
     const one = keys.length === 1 && byId.get(keys[0][0]);
     fitTo(b, one ? one[3] : "appellation");
   } else if (fly && VIEWS[x[1]]) map.fitBounds(VIEWS[x[1]], { padding: fitPad(), duration: REDUCED ? 0 : 1400, essential: true });
-  if (WEB) try { history.replaceState(null, "", "#producer:" + x._s); } catch (e) {}
+  BACK.to("producer:" + x._s);
   trackView("producer", x._s);
 }
 function renderProducerSheet(x, keys, wi) {
@@ -5537,7 +5620,7 @@ function quizMode(on) {
   QUIZ_ON = on || false;
   if (on) {
     QUIZ_PREV = { mapOnly: UI.mapOnly };
-    closeSheet(); clearSelected(); tag.hidden = true;
+    closeSheet(true); clearSelected(); tag.hidden = true;
     document.body.classList.add("quizzing");
     UI.mapOnly = true; applyLayout();
     quizHide();
@@ -5607,8 +5690,9 @@ $("openStudy").onclick = () => openDash("study");
 $("openStudyDash").onclick = () => { if (PLAN.open && !STUDY && !NATIVE) location.href = "/premium?from=study"; else openDash("study"); };
 $("openClass").onclick = () => { if (CLASSROOM || NATIVE) openDash("classroom"); else location.href = "/classroom?from=map"; };
 planPaint();
-$("dashClose").onclick = closeDash;
-$("dash").addEventListener("click", (e) => { if (e.target.id === "dash") closeDash(); });
+const shutDash = () => { BACK.hand(); closeDash(); }; // closed by hand, not by a link in it: back does not open it again
+$("dashClose").onclick = shutDash;
+$("dash").addEventListener("click", (e) => { if (e.target.id === "dash") shutDash(); });
 $("dashEdit").onclick = () => goView(dashTab === "tools" ? "overview" : "tools");
 $("dashMe").onclick = () => goView(dashTab === "account" ? "overview" : "account");
 $("dashTabs").addEventListener("click", (e) => {
@@ -5686,6 +5770,7 @@ function renderDash() {
   if (dashTab === "account" && window.OWA_ACCOUNT) window.OWA_ACCOUNT.wire();
   if (dashTab === "compare") wireCompare();
   if (dashTab === "explore") wireExplore();
+  BACK.sync();
 }
 const tile = (v, l) => '<div class="tile"><b>' + v + "</b><span>" + l + "</span></div>";
 const facing = (deg) => deg == null ? "–" : SECTOR_NAME[compass(deg)];
@@ -6457,7 +6542,7 @@ if (WEB) {
     setClassroom,
     NOTE_MAX, labelOf, loadWines, get PROD() { return PROD; }, get WINES() { return WINES; }, get winesOf() { return winesOf; },
     // the panel now shows something else: late answers for the place that was open are dropped
-    sheetChanged: () => { sheetToken++; } };
+    sheetChanged: () => ++sheetToken, sheetIs: (k) => k === sheetToken, setUrl: (q) => BACK.to("?" + q) };
   loadAccount();
 }
 
@@ -6465,11 +6550,11 @@ if (WEB) {
 document.addEventListener("keydown", (e) => {
   if (e.target.closest("input, textarea, select")) return;
   if (e.key === "/") { e.preventDefault(); qEl.focus(); }
-  else if (e.key === "m" || e.key === "M") { $("dash").hidden ? openDash() : closeDash(); }
+  else if (e.key === "m" || e.key === "M") { $("dash").hidden ? openDash() : shutDash(); }
   else if ((e.key === "g" || e.key === "G") && !e.metaKey && !e.ctrlKey) setGlobe(!isGlobe);
   else if ((e.key === "f" || e.key === "F") && !e.metaKey && !e.ctrlKey) setMapOnly(!UI.mapOnly);
   else if (e.key === "[") setRail(UI.rail === "mini" ? "open" : "mini");
-  else if (e.key === "Escape" && !$("dash").hidden) closeDash();
+  else if (e.key === "Escape" && !$("dash").hidden) shutDash();
 });
 
 // ---------- boot
@@ -6526,15 +6611,61 @@ map.on("load", async () => {
     ensureDetail();
     map.on("moveend", ensureDetail);
     if (WEB) { setBase(store.get("base") || (themeNow() === "light" ? "light" : "dark")); setOverlay(store.get("overlay") || "relief"); }
-    // deep link: #<place id>
     const hid = decodeURIComponent(location.hash.slice(1));
     const GEO_HASH = /^(river|lake|peak|range):/;
-    if (hid && byId.has(hid)) goTo(byId.get(hid));
-    else if (DEEP_HASH[hid]) openDeep(DEEP_HASH[hid]);
-    else if (hid && tnode(hid)) openGroup(hid);
-    else if (GEO_HASH.test(hid)) geoReady.then(() => openGeo(hid));
-    else if (SET_HASH.test(hid)) openSetHash(hid);
-    else if (PROD_HASH.test(hid)) openProducerHash(hid);
+    const openHash = (h, fly = true, again = false) => {
+      if (h && byId.has(h)) goTo(byId.get(h), fly);
+      else if (DEEP_HASH[h]) openDeep(DEEP_HASH[h], fly);
+      else if (h && tnode(h)) openGroup(h, fly);
+      else if (GEO_HASH.test(h) && (again || !HL || HL.gid !== h)) geoReady.then(() => openGeo(h, fly));
+      else if (SET_HASH.test(h) && (again || !SET || SET.hash !== h)) openSetHash(h, fly);
+      else if (PROD_HASH.test(h) && (again || !SET || SET.hash !== h)) openProducerHash(h, fly);
+    };
+    const openForumPage = (c) => openCommunity(byId.has(c) ? { place: c } : ["study", "grapes", "vintages", "trade"].includes(c) ? { room: c } : { place: null, room: null });
+    BACK.start({
+      camera: () => { const c = map.getCenter(); return [c.lng, c.lat, map.getZoom(), map.getBearing(), map.getPitch()]; },
+      // the windows open now, bottom first
+      layers: () => {
+        const l = [], S = window.OWA_STUDY, at = dashTab === "study" && S && S.place ? S.place() : "";
+        if (PHONE() && $("rail").classList.contains("open")) l.push("rail");
+        if (QUIZ_ON) l.push("quiz");
+        if (!$("dash").hidden) l.push("dash:" + dashTab + (at ? ":" + at : ""));
+        if (!$("modal").hidden) l.push("modal");
+        document.querySelectorAll("body > .onb[role=dialog]").forEach(() => l.push("onb"));
+        return l;
+      },
+      close: (id) => {
+        if (id === "rail") $("rail").classList.remove("open");
+        else if (id === "quiz") { const x = document.querySelector('#quiz [data-qz="close"]'); if (x) x.click(); else quizMode(false); }
+        else if (id === "modal") closeModal();
+        else if (id === "onb") [...document.querySelectorAll("body > .onb[role=dialog]")].pop().remove();
+        else closeDash();
+      },
+      reopen: (id) => {
+        const [, tab, ...at] = id.split(":");
+        if (tab === "study" && window.OWA_STUDY && window.OWA_STUDY.goPlace) window.OWA_STUDY.goPlace(at.join(":"));
+        if ($("dash").hidden) openDash(tab); else goView(tab);
+      },
+      go: (v, cam) => {
+        const val = v.slice(2), fly = !cam;
+        if (GEO_HASH.test(v.slice(1))) closeSheet();
+        if (v[0] === "#") openHash(v.slice(1), fly, true);
+        else if (v[0] === "t") openThread(val);
+        else if (v[0] === "c") openForumPage(val);
+        else if (v[0] === "n") openNotes(/^\d{7}$/.test(val) ? { wine: val } : {});
+        else if (v[0] === "u") openPassport(val);
+        else { clearHL(); closeSheet(); }
+        if (cam) map.easeTo({ center: [cam[0], cam[1]], zoom: cam[2], bearing: cam[3], pitch: cam[4], duration: REDUCED ? 0 : 700, essential: true });
+      },
+    });
+    if (WEB) {
+      const mo = new MutationObserver(() => BACK.sync());
+      ["dash", "modal"].forEach((id) => mo.observe($(id), { attributes: true, attributeFilter: ["hidden"] }));
+      mo.observe($("rail"), { attributes: true, attributeFilter: ["class"] });
+      mo.observe(document.body, { childList: true, attributes: true, attributeFilter: ["class"] }); // the quiz, the dialogs of the forum and the account
+    }
+    // deep link: #<place id>
+    openHash(hid);
     // a Passport: /u/<handle> redirects to /?u=<handle> (vercel.json)
     if (WEB && QS.get("u")) openPassport(QS.get("u"));
     // the forum: /forum, /community and /t/<id> redirect to /?c=<all, a place or a room> and /?t=<id> (vercel.json)
@@ -6546,18 +6677,10 @@ map.on("load", async () => {
     // an invitation to a class: /?class=VOUGEOT-K7M2A
     if (WEB && QS.get("class")) loadClassroom().then(() => { if (window.OWA_CLASSROOM) { window.OWA_CLASSROOM.join(QS.get("class")); openDash("classroom"); } });
     if (WEB && QS.get("t")) openThread(QS.get("t"));
-    else if (WEB && QS.get("c")) { const c = QS.get("c"); openCommunity(byId.has(c) ? { place: c } : ["study", "grapes", "vintages", "trade"].includes(c) ? { room: c } : { place: null, room: null }); }
+    else if (WEB && QS.get("c")) openForumPage(QS.get("c"));
     // a link to #<place id> followed inside the open map (or an edited address) flies there too;
-    // the map itself writes the address with replaceState, which does not fire hashchange
-    window.addEventListener("hashchange", () => {
-      const h = decodeURIComponent(location.hash.slice(1));
-      if (h && byId.has(h)) goTo(byId.get(h));
-      else if (DEEP_HASH[h]) openDeep(DEEP_HASH[h]);
-      else if (h && tnode(h)) openGroup(h);
-      else if (GEO_HASH.test(h) && (!HL || HL.gid !== h)) geoReady.then(() => openGeo(h));
-      else if (SET_HASH.test(h) && (!SET || SET.hash !== h)) openSetHash(h);
-      else if (PROD_HASH.test(h) && (!SET || SET.hash !== h)) openProducerHash(h);
-    });
+    // the map itself writes the address with pushState, which does not fire hashchange; back and forward do, and are done already
+    window.addEventListener("hashchange", () => { if (!BACK.handled()) openHash(decodeURIComponent(location.hash.slice(1))); });
   } catch (e) {
     console.error(e);
     $("loading").textContent = t_("The map data could not load. Reload the page to try again.");

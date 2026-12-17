@@ -2361,7 +2361,10 @@ function playWork(title, questions, { done, back }) {
   }).filter((q, i) => !rights[i]);
   detailsFor(qs.map((q) => O.byId.get(q.place)).filter(Boolean)).catch(() => {}).then(() => start(title, qs, null, { cls: { rights, done, back, over: false } }));
 }
-window.OWA_STUDY = { render, wire, loadData, member, get quiz() { return QZ; }, workScopes, makeWork, playWork, regionOf,
+// the screen open now, for the back button: "" is the front page, else region, lesson, tab and the settings page
+const place = () => { const a = [VIEW.path, VIEW.lesson, VIEW.tab === "learn" ? "" : VIEW.tab, VIEW.set ? 1 : ""].map((x) => encodeURIComponent(x || "")); return a.some(Boolean) ? a.join("|") : ""; };
+const goPlace = (s) => { const [path, lesson, tab, set] = String(s || "").split("|").map(decodeURIComponent); VIEW = { path: path || null, lesson: lesson || null, tab: tab || undefined, set: !!set, pay: false }; };
+window.OWA_STUDY = { render, wire, place, goPlace, loadData, member, get quiz() { return QZ; }, workScopes, makeWork, playWork, regionOf,
   // for the tests of the question builders
   _test: { GEN, buildDrill, testQs, drillQs, typedOk, placesIn, detailsFor, tfQs, sigQ, get DATA() { return DATA; } } };
 loadData().catch(() => {});

@@ -93,7 +93,7 @@ async function onSession(session, ev) {
     const url = new URL(location.href);
     if (url.searchParams.has("code") || url.searchParams.has("signin")) {
       url.searchParams.delete("code"); url.searchParams.delete("signin");
-      history.replaceState(null, "", url.pathname + url.search + url.hash);
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
       O.openDash("account");
       O.toast(t_("Signed in. Your atlas is syncing."));
     }
