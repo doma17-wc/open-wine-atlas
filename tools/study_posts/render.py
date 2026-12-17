@@ -72,7 +72,7 @@ async def quiz(a, atlas, br, base):
     place = atlas.index[a.map][0]
     slides = []
     slides.append(f"""<div class="hook"><div class="bg" style="background-image:url({owa.data_uri(hook_png)})"></div><div class="shade"></div>
-      <div class="pad" style="top:96px"><div class="eb">{esc(a.title)} · {n} questions</div><h1 data-fit="hook" style="max-height:340px;overflow:hidden">{esc(a.hook)}</h1>
+      <div class="pad" style="top:96px"><div class="eb">{esc(a.title)} · {n} questions</div><h1 data-fit="hook" style="max-height:340px;padding-bottom:26px;overflow:hidden">{esc(a.hook)}</h1>
       <p>Comment your answers before you swipe.</p></div>
       <div class="pad" style="bottom:150px"><span class="pill">Map: {esc(atlas.index[a.hook_map or a.map][0])}</span></div>{owa.foot()}</div>""")
     for i, (p, l, q) in enumerate(qs):

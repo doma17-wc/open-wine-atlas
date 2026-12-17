@@ -10360,5 +10360,193 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "light parchment card, reel A map in a wine red rounded frame, kicker 'Champagne · New reel at 10:05'",
+  "title": "Champagne reel teaser: Four grand crus. Only one is Pinot Noir country. Sub: Which one is it?",
+  "hook": "",
+  "places": [
+   "Chouilly",
+   "Cramant",
+   "Avize",
+   "Bouzy"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "51635084723570233",
+  "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Médoc",
+  "title": "Bordeaux quiz: Bordeaux was once English. Until when?",
+  "hook": "Bordeaux was once English. Until when?",
+  "places": [
+   "Bordeaux"
+  ],
+  "question_keys": [
+   "bordeaux-overview#q14",
+   "bordeaux-overview#q16",
+   "bordeaux-overview#q13",
+   "bordeaux-overview#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "7180030052351232805",
+  "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster",
+  "style": "NEW LOOK: light Paper map on parchment, ink text at the bottom, gold villages, the odd one turns wine red at the reveal, names next to the map, coloured chips; own script on make.py functions; hook 4.3 s, places 2.6 s, Bouzy 4.5 s, member 3.0 s, preset alpine seed 94, music: waltz, 20.0 s",
+  "title": "Four grand crus. Only one is Pinot Noir country. (Champagne: Chouilly, Cramant, Avize almost all Chardonnay; Bouzy, Montagne de Reims, Pinot Noir; commune outlines, no hectares)",
+  "hook": "Four grand crus. Only one is Pinot Noir country.",
+  "places": [
+   "Chouilly",
+   "Cramant",
+   "Avize",
+   "Bouzy"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: first reel on the light Paper map; first Champagne village reel (Champagne season)",
+  "metricool_uuid": "-728127132091332217",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question cluster",
+  "style": "dark, text on top, gold villages with Santenots in wine red, close-up on card 2, names on the map, coloured chips; hook 3.2, vineyard 4.9, red 6.3, white 5.2, member 3.0 s, preset dusk seed 96, music: ambient, 23.0 s",
+  "title": "Grown in Meursault. Sold as Volnay. Why? (Santenots 29.0 ha in Meursault: red sold as Volnay Premier Cru, white as Meursault; source study.json bourgogne-cote-de-beaune)",
+  "hook": "Grown in Meursault. Sold as Volnay. Why?",
+  "places": [
+   "Meursault",
+   "Volnay",
+   "Volnay premier cru Santenots"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "5182026467438380484",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4152892269249317932",
+  "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Rioja",
+  "title": "Rioja quiz: French merchants loved Rioja. Why?",
+  "hook": "French merchants loved Rioja. Why?",
+  "places": [
+   "Rioja"
+  ],
+  "question_keys": [
+   "iberia-rioja-navarra#q15",
+   "iberia-rioja-navarra#q10",
+   "iberia-rioja-navarra#q9",
+   "iberia-rioja-navarra#q12"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-75108927853212565",
+  "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: pressure in a bottle of Champagne (answer A, about 5 to 6 atmospheres, given on the 20:20 story), with yesterday's Barbaresco answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-champagne-method#q13"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-8873619720297820785",
+  "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "shots.py space-places screen in a gold rounded frame",
+  "title": "Inside the Atlas story: '170 Burgundy places. How many do you know?' (study space checklist)",
+  "hook": "",
+  "places": [
+   "Burgundy"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-2771533119052234750",
+  "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: which region Chablis is closer to than Beaune (answer D, the Aube vineyards of Champagne, still to show), with the Champagne pressure answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bourgogne-chablis#q14"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1883537610442162567",
+  "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 431 confirmed (425 on 16 Dec, +6). Followers 8,109 on 2026-12-16 (8,009 on 15 Dec, +100; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-17",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Chablis answer (D) still to show. Data 10 to 16 Dec: the Barolo why reel on a two-colour map did 3,581 views on day one with the lowest skip of the week (53.9%), Four Chablis names 3,424 on day one (61.5%), shape quiz 2,717 (57.5%), Musigny 1,850, white legends 2,286 (56.0%), Pauillac vs Saint-Julien 1,229 (71.5%). Do more why questions on two-colour maps; vs reels are the weakest. Quizzes 1,037 to 2,712 (best Northern Rhône and Tuscany). Aÿ-Champagne outline is the whole new commune with two premier cru villages: do not show it as a grand cru. render.py quiz hook box fixed: tails of g, y, j are no longer cut. Côte de Beaune map stills at 1080x1920 take 2 to 6 minutes each: start them early in the background and reuse stills. Voices today: bf_emma (10:05) then af_bella (12:10); tomorrow start with a male voice. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Size games this week: none (Sat allowed); other games this week: 1. Tomorrow is Friday: What's new at 15:05. auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
