@@ -122,8 +122,10 @@ if (native) {
   new MutationObserver(barStyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (platform === "android") StatusBar.setBackgroundColor({ color: "#0b0b0d" }).catch(() => {});
 
-  // Android back: close the open sheet or dialog, then go back, then leave the app
+  // Android back: the page keeps one step for everything opened (BACK in index.src.html); on the first step close what
+  // is still open, then leave the app
   App.addListener("backButton", ({ canGoBack }) => {
+    if (history.state && history.state.owa && history.state.i > 0) { history.back(); return; }
     const dialog = document.querySelector(".onb[role=dialog]");
     if (dialog) { dialog.remove(); return; }
     // the page closes My atlas, then the place sheet, on Escape

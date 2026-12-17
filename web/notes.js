@@ -27,7 +27,7 @@ const V = { q: "", wine: null, label: "", country: null, sort: "new", notes: [],
 const chip = (attr, v, l, on) => '<button class="mini-btn" ' + attr + '="' + esc(v) + '" aria-pressed="' + on + '">' + l + "</button>";
 function setUrl() {
   const n = V.wine && /^\d{7}$/.test(V.wine) ? V.wine : "all";
-  try { history.replaceState(null, "", "/?n=" + n); } catch (e) {}
+  O.setUrl("n=" + n);
 }
 
 async function open(opts = {}) {
