@@ -960,6 +960,28 @@
     "https://www.inao.gouv.fr/node/29061/printable/pdf",
     "https://www.vinsdeloire.fr/en/loire-wines/savennieres/all-about-savennieres"
    ]
+  },
+  {
+   "slug": "deep-bolgheri",
+   "place": "Bolgheri",
+   "slot": "2026-12-17T17:50+01:00",
+   "hook": "Why is there Cabernet in Tuscany?",
+   "classic": true,
+   "style": "2 s pitched fly-in from the Tyrrhenian Sea towards the hills (zoom 10.3 to 10.75, bearing 62 to 40, pitch 50-42, no globe, labels off), Bolgheri tinted gold from frame 0; layers Place, Origin, Terrain, Wind, Rain, Grapes (Origin second answers the hook with 1942 and 1983 cards; new Wind layer; Sun and Heat dropped); origin shot closes on Bolgheri village pitched 42-46 with Slope; 3D shot terrain 3.5 from the south looking NNE to NE along the hills (bearing 12 to 52) with Slope; wind shot from the hills looking WSW to the open sea with Aspect; rain shot zooms out and turns 48 degrees so Bolgheri and Grosseto sit side by side above the card, months chart vs Firenze Peretola; grapes shot looking N pitched 44-50, variety shares chart; quiz on a calm wide flat shot; 58.2 s; cover from the 3D shot; music south seed 66 (ambient); voice am_fenrir (male, en-us), music ducked 6 dB under voice.",
+   "music": "ambient",
+   "voice": "am_fenrir",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=5731158764189862857",
+   "sources": [
+    "https://www.bolgheridoc.com/en/the-consortium/",
+    "https://www.bolgheridoc.com/en/history/",
+    "https://www.bolgheridoc.com/en/wines/",
+    "https://www.bolgheridoc.com/en/terroir/",
+    "https://aisitalia.it/Disciplinari/Toscana/DOC/Bolgheri.pdf",
+    "https://winenews.it/it/bolgheri-e-i-suoi-numeri_602985/",
+    "https://www.lamma.toscana.it/clima-e-energia/climatologia/clima-grosseto",
+    "https://www.lamma.toscana.it/clima-e-energia/climatologia/clima-firenze",
+    "https://openwineatlas.com/places/italy/bolgheri"
+   ]
   }
  ]
 }

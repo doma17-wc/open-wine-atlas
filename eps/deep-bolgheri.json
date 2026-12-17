@@ -1,0 +1,630 @@
+{
+ "slug": "deep-bolgheri",
+ "id": "it-eupdo-PDO-IT-A1348",
+ "duration": 58.2,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "south",
+  66
+ ],
+ "markers": [
+  {
+   "lng": 10.6176,
+   "lat": 43.2341,
+   "label": "Bolgheri",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": 11.07,
+   "lat": 42.75,
+   "label": "Grosseto · 5 m",
+   "shots": [
+    5
+   ]
+  },
+  {
+   "lng": 10.5936,
+   "lat": 43.1764,
+   "label": "Bolgheri DOC",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "fly",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 380,
+    "bottom": 100
+   },
+   "cam": [
+    [
+     0,
+     10.5,
+     43.16,
+     10.3,
+     62,
+     50
+    ],
+    [
+     2.0,
+     10.6097,
+     43.177,
+     10.75,
+     40,
+     42
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.35
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.1,
+   "fps": 6,
+   "pad": {
+    "top": 380,
+    "bottom": 100
+   },
+   "cam": [
+    [
+     0,
+     10.6097,
+     43.177,
+     10.75,
+     40,
+     42
+    ],
+    [
+     1.7,
+     10.6097,
+     43.177,
+     10.78,
+     38,
+     42
+    ],
+    [
+     3.6,
+     10.6097,
+     43.082,
+     10.4,
+     8,
+     14
+    ],
+    [
+     7.1,
+     10.6097,
+     43.084,
+     10.45,
+     0,
+     10
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.35
+   },
+   "labels": false
+  },
+  {
+   "name": "origin",
+   "dur": 9.4,
+   "fps": 6,
+   "pad": {
+    "top": 60,
+    "bottom": 460
+   },
+   "cam": [
+    [
+     0,
+     10.615,
+     43.233,
+     11.8,
+     20,
+     42
+    ],
+    [
+     9.4,
+     10.6176,
+     43.2341,
+     12.8,
+     -14,
+     46
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.4,
+    "slope": true,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 360
+   },
+   "cam": [
+    [
+     0,
+     10.655,
+     43.175,
+     12.1,
+     12,
+     63
+    ],
+    [
+     6.3,
+     10.655,
+     43.185,
+     12.3,
+     52,
+     65
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "slope": true
+   },
+   "labels": false,
+   "terrain": 3.5
+  },
+  {
+   "name": "wind",
+   "dur": 6.7,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 440
+   },
+   "cam": [
+    [
+     0,
+     10.625,
+     43.2,
+     11.9,
+     232,
+     50
+    ],
+    [
+     6.7,
+     10.585,
+     43.195,
+     11.6,
+     262,
+     54
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.4,
+    "aspect": true
+   },
+   "labels": false
+  },
+  {
+   "name": "rain",
+   "dur": 6.7,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 442
+   },
+   "cam": [
+    [
+     0,
+     10.6097,
+     43.177,
+     10.0,
+     0,
+     0
+    ],
+    [
+     4.2,
+     10.83,
+     42.96,
+     8.2,
+     45,
+     0
+    ],
+    [
+     6.7,
+     10.83,
+     42.96,
+     8.1,
+     48,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 7.1,
+   "fps": 6,
+   "pad": {
+    "top": 250,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     10.622,
+     43.195,
+     12.3,
+     10,
+     44
+    ],
+    [
+     7.1,
+     10.622,
+     43.21,
+     12.5,
+     -14,
+     50
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 11.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     10.6097,
+     43.177,
+     10.5,
+     0,
+     0
+    ],
+    [
+     11.6,
+     10.6097,
+     43.177,
+     10.7,
+     -6,
+     6
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.45
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.3,
+   "fadeIn": 0.05,
+   "kicker": "Italy · Deep dive",
+   "title": "Bolgheri",
+   "sub": "Why is there Cabernet<br>in Tuscany?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.4,
+   "t1": 41.7,
+   "items": [
+    "Place",
+    "Origin",
+    "Terrain",
+    "Wind",
+    "Rain",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.4,
+     8.4
+    ],
+    [
+     8.4,
+     17.2
+    ],
+    [
+     17.2,
+     23
+    ],
+    [
+     23,
+     29.2
+    ],
+    [
+     29.2,
+     35.4
+    ],
+    [
+     35.4,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.5,
+   "t1": 8.2,
+   "kicker": "Layer 1 · The place",
+   "n": "1,379",
+   "u": "ha",
+   "c": "of vines in one commune, Castagneto Carducci, on the Tuscan coast.",
+   "src": "Consorzio Bolgheri DOC, 2026",
+   "count": {
+    "v": 1379,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.9
+  },
+  {
+   "kind": "card",
+   "t0": 8.5,
+   "t1": 12.6,
+   "kicker": "Layer 2 · Origin",
+   "n": "1942",
+   "u": "",
+   "c": "Inspired by French wines, Mario Incisa plants Cabernet cuttings here. They lead to Sassicaia.",
+   "src": "Consorzio Bolgheri DOC"
+  },
+  {
+   "kind": "card",
+   "t0": 12.7,
+   "t1": 17.1,
+   "kicker": "Layer 2 · Origin",
+   "n": "1983",
+   "u": "",
+   "c": "The first DOC allows only white and rosé. Red Bolgheri has to wait until 1994.",
+   "src": "Consorzio Bolgheri DOC"
+  },
+  {
+   "kind": "card",
+   "t0": 17.3,
+   "t1": 22.9,
+   "kicker": "Layer 3 · Terrain",
+   "n": "380",
+   "u": "m",
+   "c": "is the upper limit, 10&nbsp;m the lower. Hills close the east side. The west is open to the sea.",
+   "src": "Consorzio Bolgheri DOC · Open Wine Atlas terrain",
+   "count": {
+    "v": 380,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 23.1,
+   "t1": 29.1,
+   "kicker": "Layer 4 · Wind",
+   "n": "250",
+   "u": "days",
+   "c": "of wind a year, at least. Sea breezes dry the vines and limit fungal disease.",
+   "src": "Consorzio Bolgheri DOC",
+   "count": {
+    "v": 250,
+    "d": 0
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 29.3,
+   "t1": 35.3,
+   "kicker": "Layer 5 · Rain",
+   "n": "600",
+   "u": "mm",
+   "c": "of rain a year at Grosseto, further south. Florence gets 821&nbsp;mm.",
+   "src": "Aeronautica Militare normals 1991–2020, via LaMMA",
+   "count": {
+    "v": 600,
+    "d": 0
+   },
+   "chart": {
+    "type": "months",
+    "a": [
+     43,
+     51,
+     45,
+     42,
+     43,
+     26,
+     19,
+     27,
+     65,
+     68,
+     100,
+     71
+    ],
+    "b": [
+     64,
+     64,
+     62,
+     67,
+     66,
+     48,
+     26,
+     40,
+     74,
+     104,
+     118,
+     88
+    ],
+    "max": 132,
+    "bands": [],
+    "hot": [
+     5,
+     6,
+     7
+    ],
+    "labels": [
+     {
+      "m": 6,
+      "v": 19,
+      "text": "19"
+     },
+     {
+      "m": 10,
+      "v": 100,
+      "text": "100"
+     }
+    ],
+    "legend": "<span style='color:#e2b45f'>■</span> Grosseto 5&nbsp;m &nbsp; ▢ Firenze Peretola 40&nbsp;m"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 35.5,
+   "t1": 41.6,
+   "kicker": "Layer 6 · Grapes",
+   "n": "32",
+   "u": "%",
+   "c": "Cabernet Sauvignon. Sangiovese is only 1.3%.",
+   "src": "Share of vineyard, Consorzio data via WineNews, 2026",
+   "count": {
+    "v": 31.98,
+    "d": 0
+   },
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Cab. Sauvignon",
+      "v": 32
+     },
+     {
+      "label": "Merlot",
+      "v": 22
+     },
+     {
+      "label": "Cabernet Franc",
+      "v": 19
+     },
+     {
+      "label": "Vermentino",
+      "v": 11
+     },
+     {
+      "label": "Others",
+      "v": 16
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 41.9,
+   "t1": 45.3,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "What did the first DOC of 1983 allow?<br>A&nbsp;&nbsp;Red only<br>B&nbsp;&nbsp;White and rosé<br>C&nbsp;&nbsp;All colours",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 45.4,
+   "t1": 48.8,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "Which grape is most planted?<br>A&nbsp;&nbsp;Sangiovese<br>B&nbsp;&nbsp;Merlot<br>C&nbsp;&nbsp;Cabernet Sauvignon",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 48.9,
+   "t1": 52.3,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "How many windy days a year?<br>A&nbsp;&nbsp;About 50<br>B&nbsp;&nbsp;About 150<br>C&nbsp;&nbsp;At least 250",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 52.4,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Bolgheri",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for 4,600 wine places",
+   "next": "Follow for the next one: Cornas",
+   "srcs": "Sources: Consorzio Bolgheri DOC · Aeronautica Militare normals 1991–2020 via LaMMA · WineNews · Open Wine Atlas"
+  }
+ ],
+ "hideIds": [
+  "it-eupdo-PDO-IT-A1671"
+ ],
+ "hl": [
+  {
+   "source": "ov",
+   "id": "it-eupdo-PDO-IT-A1348",
+   "color": "#efc96f",
+   "fill": 0.22,
+   "line": 1.6,
+   "shots": [
+    0,
+    1,
+    5,
+    7
+   ]
+  },
+  {
+   "source": "ov",
+   "id": "it-eupdo-PDO-IT-A1348",
+   "color": "#efc96f",
+   "fill": 0.05,
+   "line": 1.8,
+   "shots": [
+    2,
+    3,
+    4,
+    6
+   ]
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · Italy",
+  "title": "Bolgheri",
+  "sub": "Why is there Cabernet<br>in Tuscany?"
+ }
+}

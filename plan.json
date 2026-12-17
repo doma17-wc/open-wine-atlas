@@ -700,8 +700,9 @@
    "series": "",
    "not_before": "2026-12-17",
    "why": "Tuscany study path: Bordeaux varieties on the Tuscan coast, the Sassicaia DOC inside Bolgheri",
-   "status": "planned",
-   "note": "Added 2026-12-11 to keep 6+ planned. Slot 17:50. Rules from the Bolgheri and Bolgheri Sassicaia disciplinari (Masaf); ISPRA or Aeronautica Militare 1991-2020 normals for a coastal station (Cecina, Donoratico or Grosseto)."
+   "status": "posted",
+   "note": "Made 2026-12-17. Hook: why Cabernet in Tuscany (Consorzio history: Mario Incisa, cuttings 1942 and 1944). Atlas outline is the whole commune (DOC excludes land west of the old Via Aurelia). Grosseto normals vs Firenze Peretola (Aeronautica Militare via LaMMA). Heat and Sun dropped, Origin and Wind added.",
+   "slot": "2026-12-17T17:50+01:00"
   },
   {
    "slug": "deep-cornas",
@@ -762,6 +763,16 @@
    "why": "Burgundy study path: the Côte de Nuits village between Gevrey-Chambertin and Chambolle-Musigny, home of Clos de la Roche, Clos Saint-Denis and Clos de Tart",
    "status": "planned",
    "note": "Added 2026-12-16 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Dijon-Longvic Météo-France normals."
+  },
+  {
+   "slug": "deep-chassagne-montrachet",
+   "place": "Chassagne-Montrachet",
+   "atlas_id": "fr-inao-a154",
+   "series": "",
+   "not_before": "2026-12-24",
+   "why": "Burgundy study path: the Côte de Beaune village that shares Montrachet and Bâtard-Montrachet with Puligny, white and red",
+   "status": "planned",
+   "note": "Added 2026-12-17 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges and the nearest Météo-France 1991-2020 fiche."
   }
  ]
 }

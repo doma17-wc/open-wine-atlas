@@ -1,0 +1,146 @@
+{
+ "slug": "deep-bolgheri",
+ "place": "Bolgheri",
+ "atlas_id": "it-eupdo-PDO-IT-A1348",
+ "made": "2026-12-17",
+ "hook": {
+  "text": "Why is there Cabernet in Tuscany?",
+  "basis": "Consorzio history: Mario Incisa, inspired by French wines, planted Cabernet cuttings at Castiglioncello di Bolgheri in 1942 and 1944. DOC text art. 9: planting driven by his preference for French varieties.",
+  "url": "https://www.bolgheridoc.com/en/history/",
+  "url2": "https://aisitalia.it/Disciplinari/Toscana/DOC/Bolgheri.pdf"
+ },
+ "topical": null,
+ "facts": [
+  {
+   "claim": "1,379 ha of vineyards (2026)",
+   "source": "Consorzio Bolgheri DOC",
+   "url": "https://www.bolgheridoc.com/en/the-consortium/"
+  },
+  {
+   "claim": "One commune: Castagneto Carducci, province of Livorno; land west of the old Via Aurelia excluded",
+   "source": "Disciplinare art. 3",
+   "url": "https://aisitalia.it/Disciplinari/Toscana/DOC/Bolgheri.pdf"
+  },
+  {
+   "claim": "Cabernet cuttings planted in 1942 and 1944 at Castiglioncello di Bolgheri, inspired by French wines; became Sassicaia",
+   "source": "Consorzio history",
+   "url": "https://www.bolgheridoc.com/en/history/",
+   "note": "The DOC text art. 9 only says plantings 'born already from 1944'"
+  },
+  {
+   "claim": "First DOC 1983 permitted only white and rosé; red permitted in 1994",
+   "source": "Consorzio wines page",
+   "url": "https://www.bolgheridoc.com/en/wines/"
+  },
+  {
+   "claim": "Altitude 10 to 380 m; hills to the east form a natural theatre open to the sea in the west",
+   "source": "Consorzio terroir",
+   "url": "https://www.bolgheridoc.com/en/terroir/"
+  },
+  {
+   "claim": "Wind at least 250 days a year; sea breezes aerate vines, lower humidity, limit fungal disease",
+   "source": "Consorzio terroir",
+   "url": "https://www.bolgheridoc.com/en/terroir/"
+  },
+  {
+   "claim": "Bolgheri rain 584 mm (period not stated)",
+   "source": "Disciplinare art. 9",
+   "url": "https://aisitalia.it/Disciplinari/Toscana/DOC/Bolgheri.pdf"
+  },
+  {
+   "claim": "Shares of planted area 2026: CS 31.98, Merlot 21.95, CF 19.45, Vermentino 10.60, Syrah 4.47, Petit Verdot 3.94, Viognier 1.69, Sangiovese 1.30, Sauvignon 0.93",
+   "source": "Consorzio data published by WineNews, 30 Sep 2026",
+   "url": "https://winenews.it/it/bolgheri-e-i-suoi-numeri_602985/"
+  }
+ ],
+ "station": {
+  "name": "Grosseto",
+  "height_m": 5,
+  "lat": 42.75,
+  "lon": 11.07,
+  "service": "Aeronautica Militare, published by Consorzio LaMMA",
+  "period": "1991-2020",
+  "url": "https://www.lamma.toscana.it/clima-e-energia/climatologia/clima-grosseto",
+  "precip_mm": [
+   43,
+   51,
+   45,
+   42,
+   43,
+   26,
+   19,
+   27,
+   65,
+   68,
+   100,
+   71
+  ],
+  "year": 600
+ },
+ "comparison_station": {
+  "name": "Firenze Peretola",
+  "height_m": 40,
+  "service": "Aeronautica Militare, published by Consorzio LaMMA",
+  "period": "1991-2020",
+  "url": "https://www.lamma.toscana.it/clima-e-energia/climatologia/clima-firenze",
+  "precip_mm": [
+   64,
+   64,
+   62,
+   67,
+   66,
+   48,
+   26,
+   40,
+   74,
+   104,
+   118,
+   88
+  ],
+  "year": 821,
+  "note": "Values reused from facts/deep-chianti-classico.json (fetched 2026-11-02)"
+ },
+ "derived": {
+  "km_outline_centre_to_grosseto": 61.2,
+  "other_varieties_pct": 16.02,
+  "method": "haversine; 100 minus the four shares"
+ },
+ "quiz": [
+  {
+   "q": "What did the first DOC of 1983 allow?",
+   "options": [
+    "Red only",
+    "White and rosé",
+    "All colours"
+   ],
+   "answer": "B, white and rosé",
+   "source": "https://www.bolgheridoc.com/en/wines/"
+  },
+  {
+   "q": "Which grape is most planted?",
+   "options": [
+    "Sangiovese",
+    "Merlot",
+    "Cabernet Sauvignon"
+   ],
+   "answer": "C, Cabernet Sauvignon",
+   "source": "https://winenews.it/it/bolgheri-e-i-suoi-numeri_602985/"
+  },
+  {
+   "q": "On how many days a year does the wind blow?",
+   "options": [
+    "About 50",
+    "About 150",
+    "At least 250"
+   ],
+   "answer": "C, at least 250",
+   "source": "https://www.bolgheridoc.com/en/terroir/"
+  }
+ ],
+ "dropped": [
+  "Sun (no sunshine normals)",
+  "Heat (swapped for Wind)",
+  "Comparison with the Graves (not in an official source)"
+ ],
+ "outline_note": "The atlas outline is the whole commune; the DOC leaves out the strip west of the old Via Aurelia. The video only says 'one commune'."
+}
