@@ -46,7 +46,7 @@ npm run ios                       # opens Xcode (on a Mac)
 3. **Android**: put `google-services.json` from Firebase in `android/app/`. Create the upload key and keep it safe
    (Play App Signing keeps the app key).
 4. **RevenueCat**: products `owa_premium_monthly` (7.90), `owa_premium_annual` (69) and `owa_premium_annual_founding`
-   (39, the launch price) in App Store Connect and Play Console,
+   (39, introductory offer 19 the first year, the launch price) in App Store Connect and Play Console,
    entitlement `premium`, offering `default` (and `founding` for the launch price). Put the public SDK keys in
    `app.config.json`. The webhook to `functions/v1/revenuecat` is set up (17 December 2026) and needs no password: the
    function believes nothing it is sent, it asks RevenueCat itself. Still missing: the App Store Connect key, the
