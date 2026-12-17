@@ -88,7 +88,7 @@ function card(x, opts = {}) {
     '<div class="fo-meta">' + by(x.by) + "<span>" + esc(ago(x.at)) + "</span><span>" + esc(x.replies === 1 ? t_("1 reply") : t_("{n} replies", { n: x.replies || 0 })) + "</span></div></div></article>";
 }
 const chips = (attr, cur, items) => '<div class="fo-chips">' + items.map(([v, l]) => '<button class="mini-btn" ' + attr + '="' + esc(v) + '" aria-pressed="' + String((cur || "") === v) + '">' + esc(t_(l)) + "</button>").join("") + "</div>";
-function setUrl(q) { try { history.replaceState(null, "", q ? "/?" + q : location.pathname + location.hash); } catch (e) {} }
+const setUrl = (q) => O.setUrl(q); // one step for the back button
 
 async function openFeed(opts = {}) {
   if ("place" in opts) { V.place = opts.place || null; if (V.place) V.room = null; }
@@ -162,7 +162,7 @@ async function openThread(id) {
   const tk = ++V.token, head = $("sh-head"), body = $("sh-body");
   V.thread = id;
   O.closeDash && O.closeDash();
-  O.sheetChanged && O.sheetChanged();
+  const sh = O.sheetChanged();
   if (!$("sheet").classList.contains("open") || !body.querySelector(".fo-thread")) {
     head.innerHTML = '<div class="eyebrow"><span>' + t_("Forum") + "</span></div><h2>…</h2>";
     body.innerHTML = '<p class="lede">' + t_("Loading…") + "</p>";
@@ -171,7 +171,7 @@ async function openThread(id) {
   setUrl("t=" + id);
   let T = null;
   try { T = await rpc("forum_thread", { p_id: id }); } catch (e) { console.warn(e); }
-  if (tk !== V.token) return;
+  if (tk !== V.token || !O.sheetIs(sh)) return;
   if (!T) {
     head.innerHTML = '<div class="eyebrow"><span>' + t_("Forum") + "</span></div><h2>" + t_("Discussion not found") + "</h2>";
     body.innerHTML = '<p class="lede">' + t_("This discussion was removed or does not exist.") + '</p><p><button class="mini-btn" data-fo-feed="">' + t_("All discussions") + "</button></p>";

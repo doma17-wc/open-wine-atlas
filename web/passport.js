@@ -57,11 +57,14 @@ async function open(handle) {
   if (!handle) return;
   const head = $("sh-head"), body = $("sh-body");
   O.closeDash && O.closeDash();
+  const sh = O.sheetChanged();
   head.innerHTML = '<div class="eyebrow"><span>' + t_("Wine Passport") + "</span></div><h2>@" + esc(handle) + "</h2>";
   body.innerHTML = '<p class="lede">' + t_("Loading…") + "</p>";
   $("sheet").classList.add("open");
+  O.setUrl("u=" + encodeURIComponent(handle));
   let P = null;
   try { P = await rpc("passport", { p_handle: handle }); } catch (e) { console.warn(e); }
+  if (!O.sheetIs(sh)) return;
   if (!P) {
     body.innerHTML = '<p class="lede">' + t_("This Passport is private or does not exist.") + "</p>";
     clearMap(); return;
@@ -178,7 +181,7 @@ function report(kind, handle, item) {
 
 document.addEventListener("click", (e) => {
   const pp = e.target.closest("[data-passport]");
-  if (pp) { e.preventDefault(); open(pp.dataset.passport); try { history.replaceState(null, "", "/?u=" + encodeURIComponent(pp.dataset.passport)); } catch (er) {} return; }
+  if (pp) { e.preventDefault(); open(pp.dataset.passport); return; }
   const rp = e.target.closest("[data-report]");
   if (rp) { e.preventDefault(); report(rp.dataset.report, rp.dataset.h, rp.dataset.i); return; }
   const sh = e.target.closest("[data-pp-share]");
