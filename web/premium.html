@@ -70,7 +70,7 @@
 <p data-if="regular" hidden>Or pay monthly, <span data-v="month"></span>.</p>
 <button class="btn" type="button" data-subscribe data-if="launch founding" data-who="nopay">Subscribe for <span data-v="launch"></span></button>
 <button class="btn" type="button" data-subscribe data-if="regular" data-who="nopay" hidden>Start Premium</button>
-<p class="say-line" id="paySay" role="status" hidden></p>
+<div class="getapp" id="getApp" tabindex="-1" hidden><p><b>You subscribe in our app.</b> Open it on your phone or tablet, sign in with your atlas account and choose Premium. It then works here on the site too.</p><div class="btns"><a class="btn ghost" data-app="ios" rel="noopener" hidden>iPhone and iPad</a><a class="btn ghost" data-app="android" rel="noopener" hidden>Android</a></div><p class="small" id="paySay" role="status" hidden></p></div>
 <p class="small" style="color:var(--gold)" data-if="launch">Subscribe by <span data-v="lasty"></span>. From <span data-v="after"></span> it costs <span data-v="year"></span> a year.</p>
 <p class="small" style="color:var(--gold)" data-if="founding" hidden>Held for you as a Founding Member until <span data-v="founding"></span>.</p>
 <p class="small" style="color:var(--gold)" data-if="regular" hidden>A year costs <span data-v="save"></span> less than twelve monthly payments.</p>
@@ -118,12 +118,13 @@
 <details open><summary>Do I have to pay to use the atlas?</summary><p>No. The map, the lessons, the forum and your notes stay free. You pay only if you choose Premium, and nothing is charged without your agreement.</p></details>
 <details data-if="launch"><summary>What happens to my account after <span data-v="last"></span>?</summary><p>You keep the free plan and everything you saved. Premium closes unless you subscribe.</p></details>
 <details data-if="launch"><summary>How does the launch price work?</summary><p>Subscribe between <span data-v="opens"></span> and <span data-v="lasty"></span> and your first year costs <span data-v="launch"></span>. It then renews at <span data-v="renew"></span> a year.</p></details>
-<details><summary>Can I cancel?</summary><p>Yes, at any time. Premium stays open until the end of the period you paid for. Your account and your notes stay yours.</p></details>
+<details><summary>How do I pay?</summary><p>In the app for iPhone, iPad or Android, through the App Store or Google Play. The store shows the price in your currency before you confirm. One subscription covers the app and this site.</p></details>
+<details><summary>Can I cancel?</summary><p>Yes, at any time, in the subscription settings of the App Store or Google Play. Premium stays open until the end of the period you paid for. Your account and your notes stay yours.</p></details>
 <details><summary>My teacher gave me a code. Do I pay?</summary><p>No. Your school pays for your place. Enter the code, and Premium is open to you until your course ends.</p></details>
 <details><summary>Is this an exam course?</summary><p>No. Open Wine Atlas is an atlas with study tools. It is independent and not affiliated with any exam body.</p></details>
 </div></div></div></div>
 </main>
-<footer><div class="wrap"><span>For adults, 18 and over. <span class="when-open">Outlines: INAO. Prices in Swiss francs.</span></span><nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/legal">Legal notice</a></nav></div></footer>
+<footer><div class="wrap"><span>For adults, 18 and over. <span class="when-open">Outlines: INAO. Prices in Swiss francs; the App Store and Google Play show yours.</span></span><nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/legal">Legal notice</a></nav></div></footer>
 <script src="/config.js"></script>
 <script src="/premium.js"></script>
 </body>

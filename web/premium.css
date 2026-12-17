@@ -112,3 +112,5 @@ body:not([data-state="open"]) .when-open, body:not([data-state="soon"]) .when-so
 form > label { flex: none; }
 .dash b + .steps { margin-top: 10px; }
 @media (max-width: 480px) { header nav { gap: 6px 16px; font-size: 14.5px; } }
+.getapp { display: flex; flex-direction: column; gap: 14px; width: 100%; padding: 18px; border: 1px solid var(--gold); border-radius: 12px; }
+.getapp .btn { flex: 1 1 140px; }

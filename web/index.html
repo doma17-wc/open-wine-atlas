@@ -1360,7 +1360,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "a473488f59";
+const DATA_V = "85f386947d";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -1392,7 +1392,7 @@ const BACK = (() => {
   };
   // the address of a place ("" for none): what the forum or the notes had written in it goes
   const addr = (hash) => {
-    const q = new URLSearchParams(location.search); ["t", "c", "n", "u", "study", "class"].forEach((k) => q.delete(k));
+    const q = new URLSearchParams(location.search); ["t", "c", "n", "u", "study", "daily", "class"].forEach((k) => q.delete(k));
     return location.pathname + (q.toString() ? "?" + q : "") + (hash ? "#" + hash : "");
   };
   const common = (a, b) => { let i = 0; while (i < a.length && i < b.length && kind(a[i]) === kind(b[i])) i++; return i; };
@@ -5305,6 +5305,8 @@ $("openVintages").onclick = () => openVintages();
 // ---------- modal: open data + suggestions
 function openModal(html, wide) { $("modalCard").className = "card" + (wide ? " wide" : ""); $("modalCard").innerHTML = '<button class="x" id="mclose" aria-label="Close">✕</button>' + html; $("modal").hidden = false; $("mclose").onclick = closeModal; }
 function closeModal() { $("modal").hidden = true; }
+// is the open window still the one with this class inside?
+const modalOpen = (cls) => !$("modal").hidden && !!$("modalCard").querySelector("." + cls);
 $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
 function openData() {
   const counts = {};
@@ -5413,8 +5415,8 @@ function planApply() {
 function planPaint() {
   const d = document.body.dataset, open = !!PLAN.open;
   d.plan = open ? "open" : "closed";
-  // nothing to sell to someone who pays, learns in a paid class, or reads this in a store app
-  d.planPaid = open && !PLAN.team && (NATIVE || ["paid", "class"].includes(PLAN.why)) ? "1" : "0";
+  // nothing to sell to someone who pays or learns in a paid class
+  d.planPaid = open && !PLAN.team && ["paid", "class"].includes(PLAN.why) ? "1" : "0";
   previewPill();
   const bar = $("planSim");
   if (bar) bar.remove();
@@ -5713,7 +5715,7 @@ function goView(v) {
 }
 $("openDash").onclick = () => openDash();
 $("openStudy").onclick = () => openDash("study");
-$("openStudyDash").onclick = () => { if (PLAN.open && !STUDY && !NATIVE) location.href = "/premium?from=study"; else openDash("study"); };
+$("openStudyDash").onclick = () => { if (PLAN.open && !STUDY) openPremium("study"); else openDash("study"); };
 $("openClass").onclick = () => { if (CLASSROOM || NATIVE) openDash("classroom"); else location.href = "/classroom?from=map"; };
 planPaint();
 const shutDash = () => { BACK.hand(); closeDash(); }; // closed by hand, not by a link in it: back does not open it again
@@ -5836,12 +5838,12 @@ function dashToday() {
     '<p class="note" style="margin:0"><button class="link-btn" data-dtab="tools">' + t_("Choose your tools") + "</button></p>";
 }
 // Premium on Today: open for a while, or what it adds. Nothing for a member who pays; the code of a class for everyone else
-const planDay = (iso) => { const d = new Date(new Date(iso).getTime() - 1000); return isNaN(d) ? "" : d.toLocaleDateString(LOCALE, { day: "numeric", month: "long", timeZone: "Europe/Zurich" }); };
+const planDay = (iso, year) => { const d = new Date(new Date(iso).getTime() - 1000); return isNaN(d) ? "" : d.toLocaleDateString(LOCALE, { day: "numeric", month: "long", timeZone: "Europe/Zurich", ...(year ? { year: "numeric" } : {}) }); };
 function premCard() {
   const paid = ["paid", "class"].includes(PLAN.why), join = CLASSROOM || NATIVE ? "" : '<p class="note prem-join">' + t_("Did your teacher give you a code?") + ' <a href="/join">' + t_("Join your class") + "</a></p>";
-  if (paid || NATIVE) return join;
+  if (paid) return join;
   const on = PLAN.why === "launch";
-  return '<a class="fm-card" href="/premium?from=my-atlas"><b>' + (on ? t_("Premium is open for you") : t_("Study with Premium")) + "</b><span>" +
+  return '<a class="fm-card prem-card" href="/premium?from=my-atlas"><b>' + (on ? t_("Premium is open for you") : t_("Study with Premium")) + "</b><span>" +
     (on ? t_("Set your exam date and start with today's plan. Open until {day}.", { day: planDay(PLAN.until) }) : t_("A plan for every day, practice tests and cards that come back when it is time to review.")) +
     "</span><i>" + t_("See Premium") + " →</i></a>" + join;
 }
@@ -6535,6 +6537,17 @@ function dashStudy() {
   loadStudy().then(() => { if (dashTab === "study" && !$("dash").hidden) renderDash(); });
   return '<p class="lead">' + t_("Loading…") + "</p>";
 }
+// Premium: a page on the site, a window in the apps, where Apple or Google take the payment (/store.js). In the apps every
+// link to /premium opens the window (mobile/src/app.js)
+let stLoading = null;
+function openPremium(from) {
+  if (!NATIVE) { location.href = "/premium?from=" + encodeURIComponent(from || "map"); return; }
+  if (!PLAN.open) return;
+  stLoading = stLoading || new Promise((ok) => {
+    const sc = document.createElement("script"); sc.src = jsUrl("/store.js"); sc.async = true; sc.onload = ok; sc.onerror = () => { stLoading = null; ok(); }; document.head.appendChild(sc);
+  });
+  stLoading.then(() => { if (window.OWA_STORE) window.OWA_STORE.open(from); });
+}
 // the Classroom lives in /classroom.js, loaded the first time it is opened
 let crLoading = null;
 function loadClassroom() {
@@ -6564,7 +6577,7 @@ if (WEB) {
     // for forum.js
     loadPassport, loadForum, openCommunity, openThread, openNotes,
     // for import.js
-    norm, openModal, closeModal, COUNTRY_EN,
+    norm, openModal, closeModal, modalOpen, openPremium, COUNTRY_EN,
     setClassroom,
     NOTE_MAX, labelOf, loadWines, get PROD() { return PROD; }, get WINES() { return WINES; }, get winesOf() { return winesOf; },
     // the panel now shows something else: late answers for the place that was open are dropped
@@ -6697,6 +6710,8 @@ map.on("load", async () => {
     // the forum: /forum, /community and /t/<id> redirect to /?c=<all, a place or a room> and /?t=<id> (vercel.json)
     // a link from the Atlas Letter: /?study=1 opens the study tools
     if (WEB && QS.has("study")) openDash("study");
+    // a notification of the apps: /?daily=1 starts the daily challenge
+    if (WEB && QS.has("daily")) { openDash("study"); loadStudy().then(() => { if (window.OWA_STUDY && window.OWA_STUDY.daily) window.OWA_STUDY.daily(); }); }
     if (WEB && QS.has("account")) openDash("account");
     // the tasting notes: /notes redirects to /?n=all, one wine is /?n=<LWIN number>; a place in the address comes first
     if (WEB && QS.get("n") && !hid) openNotes(/^\d{7}$/.test(QS.get("n")) ? { wine: QS.get("n") } : {});

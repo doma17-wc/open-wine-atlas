@@ -72,9 +72,11 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   "Teachers we invite" in `web/terms.html`, "by invitation" in `web/privacy.html`, and the price for schools.
 
 **Premium (16 December 2026, hidden).** `migrations/20261216173000_premium.sql` and the function `school` (deploy with
-JWT verification off). **Not applied yet:** until it is, `premium_status()` does not exist and the site stays as it is.
+JWT verification off). Applied on 17 December 2026 with the mode hidden: visitors see nothing. `school` is not deployed yet.
 * `premium_state` (one row) holds the mode (hidden, auto, open), the dates and the prices. Set the dates and prices with
-  SQL in the database, never in this repository. `pay_ready` is false until the checkout is connected and tested, and
+  SQL in the database, never in this repository. Premium is bought
+  only in the apps, through Apple and Google (`web/store.js`, `mobile/src/app.js`); `/premium` leads to the apps (their
+  addresses are in `apps`). `pay_ready` is false until a purchase in the apps is tested, and
   Premium cannot be opened before. The switch is on the admin page.
 * `premium_status()` tells the page what a visitor has. Closed: `{ open: false }`, and only the atlas team sees more.
   Open: every member has Premium until `launch_until`; after it a subscription, a paid class or an invitation is needed.
@@ -127,7 +129,7 @@ templates; both switches are on. The steps, for a new project:
   `my_blocked_members()`; `forum_visible()` hides a blocked member's posts from the member who blocked them), a word
   filter on forum posts (`moderation_words`, error `words`, admin list `admin_words()`), store subscriptions
   (`store_subscriptions`, written by the `revenuecat` webhook, read by `my_entitlement()`) and push tokens of the apps
-  (`register_push()`). Deploy `revenuecat` with verify_jwt = false and the secret `REVENUECAT_WEBHOOK_AUTH`.
+  (`register_push()`). `revenuecat` is deployed (17 December 2026) with verify_jwt = false and needs no secret.
 
 * `migrations/20261216000000_long_notes.sql` (applied 16 December 2026): shared tasting notes up to 6,000
   characters instead of 3,000, with the LWIN of the wine and the flawed mark.

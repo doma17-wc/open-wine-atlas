@@ -786,10 +786,10 @@ function joinHtml(head, body, src) {
     '<button type="button" class="ghost" data-st-join="' + src + '">' + t_("I already have an account") + "</button></div>" +
     '<p class="fine">' + t_("No password: we email you a code.") + "</p></div>";
 }
-// where Premium is needed: what it opens, and the way to it. In the store apps it is bought in the app (mobile/), so no link
+// where Premium is needed: what it opens, and the way to it. In the apps the link opens the offer of the store (openPremium)
 function premiumHtml(head, body, src, extra) {
   return '<div class="qz-pay"><b>' + head + "</b><p>" + body + "</p>" +
-    '<div class="qz-row">' + (O.NATIVE ? "" : '<a class="primary" href="/premium?from=' + src + '">' + t_("See Premium") + " →</a>") + (extra || "") + "</div></div>";
+    '<div class="qz-row">' +  '<a class="primary" href="/premium?from=' + src + '">' + t_("See Premium") + " →</a>" + (extra || "") + "</div></div>";
 }
 const lockHtml = (body) => premiumHtml(t_("This is part of Premium."), body + " " + t_("Everything you saved here is kept, and you can download it on the Study page."), "study_space");
 const nextLesson = () => { const all = DATA.paths.flatMap((p) => p.lessons); return (all.find((l) => !ST().done[l.id]) || all[0]).id; };
@@ -1002,6 +1002,7 @@ function dailyQs(d = dayStr()) {
 }
 // an answer of the challenge counts in the stats, the streak and the review, not in the daily answers
 function dailyCount(key, ok) { const s = ST(); countAnswer(key, ok); s.today.n = Math.max(0, s.today.n - 1); save(); }
+function startDaily() { if (planOpen() && !dailyDone()) start(t_("Daily challenge"), dailyQs(), Object.assign({}, VIEW), { daily: dayStr() }); }
 const dailyDone = () => { const x = ST().plan.daily; return x && x.d === dayStr() ? x : null; };
 function dailyHtml() {
   if (!planOpen()) return "";
@@ -2018,7 +2019,7 @@ function wire() {
       const back = Object.assign({}, VIEW), P = d.stFc && DATA.byPath.get(d.stFc), L = d.stFcl && DATA.byLesson.get(d.stFcl);
       return begin(t_("Flashcards") + " · " + (P ? P.title : L.title), async () => deckOf(P ? P.lessons.filter(lessonFree) : [L]), back);
     }
-    if (d.st === "daily") { if (!dailyDone()) start(t_("Daily challenge"), dailyQs(), Object.assign({}, VIEW), { daily: dayStr() }); return; }
+    if (d.st === "daily") return startDaily();
     if (d.st === "hub") { VIEW = { path: null, lesson: null }; }
     else if (d.st === "review") { const back = Object.assign({}, VIEW); return begin(t_("Review"), reviewQs, back); }
     else if (d.st === "test") { const back = Object.assign({}, VIEW), cfg = testCfg(); return begin(t_("Practice test"), () => testQs(cfg.n), back, { minutes: cfg.min }); }
@@ -2364,7 +2365,7 @@ function playWork(title, questions, { done, back }) {
 // the screen open now, for the back button: "" is the front page, else region, lesson, tab and the settings page
 const place = () => { const a = [VIEW.path, VIEW.lesson, VIEW.tab === "learn" ? "" : VIEW.tab, VIEW.set ? 1 : ""].map((x) => encodeURIComponent(x || "")); return a.some(Boolean) ? a.join("|") : ""; };
 const goPlace = (s) => { const [path, lesson, tab, set] = String(s || "").split("|").map(decodeURIComponent); VIEW = { path: path || null, lesson: lesson || null, tab: tab || undefined, set: !!set, pay: false }; };
-window.OWA_STUDY = { render, wire, place, goPlace, loadData, member, get quiz() { return QZ; }, workScopes, makeWork, playWork, regionOf,
+window.OWA_STUDY = { render, wire, place, goPlace, loadData, member, daily: () => loadData().then(startDaily), get quiz() { return QZ; }, workScopes, makeWork, playWork, regionOf,
   // for the tests of the question builders
   _test: { GEN, buildDrill, testQs, drillQs, typedOk, placesIn, detailsFor, tfQs, sigQ, get DATA() { return DATA; } } };
 loadData().catch(() => {});

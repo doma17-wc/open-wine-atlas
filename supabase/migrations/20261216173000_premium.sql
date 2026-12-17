@@ -17,12 +17,24 @@ create table if not exists public.premium_state (
   launch_until   timestamptz,   -- the first moment after the launch offer
   founding_until timestamptz,   -- the same for members who reserved a Founding spot
   offer          jsonb not null default '{}'::jsonb,   -- { currency, launch, renew, year, month }
-  pay_ready      boolean not null default false,       -- the checkout is connected and tested
+  apps           jsonb not null default '{}'::jsonb,   -- { ios, android }: the pages of the app in the two stores
+  pay_ready      boolean not null default false,       -- the purchase in the apps is connected and tested
   changed_at     timestamptz not null default now()
 );
 insert into public.premium_state (one) values (true) on conflict do nothing;
 alter table public.premium_state enable row level security;
 revoke all on public.premium_state from anon, authenticated;
+
+-- Premium is bought in the apps only, through Apple and Google. The people who check the apps there must see the purchase
+-- before the opening, and again later although everyone has Premium in the launch weeks: for these accounts Premium is
+-- open at the normal price, and they have it only after buying it.
+create table if not exists public.premium_preview (
+  email    text primary key check (email = lower(email)),
+  note     text,
+  added_at timestamptz not null default now()
+);
+alter table public.premium_preview enable row level security;
+revoke all on public.premium_preview from anon, authenticated;
 
 -- a school that pays for its classes: until when its students have Premium, and for how many
 alter table public.classroom_teachers add column if not exists premium_until date;
@@ -63,12 +75,14 @@ $$;
 create or replace function public.premium_status()
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare s public.premium_state; ph text := public.premium_phase(); uid uuid := auth.uid(); team boolean := false;
-  tester boolean := false; ent jsonb; cls date; found_ boolean := false; why text; until_ timestamptz;
+  tester boolean := false; pre boolean := false; ent jsonb; cls date; found_ boolean := false; why text; until_ timestamptz;
 begin
   select * into s from public.premium_state;
   if uid is not null then
     team := coalesce(public.is_admin(), false);
     tester := public.study_has_access();
+    pre := exists (select 1 from public.premium_preview v join auth.users u on lower(u.email) = v.email where u.id = uid);
+    if pre then ph := 'regular'; end if;
   end if;
   if ph = 'closed' and not team then return jsonb_build_object('open', false, 'study', tester); end if;
   if uid is not null then
@@ -89,7 +103,10 @@ begin
     'store', ent ->> 'store', 'renews', (ent ->> 'renews')::boolean,
     'founding', case when found_ and (s.founding_until is null or now() < s.founding_until) then true end,
     'opens_at', s.opens_at, 'launch_until', s.launch_until, 'founding_until', case when found_ or team then s.founding_until end,
-    'offer', s.offer, 'pay', s.pay_ready));
+    'offer', s.offer, 'pay', s.pay_ready or pre, 'apps', s.apps,
+    -- which set of products the app shows (RevenueCat offerings): the launch price, or the normal one
+    'offering', case when not pre and (ph in ('closed', 'launch') or (found_ and (s.founding_until is null or now() < s.founding_until)))
+                     then 'founding' else 'default' end));
 end $$;
 
 -- admin: the switch, and how many have Premium

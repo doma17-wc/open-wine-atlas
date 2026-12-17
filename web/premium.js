@@ -44,8 +44,11 @@
     $$("[data-who]").forEach((x) => { x.hidden = !x.dataset.who.split(" ").every((w) => who.includes(w)) || (x.dataset.if ? !x.dataset.if.split(" ").includes(v) : false); });
     $$("[data-subscribe]").forEach((b) => { b.onclick = () => {
       track("premium_subscribe", { plan: v, from });
-      const s = $("#paySay"); s.hidden = false;
-      s.textContent = p.pay ? "The payment page could not be opened. Please try again, or write to hello@openwineatlas.com." : "Payment is not connected yet. Only the atlas team sees this page now.";
+      // Premium is bought in the apps, through Apple and Google. The addresses of the apps come from the database
+      const apps = p.apps || {}, box = $("#getApp"), s = $("#paySay");
+      $$("[data-app]").forEach((a) => { const u = apps[a.dataset.app]; a.hidden = !/^https:\/\/(apps\.apple\.com|play\.google\.com)\//.test(u || ""); if (!a.hidden) a.href = u; });
+      s.hidden = !!(apps.ios || apps.android); s.textContent = "The apps are not in the stores yet.";
+      box.hidden = false; box.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }; });
     if (p.team) team(p, v);
   }
