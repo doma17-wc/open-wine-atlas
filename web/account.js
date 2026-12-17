@@ -105,6 +105,7 @@ async function onSession(session, ev) {
       if (!error && data) return O.setPreview(data.access === true, data.unread || 0);
       return S.sb.rpc("is_admin").then(({ data: a }) => O.setPreview(a === true, 0));
     }, () => {});
+    planRefresh();
     // the Classroom tab: teachers and members of a class; until it is in the database, the atlas team only
     if (O.setClassroom) S.sb.rpc("classroom_access").then(({ data, error }) => {
       if (!error && data) return O.setClassroom(data.teacher === true || data.member === true);
@@ -124,6 +125,7 @@ async function onSession(session, ev) {
   } else if (!u && S.user) {
     S.user = null; S.profile = null; S.founding = null; S.sync = "idle"; stopPolling(); rerender();
     if (O.setPreview) O.setPreview(false);
+    planRefresh();
     if (O.setClassroom) O.setClassroom(false);
     window.dispatchEvent(new CustomEvent("owa:auth", { detail: { signedIn: false } }));
   } else if (ev === "INITIAL_SESSION") rerender();
@@ -148,7 +150,7 @@ function nudge() {
   try { n = JSON.parse(localStorage.getItem(NUDGE_KEY)) || {}; } catch (e) {}
   if (Date.now() - (n.t || 0) < 14 * 864e5) return;
   const kinds = [];
-  if (!S.founding && !(window.OWA_APP && window.OWA_APP.native)) kinds.push("founding"); // not in the store apps
+  if (!S.founding && !(O.plan && O.plan.open) && !(window.OWA_APP && window.OWA_APP.native)) kinds.push("founding"); // not in the store apps
   if (!S.profile.studying) kinds.push("study");
   if (!kinds.length) return;
   const k = kinds.find((x) => x !== n.k) || kinds[0];
@@ -172,6 +174,21 @@ async function loadProfile() {
   if (error) ({ data, error } = await S.sb.from("profiles").select(cols + ",newsletter,newsletter_at").eq("id", S.user.id).maybeSingle());
   if (error) ({ data, error } = await S.sb.from("profiles").select(cols).eq("id", S.user.id).maybeSingle());
   if (!error) { S.profile = data || {}; S.fav = [...(S.profile.favourite_places || [])]; S.why = null; S.pfPur = null; }
+}
+// the plan on the account page
+function planLine() {
+  const P = O.plan || {}; if (!P.open) return "";
+  const day = P.until ? O.planDay(P.until, P.why !== "launch") : "";
+  const txt = P.why === "launch" ? t_("Premium is open for you until {day}.", { day })
+    : P.why === "paid" ? (P.renews ? t_("You have Premium. It renews on {day}.", { day }) : t_("You have Premium until {day}.", { day }))
+    : P.why === "class" ? t_("You have Premium through your class until {day}.", { day })
+    : P.why === "team" ? t_("You have Premium by invitation.") : t_("You are on the Atlas plan.");
+  return '<div class="fm-reserve prem-line"><div><b>' + t_("Your plan") + "</b><span>" + esc(txt) + "</span></div>" +  '<a class="mini-btn" href="/premium?from=account">' + (P.why === "paid" && O.NATIVE ? t_("Manage") : t_("See Premium")) + "</a></div>";
+}
+// Premium: open or not, and whether this member has it
+function planRefresh() {
+  if (!O.setPlan || !S.sb) return Promise.resolve();
+  return S.sb.rpc("premium_status").then(({ data, error }) => { if (!error && data) O.setPlan(data); }, () => {});
 }
 async function loadFounding() {
   const { data } = await S.sb.rpc("my_founding");
@@ -381,7 +398,8 @@ function signedIn() {
   const favs = S.fav.map((id) => O.placeOf(id)).filter(Boolean);
   return '<div class="acct-card"><div class="acct-who"><span class="acct-av">' + esc(initial()) + "</span><div><b>" + esc(p.display_name || t_("Your profile")) + "</b><span>" + esc(S.user.email) + "</span></div>" +
     (S.founding ? '<span class="badge-f">' + (S.founding.founding ? t_("Founding Member · spot {n}", { n: S.founding.spot }) : t_("On the list")) + "</span>" : "") + "</div>" +
-    (S.founding ? "" : '<div class="fm-reserve"><div><b>' + t_("Become a Founding Member") + "</b><span>" +
+    planLine() +
+    (S.founding || (O.plan && O.plan.open) ? "" : '<div class="fm-reserve"><div><b>' + t_("Become a Founding Member") + "</b><span>" +
       t_("For the first 1,000. Reserve your spot with this account: a numbered Founding badge and first access to every new tool. We email you about them, and you can leave the list at any time.") +
       '</span></div><button class="primary" id="acct-founding">' + t_("Reserve my spot") + "</button></div>") +
     '<div class="row"><span class="acct-sync' + (S.sync === "error" ? " err" : "") + '" id="acct-sync">' + esc(syncText()) + '</span><button class="mini-btn" id="acct-syncnow">' + t_("Sync now") + "</button>" +
@@ -416,7 +434,7 @@ function signedIn() {
     (S.confirmClear
       ? '<div class="row"><span class="note">' + t_("Clear this device now?") + '</span><button class="mini-btn warn" id="acct-out-clear">' + t_("Yes, sign out and clear") + '</button><button class="mini-btn" id="acct-clear-cancel">' + t_("Cancel") + "</button></div>"
       : '<div class="row"><button class="mini-btn" id="acct-out-clear">' + t_("Sign out and clear this device") + "</button></div>") + "</div>" +
-    '<div><b>' + t_("Delete my account") + '</b><p class="note">' + t_("Deletes your profile and everything synced to your account, for good. What is on this device stays here. Download your data first if you want to keep it.") + "</p>" +
+    '<div><b>' + t_("Delete my account") + '</b><p class="note">' + t_("Deletes your profile and everything synced to your account, for good. What is on this device stays here. Download your data first if you want to keep it.") + (O.plan && /^(app|play)_store$/.test(O.plan.store || "") ? " <b>" + t_("This does not stop your Premium subscription: cancel it in the store first.") + "</b>" : "") + "</p>" +
     '<label class="wide">' + t_("Type your email to confirm") + '<input id="acct-del-email" type="email" autocomplete="off" placeholder="' + esc(S.user.email) + '"></label>' +
     '<div class="row"><button class="mini-btn warn" id="acct-delete" disabled>' + t_("Delete my account for good") + "</button></div></div>" +
     "</div></details>";
@@ -468,7 +486,8 @@ function wire() {
       const token = $("acct-code").value.replace(/\D/g, "");
       if (token.length < 6) return msg(t_("Enter the code from the email."));
       busy(true);
-      const { error } = await S.sb.auth.verifyOtp({ email: S.email, token, type: "email" });
+      const { error } = S.email.toLowerCase() === REVIEW ? await S.sb.auth.signInWithPassword({ email: REVIEW, password: token })
+        : await S.sb.auth.verifyOtp({ email: S.email, token, type: "email" });
       busy(false);
       if (error) return msg(/expired|invalid/i.test(error.message) ? t_("That code is wrong or has expired. Ask for a new one.") : t_("Could not sign in. Please try again."));
       O.toast(t_("Signed in. Your atlas is syncing."));
@@ -557,7 +576,11 @@ function keepFormAndRender() {
 }
 function msg(t) { S.msg = t; const el = $("acct-msg"); if (el) el.textContent = t; }
 function busy(b) { S.busy = b; document.querySelectorAll(".acct button[type=submit]").forEach((x) => { x.disabled = b; }); }
+// The people who check the apps for Apple and Google cannot read our email. For this one account no email is sent: its code
+// is set on the admin page and lasts until it is changed there (supabase/functions/review-access).
+const REVIEW = "review@openwineatlas.com";
 async function sendCode() {
+  if (S.email.toLowerCase() === REVIEW) { S.step = "code"; S.msg = ""; return rerender(); }
   busy(true);
   const create = !!(S.isNew && S.agreed);
   const options = { shouldCreateUser: create, emailRedirectTo: (window.OWA_SITE || location.origin) + "/?signin=1" };
@@ -725,6 +748,8 @@ window.OWA_ACCOUNT = { render, wire, line, sync: fullSync, signedIn: () => !!S.u
   // the account id, for the store apps (purchases and notifications are tied to it)
   userId: () => (S.user ? S.user.id : null),
   profile: () => (S.user ? { ...(S.profile || {}) } : null), sharePassport, onboard, why,
+  // after a purchase in the apps: the server asks the store what this account has, then the page asks the server (store.js)
+  syncPlan: async () => { const sb = await client(); const { error } = await sb.functions.invoke("revenuecat", { body: { sync: true } }); await planRefresh(); if (error) throw error; },
   // a database function called as the signed-in member (forum.js)
   rpc: async (name, args) => { const sb = await client(); const { data, error } = await sb.rpc(name, args || {}); if (error) throw error; return data; } };
 

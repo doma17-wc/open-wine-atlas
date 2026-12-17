@@ -3,7 +3,7 @@
 The atlas is written in English. A text is translatable when it appears in web/index.src.html as
   t_("…") or N_("…")            in the script (every string literal of the first argument, so t_(a ? "x" : "y") counts)
   data-i18n                       on an HTML element (its text)
-  t_("…") in web/study.js, account.js, forum.js, passport.js, notes.js and classroom.js
+  t_("…") in web/study.js, account.js, forum.js, passport.js, notes.js, classroom.js and store.js
   data-i18n-title / -aria / -ph   on an HTML element (the attribute value)
 plus the texts that come with the data and are shown as they are:
   tree.json      continent and group names (country names come from the browser)
@@ -135,7 +135,7 @@ def from_data():
 
 def main():
     keys = from_source(os.path.join(WEB, "index.src.html"))
-    for f, ctx in (("study.js", "study"), ("account.js", "account"), ("forum.js", "forum"), ("passport.js", "passport"), ("notes.js", "tasting notes"), ("classroom.js", "classroom")):
+    for f, ctx in (("study.js", "study"), ("account.js", "account"), ("forum.js", "forum"), ("passport.js", "passport"), ("notes.js", "tasting notes"), ("classroom.js", "classroom"), ("store.js", "store")):
         for k in from_script(os.path.join(WEB, f)):
             keys.setdefault(k, ctx)
     for k, ctx in from_data().items():

@@ -46,14 +46,17 @@ npm run ios                       # opens Xcode (on a Mac)
 3. **Android**: put `google-services.json` from Firebase in `android/app/`. Create the upload key and keep it safe
    (Play App Signing keeps the app key).
 4. **RevenueCat**: products `owa_premium_monthly` (7.90), `owa_premium_annual` (69) and `owa_premium_annual_founding`
-   (39, introductory offer 19 the first year) in App Store Connect and Play Console,
+   (39, introductory offer 19 the first year, the launch price) in App Store Connect and Play Console,
    entitlement `premium`, offering `default` (and `founding` for the launch price). Put the public SDK keys in
-   `app.config.json`. Webhook → `https://budizvexjzlbzzcmlaey.supabase.co/functions/v1/revenuecat` with an
-   Authorization value that is also the function's secret `REVENUECAT_WEBHOOK_AUTH`.
+   `app.config.json`. The webhook to `functions/v1/revenuecat` is set up (17 December 2026) and needs no password: the
+   function believes nothing it is sent, it asks RevenueCat itself. Still missing: the App Store Connect key, the
+   in-app purchase key and the Google Play service account in RevenueCat, then the products in both stores.
 5. **Links from the site**: `web/.well-known/apple-app-site-association` is there (team AZ3TTRD5PW). Still to
    publish: `web/.well-known/assetlinks.json`, with the SHA-256 of the Play signing key from Play Console.
-6. **Review account**: a member account for Apple and Google reviewers with a handle, a few saved places and
-   notes, and Premium given in RevenueCat (promotional).
+6. **Review account**: review@openwineatlas.com signs in with a fixed code of ten digits, chosen on the admin page
+   (Access for App Review). It sees Premium at the normal price, also before the opening, and has it after buying it.
+7. **Notifications**: `functions/push`, called every hour by the database. It needs the secrets `APNS_KEY`,
+   `APNS_KEY_ID` and `FCM_SERVICE_ACCOUNT`, and does nothing without them.
 
 ## Store rules this build already follows
 

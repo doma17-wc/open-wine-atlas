@@ -71,6 +71,23 @@ Two parts, both in one Supabase project (region Zurich, `eu-central-2`):
   (`admin_classroom_teacher_add`) and opens it to every signed-in member (`admin_classroom_open`). Before opening:
   "Teachers we invite" in `web/terms.html`, "by invitation" in `web/privacy.html`, and the price for schools.
 
+**Premium (16 December 2026, hidden).** `migrations/20261216173000_premium.sql` and the function `school` (deploy with
+JWT verification off). Applied on 17 December 2026 with the mode hidden: visitors see nothing. `school` is not deployed yet.
+* `premium_state` (one row) holds the mode (hidden, auto, open), the dates and the prices. Set the dates and prices with
+  SQL in the database, never in this repository. Premium is bought
+  only in the apps, through Apple and Google (`web/store.js`, `mobile/src/app.js`); `/premium` leads to the apps (their
+  addresses are in `apps`). `pay_ready` is false until a purchase in the apps is tested, and
+  Premium cannot be opened before. The switch is on the admin page.
+* `premium_status()` tells the page what a visitor has. Closed: `{ open: false }`, and only the atlas team sees more.
+  Open: every member has Premium until `launch_until`; after it a subscription, a paid class or an invitation is needed.
+* `web/index.src.html` (`PLAN`, `planApply`) shows the buttons, `web/study.js` (`premium`, `leftToday`) keeps the ten
+  answers a day, the daily challenge and the Premium tools, `web/premium.js` fills `/premium`, `/classroom` and `/join`.
+  The limit is kept in the browser: it is a nudge, not a lock.
+* A school that has paid: on the admin page give the teacher a last day and a number of students.
+* The contact form on `/classroom` calls `school`, which writes to the CRM and mails hello@. No price is shown there.
+* The team can look at the site as someone else: `/?plan=launch`, `/?plan=free`, `/?plan=off`, `/premium?as=regular`.
+* At the opening: remove `noindex` from `web/premium.html` and `web/classroom.html`, and update the terms.
+
 **Preview features (3 December 2026).** The study plan (exam, exam date, daily plan), practice tests, levels,
 study progress on the map, the event and structured part of a tasting note, notebook folders and question reports
 show only while `OWA.preview` is on. `web/account.js` turns it on after sign-in when `study_preview()` answers
@@ -112,7 +129,7 @@ templates; both switches are on. The steps, for a new project:
   `my_blocked_members()`; `forum_visible()` hides a blocked member's posts from the member who blocked them), a word
   filter on forum posts (`moderation_words`, error `words`, admin list `admin_words()`), store subscriptions
   (`store_subscriptions`, written by the `revenuecat` webhook, read by `my_entitlement()`) and push tokens of the apps
-  (`register_push()`). Deploy `revenuecat` with verify_jwt = false and the secret `REVENUECAT_WEBHOOK_AUTH`.
+  (`register_push()`). `revenuecat` is deployed (17 December 2026) with verify_jwt = false and needs no secret.
 
 * `migrations/20261216000000_long_notes.sql` (applied 16 December 2026): shared tasting notes up to 6,000
   characters instead of 3,000, with the LWIN of the wine and the flawed mark.

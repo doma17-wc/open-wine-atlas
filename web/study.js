@@ -7,7 +7,10 @@
 //   map quiz       only the map questions: name the outlined place, or find a place on the map
 //   review         spaced repetition: every question answered becomes a card; a miss comes back tomorrow,
 //                  a right answer later and later (Leitner boxes)
-// Without an account: the first lesson of each path and FREE_PER_DAY answers a day. With a free account: everything.
+// Until Premium opens: without an account the first lesson of each path and FREE_PER_DAY answers a day, with one everything.
+// Once it is open (O.plan.open): every lesson and the daily challenge for everyone, FREE_PER_DAY answers a day, and with Premium
+// no limit, the study dashboard, the practice tests, the review, and the checklist, own cards and exports of a region.
+// What a member saved before is never locked away: it stays in the account, in the backup and, for notes, in the Notebook.
 // Progress lives in My atlas (MY.study) and syncs with the account like the rest of it.
 (() => {
 "use strict";
@@ -42,7 +45,9 @@ MY.study = norm(MY.study && Object.keys(MY.study).length ? MY.study : loadState(
 const ST = () => { const s = MY.study; if (!s || !s.cards || !s.done || !s.stats || !s.today || !s.plan) MY.study = norm(s); return MY.study; };
 const save = () => O.saveMY("study");
 // study tools still being tried out (the study plan, practice tests, levels, progress on the map): the atlas owner only
-const preview = () => !!O.preview;
+const preview = () => !!O.studyOpen;
+const planOpen = () => !!(O.plan && O.plan.open);
+const premium = () => !planOpen() || !!O.studyOpen;   // before the opening nothing asks for Premium
 const dayStr = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 // full study = signed in with a free account (account.js). owa.auth covers the moment before account.js has loaded the session.
 const member = () => {
@@ -51,7 +56,8 @@ const member = () => {
   return store.get("member") === "1";
 };
 function usedToday() { const t = ST().today; return t.d === dayStr() ? t.n : 0; }
-const leftToday = () => member() ? Infinity : Math.max(0, FREE_PER_DAY - usedToday());
+const unlimited = () => planOpen() ? premium() : member();
+const leftToday = () => unlimited() ? Infinity : Math.max(0, FREE_PER_DAY - usedToday());
 function countAnswer(key, ok) {
   if (typeof KNOWN !== "undefined") KNOWN = null;
   const s = ST(), today = dayStr();
@@ -102,7 +108,7 @@ function withFahrenheit(d) {
     (l.cards || []).forEach((c) => { const D = isDiff(c.f); c.f = T(c.f); c.b = T(c.b, D); });
   }));
 }
-const lessonFree = (l) => l.n === 0 || member();
+const lessonFree = (l) => l.n === 0 || planOpen() || member();
 
 // ---------- places of a scope (tree keys), with their details
 // how much two boxes share, as a part of the smaller one
@@ -496,6 +502,7 @@ async function start(title, qs, back, opts) {
   clearInterval(ticker);
   // the work of a class: the same questions for everyone, each answer kept in its place, and the result handed back
   if (opts && opts.cls) { QZ.cls = opts.cls; QZ.log = opts.cls.rights; }
+  if (opts && opts.daily) QZ.daily = opts.daily;
   if (opts && opts.minutes) { QZ.test = { t0: Date.now(), ends: Date.now() + opts.minutes * 60e3 }; ticker = setInterval(tick, 1000); }
   if (opts && opts.game) {
     QZ.game = Object.assign({ score: 0, streak: 0, best: 0 }, opts.game);
@@ -651,7 +658,8 @@ function answer(ok, chosen, pts, note) {
   const q = QZ.qs[QZ.i], el = card(), G = QZ.game;
   if (QZ.cls && q.at != null) QZ.log[q.at] = !!ok;
   if (G) { gameCount(ok); G.streak = ok ? G.streak + 1 : 0; G.score += pts != null ? pts : ok ? 1 : 0; if (ok) QZ.right++; save(); }
-  else { countAnswer(q.key, ok); if (ok) QZ.right++; else QZ.missed.push(q.key); }
+  else { if (planOpen() && (QZ.daily || QZ.cls)) dailyCount(q.key, ok); // the work of a class and the challenge do not use the daily answers
+     else countAnswer(q.key, ok); if (ok) QZ.right++; else QZ.missed.push(q.key); }
   if (q.kind === "clues") { QZ.cl = q.clues.length; const l = $("qz-cl"); if (l) l.innerHTML = cluesHtml(q); const c = el.querySelector('[data-qz="clue"]'); if (c) c.remove(); }
   el.querySelectorAll("[data-opt]").forEach((b) => {
     const i = +b.dataset.opt; b.disabled = true;
@@ -713,7 +721,7 @@ function next() {
   clearTimeout(autoT);
   QZ.flip = false;
   if (QZ.i < QZ.qs.length - 1) {
-    if (!QZ.game && leftToday() <= 0) return paywall();
+    if (!QZ.game && !QZ.cls && !QZ.daily && leftToday() <= 0) return paywall();
     QZ.i++; return show();
   }
   finish();
@@ -748,6 +756,7 @@ function finish() {
     if (!QZ.cls.over) { QZ.cls.over = true; Promise.resolve(QZ.cls.done(QZ.log.slice())).then((txt) => { const x = $("qz-cls"); if (x && txt) x.textContent = txt; }, () => {}); }
     return;
   }
+  if (QZ.daily) { ST().plan.daily = { d: QZ.daily, right: QZ.right, n }; save(); }
   // a practice test: questions left unanswered count as missed, and the result is kept with the study plan
   if (QZ.test) {
     const pl = ST().plan;
@@ -755,14 +764,20 @@ function finish() {
     save();
   }
   el.innerHTML = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + '</span><button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' +
-    '<div class="qz-end"><b>' + QZ.right + " / " + n + "</b><span>" + (pct >= 90 ? t_("Excellent.") : pct >= 70 ? t_("Well done.") : pct >= 50 ? t_("Good start. The misses come back in your review.") : t_("Keep going. The misses come back in your review.")) + "</span></div>" +
-    '<div class="qz-row">' + (QZ.missed.length ? '<button class="primary" data-qz="missed">' + t_("Try the {n} misses again", { n: QZ.missed.length }) + "</button>" : "") +
+    '<div class="qz-end"><b>' + QZ.right + " / " + n + "</b><span>" + (QZ.daily ? t_("The next five questions come tomorrow.") : pct >= 90 ? t_("Excellent.") : pct >= 70 ? t_("Well done.") : pct >= 50 ? t_("Good start. The misses come back in your review.") : t_("Keep going. The misses come back in your review.")) + "</span></div>" +
+    '<div class="qz-row">' + (QZ.missed.length && !QZ.daily ? '<button class="primary" data-qz="missed">' + t_("Try the {n} misses again", { n: QZ.missed.length }) + "</button>" : "") +
     '<button class="ghost" data-qz="study">' + t_("Back to Study") + "</button></div>";
 }
 function paywall() {
   O.quizMode(true); unmark();
   const el = card();
   el.innerHTML = '<div class="qz-h"><span class="qz-t">' + esc(QZ.title) + '</span><button class="qz-x" data-qz="close" aria-label="' + t_("Close the quiz") + '">✕</button></div>' + paywallHtml();
+}
+// the same from a button on the Study page or after a game: the page opens with it on top
+function wall() {
+  VIEW = Object.assign({}, VIEW, { pay: true });
+  O.openDash("study");
+  const el = document.querySelector("#dash .qz-pay"); if (el) el.scrollIntoView({ block: "center" });
 }
 // the wall for visitors without an account: a free account opens the full study
 function joinHtml(head, body, src) {
@@ -771,11 +786,27 @@ function joinHtml(head, body, src) {
     '<button type="button" class="ghost" data-st-join="' + src + '">' + t_("I already have an account") + "</button></div>" +
     '<p class="fine">' + t_("No password: we email you a code.") + "</p></div>";
 }
+// where Premium is needed: what it opens, and the way to it. In the apps the link opens the offer of the store (openPremium)
+function premiumHtml(head, body, src, extra) {
+  return '<div class="qz-pay"><b>' + head + "</b><p>" + body + "</p>" +
+    '<div class="qz-row">' +  '<a class="primary" href="/premium?from=' + src + '">' + t_("See Premium") + " →</a>" + (extra || "") + "</div></div>";
+}
+const lockHtml = (body) => premiumHtml(t_("This is part of Premium."), body + " " + t_("Everything you saved here is kept, and you can download it on the Study page."), "study_space");
+const nextLesson = () => { const all = DATA.paths.flatMap((p) => p.lessons); return (all.find((l) => !ST().done[l.id]) || all[0]).id; };
 function paywallHtml() {
+  if (planOpen()) {
+    // between 12 and 25 January an account is all it takes
+    if (!member() && O.plan.phase === "launch") return joinHtml(t_("That was today's {n} answers.", { n: FREE_PER_DAY }),
+      t_("With an account Premium is open to you until {day}, without a daily limit.", { day: O.planDay(O.plan.launch_until) }), "study_limit");
+    return premiumHtml(t_("That was today's {n} answers.", { n: FREE_PER_DAY }),
+      t_("Your next {n} open tomorrow. The lessons, the map and the daily challenge are still open. With Premium you keep going, and what you missed comes back as cards.", { n: FREE_PER_DAY }),
+      "quiz", '<button type="button" class="ghost" ' + (QZ ? 'data-qz="study"' : 'data-st-lesson="' + esc(nextLesson()) + '"') + ">" + t_("Read a lesson") + "</button>");
+  }
   return joinHtml(t_("That was today's {n} questions.", { n: FREE_PER_DAY }),
     t_("An account opens the full study: every lesson, every quiz and the full review, without a daily limit."), "study_limit");
 }
 async function missedAgain() {
+  if (!QZ.cls && leftToday() <= 0) return paywall();
   if (QZ.cls) {
     const miss = new Set(QZ.missed), again = QZ.qs.filter((q) => miss.has(q.key)).map(mixed), cls = QZ.cls, t = QZ.title;
     QZ = null; return start(t, again, null, { cls });
@@ -924,9 +955,9 @@ document.addEventListener("pointerup", (e) => {
 
 // ---------- launching
 async function begin(title, make, back, opts) {
-  if (leftToday() <= 0) { VIEW = Object.assign({}, VIEW, { pay: true }); O.renderDash(); return; }
+  if (leftToday() <= 0) return wall();
   O.toast(t_("Preparing your questions…"));
-  try { const qs = await make(); start(title, qs.slice(0, member() ? qs.length : Math.min(qs.length, Math.max(leftToday(), 1))), back, opts); }
+  try { const qs = await make(); start(title, qs.slice(0, Math.min(qs.length, Math.max(leftToday(), 1))), back, opts); }
   catch (e) { console.warn("study", e); O.toast(t_("The questions could not be loaded right now.")); }
 }
 async function drillQs(path, kinds, n = SESSION, typed = false) {
@@ -955,8 +986,33 @@ function deckOf(lessons, n = 20) {
   return (out.length ? out : rest).slice(0, n);
 }
 
+// ---------- the daily challenge: five questions, the same for everyone on that day, one from each of five paths. It does not
+// use the daily answers. The date picks the questions, so nothing has to be prepared or stored on the server.
+const DAILY_N = 5;
+function dailyQs(d = dayStr()) {
+  let h = 2166136261; for (const c of "owa" + d) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const paths = DATA.paths.slice(), out = [];
+  while (out.length < DAILY_N && paths.length) {
+    const p = paths.splice(Math.floor(rnd() * paths.length), 1)[0], all = [];
+    p.lessons.forEach((l) => l.questions.forEach((q) => all.push([l, q])));
+    if (all.length) { const x = all[Math.floor(rnd() * all.length)]; out.push(lessonQ(x[0], x[1])); }
+  }
+  return out;
+}
+// an answer of the challenge counts in the stats, the streak and the review, not in the daily answers
+function dailyCount(key, ok) { const s = ST(); countAnswer(key, ok); s.today.n = Math.max(0, s.today.n - 1); save(); }
+function startDaily() { if (planOpen() && !dailyDone()) start(t_("Daily challenge"), dailyQs(), Object.assign({}, VIEW), { daily: dayStr() }); }
+const dailyDone = () => { const x = ST().plan.daily; return x && x.d === dayStr() ? x : null; };
+function dailyHtml() {
+  if (!planOpen()) return "";
+  const x = dailyDone();
+  return '<div class="st-review st-daily"><div><b>' + t_("Daily challenge") + "</b><span>" + (x ? t_("{right} of {n} today. The next five questions come tomorrow.", { right: x.right, n: x.n }) : t_("Five questions, the same for everyone today.")) + "</span></div>" +
+    '<button class="primary" data-st="daily"' + (x ? " disabled" : "") + ">" + (x ? t_("Done for today") : t_("Start")) + "</button></div>";
+}
+
 // ---------- games: built from the atlas data, so the answers come from the official registers and the measured terrain.
-// A game does not use the daily free questions and does not make review cards. Scores are kept with the study plan.
+// A game does not make review cards. Once Premium is open its answers count in the daily free answers. Scores are kept with the study plan.
 const GAMES = [
   { id: "blitz", title: N_("True or false"), sub: N_("60 seconds. Swipe right for true, left for false."), unit: N_("right answers in 60 seconds") },
   { id: "chain", title: N_("Higher or lower"), sub: N_("One wrong answer ends the run."), unit: N_("in a row") },
@@ -1173,6 +1229,8 @@ async function startGame(id, pid) {
   await loadData();
   const p = DATA.byPath.get(pid) || gameScope(), def = GAMES.find((g) => g.id === id), back = Object.assign({}, VIEW);
   if (!p || !def) return;
+  // a game that has started is always played to the end; its answers count for the day
+  if (leftToday() <= 0) return wall();
   O.toast(t_("Preparing your questions…"));
   try {
     const qs = await gameQs(id, p);
@@ -1182,9 +1240,10 @@ async function startGame(id, pid) {
     const n = O.tnode((p.scope || [])[0]); if (n && n[2] && id !== "sprint" && id !== "order") O.fitTo(n[2], "appellation");
   } catch (e) { console.warn("study game", e); O.toast(t_("The questions could not be loaded right now.")); }
 }
-// a game answer counts in the stats and the streak, not in the daily free questions or the review
+// a game answer counts in the stats and the streak, not in the review
 function gameCount(ok) {
   const s = ST(), today = dayStr();
+  if (planOpen()) { if (s.today.d !== today) s.today = { d: today, n: 0 }; s.today.n++; }
   s.stats.answered++; if (ok) s.stats.right++;
   if (s.stats.days[s.stats.days.length - 1] !== today) { s.stats.days.push(today); if (s.stats.days.length > 400) s.stats.days = s.stats.days.slice(-400); }
 }
@@ -1494,6 +1553,10 @@ document.addEventListener("click", (e) => {
 window.addEventListener("owa:preview", () => { if (!preview()) { hideProgress(); FB = null; clearInterval(fbTimer); } });
 // everyone without access: the dashboard announced, nothing to click into
 function soonHtml() {
+  if (planOpen()) return '<section class="sd sd-soon"><div class="sd-lh"><b>' + t_("Study dashboard") + '</b><span class="xsoon on">Premium</span></div>' +
+    (!member() && O.plan.phase === "launch"
+      ? joinHtml(t_("Open until {day}", { day: O.planDay(O.plan.launch_until) }), t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map.") + " " + t_("All you need is an account."), "study_dash")
+      : premiumHtml(t_("Learn it, remember it, be ready for your exam."), t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map."), "study")) + "</section>";
   return '<section class="sd sd-soon"><div class="sd-lh"><b>' + t_("Study dashboard") + '</b><span class="xsoon">' + t_("Coming soon") + "</span></div>" +
     "<p>" + t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map.") + "</p>" +
     '<p class="note">' + t_("It is in private preview with a small group of students. It opens to everyone soon.") + "</p></section>";
@@ -1510,7 +1573,7 @@ function todayHtml() {
   const mine = pl.gscope ? gamePaths().find((p) => p.id === pl.gscope) : null, S = setOf(), sdue = S ? dueKeys().filter((k) => cardInSet(k, S)).length : 0;
   const days = /^\d{4}-\d{2}-\d{2}$/.test(pl.date || "") ? Math.round((new Date(pl.date + "T00:00:00") - new Date(dayStr() + "T00:00:00")) / 864e5) : null;
   const step = (n, title, sub, btn) => '<li><span class="sd-n">' + n + '</span><div><b>' + title + "</b><small>" + sub + "</small></div><span class=\"sd-btns\">" + btn + "</span></li>";
-  return '<section class="sd">' + feedbackRow() + (examsOf(pl).length ? examsHtml(pl) : "") + '<div class="sd-exam">' +
+  return '<section class="sd">' + (O.invited ? feedbackRow() : "") + (O.plan && O.plan.why === "launch" ? '<p class="note">' + t_("Premium is open for you until {day}.", { day: O.planDay(O.plan.until) }) + ' <a href="/premium?from=dash">' + t_("See Premium") + "</a></p>" : "") + (examsOf(pl).length ? examsHtml(pl) : "") + '<div class="sd-exam">' +
     '<label>' + t_("I am preparing for") + '<select id="sd-exam"><option value="">' + t_("Choose…") + "</option>" + examOptions(pl) + "</select></label>" +
     '<label>' + t_("Exam date") + '<input type="date" id="sd-date" value="' + esc(pl.date || "") + '"></label>' +
     '<div class="sd-count"><b>' + (days == null ? "–" : Math.max(0, days)) + "</b><span>" + (days == null ? t_("add your exam date") : days < 0 ? t_("the exam date has passed") : days === 1 ? t_("day to your exam") : t_("days to your exam")) + "</span></div></div>" +
@@ -1529,7 +1592,7 @@ function todayHtml() {
     step(S || mine || weak ? 3 : 2, t_("Take a practice test"), (S ? t_("Only your study set.") + " " : "") + (last ? t_("Last result: {right} of {n} on {date}.", { right: last.right, n: last.n, date: esc(last.d) }) : t_("{n} questions in {m} minutes.", { n: cfg.n, m: cfg.min })),
       '<button class="mini-btn" data-st="test">' + t_("Start the test") + "</button>") +
     '</ol><div class="row"><button class="mini-btn" data-st="progress">' + t_("Show my progress on the map") + "</button></div>" +
-    '<p class="note">' + t_("Private preview: you see this because the atlas team invited you. Please do not share screenshots yet.") + "</p></section>";
+    (planOpen() ? "" : '<p class="note">' + t_("Private preview: you see this because the atlas team invited you. Please do not share screenshots yet.") + "</p>") + "</section>";
 }
 
 // ---------- the Study tab in My atlas
@@ -1575,8 +1638,9 @@ function render() {
     return '<p class="lead">' + t_("Loading…") + "</p>";
   }
   if (VIEW.set) return setView();
-  if (VIEW.lesson && DATA.byLesson.has(VIEW.lesson)) return lessonView(DATA.byLesson.get(VIEW.lesson));
-  if (VIEW.path && DATA.byPath.has(VIEW.path)) return pathView(DATA.byPath.get(VIEW.path));
+  const pay = VIEW.pay && leftToday() <= 0 ? paywallHtml() : "";
+  if (VIEW.lesson && DATA.byLesson.has(VIEW.lesson)) return pay + lessonView(DATA.byLesson.get(VIEW.lesson));
+  if (VIEW.path && DATA.byPath.has(VIEW.path)) return pay + pathView(DATA.byPath.get(VIEW.path));
   return hub();
 }
 function statusLine() {
@@ -1585,7 +1649,7 @@ function statusLine() {
     '<div class="tile"><b>' + O.fmtN(s.answered) + "</b><span>" + t_("questions answered") + "</span></div>" +
     '<div class="tile"><b>' + (acc == null ? "–" : acc + " %") + "</b><span>" + t_("right") + "</span></div>" +
     '<div class="tile"><b>' + st + "</b><span>" + (st === 1 ? t_("day in a row") : t_("days in a row")) + "</span></div>" +
-    '<div class="tile"><b>' + (member() ? "∞" : leftToday()) + "</b><span>" + (member() ? t_("questions today, no limit") : t_("questions left today")) + "</span></div></div>";
+    '<div class="tile"><b>' + (unlimited() ? "∞" : leftToday()) + "</b><span>" + (unlimited() ? t_("questions today, no limit") : t_("questions left today")) + "</span></div></div>";
 }
 // the regions first: each opens its study space. A compact card with how far the member is.
 function regionsHtml() {
@@ -1602,8 +1666,8 @@ function regionsHtml() {
 function hub() {
   const due = dueKeys().length, cards = Object.keys(ST().cards).length;
   return '<p class="lead">' + t_("Learn the wine regions of the world on the map. Read a lesson, then test yourself: where a place is, its grapes, its rank, its neighbours. What you miss comes back until you know it.") + "</p>" +
-    regionsHtml() + gamesHtml(null, false) + (preview() ? todayHtml() : soonHtml()) + statusLine() + (VIEW.pay ? paywallHtml() : "") +
-    (preview() ? "" : '<div class="st-review"><div><b>' + t_("Review") + "</b><span>" + (cards ? t_("{n} cards due today, out of {all}", { n: due, all: cards }) : t_("Every question you answer becomes a card here.")) + "</span></div>" +
+    (VIEW.pay && leftToday() <= 0 ? paywallHtml() : "") + dailyHtml() + regionsHtml() + gamesHtml(null, false) + (preview() ? todayHtml() : soonHtml()) + statusLine() +
+    (preview() || planOpen() ? "" : '<div class="st-review"><div><b>' + t_("Review") + "</b><span>" + (cards ? t_("{n} cards due today, out of {all}", { n: due, all: cards }) : t_("Every question you answer becomes a card here.")) + "</span></div>" +
     '<button class="primary" data-st="review"' + (due ? "" : " disabled") + ">" + t_("Start review") + "</button></div>") +
     dataHtml() +
     '<p class="note">' + t_("Lessons are written by the atlas editors and checked against the official rules. Drills are built from the atlas data.") + "</p>" +
@@ -1645,7 +1709,7 @@ function spaceHead(p) {
       t_("{r} of {n} lessons read", { r: read, n: p.lessons.length }) + "</p></div>" +
     (scope ? '<div class="rs-ring" style="--p:' + pct + '"><b>' + pct + "%</b></div>" : "") + "</div>" +
     '<div class="row rs-maps">' + (scope ? '<button class="mini-btn" data-rs-map="' + esc(p.id) + '">' + t_("Open the map of this region") + '</button><button class="mini-btn" data-rs-png="' + esc(p.id) + '">' + t_("Save the map as an image") + "</button>" : "") +
-      '<span class="rs-sep"></span><button class="mini-btn" data-rs-print>' + t_("Print or save as PDF") + '</button><button class="mini-btn" data-rs-md>' + t_("Download as text") + '</button><button class="mini-btn" data-rs-anki>' + t_("Flashcards for Anki") + '</button><button class="q" data-rs-ankihelp aria-expanded="false" aria-label="' + esc(t_("How to add the cards to Anki")) + '">?</button></div>' +
+      (!premium() ? "" : '<span class="rs-sep"></span><button class="mini-btn" data-rs-print>' + t_("Print or save as PDF") + '</button><button class="mini-btn" data-rs-md>' + t_("Download as text") + '</button><button class="mini-btn" data-rs-anki>' + t_("Flashcards for Anki") + '</button><button class="q" data-rs-ankihelp aria-expanded="false" aria-label="' + esc(t_("How to add the cards to Anki")) + '">?</button>') + "</div>" +
     '<p class="note rs-ankihelp" hidden>' + t_("In Anki on a computer: File › Import, choose the downloaded file and press Import. Front, back and tags are set by the file. The cards then sync to the Anki app on your phone.") + "</p>" +
     '<nav class="rs-tabs" role="tablist">' + RS_TABS.filter(([k]) => scope || k === "learn" || k === "notes" || k === "cards" || k === "sources").map(([k, l]) => {
       const n = k === "notes" ? regionNotes(p).length : k === "cards" ? sp.cards.length : k === "sources" ? sp.src.length : k === "places" ? recs.length : 0;
@@ -1654,7 +1718,10 @@ function spaceHead(p) {
 }
 function pathView(p) {
   const tab = VIEW.tab || "learn";
-  const body = tab === "places" ? placesTab(p) : tab === "notes" ? notesTab(p) : tab === "cards" ? cardsTab(p) : tab === "sources" ? sourcesTab(p) : learnTab(p);
+  const body = !premium() && tab === "places" ? lockHtml(t_("The checklist shows every place of the region, and what you know of it."))
+    : !premium() && tab === "cards" ? lockHtml(t_("Write your own flashcards. They come back in your review with the others."))
+    : !premium() && tab === "sources" ? lockHtml(t_("Keep what you read for this region, so you find it again before the exam."))
+    : tab === "places" ? placesTab(p) : tab === "notes" ? notesTab(p) : tab === "cards" ? cardsTab(p) : tab === "sources" ? sourcesTab(p) : learnTab(p);
   return '<div class="rs">' + spaceHead(p) + '<div class="rs-body">' + body + "</div></div>";
 }
 function learnTab(p) {
@@ -1952,6 +2019,7 @@ function wire() {
       const back = Object.assign({}, VIEW), P = d.stFc && DATA.byPath.get(d.stFc), L = d.stFcl && DATA.byLesson.get(d.stFcl);
       return begin(t_("Flashcards") + " · " + (P ? P.title : L.title), async () => deckOf(P ? P.lessons.filter(lessonFree) : [L]), back);
     }
+    if (d.st === "daily") return startDaily();
     if (d.st === "hub") { VIEW = { path: null, lesson: null }; }
     else if (d.st === "review") { const back = Object.assign({}, VIEW); return begin(t_("Review"), reviewQs, back); }
     else if (d.st === "test") { const back = Object.assign({}, VIEW), cfg = testCfg(); return begin(t_("Practice test"), () => testQs(cfg.n), back, { minutes: cfg.min }); }
@@ -2038,6 +2106,7 @@ css.textContent = `
 .qz-type input:focus { outline: none; border-color: var(--gold-line); } .qz-type.right input { border-color: var(--vine); } .qz-type.wrong input { border-color: var(--err); }
 .qz-type button { padding: 10px 14px; border-radius: 10px; }
 .qz-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.qz-pay .qz-row { align-items: center; } .qz-pay .qz-row > * { margin: 0; }
 .qz-row .primary, .qz-pay .primary, .st-drills .primary, .st-review .primary { background: var(--gold, #e7c06a); color: var(--on-gold); border-color: transparent; font-weight: 600; }
 .st-review .primary:disabled { opacity: .45; cursor: default; }
 .qz-end { display: grid; gap: 4px; margin: 14px 0 6px; } .qz-end b { font: 600 40px/1 var(--f-display, serif); color: var(--gold, #e7c06a); }
@@ -2296,7 +2365,7 @@ function playWork(title, questions, { done, back }) {
 // the screen open now, for the back button: "" is the front page, else region, lesson, tab and the settings page
 const place = () => { const a = [VIEW.path, VIEW.lesson, VIEW.tab === "learn" ? "" : VIEW.tab, VIEW.set ? 1 : ""].map((x) => encodeURIComponent(x || "")); return a.some(Boolean) ? a.join("|") : ""; };
 const goPlace = (s) => { const [path, lesson, tab, set] = String(s || "").split("|").map(decodeURIComponent); VIEW = { path: path || null, lesson: lesson || null, tab: tab || undefined, set: !!set, pay: false }; };
-window.OWA_STUDY = { render, wire, place, goPlace, loadData, member, get quiz() { return QZ; }, workScopes, makeWork, playWork, regionOf,
+window.OWA_STUDY = { render, wire, place, goPlace, loadData, member, daily: () => loadData().then(startDaily), get quiz() { return QZ; }, workScopes, makeWork, playWork, regionOf,
   // for the tests of the question builders
   _test: { GEN, buildDrill, testQs, drillQs, typedOk, placesIn, detailsFor, tfQs, sigQ, get DATA() { return DATA; } } };
 loadData().catch(() => {});

@@ -420,6 +420,7 @@ form.suggest textarea { min-height: 90px; resize: vertical; }
 .dash-btn:hover, .dash-btn:focus-visible { border-color: var(--parchment); }
 .dash-btn .n { font: 600 10.5px var(--f-mono); background: var(--gold); color: var(--night); border-radius: 999px; padding: 1px 6px; }
 .fm-link { color: var(--gold) !important; text-decoration: none; }
+.prem-join { margin: -6px 0 18px !important; } .prem-join a { color: var(--gold); }
 .fm-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--gold-line);
   border-radius: var(--r); background: linear-gradient(90deg, rgba(231,192,106,.09), rgba(231,192,106,.02)); color: var(--parchment); text-decoration: none; }
 .fm-card:hover, .fm-card:focus-visible { border-color: var(--gold); }
@@ -511,6 +512,22 @@ body.maponly .deep-key { display: none !important; }
 .xrow i, .xitem i { font-style: normal; color: var(--muted); font-size: 14px; }
 .xsoon { font: 500 10.5px var(--f-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .xsoon.on { color: var(--gold); border-color: var(--gold-line); }
+/* Premium: shown only when it is open (planPaint). One gold button on the map, so the Burgundy key steps back next to it */
+.prem-only { display: none !important; }
+body[data-plan="open"] .prem-only { display: inline-flex !important; }
+body[data-plan="open"] .xrow.prem-only { display: flex !important; }
+body .prem-tab.prem-only.web-only { display: none !important; }
+body[data-plan="open"] .fm-link { display: none !important; }
+body[data-plan-paid="1"] .prem-go, body[data-plan-paid="1"] .prem-tab { display: none !important; }
+.prem-go { align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; box-sizing: border-box; background: var(--gold-hi); color: var(--on-gold);
+  font: 600 13px var(--f-body); text-decoration: none; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.prem-go:hover { filter: brightness(1.06); }
+.prem-go:focus-visible, .prem-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+body[data-plan="open"]:not([data-plan-paid="1"]) .deep-go { background: var(--panel); color: var(--parchment); border: 1px solid var(--gold-line); box-shadow: none; }
+body[data-plan="open"]:not([data-plan-paid="1"]) .deep-go i { background: var(--gold); box-shadow: 4px 4px 0 -1px rgba(231,192,106,.45); }
+.plan-sim { position: fixed; z-index: 60; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 14px; border-radius: 999px;
+  background: var(--bg3); border: 1px solid var(--gold); color: var(--parchment); font-size: 13px; }
+.plan-sim a { color: var(--gold); }
 .xrow:hover, .xrow:focus-visible, .xitem:hover, .xitem:focus-visible { background: rgba(231,192,106,.07); }
 .xrow:hover i, .xitem:hover i { color: var(--gold); }
 #deepToggle { color: var(--gold); }
@@ -953,6 +970,11 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   @media (max-width: 370px) { .rail .brand h1 { font-size: 19px; } }
   .sheet.min.open ~ .viewbar { display: flex; bottom: calc(96px + var(--sab)); }
   .rtabs { grid-template-columns: 1fr 1fr; }
+  body .viewbar .prem-go.prem-only { display: none !important; }
+  body[data-plan="open"]:not([data-plan-paid="1"]) .prem-tab.prem-only.web-only { display: flex !important; }
+  .prem-tab { align-items: center; justify-content: center; border-radius: 7px; background: var(--gold-hi); color: var(--on-gold); font: 600 13.5px var(--f-body); text-decoration: none; }
+  body[data-plan="open"]:not([data-plan-paid="1"]) .rtabs { grid-template-columns: 1.15fr 1fr .85fr; }
+  body[data-plan="open"]:not([data-plan-paid="1"]) .rtabs button { font-size: 13px; padding-left: 4px; padding-right: 4px; }
   .sheet.wide { max-height: calc(100% - 12px - var(--sat)); }
   .sheet.min { width: auto; max-height: none; }
   .sheet.min { bottom: 0; }
@@ -1077,6 +1099,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
   <div class="rtabs" id="rtabs" role="tablist" aria-label="Sidebar" data-i18n-aria="Sidebar">
     <button role="tab" id="tabExplore" aria-selected="true" aria-controls="explore" data-i18n>Explore regions</button>
     <button role="tab" id="tabMap" aria-selected="false" aria-controls="mapPanel" data-i18n>Map and layers</button>
+    <a class="prem-tab prem-only web-only" href="/premium?from=phone" hidden>Premium</a>
     <button class="rcollapse" id="railHide" title="Slim sidebar ( [ )" data-i18n-title="Slim sidebar ( [ )" aria-label="Make the sidebar slim" data-i18n-aria="Make the sidebar slim"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5M13 3.5v9"/></svg></button>
   </div>
   <div class="rail-scroll" id="railScroll">
@@ -1095,6 +1118,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
       </div>
       <button class="xrow web-only" id="openStudy" type="button" hidden><span data-i18n>Study and quiz</span><i aria-hidden="true">→</i></button>
       <button class="xrow web-only" id="openStudyDash" type="button" hidden><span data-i18n>Study dashboard</span><em class="xsoon" id="studyDashPill" data-i18n>Coming soon</em></button>
+      <button class="xrow web-only prem-only" id="openClass" type="button" hidden><span data-i18n>Classroom</span><i aria-hidden="true">→</i></button>
       <button class="xrow web-only" id="openForum" type="button" hidden><span data-i18n>Forum</span><i aria-hidden="true">→</i></button>
       <button class="xrow web-only" id="openNotes" type="button" data-open-notes hidden><span data-i18n>Tasting notes</span><i aria-hidden="true">→</i></button>
     </div>
@@ -1155,6 +1179,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
 </aside>
 
 <div class="viewbar" id="viewbar">
+  <a class="prem-go prem-only web-only" id="premGo" href="/premium?from=map" hidden>Premium</a>
   <button class="deep-go" id="deepGo" type="button" hidden title="Grands crus, premiers crus and villages of the Côte d'Or, with their hectares" data-i18n-title="Grands crus, premiers crus and villages of the Côte d'Or, with their hectares"><i aria-hidden="true"></i><span data-i18n>Burgundy in depth</span></button>
   <div class="relief-btn" role="group" aria-label="Map only" data-i18n-aria="Map only">
     <button id="btnMapOnly" aria-pressed="false" title="Only the map, panels hidden (F)" data-i18n-title="Only the map, panels hidden (F)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><span class="sr" data-i18n>Map only</span></button>
@@ -1341,7 +1366,7 @@ const BACK = (() => {
   };
   // the address of a place ("" for none): what the forum or the notes had written in it goes
   const addr = (hash) => {
-    const q = new URLSearchParams(location.search); ["t", "c", "n", "u", "study", "class"].forEach((k) => q.delete(k));
+    const q = new URLSearchParams(location.search); ["t", "c", "n", "u", "study", "daily", "class"].forEach((k) => q.delete(k));
     return location.pathname + (q.toString() ? "?" + q : "") + (hash ? "#" + hash : "");
   };
   const common = (a, b) => { let i = 0; while (i < a.length && i < b.length && kind(a[i]) === kind(b[i])) i++; return i; };
@@ -5254,6 +5279,8 @@ $("openVintages").onclick = () => openVintages();
 // ---------- modal: open data + suggestions
 function openModal(html, wide) { $("modalCard").className = "card" + (wide ? " wide" : ""); $("modalCard").innerHTML = '<button class="x" id="mclose" aria-label="Close">✕</button>' + html; $("modal").hidden = false; $("mclose").onclick = closeModal; }
 function closeModal() { $("modal").hidden = true; }
+// is the open window still the one with this class inside?
+const modalOpen = (cls) => !$("modal").hidden && !!$("modalCard").querySelector("." + cls);
 $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
 function openData() {
   const counts = {};
@@ -5328,25 +5355,83 @@ const loadJSON = (k, def) => { try { const v = JSON.parse(store.get(k)); return 
 const MY = { saved: loadJSON("saved", {}), journal: loadJSON("journal", []), recent: loadJSON("recent", []), compare: loadJSON("compare", []), notes: loadJSON("notes", []), study: loadJSON("study", {}), tools: loadJSON("tools", {}) };
 const SAVE_HOOKS = []; // sync (web): called after every local save
 // features still being tried out: on for the owner of the atlas only. account.js asks the database (is_admin) after sign-in.
-let PREVIEW = store.get("preview") === "1";
+// PREVIEW: the tools that are free for everyone once Premium opens (picking a wine, folders, the structured note), and before
+// that for the testers. STUDY: the study dashboard, the practice tests, the review: testers, and whoever has Premium.
+let PLAN = loadJSON("plan", {}) || {};               // what premium_status() answered last time; {} = Premium is closed
+let ACCESS = store.get("access") === "1";            // invited by the atlas team
+let PREVIEW = ACCESS || !!PLAN.open, STUDY = ACCESS || !!(PLAN.open && PLAN.study);
+const NATIVE = !!(window.OWA_APP && window.OWA_APP.native);   // in the store apps Premium is bought in the app, never through a web page
 // the study dashboard is in private preview: testers the atlas team invited, and the team itself (account.js asks the
 // database after sign-in). Everyone else sees it announced as coming soon.
 let PREVIEW_UNREAD = 0;
 function previewPill() {
   const p = $("studyDashPill"); if (!p) return;
-  p.classList.toggle("on", PREVIEW);
-  p.textContent = !PREVIEW ? t_("Coming soon") : PREVIEW_UNREAD ? t_("{n} new", { n: PREVIEW_UNREAD }) : t_("Preview");
+  p.classList.toggle("on", STUDY || !!PLAN.open);
+  p.textContent = PREVIEW_UNREAD && STUDY ? t_("{n} new", { n: PREVIEW_UNREAD }) : PLAN.open ? "Premium" : STUDY ? t_("Preview") : t_("Coming soon");
 }
 function setPreviewUnread(n) { PREVIEW_UNREAD = Math.max(0, +n || 0); previewPill(); }
 function setPreview(on, unread) {
   on = !!on;
   if (unread !== undefined) setPreviewUnread(on ? unread : 0);
-  if (on === PREVIEW) return;
-  PREVIEW = on; store.set("preview", on ? "1" : "0"); previewPill();
-  if (!on) studyProgress(null);
-  if (!$("dash").hidden) renderDash();
-  window.dispatchEvent(new CustomEvent("owa:preview", { detail: { on } }));
+  ACCESS = on; store.set("access", on ? "1" : "0");
+  planApply();
 }
+// what is open for this visitor, from the invitation and from Premium together
+function planApply() {
+  const acc = ACCESS && !PLAN.sim, pv = acc || !!PLAN.open, st = acc || !!(PLAN.open && PLAN.study), moved = pv !== PREVIEW || st !== STUDY;
+  PREVIEW = pv; STUDY = st;
+  planPaint();
+  if (!moved) return;
+  if (!st) studyProgress(null);
+  if (!$("dash").hidden) renderDash();
+  window.dispatchEvent(new CustomEvent("owa:preview", { detail: { on: st } }));
+}
+function planPaint() {
+  const d = document.body.dataset, open = !!PLAN.open;
+  d.plan = open ? "open" : "closed";
+  // nothing to sell to someone who pays or learns in a paid class
+  d.planPaid = open && !PLAN.team && ["paid", "class"].includes(PLAN.why) ? "1" : "0";
+  previewPill();
+  const bar = $("planSim");
+  if (bar) bar.remove();
+  if (PLAN.sim) {
+    const el = document.createElement("div"); el.id = "planSim"; el.className = "plan-sim";
+    el.innerHTML = "<span>" + (PLAN.sim === "free" ? "You see the atlas as a free member, after 25 January." : "You see the atlas as a member between 12 and 25 January.") + '</span><a href="/?plan=off">Stop</a>';
+    document.body.appendChild(el);
+  }
+}
+// account.js sends the answer for a signed-in member, planLoad() the one for a visitor. The atlas team can look at the page
+// as somebody else: /?plan=free or /?plan=launch, and /?plan=off to go back.
+function setPlan(p) {
+  p = p && typeof p === "object" ? p : {};
+  let sim = null; try { sim = sessionStorage.getItem("owa.plansim"); } catch (e) {}
+  if (p.team && sim === "free") p = { open: true, phase: "regular", premium: false, study: false, signed_in: true, offer: p.offer, launch_until: p.launch_until, sim };
+  else if (p.team && sim === "launch") p = { open: true, phase: "launch", premium: true, study: true, why: "launch", until: p.launch_until, signed_in: true, offer: p.offer, launch_until: p.launch_until, sim };
+  const was = JSON.stringify(PLAN);
+  PLAN = p.open ? p : {};
+  if (JSON.stringify(PLAN) === was) return planPaint();
+  store.set("plan", JSON.stringify(PLAN));
+  planApply();
+  if (!$("dash").hidden && ["overview", "study", "account"].includes(dashTab)) renderDash();
+}
+if (WEB) {
+  const q = new URLSearchParams(location.search).get("plan");
+  if (q) try { if (q === "off") sessionStorage.removeItem("owa.plansim"); else sessionStorage.setItem("owa.plansim", q); } catch (e) {}
+}
+// a visitor without an account: asked once per page, a moment after the map
+function planLoad() {
+  if (!WEB) return;
+  try { if (localStorage.getItem("owa.auth")) return; } catch (e) {}
+  const go = () => {
+    const C = window.OWA_CONFIG; if (!C || !C.supabaseUrl) return;
+    fetch(C.supabaseUrl + "/rest/v1/rpc/premium_status", { method: "POST", headers: { apikey: C.supabaseKey, "Content-Type": "application/json" }, body: "{}" })
+      .then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && !(window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn && window.OWA_ACCOUNT.signedIn())) setPlan(j); }).catch(() => {});
+  };
+  if (window.OWA_CONFIG) return go();
+  cfgLoading = cfgLoading || new Promise((ok) => { const sc = document.createElement("script"); sc.src = jsUrl("/config.js"); sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+  cfgLoading.then(go);
+}
+setTimeout(planLoad, 1500);
 const FACTS = new Map(); // id -> measured terrain / climate / soil from this visit
 let CURRENT = null;      // the place open in the sheet
 const CMP_COLORS = ["#3987e5", "#d95926", "#199e70", "#c98500"]; // validated categorical slots (dark surface)
@@ -5584,7 +5669,7 @@ const SECTIONS = [["today", N_("Today")], ["library", N_("Library")], ["study", 
 // the Classroom (classroom.js) is in private preview: the atlas team, the teachers it invited and the members of a class
 // (account.js asks the database after sign-in)
 let CLASSROOM = store.get("classroom") === "1";
-function setClassroom(on) { on = !!on; if (on === CLASSROOM) return; CLASSROOM = on; store.set("classroom", on ? "1" : "0"); if (!$("dash").hidden) renderHead(); }
+function setClassroom(on) { on = !!on; if (on === CLASSROOM) return; CLASSROOM = on; store.set("classroom", on ? "1" : "0"); if (!$("dash").hidden) { if (dashTab === "overview") renderDash(); else renderHead(); } }
 const toolOn = (t) => (MY.tools && typeof MY.tools[t.id] === "boolean" ? MY.tools[t.id] : t.on);
 const toolsIn = (sec) => TOOLS.filter((t) => t.sec === sec && toolOn(t));
 const secOf = (v) => ({ saved: "library", journal: "library", notebook: "library", compare: "library", study: "study", classroom: "classroom", account: "account" }[v] || "today");
@@ -5604,8 +5689,9 @@ function goView(v) {
 }
 $("openDash").onclick = () => openDash();
 $("openStudy").onclick = () => openDash("study");
-$("openStudyDash").onclick = () => openDash("study");
-previewPill();
+$("openStudyDash").onclick = () => { if (PLAN.open && !STUDY) openPremium("study"); else openDash("study"); };
+$("openClass").onclick = () => { if (CLASSROOM || NATIVE) openDash("classroom"); else location.href = "/classroom?from=map"; };
+planPaint();
 const shutDash = () => { BACK.hand(); closeDash(); }; // closed by hand, not by a link in it: back does not open it again
 $("dashClose").onclick = shutDash;
 $("dash").addEventListener("click", (e) => { if (e.target.id === "dash") shutDash(); });
@@ -5721,9 +5807,19 @@ function dashToday() {
       : '<button class="today-go" data-rand="any"><span class="k">' + t_("Start here") + "</span><b>" + t_("Surprise me") + "</b><span>" + t_("A great wine place, picked for you.") + "</span></button>") +
     (workFirst ? toolTiles + studyTile : studyTile + toolTiles) +
     (recent.length > 1 ? '<div><h3>' + t_("Recently viewed") + '</h3><div class="row">' + recent.slice(1, 9).map((r) => '<button class="mini-btn" data-go="' + esc(r[1]) + '">' + esc(r[0]) + "</button>").join("") + "</div></div>" : "") +
-    (WEB ? '<a class="fm-card" href="/founding?from=my-atlas"><b>' + (fmShow() ? t_("{n} Founding Members", { n: fmt(FM_N) }) : t_("Become a Founding Member")) + '</b><span>' +
+    (WEB && PLAN.open ? premCard() : WEB ? '<a class="fm-card" href="/founding?from=my-atlas"><b>' + (fmShow() ? t_("{n} Founding Members", { n: fmt(FM_N) }) : t_("Become a Founding Member")) + '</b><span>' +
       t_("For the first 1,000: a numbered Founding badge and first access to every new tool.") + '</span><i>' + (fmShow() ? t_("Become one too") : t_("Reserve a spot")) + ' →</i></a>' : "") +
     '<p class="note" style="margin:0"><button class="link-btn" data-dtab="tools">' + t_("Choose your tools") + "</button></p>";
+}
+// Premium on Today: open for a while, or what it adds. Nothing for a member who pays; the code of a class for everyone else
+const planDay = (iso, year) => { const d = new Date(new Date(iso).getTime() - 1000); return isNaN(d) ? "" : d.toLocaleDateString(LOCALE, { day: "numeric", month: "long", timeZone: "Europe/Zurich", ...(year ? { year: "numeric" } : {}) }); };
+function premCard() {
+  const paid = ["paid", "class"].includes(PLAN.why), join = CLASSROOM || NATIVE ? "" : '<p class="note prem-join">' + t_("Did your teacher give you a code?") + ' <a href="/join">' + t_("Join your class") + "</a></p>";
+  if (paid) return join;
+  const on = PLAN.why === "launch";
+  return '<a class="fm-card prem-card" href="/premium?from=my-atlas"><b>' + (on ? t_("Premium is open for you") : t_("Study with Premium")) + "</b><span>" +
+    (on ? t_("Set your exam date and start with today's plan. Open until {day}.", { day: planDay(PLAN.until) }) : t_("A plan for every day, practice tests and cards that come back when it is time to review.")) +
+    "</span><i>" + t_("See Premium") + " →</i></a>" + join;
 }
 // the tool picker: switch a tool off and it leaves the menus; whatever is in it stays
 function dashTools() {
@@ -6415,6 +6511,17 @@ function dashStudy() {
   loadStudy().then(() => { if (dashTab === "study" && !$("dash").hidden) renderDash(); });
   return '<p class="lead">' + t_("Loading…") + "</p>";
 }
+// Premium: a page on the site, a window in the apps, where Apple or Google take the payment (/store.js). In the apps every
+// link to /premium opens the window (mobile/src/app.js)
+let stLoading = null;
+function openPremium(from) {
+  if (!NATIVE) { location.href = "/premium?from=" + encodeURIComponent(from || "map"); return; }
+  if (!PLAN.open) return;
+  stLoading = stLoading || new Promise((ok) => {
+    const sc = document.createElement("script"); sc.src = jsUrl("/store.js"); sc.async = true; sc.onload = ok; sc.onerror = () => { stLoading = null; ok(); }; document.head.appendChild(sc);
+  });
+  stLoading.then(() => { if (window.OWA_STORE) window.OWA_STORE.open(from); });
+}
 // the Classroom lives in /classroom.js, loaded the first time it is opened
 let crLoading = null;
 function loadClassroom() {
@@ -6440,11 +6547,11 @@ if (WEB) {
     get INDEX() { return INDEX; }, byId, getDetails, fitTo, markSelected, clearSelected, quizMode, placesAt, closeDash, goTo,
     tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; }, quizMark, quizPins, quizSeen, refreshTiles, toggleSaved, mapImage, setBase, get baseMap() { return baseMap; },
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
-    get preview() { return PREVIEW; }, setPreview, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
+    get preview() { return PREVIEW; }, setPreview, get studyOpen() { return STUDY; }, get plan() { return PLAN; }, get invited() { return ACCESS && !PLAN.sim; }, setPlan, planDay, NATIVE, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for forum.js
     loadPassport, loadForum, openCommunity, openThread, openNotes,
     // for import.js
-    norm, openModal, closeModal, COUNTRY_EN,
+    norm, openModal, closeModal, modalOpen, openPremium, COUNTRY_EN,
     setClassroom,
     NOTE_MAX, labelOf, loadWines, get PROD() { return PROD; }, get WINES() { return WINES; }, get winesOf() { return winesOf; },
     // the panel now shows something else: late answers for the place that was open are dropped
@@ -6577,6 +6684,9 @@ map.on("load", async () => {
     // the forum: /forum, /community and /t/<id> redirect to /?c=<all, a place or a room> and /?t=<id> (vercel.json)
     // a link from the Atlas Letter: /?study=1 opens the study tools
     if (WEB && QS.has("study")) openDash("study");
+    // a notification of the apps: /?daily=1 starts the daily challenge
+    if (WEB && QS.has("daily")) { openDash("study"); loadStudy().then(() => { if (window.OWA_STUDY && window.OWA_STUDY.daily) window.OWA_STUDY.daily(); }); }
+    if (WEB && QS.has("account")) openDash("account");
     // the tasting notes: /notes redirects to /?n=all, one wine is /?n=<LWIN number>; a place in the address comes first
     if (WEB && QS.get("n") && !hid) openNotes(/^\d{7}$/.test(QS.get("n")) ? { wine: QS.get("n") } : {});
     // an invitation to a class: /?class=VOUGEOT-K7M2A
