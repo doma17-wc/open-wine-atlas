@@ -711,8 +711,9 @@
    "series": "",
    "not_before": "2026-12-18",
    "why": "Rhône study path: northern Rhône Syrah only, steep granite slopes on the right bank facing south-east, opposite Valence",
-   "status": "planned",
-   "note": "Added 2026-12-12 to keep 6+ planned and 4+ classics. Slot 17:50. Rules from the INAO cahier des charges; Météo-France normals at Valence or Montélimar."
+   "status": "posted",
+   "note": "Added 2026-12-12 to keep 6+ planned and 4+ classics. Slot 17:50. Rules from the INAO cahier des charges; Météo-France normals at Valence or Montélimar.",
+   "slot": "2026-12-18T17:50+01:00"
   },
   {
    "slug": "deep-corton",
@@ -773,6 +774,16 @@
    "why": "Burgundy study path: the Côte de Beaune village that shares Montrachet and Bâtard-Montrachet with Puligny, white and red",
    "status": "planned",
    "note": "Added 2026-12-17 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges and the nearest Météo-France 1991-2020 fiche."
+  },
+  {
+   "slug": "deep-saint-joseph",
+   "place": "Saint-Joseph",
+   "atlas_id": "fr-inao-a284",
+   "series": "",
+   "not_before": "2026-12-25",
+   "why": "Rhône study path: the long, narrow appellation on the west bank between Condrieu and Cornas, Syrah with up to 10% Marsanne and Roussanne",
+   "status": "planned",
+   "note": "Added 2026-12-18 to keep 6+ planned and 5+ classics. Slot 17:50. Rules: https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf; normals at Romans 26281001 already in facts/deep-cornas.json."
   }
  ]
 }

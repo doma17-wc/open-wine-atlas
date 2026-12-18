@@ -982,6 +982,27 @@
     "https://www.lamma.toscana.it/clima-e-energia/climatologia/clima-firenze",
     "https://openwineatlas.com/places/italy/bolgheri"
    ]
+  },
+  {
+   "slug": "deep-cornas",
+   "place": "Cornas",
+   "slot": "2026-12-18T17:50+01:00",
+   "hook": "Why is it called \"burnt earth\"?",
+   "classic": true,
+   "style": "2 s push-in already in 3D over the amphitheatre (terrain 2.0, zoom 12.55 to 13.0, bearing 250 to 262, pitch 56-58, no globe, labels off), Cornas tinted gold from frame 0; layers Place, Name, Heat, Slope, Rock, Grape (Name second answers the hook; new Wind card inside it; Rain and Sun dropped); three 3D shots: opening, 50 degree orbit with altitude tint, Slope overlay close-up looking west; heat shot zooms out to Hermitage and Romans for the one week harvest contrast; grape shot pulls back to the whole northern Rhône with a max white grape compare chart; quiz on a calm wide flat shot; 58.2 s; cover from the 3D orbit; music dusk seed 71 (waltz); voice af_bella (female, en-us), music ducked 6 dB under voice.",
+   "music": "waltz",
+   "voice": "af_bella",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-4861058779605415993",
+   "sources": [
+    "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf",
+    "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf",
+    "https://extranet.inao.gouv.fr/fichier/PNO2024AOPHermitage.pdf",
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-dceb7462-aee6-4db6-a6f7-a7d5cb91349e/telechargement",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26064001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
+    "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-cornas",
+    "https://openwineatlas.com/places/france/cornas"
+   ]
   }
  ]
 }

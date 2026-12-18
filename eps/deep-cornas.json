@@ -1,0 +1,732 @@
+{
+ "slug": "deep-cornas",
+ "id": "fr-inao-a271",
+ "duration": 58.2,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "dusk",
+  71
+ ],
+ "markers": [
+  {
+   "lng": 4.8924,
+   "lat": 44.9334,
+   "label": "Valence",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": 4.8466,
+   "lat": 45.0768,
+   "label": "Hermitage",
+   "shots": [
+    3
+   ]
+  },
+  {
+   "lng": 4.8343,
+   "lat": 44.966,
+   "label": "Cornas",
+   "shots": [
+    3,
+    6
+   ]
+  },
+  {
+   "lng": 4.9986,
+   "lat": 45.05,
+   "label": "Romans · 156 m",
+   "shots": [
+    3
+   ]
+  },
+  {
+   "lng": 4.805,
+   "lat": 45.4948,
+   "label": "Côte-Rôtie",
+   "shots": [
+    6
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "open3d",
+   "dur": 2.0,
+   "fps": 15,
+   "pad": {
+    "top": 330,
+    "bottom": 100
+   },
+   "cam": [
+    [
+     0,
+     4.838,
+     44.966,
+     12.55,
+     250,
+     56
+    ],
+    [
+     2.0,
+     4.836,
+     44.9665,
+     13.0,
+     262,
+     58
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.0
+  },
+  {
+   "name": "place",
+   "dur": 7.1,
+   "fps": 6,
+   "pad": {
+    "top": 120,
+    "bottom": 470
+   },
+   "cam": [
+    [
+     0,
+     4.836,
+     44.997,
+     12.1,
+     0,
+     0
+    ],
+    [
+     1.8,
+     4.836,
+     44.997,
+     12.05,
+     0,
+     0
+    ],
+    [
+     3.4,
+     4.845,
+     44.962,
+     11.9,
+     0,
+     0
+    ],
+    [
+     7.1,
+     4.862,
+     44.952,
+     11.5,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "shelter3d",
+   "dur": 9.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 400
+   },
+   "cam": [
+    [
+     0,
+     4.838,
+     44.966,
+     12.75,
+     286,
+     58
+    ],
+    [
+     9.5,
+     4.838,
+     44.9665,
+     13.0,
+     336,
+     62
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.6,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.2
+  },
+  {
+   "name": "heat",
+   "dur": 8.9,
+   "fps": 6,
+   "pad": {
+    "top": 236,
+    "bottom": 610
+   },
+   "cam": [
+    [
+     0,
+     4.8343,
+     44.9665,
+     11.4,
+     0,
+     0
+    ],
+    [
+     2.4,
+     4.86,
+     45.022,
+     9.3,
+     0,
+     0
+    ],
+    [
+     5.0,
+     4.9,
+     45.022,
+     9.15,
+     0,
+     0
+    ],
+    [
+     8.9,
+     4.905,
+     45.022,
+     9.1,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "slope3d",
+   "dur": 5.7,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 400
+   },
+   "cam": [
+    [
+     0,
+     4.833,
+     44.963,
+     13.6,
+     296,
+     64
+    ],
+    [
+     5.7,
+     4.8325,
+     44.9645,
+     13.85,
+     274,
+     67
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false,
+    "slope": true
+   },
+   "labels": false,
+   "terrain": 1.6
+  },
+  {
+   "name": "rock",
+   "dur": 5.8,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.834,
+     44.967,
+     12.6,
+     -12,
+     30
+    ],
+    [
+     5.8,
+     4.834,
+     44.967,
+     12.85,
+     -24,
+     38
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.4,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grape",
+   "dur": 6.7,
+   "fps": 6,
+   "pad": {
+    "top": 236,
+    "bottom": 610
+   },
+   "cam": [
+    [
+     0,
+     4.8343,
+     44.9665,
+     10.6,
+     0,
+     0
+    ],
+    [
+     3.0,
+     4.52,
+     45.232,
+     7.15,
+     0,
+     0
+    ],
+    [
+     6.7,
+     4.5,
+     45.232,
+     7.1,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 11.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.8343,
+     44.9668,
+     11.7,
+     0,
+     0
+    ],
+    [
+     11.6,
+     4.8343,
+     44.9668,
+     11.95,
+     -6,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.3,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Cornas",
+   "sub": "Why is it called<br>“burnt earth”?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.4,
+   "t1": 42.1,
+   "items": [
+    "Place",
+    "Name",
+    "Heat",
+    "Slope",
+    "Rock",
+    "Grape"
+   ],
+   "spans": [
+    [
+     3.4,
+     8.4
+    ],
+    [
+     8.4,
+     17.2
+    ],
+    [
+     17.2,
+     25.7
+    ],
+    [
+     25.7,
+     30.9
+    ],
+    [
+     30.9,
+     36.1
+    ],
+    [
+     36.1,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.5,
+   "t1": 5.8,
+   "kicker": "Layer 1 · The place",
+   "n": "7",
+   "u": "km",
+   "c": "north-west of Valence, on the right bank of the Rhône.",
+   "src": "Open Wine Atlas · INAO rules",
+   "count": {
+    "v": 7,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 5.9,
+   "t1": 8.2,
+   "kicker": "Layer 1 · The place",
+   "n": "162",
+   "u": "ha",
+   "c": "in production in 2025. Red wine only.",
+   "src": "Inter Rhône key figures 2025",
+   "count": {
+    "v": 162,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 8.5,
+   "t1": 12.7,
+   "kicker": "Layer 2 · The name",
+   "n": "Burnt earth",
+   "u": "",
+   "c": "is what Cornas means in Celtic. The INAO text says the warm local climate may explain it.",
+   "src": "INAO, Cornas specification"
+  },
+  {
+   "kind": "card",
+   "t0": 12.8,
+   "t1": 17.1,
+   "kicker": "Layer 2 · The name",
+   "n": "74",
+   "u": "days",
+   "c": "a year with gusts of 58&nbsp;km/h or more in the open plain. Hills shelter Cornas from the north wind.",
+   "src": "Météo-France, Valence-Chabeuil 163&nbsp;m, 1997–2020 · INAO",
+   "count": {
+    "v": 73.5,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 17.3,
+   "t1": 21.2,
+   "kicker": "Layer 3 · Heat",
+   "n": "1 week",
+   "u": "",
+   "c": "earlier: harvest here often starts a week before Hermitage, only 12&nbsp;km to the north.",
+   "src": "INAO, Cornas specification"
+  },
+  {
+   "kind": "card",
+   "t0": 21.3,
+   "t1": 25.6,
+   "kicker": "Layer 3 · Heat",
+   "n": "40",
+   "u": "days a year",
+   "c": "reach 30&nbsp;°C at Romans, 16&nbsp;km away.",
+   "src": "Météo-France normals 1991–2020 · Romans, 156&nbsp;m",
+   "count": {
+    "v": 39.7,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "range",
+    "lo": -2,
+    "hi": 33,
+    "grid": [
+     10,
+     20,
+     30
+    ],
+    "hl": 6,
+    "lblPos": "tb",
+    "min": [
+     0.8,
+     0.9,
+     3.5,
+     6.2,
+     10.3,
+     13.7,
+     15.4,
+     15.1,
+     11.7,
+     8.8,
+     4.4,
+     1.5
+    ],
+    "max": [
+     8.1,
+     9.9,
+     14.7,
+     18.2,
+     22.4,
+     26.6,
+     29.3,
+     29,
+     24,
+     18.7,
+     12.4,
+     8.4
+    ],
+    "legend": "Mean daily minimum to maximum, °C"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 25.8,
+   "t1": 30.8,
+   "kicker": "Layer 4 · Slope",
+   "n": "30",
+   "u": "°",
+   "c": "or steeper on one tenth of the land. Vines climb from 125 to 400&nbsp;m, on small terraces held by dry stone walls.",
+   "src": "Open Wine Atlas terrain · Inter Rhône · INAO",
+   "count": {
+    "v": 30,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 31.0,
+   "t1": 36.0,
+   "kicker": "Layer 5 · Rock",
+   "n": "Granite",
+   "u": "",
+   "c": "It breaks down into sandy soil called gore.",
+   "src": "Open Wine Atlas bedrock, delimited area · Inter Rhône",
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Granite",
+      "v": 80
+     },
+     {
+      "label": "Limestone",
+      "v": 19
+     }
+    ]
+   },
+   "delay": 0.3,
+   "grow": 1.0
+  },
+  {
+   "kind": "card",
+   "t0": 36.2,
+   "t1": 42.0,
+   "kicker": "Layer 6 · The grape",
+   "n": "100",
+   "u": "% Syrah",
+   "c": "No white grapes. Its neighbours allow:",
+   "src": "INAO specifications",
+   "count": {
+    "v": 100,
+    "d": 0
+   },
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Cornas, max % white",
+      "v": 0
+     },
+     {
+      "label": "Saint-Joseph",
+      "v": 10
+     },
+     {
+      "label": "Hermitage",
+      "v": 15
+     },
+     {
+      "label": "Côte-Rôtie",
+      "v": 20
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 42.3,
+   "t1": 45.7,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "What does Cornas mean in Celtic?<br>A&nbsp;&nbsp;Steep hill<br>B&nbsp;&nbsp;Burnt earth<br>C&nbsp;&nbsp;Black grape",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 45.8,
+   "t1": 49.2,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "How much white grape is allowed?<br>A&nbsp;&nbsp;None<br>B&nbsp;&nbsp;Up to 10%<br>C&nbsp;&nbsp;Up to 20%",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 49.3,
+   "t1": 52.7,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "Which rock dominates?<br>A&nbsp;&nbsp;Limestone<br>B&nbsp;&nbsp;Schist<br>C&nbsp;&nbsp;Granite",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 52.8,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Cornas",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for 4,600 wine places",
+   "next": "Follow for the next one: Corton",
+   "srcs": "Sources: INAO · Inter Rhône · Météo-France normals · Open Wine Atlas"
+  }
+ ],
+ "hl": [
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a271",
+   "color": "#efc96f",
+   "fill": 0.22,
+   "line": 0.9,
+   "shots": [
+    0,
+    2
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a271",
+   "color": "#efc96f",
+   "fill": 0.34,
+   "line": 0.8,
+   "shots": [
+    1,
+    3,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a271",
+   "color": "#efc96f",
+   "fill": 0.05,
+   "line": 1.1,
+   "shots": [
+    4
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a282",
+   "color": "#c9825a",
+   "fill": 0.4,
+   "line": 1.4,
+   "shots": [
+    3,
+    6
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a284",
+   "color": "#b7a27c",
+   "fill": 0.28,
+   "line": 1,
+   "shots": [
+    6
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a272",
+   "color": "#c9825a",
+   "fill": 0.4,
+   "line": 1.2,
+   "shots": [
+    6
+   ]
+  }
+ ],
+ "cover": {
+  "shot": 2,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Cornas",
+  "size": 190,
+  "sub": "Why is it called<br>“burnt earth”?"
+ }
+}

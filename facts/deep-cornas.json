@@ -1,0 +1,186 @@
+{
+ "slug": "deep-cornas",
+ "place": "Cornas",
+ "atlas_id": "fr-inao-a271",
+ "made": "2026-12-18",
+ "hook": {
+  "text": "Why is it called \"burnt earth\"?",
+  "source": "INAO spec X.3: 'Le mésoclimat est peut-être l'élément fondateur du nom de la commune ... puisqu'en celte, « Cornas » signifie « terre brûlée ».'",
+  "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf",
+  "note": "The INAO text is a modification version of 30 Nov 2023. It hedges ('peut-être'), so the video says 'may'."
+ },
+ "topical": "No dated event used; Rhône study path.",
+ "stations": [
+  {
+   "name": "Romans",
+   "id": "26281001",
+   "height_m": 156,
+   "period": "1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
+   "days_tx30": 39.7,
+   "tmax": [
+    8.1,
+    9.9,
+    14.7,
+    18.2,
+    22.4,
+    26.6,
+    29.3,
+    29,
+    24,
+    18.7,
+    12.4,
+    8.4
+   ],
+   "tmin": [
+    0.8,
+    0.9,
+    3.5,
+    6.2,
+    10.3,
+    13.7,
+    15.4,
+    15.1,
+    11.7,
+    8.8,
+    4.4,
+    1.5
+   ]
+  },
+  {
+   "name": "Valence-Chabeuil",
+   "id": "26064001",
+   "height_m": 163,
+   "period": "1997-2020 (wind)",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26064001.pdf",
+   "days_gust_16ms": 73.5
+  }
+ ],
+ "derived": {
+  "km_romans": 15.9,
+  "gust_kmh": 57.6,
+  "km_hermitage_atlas": 12.4,
+  "how": "haversine from atlas centre; 16 m/s x 3.6"
+ },
+ "claims": [
+  {
+   "claim": "7 km north-west of Valence",
+   "value": 7,
+   "source": "Open Wine Atlas near_city",
+   "url": "web/data/details-fr.json (fr-inao-a271)"
+  },
+  {
+   "claim": "right bank, facing Valence",
+   "source": "INAO X.1.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf"
+  },
+  {
+   "claim": "162 ha in production in 2025",
+   "value": 162,
+   "source": "Inter Rhône key figures 2025",
+   "url": "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-cornas"
+  },
+  {
+   "claim": "red only, Syrah only",
+   "source": "INAO III, V: 'Les vins sont issus du cépage syrah N.'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf"
+  },
+  {
+   "claim": "74 days a year with gusts >= 16 m/s (58 km/h) at Valence-Chabeuil, 1997-2020",
+   "value": 73.5,
+   "source": "Météo-France",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26064001.pdf"
+  },
+  {
+   "claim": "sheltered from the north wind by relief",
+   "source": "INAO X.1.a: 'bien protégé du nord par le massif des Arlettes'; 'abri naturel (relief) contre le vent du nord'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf"
+  },
+  {
+   "claim": "harvest often starts a week before Hermitage, 12 km north",
+   "source": "INAO X.3: 'les vendanges débutent souvent, à « Cornas », une semaine plus tôt'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf"
+  },
+  {
+   "claim": "40 days a year >= 30 °C at Romans",
+   "value": 39.7,
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf"
+  },
+  {
+   "claim": "one tenth of the land at 30° or steeper",
+   "value": 30.2,
+   "source": "Open Wine Atlas terrain.s p90 = 30.2",
+   "url": "web/data/details-fr.json (fr-inao-a271)"
+  },
+  {
+   "claim": "vines 125 to 400 m",
+   "value": [
+    125,
+    400
+   ],
+   "source": "Inter Rhône",
+   "url": "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-cornas"
+  },
+  {
+   "claim": "small terraces, dry stone walls",
+   "source": "INAO X.1.a: 'petites terrasses séparées par des murets traditionnellement de pierres sèches'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf"
+  },
+  {
+   "claim": "bedrock 80% granite, 19% limestone (delimited area)",
+   "value": [
+    80,
+    19
+   ],
+   "source": "Open Wine Atlas bedrock; INAO: most of the vineyard on altered granite",
+   "url": "web/data/details-fr.json (fr-inao-a271)"
+  },
+  {
+   "claim": "sandy soil called gore(s)",
+   "source": "Inter Rhône",
+   "url": "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-cornas"
+  },
+  {
+   "claim": "Saint-Joseph red max 10% white",
+   "value": 10,
+   "source": "INAO V.2.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "Hermitage red max 15% white",
+   "value": 15,
+   "source": "INAO (facts/deep-hermitage.json)",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPHermitage.pdf"
+  },
+  {
+   "claim": "Côte-Rôtie max 20% Viognier",
+   "value": 20,
+   "source": "INAO 2024 (facts/deep-cote-rotie.json)",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-dceb7462-aee6-4db6-a6f7-a7d5cb91349e/telechargement"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What does Cornas mean in Celtic?",
+   "answer": "B Burnt earth",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf"
+  },
+  {
+   "q": "How much white grape is allowed?",
+   "answer": "A None",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNO2023AOPCornas.pdf"
+  },
+  {
+   "q": "Which rock dominates?",
+   "answer": "C Granite",
+   "source": "web/data/details-fr.json (fr-inao-a271)"
+  }
+ ],
+ "dropped": [
+  "Sunshine: no sunshine normals at Valence or Romans",
+  "Rain card: replaced by wind and heat, which explain the name",
+  "First written trace: sources disagree (885 vs 10th century)",
+  "Hectares lost in the 20th century: not found in an official text"
+ ]
+}

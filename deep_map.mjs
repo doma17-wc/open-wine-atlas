@@ -127,6 +127,10 @@ for (let i = 0; i < spec.shots.length; i++) {
     const c = cam(shot.cam, f / SF);
     await page.evaluate((c, p) => window.__map.jumpTo({ center: [c[1], c[2]], zoom: c[3], bearing: c[4], pitch: c[5], padding: p }), c, padding);
     await settle(20000);
+    // the atlas can switch its own name labels back on when the zoom changes mid-shot: hide them again
+    if (shot.labels === false && await page.evaluate(() => { const m = window.__map; let n = 0;
+      for (const l of m.getStyle().layers) if (l.type === "symbol" && !l.id.startsWith("dd-mk") && m.getLayoutProperty(l.id, "visibility") !== "none") { m.setLayoutProperty(l.id, "visibility", "none"); n++; }
+      return n; })) await settle(20000);
     await page.screenshot({ path: file, type: "jpeg", quality: 92, optimizeForSpeed: true });
   }
   console.log("shot", i, n, "frames", ((Date.now() - t0) / 1000).toFixed(0), "s");
