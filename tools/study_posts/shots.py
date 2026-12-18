@@ -432,7 +432,47 @@ async def s_rec_rangen_map(pg, a):
     await pg.wait_for_timeout(1500)
 
 
+async def _wines_sheet(pg, pid, heading="WINES IN"):
+    """A place sheet, expanded, scrolled to the section titled `heading`."""
+    await _sheet(pg, pid, 7000)
+    btn = pg.locator('button[aria-label="Expand"]:visible').first
+    if await btn.count():
+        await btn.click()
+        await pg.wait_for_timeout(1200)
+    await pg.evaluate("""(h) => { const b = document.getElementById('sh-body');
+        const e = [...b.querySelectorAll('h3')].find(x => x.innerText.toUpperCase().startsWith(h));
+        if (!e) throw new Error('no section ' + h + ' in ' + [...b.querySelectorAll('h3')].map(x => x.innerText).join(' / '));
+        b.scrollTop += e.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; }""", heading)
+    await pg.wait_for_timeout(1500)
+
+
+async def s_hengst_top(pg, a):
+    await _sheet(pg, "fr-inao-a1202", 8000)
+
+
+async def s_hengst_wines(pg, a):
+    await _wines_sheet(pg, "fr-inao-a1202")
+
+
+async def s_canelli(pg, a):
+    await _sheet(pg, "it-eupdo-PDO-IT-02810", 8000)
+
+
+# the study set (data-ss-open) sits on the private Study dashboard: never show it before it is public
+async def s_ciro(pg, a):
+    await _sheet(pg, "it-eupdo-PDO-IT-03209", 8000)
+
+
+async def s_conneaut(pg, a):
+    await _sheet(pg, "us-ava-conneaut_creek", 8000)
+
+
 SCENES = {
+    "hengst-top": ("Place sheet: Alsace grand cru Hengst", None, s_hengst_top),
+    "hengst-wines": ("Place sheet: Hengst, wines in the specification (white and red)", None, s_hengst_wines),
+    "canelli": ("Place sheet: Canelli DOCG", None, s_canelli),
+    "ciro": ("Place sheet: Cirò Classico DOCG", None, s_ciro),
+    "conneaut": ("Place sheet: Conneaut Creek AVA", None, s_conneaut),
     "study-hub": ("Study tab: stats, review, the ten paths", "study", s_study_hub),
     "study-paths": ("The list of study paths", "study", s_study_paths),
     "study-path": ("Burgundy path: drills and lessons", "study", s_study_path),

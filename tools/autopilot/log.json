@@ -10548,5 +10548,183 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "gold rounded frame, crop of the reel A map",
+  "title": "Flagey reel teaser: Two grand crus. No village wine. Sub: Which Burgundy village is it?",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "6126006151682410316",
+  "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Gigondas, answers map Châteauneuf-du-Pape",
+  "title": "Southern Rhône quiz: Grenache country. Can you get all 4?",
+  "hook": "Grenache country. Can you get all 4?",
+  "places": [
+   "Châteauneuf-du-Pape",
+   "Gigondas",
+   "Cairanne"
+  ],
+  "question_keys": [
+   "rhone-south-southern-rhone#q14",
+   "rhone-south-southern-rhone#q11",
+   "rhone-south-southern-rhone#q12",
+   "rhone-south-southern-rhone#q16"
+  ],
+  "experiment": "",
+  "metricool_uuid": "2252334340780081799",
+  "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "question cluster",
+  "style": "dark, text on top, gold grand crus, Vosne-Romanée in wine red, close-up on card 2, names with leader lines, coloured chips; stills.py; hook 3.4, commune 5.4, village 6.5, labels 5.1, member 3.3 s, preset south seed 98, music: waltz, 24.1 s",
+  "title": "Two grand crus. No village wine. Why? (Echezeaux 38.8 ha and Grands-Echezeaux 9.1 ha in Flagey-Echezeaux; village wine sold as Vosne-Romanée; source study.json bourgogne-cote-de-nuits)",
+  "hook": "Two grand crus. No village wine. Why?",
+  "places": [
+   "Echezeaux",
+   "Grands-Echezeaux",
+   "Vosne-Romanée"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "7998155476225573564",
+  "voice": "bm_george"
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "yes or no",
+  "style": "NEW LAYOUT: light map at the top, ink text on parchment below, Chianti gold, Classico wine red, close-up on card 3; hook 3.3, answer 4.8, Classico 8.7, Chianti 5.4, member 3.2 s, preset warm seed 99, music: ambient, 25.7 s",
+  "title": "Is Chianti Classico a Chianti? (two separate DOCGs since 1996; source study.json italy-toscana; commune outlines, no hectares)",
+  "hook": "Is Chianti Classico a Chianti?",
+  "places": [
+   "Chianti",
+   "Chianti Classico"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: yes or no question answered on card 2",
+  "metricool_uuid": "-1289086071677368295",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "2270166005102626874",
+  "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "15:05",
+  "type": "post",
+  "format": "whats-new",
+  "style": "render.py feature, 5 slides, crop 235; new shots.py scenes ciro, canelli, conneaut, hengst-top, hengst-wines",
+  "title": "What's new in the Atlas: 16 names added (Cirò Classico, Conneaut Creek), red wine in the Hengst sheet",
+  "hook": "What's new in the Atlas",
+  "places": [
+   "Cirò Classico",
+   "Conneaut Creek",
+   "Alsace grand cru Hengst"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-1027916110639968445",
+  "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: who organised the 1976 Judgment of Paris (answer D, Steven Spurrier, given on the 20:20 story), with yesterday's Chablis answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "usa-napa#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "6590961957717491880",
+  "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "gold rounded frame",
+  "title": "Inside the Atlas story: 'Which wine certification fits you?' (certs-table screen)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8949470472700276942",
+  "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: why Champagne houses keep reserve wines (answer C, house style, still to show), with the Spurrier answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-champagne-method#q12"
+  ],
+  "experiment": "",
+  "metricool_uuid": "8431716706334952276",
+  "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 438 confirmed (431 on 17 Dec, +7). Followers 8,170 on 2026-12-17 (8,109 on 16 Dec, +61; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-18",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Reserve wines answer (C) still to show. Data 11 to 17 Dec (reels): Barolo why 4,390 views, 62 saves, 32 shares, skip 52.0% (best map reel); Four Chablis names 4,297 (60.4%); shape quiz 2,943 (56.6%); Santenots why 2,020 after one day (59.7%); Champagne villages 1,994 after one day (64.7%); Pauillac vs Saint-Julien 1,279 (70.8%). Why questions on two-colour maps keep winning. The study set (data-ss-open) is on the private Study dashboard: not public, do not show it. Premium and Classroom pages are hidden: do not show. New tool stills.py: two-colour map stills (gold and red ids, base dark or light) from a JSON spec, about 30 s each. Voices today: bm_george (10:05) then af_heart (12:10); tomorrow avoid af_heart first. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Size games this week: none (Sat allowed); other games this week: 2 (shape quiz, yes or no). auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
