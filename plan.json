@@ -722,8 +722,9 @@
    "series": "",
    "not_before": "2026-12-19",
    "why": "Burgundy study path: the only Côte de Beaune red grand cru, on the hill of Corton with Corton-Charlemagne for white",
-   "status": "planned",
-   "note": "Added 2026-12-12. Slot 17:50. INAO cahier des charges; Savigny-lès-Beaune Météo-France normals."
+   "status": "posted",
+   "note": "Added 2026-12-12. Slot 17:50. INAO cahier des charges; Savigny-lès-Beaune Météo-France normals.",
+   "slot": "2026-12-19T17:50+01:00"
   },
   {
    "slug": "deep-cote-des-blancs",
@@ -784,6 +785,16 @@
    "why": "Rhône study path: the long, narrow appellation on the west bank between Condrieu and Cornas, Syrah with up to 10% Marsanne and Roussanne",
    "status": "planned",
    "note": "Added 2026-12-18 to keep 6+ planned and 5+ classics. Slot 17:50. Rules: https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf; normals at Romans 26281001 already in facts/deep-cornas.json."
+  },
+  {
+   "slug": "deep-pouilly-fuisse",
+   "place": "Pouilly-Fuissé",
+   "atlas_id": "fr-inao-a216",
+   "series": "",
+   "not_before": "2026-12-26",
+   "why": "Burgundy study path: the best known white of the Mâconnais, Chardonnay below the rocks of Solutré and Vergisson, with premiers crus",
+   "status": "planned",
+   "note": "Added 2026-12-19 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules and premier cru date in the INAO cahier des charges; Mâcon Météo-France normals 1991-2020."
   }
  ]
 }

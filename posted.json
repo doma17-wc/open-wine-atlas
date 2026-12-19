@@ -1003,6 +1003,25 @@
     "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-cornas",
     "https://openwineatlas.com/places/france/cornas"
    ]
+  },
+  {
+   "slug": "deep-corton",
+   "place": "Corton",
+   "slot": "2026-12-19T17:50+01:00",
+   "hook": "Why is this red hill white on top?",
+   "classic": true,
+   "style": "Two-colour map all through: Corton tinted wine red, Corton-Charlemagne tinted cream, so the hook is visible from frame 0; 2 s pitched push-in (zoom 12.2 to 13.0, no globe, labels off); layers Place, Colour, Terrain, Soil, Rain, Vines (Colour second answers the hook; Heat and Sun dropped); two joined 3D orbits, about 136 degrees round the hill (terrain 3.0, bearing -62 to 14 with the tints, then 22 to 74 with Aspect and white outlines); soil shot pitched 42-50 with Slope and a Les Bressandes marker; rain zooms out to the Savigny marker, months chart; vines shot seen from the north (bearing 170-196) with a compare chart in ha; quiz on a calm wide flat shot; 60.5 s; cover from the first orbit; music warm seed 88 (waltz); voice bf_emma (female, en-gb), music ducked 6 dB under voice. Note: fast flat zooms need fps 15, at 6 they ghost.",
+   "music": "waltz",
+   "voice": "bf_emma",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-7332069159698742192",
+   "sources": [
+    "https://dico-du-vin.com/montagne-de-corton-cote-de-beaune-bourgogne/",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf",
+    "https://www.burgundywine.com/appellations/corton/",
+    "https://www.decanter.com/premium/corton-wine-guide-ratings-burgundy-455938/",
+    "https://www.le-bourguignon.fr/en/appellations-vins-bourgogne/50-corton",
+    "https://www.le-bourguignon.fr/en/appellations-vins-bourgogne/51-corton-charlemagne"
+   ]
   }
  ]
 }
