@@ -7,3 +7,5 @@ Spec fields: `name`, `eyebrow`, `title`, `sub`, `places` (atlas ids from web/dat
 Voice (since 18 Nov 2026 every reel has one): `voice_tts.py lines.json DIR` makes one trimmed Kokoro wav per line (lines.json: `{"voice", "lang", "lines": [{"text", "ph"}]}`; `ph` = IPA override for French, Italian or German names) and prints each duration; set the spec `secs` (card durations: cluster `hook`, `title`, `place`, `total`, `member`; vs `hook`, `both`, `ratio`, `member`) so every line fits its card, re-render, then `voice_mix.py reel.mp4 DIR starts.json out.mp4` (starts = card start + 0.15 s; the cross-fade is 0.35 s) ducks the score about 6 dB under the voice, normalises to -14 LUFS and writes DIR/wave.png for the check.
 
 Since 1 Dec 2026 `reel-vs` also takes `rename` ({atlas id: name to show}), e.g. Doctor as Bernkasteler Doctor.
+
+`two_colour_reel.py` (19 Dec 2026) is a worked example: two voiced reels from `stills.py` maps (sa/, sb/) and lines (va/, vb/) in the working folder, with flat bright recolouring, name chips and card times taken from the voice lines. Copy it and change the cards.

@@ -10726,5 +10726,186 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "gold rounded frame, crop of the reel A map",
+  "title": "Chambertin reel teaser: One grand cru. Two legal names. Sub: Which one in Gevrey-Chambertin?",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3502828814063191722",
+  "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Chambolle-Musigny, answers map Gevrey-Chambertin",
+  "title": "Côte d'Or quiz: Chambolle or Gevrey? Get all 4?",
+  "hook": "Chambolle or Gevrey? Get all 4?",
+  "places": [
+   "Gevrey-Chambertin",
+   "Chambolle-Musigny",
+   "Saint-Aubin"
+  ],
+  "question_keys": [
+   "bourgogne-cote-de-nuits#q13",
+   "bourgogne-cote-de-nuits#q15",
+   "bourgogne-cote-de-nuits#q12",
+   "bourgogne-cote-de-beaune#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "2975414841738545848",
+  "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "question cluster",
+  "style": "dark, text at the bottom, flat bright colours (Clos de Bèze wine red, Chambertin gold), question mark on the hook, chips with leader lines, close-up on card 2; two_colour_reel.py; hook 3.5, name 5.7, label 5.1, one way 5.9, member 3.9 s, preset alpine seed 100, music: waltz, 24.5 s",
+  "title": "This grand cru has two legal names. (Chambertin-Clos de Bèze 15.3 ha may be sold as Chambertin, 12.9 ha, not the reverse; source study.json bourgogne-cote-de-nuits)",
+  "hook": "This grand cru has two legal names.",
+  "places": [
+   "Chambertin-Clos de Bèze",
+   "Chambertin"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-1352006864548837695",
+  "voice": "bm_fable"
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW LAYOUT: wine red panel on top with left-aligned text, map below, Barolo gold and Barbaresco rose, black name chips; hook 3.4, grape 5.9, place 7.7, rule 6.7, member 3.2 s, preset dusk seed 102, music: ambient, 27.4 s",
+  "title": "Same grape. One waits a year longer. Why? (Barolo 38 months, Barbaresco 26; lower and a little warmer; source study.json italy-piemonte; commune outlines, no hectares)",
+  "hook": "Same grape. One waits a year longer. Why?",
+  "places": [
+   "Barolo",
+   "Barbaresco"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: famous vs told as a why question about ageing time, no sizes",
+  "metricool_uuid": "-1564727375928538085",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-7155052508130359632",
+  "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Amarone",
+  "title": "Valpolicella quiz: Amarone season. Get all 4?",
+  "hook": "Amarone season. Get all 4?",
+  "places": [
+   "Valpolicella",
+   "Amarone della Valpolicella"
+  ],
+  "question_keys": [
+   "italy-veneto#q9",
+   "italy-veneto#q10",
+   "italy-veneto#q12",
+   "italy-veneto#q11"
+  ],
+  "experiment": "",
+  "metricool_uuid": "146463812435658254",
+  "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: who founded Opus One (answer A, Mondavi and Baron Philippe de Rothschild, given on the 20:20 story), with yesterday's reserve wines answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "usa-napa#q10"
+  ],
+  "experiment": "",
+  "metricool_uuid": "4635500686813841180",
+  "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "gold rounded frame, game-odd screen",
+  "title": "Inside the Atlas story: 'Can you spot the odd one out?' (study game)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8983775556699010106",
+  "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: grape that ripens very late and adds colour and spice in Bordeaux (answer B, Petit Verdot, still to show), with the Opus One answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bordeaux-overview#q12"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-8518706493146183315",
+  "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 440 confirmed (438 on 18 Dec, +2). Followers 8,234 on 2026-12-18 (8,170 on 17 Dec, +64; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-19",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Petit Verdot answer (B) still to show. Data 11 to 18 Dec (reels): Barolo why 4,579 views, skip 51.3%; Four Chablis names 4,433 (60.3%); Bolgheri Cabernet deep dive 3,713 (53.3%); shape quiz 3,061 (56.7%); Santenots why 2,458 (59.0%); Champagne villages 2,231; Flagey 1,798 after one day; Chianti yes or no on the light layout 943 after one day (weak). Quizzes 1,245 (Rioja) to 2,833 (Northern Rhône); What's new 495 on day one. The Chambertin outline in the atlas also covers Clos de Bèze, and Charmes covers Mazoyères: paint the smaller one on top and do not colour Charmes against Mazoyères. New tool two_colour_reel.py: example script for a voiced two-colour reel from stills.py maps, with flat recolouring. shots.py scene map-quiz timed out once. Voices today: bm_fable (10:05) then bf_emma (12:10); tomorrow avoid bf_emma first. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Sunday 20 Dec: 12:10 is the Inside the Atlas reel (not place sheet, records, games, producer search, Burgundy deep, study paths). Size games this week: none; other games this week: 2. auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
