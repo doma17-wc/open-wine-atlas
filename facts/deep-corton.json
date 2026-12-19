@@ -1,0 +1,196 @@
+{
+ "slug": "deep-corton",
+ "place": "Corton",
+ "atlas_id": "fr-inao-a165",
+ "made": "2026-12-19",
+ "hook": {
+  "text": "Why is this red hill white on top?",
+  "answer": "Upper slopes: slightly cooler, white marl, well suited to Chardonnay (Corton-Charlemagne). Lower slopes: Pinot Noir.",
+  "sources": [
+   {
+    "name": "Decanter, Charles Curtis MW: 'where the slightly cooler temperatures and white marl soils are well suited to Chardonnay production'",
+    "url": "https://www.decanter.com/premium/corton-wine-guide-ratings-burgundy-455938/"
+   },
+   {
+    "name": "Monocépage: Pernand marl at the upper collar led to planting largely Chardonnay",
+    "url": "https://monocepage.com/corton-physiographie-geologie/"
+   },
+   {
+    "name": "BIVB: Corton-Charlemagne from Chardonnay on the upper, limestone-rich slopes",
+    "url": "https://www.burgundywine.com/appellations/corton/"
+   }
+  ]
+ },
+ "topical": "No dated event; Burgundy study path, next in plan.json.",
+ "station": {
+  "name": "Savigny-lès-Beaune",
+  "id": "21590001",
+  "height_m": 246,
+  "lat": 47.0561,
+  "lon": 4.8367,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf",
+  "note": "Values reused from facts/deep-pommard.json (official sheet read 2026-11-20); sheet host not reachable from the shell today."
+ },
+ "monthly": {
+  "precip_mm": [
+   58.9,
+   49.2,
+   52,
+   57.3,
+   69.2,
+   62.1,
+   67.4,
+   56.3,
+   55.3,
+   76,
+   80.3,
+   68.9
+  ]
+ },
+ "derived": {
+  "year_mm": 752.9,
+  "apr_oct_mm": {
+   "value": 443.6,
+   "how": "sum(P[3:10])"
+  },
+  "climb_m": {
+   "value": 133,
+   "how": "362 - 229"
+  },
+  "share_apr_oct": 0.589
+ },
+ "claims": [
+  {
+   "claim": "Three villages: Aloxe-Corton, Ladoix-Serrigny, Pernand-Vergelesses",
+   "value": 3,
+   "source": "Open Wine Atlas / INAO; BIVB",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "160.5 ha delimited",
+   "value": 160.5,
+   "source": "Open Wine Atlas, INAO geodata",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Largest grand cru of Burgundy; only red grand cru of the Côte de Beaune",
+   "value": null,
+   "source": "Atlas note and study lesson; BIVB; atlas area table (Corton 160.5, next Chablis Grand Cru 106.6 ha)",
+   "url": "https://www.burgundywine.com/appellations/corton/"
+  },
+  {
+   "claim": "Just north of Beaune (5.8 km NNE)",
+   "value": 5.8,
+   "source": "Open Wine Atlas near_town",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Corton terrain 229 to 362 m; Corton-Charlemagne 258 to 362 m",
+   "value": [
+    229,
+    258,
+    362
+   ],
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Corton dominant aspect SE; Charlemagne (fr-inao-a152) dominant aspect W",
+   "value": [
+    "SE",
+    "W"
+   ],
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "Top of the hill under a wood",
+   "value": null,
+   "source": "Dico du Vin",
+   "url": "https://dico-du-vin.com/montagne-de-corton-cote-de-beaune-bourgogne/"
+  },
+  {
+   "claim": "Les Bressandes: soils rich in iron and loamy clay",
+   "value": null,
+   "source": "Decanter, Charles Curtis MW",
+   "url": "https://www.decanter.com/premium/corton-wine-guide-ratings-burgundy-455938/"
+  },
+  {
+   "claim": "Les Bressandes lower on the hill, 252 to 280 m",
+   "value": [
+    252,
+    280
+   ],
+   "source": "Open Wine Atlas terrain",
+   "url": "web/data/details-fr.json"
+  },
+  {
+   "claim": "753 mm a year, 444 mm April to October",
+   "value": [
+    752.9,
+    443.6
+   ],
+   "source": "Météo-France 1991-2020, Savigny-lès-Beaune",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf"
+  },
+  {
+   "claim": "In production: Corton red 91.53 ha, Corton white 4.08 ha (undated)",
+   "value": [
+    91.53,
+    4.08
+   ],
+   "source": "BIVB figures as quoted by Le Bourguignon; same in Dico du Vin",
+   "url": "https://www.le-bourguignon.fr/en/appellations-vins-bourgogne/50-corton"
+  },
+  {
+   "claim": "In production: Corton-Charlemagne 56.61 ha (undated)",
+   "value": 56.61,
+   "source": "BIVB figures as quoted by Le Bourguignon; same in Dico du Vin",
+   "url": "https://www.le-bourguignon.fr/en/appellations-vins-bourgogne/51-corton-charlemagne"
+  },
+  {
+   "claim": "A climat name can be added to the label (Les Bressandes, Le Clos du Roi)",
+   "value": null,
+   "source": "Atlas note, study lesson; INAO specification",
+   "url": "web/data/details-fr.json"
+  }
+ ],
+ "dropped": [
+  "Number of climats: sources differ (24 in the atlas, 25 in the Burgundy Report list)",
+  "Yields: values in the specification copy ambiguous"
+ ],
+ "quiz": [
+  {
+   "q": "Which grape grows near the top?",
+   "options": [
+    "Pinot Noir",
+    "Aligoté",
+    "Chardonnay"
+   ],
+   "answer": "C, Chardonnay",
+   "source": "https://www.decanter.com/premium/corton-wine-guide-ratings-burgundy-455938/"
+  },
+  {
+   "q": "How many villages share the hill?",
+   "options": [
+    "Two",
+    "Three",
+    "Five"
+   ],
+   "answer": "B, three",
+   "source": "https://www.burgundywine.com/appellations/corton/"
+  },
+  {
+   "q": "Which soil suits the white vines?",
+   "options": [
+    "White marl",
+    "Granite",
+    "Slate"
+   ],
+   "answer": "A, white marl",
+   "source": "https://www.decanter.com/premium/corton-wine-guide-ratings-burgundy-455938/"
+  }
+ ]
+}
