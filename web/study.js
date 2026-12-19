@@ -47,6 +47,7 @@ const save = () => O.saveMY("study");
 // study tools still being tried out (the study plan, practice tests, levels, progress on the map): the atlas owner only
 const preview = () => !!O.studyOpen;
 const planOpen = () => !!(O.plan && O.plan.open);
+const dailyOpen = () => planOpen() || !!O.APP_FREE;   // the apps without Premium have the daily challenge from the start
 const premium = () => !planOpen() || !!O.studyOpen;   // before the opening nothing asks for Premium
 const dayStr = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 // full study = signed in with a free account (account.js). owa.auth covers the moment before account.js has loaded the session.
@@ -1002,10 +1003,10 @@ function dailyQs(d = dayStr()) {
 }
 // an answer of the challenge counts in the stats, the streak and the review, not in the daily answers
 function dailyCount(key, ok) { const s = ST(); countAnswer(key, ok); s.today.n = Math.max(0, s.today.n - 1); save(); }
-function startDaily() { if (planOpen() && !dailyDone()) start(t_("Daily challenge"), dailyQs(), Object.assign({}, VIEW), { daily: dayStr() }); }
+function startDaily() { if (dailyOpen() && !dailyDone()) start(t_("Daily challenge"), dailyQs(), Object.assign({}, VIEW), { daily: dayStr() }); }
 const dailyDone = () => { const x = ST().plan.daily; return x && x.d === dayStr() ? x : null; };
 function dailyHtml() {
-  if (!planOpen()) return "";
+  if (!dailyOpen()) return "";
   const x = dailyDone();
   return '<div class="st-review st-daily"><div><b>' + t_("Daily challenge") + "</b><span>" + (x ? t_("{right} of {n} today. The next five questions come tomorrow.", { right: x.right, n: x.n }) : t_("Five questions, the same for everyone today.")) + "</span></div>" +
     '<button class="primary" data-st="daily"' + (x ? " disabled" : "") + ">" + (x ? t_("Done for today") : t_("Start")) + "</button></div>";
@@ -1557,6 +1558,7 @@ function soonHtml() {
     (!member() && O.plan.phase === "launch"
       ? joinHtml(t_("Open until {day}", { day: O.planDay(O.plan.launch_until) }), t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map.") + " " + t_("All you need is an account."), "study_dash")
       : premiumHtml(t_("Learn it, remember it, be ready for your exam."), t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map."), "study")) + "</section>";
+  if (O.APP_FREE) return "";   // Apple sends back apps that announce what is not there yet
   return '<section class="sd sd-soon"><div class="sd-lh"><b>' + t_("Study dashboard") + '</b><span class="xsoon">' + t_("Coming soon") + "</span></div>" +
     "<p>" + t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map.") + "</p>" +
     '<p class="note">' + t_("It is in private preview with a small group of students. It opens to everyone soon.") + "</p></section>";

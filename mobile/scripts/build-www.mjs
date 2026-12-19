@@ -16,6 +16,14 @@ const WEB = path.resolve(MOBILE, "../web");
 const OUT = path.join(MOBILE, "www");
 const nm = (p) => path.join(MOBILE, "node_modules", p);
 
+// With or without Premium ("premium" in app.config.json). Without it nothing of the shop is in the app: no offer, no RevenueCat,
+// no purchases in the privacy file. The three places have to agree.
+const PREMIUM = JSON.parse(fs.readFileSync(path.join(MOBILE, "app.config.json"), "utf8")).premium === true;
+for (const [what, has] of [
+  ["capacitor.config.json: includePlugins", (JSON.parse(fs.readFileSync(path.join(MOBILE, "capacitor.config.json"), "utf8")).includePlugins || []).includes("@revenuecat/purchases-capacitor")],
+  ["ios/App/App/PrivacyInfo.xcprivacy: PurchaseHistory", fs.readFileSync(path.join(MOBILE, "ios/App/App/PrivacyInfo.xcprivacy"), "utf8").includes("NSPrivacyCollectedDataTypePurchaseHistory")],
+]) if (has !== PREMIUM) throw new Error(`"premium" is ${PREMIUM} in app.config.json, but ${what} says ${has}`);
+
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "vendor"), { recursive: true });
 const copy = (from, to = from) => fs.cpSync(path.join(WEB, from), path.join(OUT, to), { recursive: true });
@@ -25,7 +33,7 @@ let html = fs.readFileSync(path.join(WEB, "index.html"), "utf8");
 // every script the page loads by itself, read from the page: a new one can not be forgotten here
 const scripts = [...new Set([...html.matchAll(/jsUrl\("\/([\w-]+\.js)"\)/g)].map((m) => m[1]))];
 if (scripts.length < 6) throw new Error("the page's scripts were not found in index.html: " + scripts.join(", "));
-for (const f of scripts) copy(f);
+for (const f of scripts) if (PREMIUM || f !== "store.js") copy(f);
 copy("i18n");
 copy("icons");
 
@@ -57,10 +65,10 @@ if (!html.includes(shell)) throw new Error("charset line not found");
 fs.writeFileSync(path.join(OUT, "index.html"), html);
 
 await build({
-  entryPoints: [path.join(MOBILE, "src/app.js")],
+  entryPoints: [path.join(MOBILE, PREMIUM ? "src/premium.js" : "src/app.js")],
   bundle: true, format: "iife", target: ["safari15", "chrome100"], minify: true,
   outfile: path.join(OUT, "app.js"), logLevel: "warning",
 });
 
 const size = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
-console.log("www ready:", (size(OUT) / 1e6).toFixed(1), "MB");
+console.log("www ready:", (size(OUT) / 1e6).toFixed(1), "MB,", PREMIUM ? "with Premium" : "without Premium");

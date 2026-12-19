@@ -79,7 +79,8 @@ jobs:
           OWA_UPLOAD_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && secrets.ANDROID_UPLOAD_PASSWORD || '' }}
         run: ./gradlew :app:bundleRelease --no-daemon --stacktrace
 
-      # what Play Console asks about: id, version, permissions. Billing must be there, the advertising id must not.
+      # what Play Console asks about: id, version, permissions. Billing is there with Premium and only then (mobile/app.config.json),
+      # the advertising id never.
       - name: What is in the bundle
         working-directory: mobile/android/app/build
         run: |
@@ -88,7 +89,9 @@ jobs:
           grep -oE '<uses-permission[^>]*android:name="[^"]+"' "$M" | sed 's/.*name=//' | sort -u
           unzip -l outputs/bundle/release/app-release.aab | grep -E 'assets/public/(index.html|app.js|vendor/)'
           ls -l outputs/bundle/release/app-release.aab
-          grep -q 'com.android.vending.BILLING' "$M" || { echo "::error::Billing permission missing"; exit 1; }
+          PREMIUM=$(node -p "require('$GITHUB_WORKSPACE/mobile/app.config.json').premium === true")
+          BILLING=$(grep -q 'com.android.vending.BILLING' "$M" && echo true || echo false)
+          [ "$PREMIUM" = "$BILLING" ] || { echo "::error::premium is $PREMIUM in app.config.json, but the billing permission in the app is $BILLING"; exit 1; }
           ! grep -q 'com.google.android.gms.permission.AD_ID' "$M" || { echo "::error::Advertising id permission present"; exit 1; }
 
       - name: Check the signature

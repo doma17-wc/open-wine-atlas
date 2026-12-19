@@ -24,7 +24,7 @@ const JOURNAL = [
 ];
 const dash = (tab) => async (p) => { await p.evaluate((t) => window.OWA.openDash(t), tab); await p.waitForTimeout(2500); };
 const SCREENS = [
-  { id: "1-map", title: "The wine map of the world", sub: "5,407 places in 46 countries", foot: "For adults, 18+", hash: "" },
+  { id: "1-map", title: "The wine map of the world", sub: "5,423 places in 46 countries", foot: "For adults, 18+", hash: "" },
   { id: "2-vineyards", title: "Down to the single vineyard", sub: "Crus, climats and appellations from official registers", hash: "#g:FR/bourgogne/cote-de-nuits",
     wide: "#de-rlp-gl-mosel-badstube" }, // a large screen would show the producers of the Côte de Nuits: no names of others in our pictures
   { id: "3-quiz", title: "Learn it on the map", sub: "Quizzes and study games for wine students", hash: "", run: async (p) => {
@@ -89,8 +89,9 @@ async function main() {
     const c = await b.newContext({ viewport: { width: view[0], height: view[1] }, deviceScaleFactor: scale, isMobile: mobile, hasTouch: mobile, locale: "en-GB" });
     if (LOCAL) await c.route(SITE + "/**", (r) => local(r));
     await c.addInitScript((j) => {
-      // what the apps hide (src/app.js), what is not open yet, and three example notes; nothing from a real member
-      addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = ".fm-link,.fm-card,.fm-reserve,#openStudyDash{display:none!important}"; document.head.appendChild(s); });
+      // the page as the iPhone app shows it (src/app.js hides there what belongs to the site), and three example notes;
+      // nothing from a real member
+      window.CapacitorCustomPlatform = { name: "ios", plugins: {} };
       if (!j) return;
       const day = (i) => new Date(Date.UTC(2026, 10, 20 - i * 6)).toISOString();
       const rows = j.map(([placeId, place, country, lat, lon, wine, vintage, score, text], i) => ({ at: day(i), date: day(i).slice(0, 10), placeId, place, country, lat, lon, wine, vintage, score, text, note: text }));
@@ -98,7 +99,7 @@ async function main() {
     }, x.notes ? JOURNAL : null);
     const p = await c.newPage();
     p.setDefaultTimeout(240000);
-    p.on("pageerror", (e) => console.log("  page error:", e.message.slice(0, 160)));
+    p.on("pageerror", (e) => /not implemented on ios/.test(e.message) || console.log("  page error:", e.message.slice(0, 160)));
     await p.goto(base + (view[0] > 700 && x.wide || x.hash), { waitUntil: "domcontentloaded" });
     await p.waitForTimeout(8000 * WAIT);
     if (x.run) await x.run(p);
