@@ -6,7 +6,8 @@
 //   * links that leave the map open in the in-app browser, never inside the app's window
 //   * sharing uses the phone's share sheet, links shared point to www.openwineatlas.com
 //   * notifications (daily challenge, replies) through Apple and Google push
-//   * Premium is bought through Apple or Google (RevenueCat), never through a web payment page: store rules
+//   * Premium is bought through Apple or Google (premium.js), never through a web payment page: store rules. While
+//     "premium" is false in app.config.json the app sells nothing: premium.js stays out and the page shows no Premium
 //   * the Android back button closes what is open first
 // window.OWA_APP tells the page it runs inside an app (and on which platform).
 import { Capacitor } from "@capacitor/core";
@@ -16,12 +17,11 @@ import { Share } from "@capacitor/share";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { Keyboard, KeyboardStyle } from "@capacitor/keyboard";
 import { PushNotifications } from "@capacitor/push-notifications";
-import { Purchases } from "@revenuecat/purchases-capacitor";
-import CONF from "../app.config.json";
+import { site, premium } from "../app.config.json";
 
-const SITE = CONF.site.replace(/\/$/, "");
-const platform = Capacitor.getPlatform(); // ios, android or web (a browser preview of www/)
-const native = Capacitor.isNativePlatform();
+const SITE = site.replace(/\/$/, "");
+export const platform = Capacitor.getPlatform(); // ios, android or web (a browser preview of www/)
+export const native = Capacitor.isNativePlatform();
 
 window.OWA_SITE = SITE;
 window.OWA_DATA_BASE = SITE + "/";
@@ -80,7 +80,7 @@ if (native) {
 }
 
 // ---------- the app's shell
-window.OWA_APP = { platform, native, site: SITE };
+window.OWA_APP = { platform, native, site: SITE, premium };
 if (native) {
   // the map somebody chose before Topo left the apps (runs before the page reads it)
   try { if (localStorage.getItem("owa.base") === "topo") localStorage.removeItem("owa.base"); } catch (e) {}
@@ -152,7 +152,7 @@ if (native) {
 }
 
 // ---------- the signed-in account, once the page has it
-const account = () => window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn() && window.OWA_ACCOUNT.userId ? window.OWA_ACCOUNT.userId() : null;
+export const account = () => window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn() && window.OWA_ACCOUNT.userId ? window.OWA_ACCOUNT.userId() : null;
 async function rpc(name, args) {
   if (account() && window.OWA_ACCOUNT.rpc) return window.OWA_ACCOUNT.rpc(name, args);
   const C = window.OWA_CONFIG;
@@ -190,53 +190,3 @@ if (native) {
   PushNotifications.checkPermissions().then((p) => { if (p.receive === "granted") PushNotifications.register(); }).catch(() => {});
 }
 window.OWA_APP.push = push;
-
-// ---------- Premium through Apple and Google (RevenueCat). The page draws the offer; this does the buying.
-const rcKey = native ? CONF.revenuecat[platform] : "";
-let rcReady = null, rcUser = null;
-// gets the shop ready. It returns nothing on purpose: a plugin handed back by an async function is taken for a promise
-// that never ends, and everything waiting for it stands still
-async function rc() {
-  if (!rcKey) throw new Error("store_not_configured");
-  if (!rcReady) rcReady = Purchases.configure({ apiKey: rcKey, appUserID: account() || undefined }).then(() => { rcUser = account(); });
-  await rcReady;
-  const uid = account();
-  if (uid && uid !== rcUser) { await Purchases.logIn({ appUserID: uid }); rcUser = uid; } // purchases belong to the atlas account
-}
-const isPremium = (info) => !!(info && info.entitlements && info.entitlements.active && info.entitlements.active[CONF.revenuecat.entitlement]);
-// the launch offering has only the yearly package: the monthly one comes from the normal offering
-async function packages(name) {
-  await rc(); const o = await Purchases.getOfferings(), cur = (o && o.current && o.current.availablePackages) || [];
-  const named = (name && name !== "default" && o && o.all && o.all[name] && o.all[name].availablePackages) || [];
-  return named.concat(cur.filter((p) => !named.some((x) => x.identifier === p.identifier)));
-}
-window.OWA_APP.store = {
-  available: !!rcKey,
-  // the packages of the offering the server names (premium_status: the launch price or the normal one), with prices in the
-  // buyer's currency as the store shows them
-  async offer(name) {
-    return (await packages(name)).map((p) => ({ id: p.identifier, product: p.product.identifier, price: p.product.priceString,
-      title: p.product.title, period: p.product.subscriptionPeriod, intro: p.product.introPrice ? p.product.introPrice.priceString : null }));
-  },
-  // buying needs an atlas account, so the subscription follows the member to the web and to other phones
-  async buy(packageId, name) {
-    if (!account()) throw new Error("sign_in");
-    await rc();
-    const pkg = (await packages(name)).find((p) => p.identifier === packageId);
-    if (!pkg) throw new Error("no_package");
-    try {
-      const r = await Purchases.purchasePackage({ aPackage: pkg });
-      return isPremium(r.customerInfo);
-    } catch (e) {
-      if (e && (e.userCancelled || e.code === "1" || /cancel/i.test(e.message || ""))) return false;
-      throw e;
-    }
-  },
-  async restore() { await rc(); const r = await Purchases.restorePurchases(); return isPremium(r.customerInfo); },
-  async premium() { if (!rcKey) return false; await rc(); const r = await Purchases.getCustomerInfo(); return isPremium(r.customerInfo); },
-  // Apple and Google manage the subscription (cancel, change plan) in their own pages
-  manage() {
-    return Browser.open({ url: platform === "ios" ? "https://apps.apple.com/account/subscriptions"
-      : "https://play.google.com/store/account/subscriptions?package=com.openwineatlas.app" });
-  },
-};

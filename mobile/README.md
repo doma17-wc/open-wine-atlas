@@ -21,6 +21,18 @@ One page, three places: the site (`web/`), the iOS app and the Android app. The 
 | Premium | `OWA_APP.store.offer() / buy() / restore() / manage()` through RevenueCat (Apple and Google). The paywall in the page uses these when `window.OWA_APP` is set and never shows web prices or Stripe in the apps. |
 | Analytics | No Vercel or Ahrefs analytics in the apps (the store privacy answers say the app does not track). |
 
+## With or without Premium
+
+The first version in the stores sells nothing: `"premium": false` in `app.config.json`. The app then carries no offer and no
+RevenueCat, shows nothing of Premium whatever the database says (`APP_FREE` in `web/index.src.html`), and has the daily
+challenge open. To bring Premium back, change three places, which the build compares:
+
+1. `app.config.json`: `"premium": true`
+2. `capacitor.config.json`: add `@revenuecat/purchases-capacitor` to `includePlugins`
+3. `ios/App/App/PrivacyInfo.xcprivacy`: add `NSPrivacyCollectedDataTypePurchaseHistory` (linked, not tracking, app functionality)
+
+Then also: the answers on App Privacy and Data safety (purchases), the texts of the store pages, and the products in both stores.
+
 ## Build
 
 Node 24 or newer (Capacitor 9).
@@ -55,8 +67,8 @@ npm run ios                       # opens Xcode (on a Mac)
    publish: `web/.well-known/assetlinks.json`, with the SHA-256 of the Play signing key from Play Console.
 6. **Review account**: review@openwineatlas.com signs in with a fixed code of ten digits, chosen on the admin page
    (Access for App Review). It sees Premium at the normal price, also before the opening, and has it after buying it.
-7. **Notifications**: `functions/push`, called every hour by the database. It needs the secrets `APNS_KEY`,
-   `APNS_KEY_ID` and `FCM_SERVICE_ACCOUNT`, and does nothing without them.
+7. **Notifications**: `functions/push`, called every hour by the database. The Apple key is there (`APNS_KEY`,
+   `APNS_KEY_ID`, tested on 19 December 2026). Android still needs `FCM_SERVICE_ACCOUNT`.
 
 ## Store rules this build already follows
 

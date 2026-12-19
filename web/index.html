@@ -1360,7 +1360,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "85f386947d";
+const DATA_V = "d47caf39b1";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -5383,10 +5383,13 @@ const SAVE_HOOKS = []; // sync (web): called after every local save
 // features still being tried out: on for the owner of the atlas only. account.js asks the database (is_admin) after sign-in.
 // PREVIEW: the tools that are free for everyone once Premium opens (picking a wine, folders, the structured note), and before
 // that for the testers. STUDY: the study dashboard, the practice tests, the review: testers, and whoever has Premium.
-let PLAN = loadJSON("plan", {}) || {};               // what premium_status() answered last time; {} = Premium is closed
+const NATIVE = !!(window.OWA_APP && window.OWA_APP.native);   // in the store apps Premium is bought in the app, never through a web page
+// an app that sells no Premium (mobile/app.config.json) shows nothing of it, whatever the database says: everything that is
+// there works as before the opening, and the daily challenge is open
+const APP_FREE = NATIVE && !window.OWA_APP.premium;
+let PLAN = (!APP_FREE && loadJSON("plan", {})) || {};   // what premium_status() answered last time; {} = Premium is closed
 let ACCESS = store.get("access") === "1";            // invited by the atlas team
 let PREVIEW = ACCESS || !!PLAN.open, STUDY = ACCESS || !!(PLAN.open && PLAN.study);
-const NATIVE = !!(window.OWA_APP && window.OWA_APP.native);   // in the store apps Premium is bought in the app, never through a web page
 // the study dashboard is in private preview: testers the atlas team invited, and the team itself (account.js asks the
 // database after sign-in). Everyone else sees it announced as coming soon.
 let PREVIEW_UNREAD = 0;
@@ -5429,7 +5432,7 @@ function planPaint() {
 // account.js sends the answer for a signed-in member, planLoad() the one for a visitor. The atlas team can look at the page
 // as somebody else: /?plan=free or /?plan=launch, and /?plan=off to go back.
 function setPlan(p) {
-  p = p && typeof p === "object" ? p : {};
+  p = p && typeof p === "object" && !APP_FREE ? p : {};
   let sim = null; try { sim = sessionStorage.getItem("owa.plansim"); } catch (e) {}
   if (p.team && sim === "free") p = { open: true, phase: "regular", premium: false, study: false, signed_in: true, offer: p.offer, launch_until: p.launch_until, sim };
   else if (p.team && sim === "launch") p = { open: true, phase: "launch", premium: true, study: true, why: "launch", until: p.launch_until, signed_in: true, offer: p.offer, launch_until: p.launch_until, sim };
@@ -6573,7 +6576,7 @@ if (WEB) {
     get INDEX() { return INDEX; }, byId, getDetails, fitTo, markSelected, clearSelected, quizMode, placesAt, closeDash, goTo,
     tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; }, quizMark, quizPins, quizSeen, refreshTiles, toggleSaved, mapImage, setBase, get baseMap() { return baseMap; },
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
-    get preview() { return PREVIEW; }, setPreview, get studyOpen() { return STUDY; }, get plan() { return PLAN; }, get invited() { return ACCESS && !PLAN.sim; }, setPlan, planDay, NATIVE, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
+    get preview() { return PREVIEW; }, setPreview, get studyOpen() { return STUDY; }, get plan() { return PLAN; }, get invited() { return ACCESS && !PLAN.sim; }, setPlan, planDay, NATIVE, APP_FREE, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for forum.js
     loadPassport, loadForum, openCommunity, openThread, openNotes,
     // for import.js
