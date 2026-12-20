@@ -9,3 +9,5 @@ Voice (since 18 Nov 2026 every reel has one): `voice_tts.py lines.json DIR` make
 Since 1 Dec 2026 `reel-vs` also takes `rename` ({atlas id: name to show}), e.g. Doctor as Bernkasteler Doctor.
 
 `two_colour_reel.py` (19 Dec 2026) is a worked example: two voiced reels from `stills.py` maps (sa/, sb/) and lines (va/, vb/) in the working folder, with flat bright recolouring, name chips and card times taken from the voice lines. Copy it and change the cards.
+
+`teal_map_reel.py` (20 Dec 2026) is a second worked example: dark teal map, left-aligned text on top, coloured words in the hook; it imports the helpers of `two_colour_reel.py`.

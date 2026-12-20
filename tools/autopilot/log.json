@@ -10907,5 +10907,186 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "gold rounded frame, crop of the reel A map",
+  "title": "Côte-Rôtie and Condrieu reel teaser: One only red. Next door, only white. Which two Rhône names?",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-9079474608426564041",
+  "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Champagne",
+  "title": "Champagne quiz: How is Champagne made? Get all 4?",
+  "hook": "How is Champagne made? Get all 4?",
+  "places": [
+   "Champagne"
+  ],
+  "question_keys": [
+   "north-france-champagne-method#q10",
+   "north-france-champagne-method#q5",
+   "north-france-champagne-method#q16",
+   "north-france-champagne-method#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "428041452862981939",
+  "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "question cluster",
+  "style": "NEW LOOK: dark teal map, text top left with coloured words, Côte-Rôtie red, Condrieu yellow, close-ups on cards 2 and 3; teal_map_reel.py; hook 3.8, red 4.9, white 4.0, Viognier 7.2, member 3.3 s, preset japan seed 104, music: waltz, 23.6 s",
+  "title": "One only red. Next door, only white. Why? (Côte-Rôtie red only, Syrah with up to 20% Viognier; Condrieu white only, 100% Viognier; source study.json rhone-south-northern-rhone)",
+  "hook": "One only red. Next door, only white. Why?",
+  "places": [
+   "Côte-Rôtie",
+   "Condrieu"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4694890918391793010",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "inside",
+  "style": "inside.py, 5 screens and end card, preset south seed 105, music: ambient, 25.9 s",
+  "title": "Inside the Atlas: compare two places at the same scale (Romanée-Conti with Montrachet, Clos de Vougeot, La Romanée)",
+  "hook": "How small is Romanée-Conti?",
+  "places": [
+   "Romanée-Conti",
+   "Montrachet",
+   "Clos de Vougeot",
+   "La Romanée"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: Inside reel led by a famous place and a size question, feature named only on the end card",
+  "metricool_uuid": "4895003933707422847",
+  "voice": "am_fenrir"
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4502451879029459256",
+  "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Napa Valley, answers map Oakville",
+  "title": "Napa Valley quiz: Cabernet country. Can you get all 4?",
+  "hook": "Cabernet country. Can you get all 4?",
+  "places": [
+   "Napa Valley",
+   "Oakville"
+  ],
+  "question_keys": [
+   "usa-napa#q5",
+   "usa-napa#q14",
+   "usa-napa#q8",
+   "usa-napa#q12"
+  ],
+  "experiment": "",
+  "metricool_uuid": "3248988454950489786",
+  "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Medici ruler of the 1716 Chianti edict (answer B, Cosimo III, given on the 20:20 story), with yesterday's Petit Verdot answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "italy-toscana#q16"
+  ],
+  "experiment": "",
+  "metricool_uuid": "3548923772264074309",
+  "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "gold rounded frame, game-order screen",
+  "title": "Inside the Atlas story: 'Can you order them?' (study game, put them in order)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4731967502099105659",
+  "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today'",
+  "title": "Question story: year the abbey of Cîteaux was founded (answer A, 1098, still to show), with the Cosimo III answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bourgogne-overview#q14"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-6329514803020347988",
+  "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 443 confirmed (440 on 19 Dec, +3). Followers 8,369 on 2026-12-19 (8,234 on 18 Dec, +135; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-20",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Cîteaux answer (A) still to show. Data 12 to 19 Dec (reels): Barolo why 4,800 views, 67 saves, 58 shares, skip 50.7%; Four Chablis names 4,605 (59.8%); Cornas deep dive 4,260; Chambertin two names 3,188 after one day (51.9%); Barolo vs Barbaresco ageing 2,084 after one day (51.4%); Chianti yes or no 1,222 (weak); Records Inside reel 1,688 (74.5%). Quizzes 1,275 to 2,892; What's new 700. Why questions keep the lowest skip rate. Do not use the Margaux dry white = Bordeaux question without checking the newer Médoc white rules. The daily challenge (#87) is only in the apps, not public on the web yet: do not show it. New shots.py scenes: pair-rc-vougeot, pair-rc-vougeot-top, pair-rc-romanee, pair-rc-montrachet, rc-top. Champagne map id for quizzes: fr-eupdo-PDO-FR-A1359. Voices today: af_bella (10:05) then am_fenrir (12:10). Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Tomorrow is Monday: weekly report, 12:10 back to map reel B. auto-media force-pushed and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]

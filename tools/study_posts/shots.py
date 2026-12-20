@@ -172,6 +172,41 @@ async def s_notebook(pg, a):
     await open_dash(pg, "notebook")
 
 
+async def _pair(pg, a, b, end=True):
+    """Two places side by side: the pair page with the outlines drawn at the same scale."""
+    await pg.evaluate("(h) => { location.hash = h }", f"vs:{a},{b}")
+    await pg.wait_for_timeout(9000)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(3000)
+    await pg.evaluate("(h) => { location.hash = h }", f"vs:{a},{b},")
+    await pg.wait_for_timeout(6000)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(2000)
+    if end:
+        await pg.evaluate("document.getElementById('set-shapes')?.scrollIntoView({block:'end'})")
+        await pg.wait_for_timeout(1500)
+
+
+async def s_pair_rc_vougeot(pg, a):
+    await _pair(pg, "fr-inao-a222", "fr-inao-a162")
+
+
+async def s_pair_rc_vougeot_top(pg, a):
+    await _pair(pg, "fr-inao-a222", "fr-inao-a162", end=False)
+
+
+async def s_pair_rc_romanee(pg, a):
+    await _pair(pg, "fr-inao-a222", "fr-inao-a190")
+
+
+async def s_pair_rc_montrachet(pg, a):
+    await _pair(pg, "fr-inao-a222", "fr-inao-a207")
+
+
+async def s_rc_top(pg, a):
+    await _sheet(pg, "fr-inao-a222", 8000)
+
+
 async def s_saved(pg, a):
     for pid in ["fr-inao-a207", "fr-inao-a211", "fr-inao-d443"]:
         await pg.evaluate("(h) => location.hash = h", pid)
@@ -485,6 +520,11 @@ SCENES = {
     "review-quiz": ("A review session", "study", s_review_quiz),
     "place": ("A place sheet (Chablis Grand Cru Les Clos)", None, s_place),
     "compare": ("Romanée-Conti and La Tâche at the same scale", None, s_compare),
+    "pair-rc-vougeot": ("Pair page: Romanée-Conti and Clos de Vougeot, shapes at the same scale", None, s_pair_rc_vougeot),
+    "pair-rc-vougeot-top": ("Pair page: Romanée-Conti and Clos de Vougeot, the top", None, s_pair_rc_vougeot_top),
+    "pair-rc-romanee": ("Pair page: Romanée-Conti and La Romanée, shapes at the same scale", None, s_pair_rc_romanee),
+    "pair-rc-montrachet": ("Pair page: Romanée-Conti and Montrachet, shapes at the same scale", None, s_pair_rc_montrachet),
+    "rc-top": ("Place sheet: Romanée-Conti, top", None, s_rc_top),
     "notebook": ("Notebook with notes pinned to places", "notes", s_notebook),
     "saved": ("Saved places", None, s_saved),
     "producer": ("A producer and where its wines are made", None, s_producer),
