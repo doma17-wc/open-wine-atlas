@@ -1,0 +1,150 @@
+{
+ "slug": "deep-cote-des-blancs",
+ "place": "Côte des Blancs",
+ "atlas_id": "fr-champ-z-cote-des-blancs",
+ "made": "2026-12-20",
+ "hook": {
+  "text": "Why is it called “Blancs”?",
+  "answer": "After the white grape planted there, Chardonnay, not the white chalk",
+  "source": "Comité Champagne: \"Its name comes from the main white grape variety planted there: Chardonnay.\"",
+  "url": "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region"
+ },
+ "station": {
+  "name": "Chouilly",
+  "id": "51153001",
+  "height_m": 172,
+  "lat": 49.0178,
+  "lon": 3.9817,
+  "period": "2004-2020 (sheet titled 1991-2020; its temperature and rain cover 2004-2020, shown on screen)",
+  "tmean": [
+   3.4,
+   4.1,
+   7.2,
+   11.3,
+   14.2,
+   17.8,
+   20,
+   19.2,
+   16.2,
+   12.2,
+   7.2,
+   4
+  ],
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_51153001.pdf"
+ },
+ "facts": [
+  {
+   "claim": "Vineyard area of the Côte des Blancs (shown rounded, 3,191)",
+   "value": 3190.5,
+   "unit": "ha",
+   "source": "Union des Maisons de Champagne",
+   "url": "https://maisons-champagne.com/en/appellation/geographical-area/cote-des-blancs/"
+  },
+  {
+   "claim": "Chardonnay share, Côte des Blancs",
+   "value": 97.22,
+   "unit": "%",
+   "source": "Union des Maisons de Champagne",
+   "url": "https://maisons-champagne.com/en/appellation/geographical-area/cote-des-blancs/"
+  },
+  {
+   "claim": "Chardonnay share, Montagne de Reims (Pinot Noir 40.54, Meunier 32.96)",
+   "value": 26.37,
+   "unit": "%",
+   "source": "UMC tables via Open Wine Atlas details-fr.json",
+   "url": ""
+  },
+  {
+   "claim": "Chardonnay share, Vallée de la Marne (Meunier 58.62, Pinot Noir 23.22)",
+   "value": 18.05,
+   "unit": "%",
+   "source": "UMC tables via Open Wine Atlas details-fr.json",
+   "url": ""
+  },
+  {
+   "claim": "Grand cru villages: Avize, Chouilly, Cramant, Le Mesnil-sur-Oger, Oger, Oiry",
+   "value": 6,
+   "unit": "of 17",
+   "source": "Open Wine Atlas; six also in Decanter and Wikipedia",
+   "url": "https://www.decanter.com/premium/village-profile-cramant-champagne-438927/"
+  },
+  {
+   "claim": "Avize commune lowest and highest point 99 and 247 m, difference 148 m",
+   "value": 148,
+   "unit": "m",
+   "source": "Computed from Mapterhorn z13 terrain inside the atlas outline of Avize; code: max-min=247-99",
+   "url": ""
+  },
+  {
+   "claim": "Slope mostly east-facing",
+   "value": "east",
+   "unit": "",
+   "source": "Open Wine Atlas study lesson Champagne; Wikipedia \"a mostly eastern-facing slope\"",
+   "url": "https://en.wikipedia.org/wiki/C%C3%B4te_des_Blancs"
+  },
+  {
+   "claim": "Water held in one cubic metre of chalk",
+   "value": "300 to 400",
+   "unit": "litres",
+   "source": "CIVC, Champagne: from terroir to wine (2013)",
+   "url": "https://cdn.elebase.io/173fe953-8a63-4a8a-8ca3-1bacb56d78a5/a899b2ef-5df0-4b92-b617-dbcf9e6ee37b-champagne_anglais.pdf"
+  },
+  {
+   "claim": "Chalk drains well yet stores water",
+   "value": "",
+   "unit": "",
+   "source": "Open Wine Atlas study lesson Champagne",
+   "url": ""
+  },
+  {
+   "claim": "April to October mean temperature, mean(tmean[3:10])",
+   "value": 15.84,
+   "unit": "°C",
+   "source": "Météo-France, Chouilly",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_51153001.pdf"
+  },
+  {
+   "claim": "WSET cool climate up to about 16.5 °C; cool climates give high acidity",
+   "value": 16.5,
+   "unit": "°C",
+   "source": "Open Wine Atlas study lesson Climate",
+   "url": ""
+  },
+  {
+   "claim": "Chardonnay: floral, citrus; wines that age well",
+   "value": "",
+   "unit": "",
+   "source": "Comité Champagne",
+   "url": "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/champagne-and-its-grape-varieties"
+  },
+  {
+   "claim": "Blanc de blancs: Champagne from white grapes only",
+   "value": "",
+   "unit": "",
+   "source": "Open Wine Atlas study lessons; standard term",
+   "url": ""
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is the Côte des Blancs named after?",
+   "answer": "B, its white grapes",
+   "source": "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region"
+  },
+  {
+   "q": "Which way does the slope mostly face?",
+   "answer": "A, east",
+   "source": "Open Wine Atlas"
+  },
+  {
+   "q": "How many grand cru villages are here?",
+   "answer": "B, six",
+   "source": "Open Wine Atlas"
+  }
+ ],
+ "dropped": [
+  "CNES \"eleven grand cru communes\": conflicts with the official six",
+  "Sunshine: no data at Chouilly",
+  "Length of the slope: sources disagree (10 to 20 km)"
+ ]
+}

@@ -1022,6 +1022,26 @@
     "https://www.le-bourguignon.fr/en/appellations-vins-bourgogne/50-corton",
     "https://www.le-bourguignon.fr/en/appellations-vins-bourgogne/51-corton-charlemagne"
    ]
+  },
+  {
+   "slug": "deep-cote-des-blancs",
+   "place": "Côte des Blancs",
+   "slot": "2026-12-20T17:50+01:00",
+   "hook": "Why is it called “Blancs”?",
+   "classic": true,
+   "style": "Zone tinted cream on a clean plate (commune mosaic hidden); 2 s flat push-in (zoom 9.75 to 10.15, no globe, labels off), place held low under the hook, then slides up with the grand cru villages in gold; layers Place, Name, Terrain, Chalk, Heat, Style (Name second answers the hook: zoom out to three Champagne zones in cream, red and purple, Chardonnay share compare chart; Rain and Sun dropped); one 3D shot terrain 3.6 looking south along the scarp, bearing 170 to 206, with Aspect; chalk shot looking south pitched 42-50 with Slope; heat shot flat on the Chouilly station, mean temperature months chart; style shot looking north over Oger and Le Mesnil with Aspect; quiz on a calm wide flat shot; 60.5 s; cover from the 3D shot; music alpine seed 93 (ambient), base -9 dB and a further 6 dB under voice (this ambient score is loud at -4); voice am_michael (male, en-us).",
+   "music": "ambient",
+   "voice": "am_michael",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=2101376938174925876",
+   "sources": [
+    "https://cdn.elebase.io/173fe953-8a63-4a8a-8ca3-1bacb56d78a5/a899b2ef-5df0-4b92-b617-dbcf9e6ee37b-champagne_anglais.pdf",
+    "https://en.wikipedia.org/wiki/C%C3%B4te_des_Blancs",
+    "https://maisons-champagne.com/en/appellation/geographical-area/cote-des-blancs/",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_51153001.pdf",
+    "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/champagne-and-its-grape-varieties",
+    "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region",
+    "https://www.decanter.com/premium/village-profile-cramant-champagne-438927/"
+   ]
   }
  ]
 }

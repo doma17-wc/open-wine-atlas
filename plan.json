@@ -729,12 +729,13 @@
   {
    "slug": "deep-cote-des-blancs",
    "place": "Côte des Blancs",
-   "atlas_id": "",
+   "atlas_id": "fr-champ-z-cote-des-blancs",
    "series": "",
    "not_before": "2026-12-20",
    "why": "Champagne study path: the chalk slope south of Épernay planted almost only with Chardonnay, home of the blanc de blancs grand cru villages (Cramant, Avize, Oger, Le Mesnil-sur-Oger)",
-   "status": "planned",
-   "note": "Added 2026-12-13 to keep 6+ planned and 5+ classics. Slot 17:50. Check the atlas id (Champagne sub-area or grand cru villages); Reims-Prunay Météo-France normals; CIVC for grape shares."
+   "status": "posted",
+   "note": "Made 2026-12-20. Study-path hook, no event. Climate: Météo-France Chouilly 51153001 (172 m, inside the zone), temperature 2004-2020, period shown on screen. Shares from UMC tables. Terrain of Avize computed from Mapterhorn. Sun and Rain dropped.",
+   "slot": "2026-12-20T17:50+01:00"
   },
   {
    "slug": "deep-volnay",
@@ -795,6 +796,16 @@
    "why": "Burgundy study path: the best known white of the Mâconnais, Chardonnay below the rocks of Solutré and Vergisson, with premiers crus",
    "status": "planned",
    "note": "Added 2026-12-19 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules and premier cru date in the INAO cahier des charges; Mâcon Météo-France normals 1991-2020."
+  },
+  {
+   "slug": "deep-montagne-de-reims",
+   "place": "Montagne de Reims",
+   "atlas_id": "fr-champ-z-montagne-de-reims",
+   "series": "",
+   "not_before": "2026-12-27",
+   "why": "Champagne study path: the wooded plateau between Reims and Épernay where black grapes lead, home of Bouzy, Ambonnay, Verzenay; New Year week",
+   "status": "planned",
+   "note": "Added 2026-12-20 to keep 6+ planned and 5+ classics. Slot 17:50. UMC zone table for shares (see facts/deep-cote-des-blancs.json); Reims-Prunay 1991-2020 normals in facts/deep-champagne.json. For Champagne communes use hl source \"ov\" and hideIds."
   }
  ]
 }
