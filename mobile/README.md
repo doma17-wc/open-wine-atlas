@@ -17,7 +17,7 @@ One page, three places: the site (`web/`), the iOS app and the Android app. The 
 | Share | The phone's share sheet; shared links point to www.openwineatlas.com. |
 | Back (Android) | Closes a dialog, then My atlas or the place sheet, then goes back. |
 | Links from mail | `/t/<id>` and `/u/<handle>` open in the app (universal links / app links, see below). |
-| Notifications | My atlas › Account › Turn on notifications. Tokens go to `push_tokens` (`register_push()`). |
+| Notifications | My atlas › Account › Turn on notifications. Tokens go to `push_tokens` (`register_push()`), again at every start when something changed, otherwise once a day; after signing out the phone is taken off the account. |
 | Premium | `OWA_APP.store.offer() / buy() / restore() / manage()` through RevenueCat (Apple and Google). The paywall in the page uses these when `window.OWA_APP` is set and never shows web prices or Stripe in the apps. |
 | Analytics | No Vercel or Ahrefs analytics in the apps (the store privacy answers say the app does not track). |
 
