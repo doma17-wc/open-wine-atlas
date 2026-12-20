@@ -153,17 +153,48 @@ if (native) {
 
 // ---------- the signed-in account, once the page has it
 export const account = () => window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn() && window.OWA_ACCOUNT.userId ? window.OWA_ACCOUNT.userId() : null;
+// the page reads config.js on its own time, and this file runs before it: wait for it instead of giving up
+const config = () => (window.OWA_CONFIG ? Promise.resolve(window.OWA_CONFIG) : new Promise((ok, no) => {
+  const s = document.createElement("script");
+  s.src = "/config.js"; s.onload = () => (window.OWA_CONFIG ? ok(window.OWA_CONFIG) : no(new Error("config"))); s.onerror = () => no(new Error("config"));
+  document.head.appendChild(s);
+}));
 async function rpc(name, args) {
   if (account() && window.OWA_ACCOUNT.rpc) return window.OWA_ACCOUNT.rpc(name, args);
-  const C = window.OWA_CONFIG;
-  if (!C) return null;
+  const C = await config();
   const r = await nativeFetch(C.supabaseUrl + "/rest/v1/rpc/" + name, { method: "POST",
     headers: { apikey: C.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
-  return r.ok ? r.text().then((t) => (t ? JSON.parse(t) : null)) : null;
+  if (!r.ok) throw new Error(name + " " + r.status);
+  return r.text().then((t) => (t ? JSON.parse(t) : null));
 }
 
 // ---------- notifications
 let pushToken = null;
+const PUSH_KEY = "owa.push"; // what the server was told last: { token, uid, lang, tz, at }
+const SESSION_KEY = "owa.auth"; // AUTH_KEY in web/account.js
+const stored = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+// Tells the server which phone this is, whose it is, its language and time zone: when one of them changed, otherwise once a day.
+async function savePhone() {
+  if (!pushToken) return;
+  const uid = account();
+  if (!uid && stored(SESSION_KEY)) return; // the session is still being restored: "owa:auth" calls again
+  const now = { token: pushToken, uid, lang: stored("owa.lang") || "en", tz: null };
+  try { now.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) {}
+  let was = null;
+  try { was = JSON.parse(stored(PUSH_KEY)); } catch (e) {}
+  if (was && Date.now() - was.at < 864e5 && Object.keys(now).every((k) => was[k] === now[k])) return;
+  // the phone got a new address: the old one goes
+  if (was && was.token && was.token !== now.token) await rpc("unregister_push", { p_token: was.token });
+  // signed out: register_push() without an account keeps the earlier one, so the phone is taken off it first
+  if (!uid && !(was && was.token === now.token && was.uid === null)) await rpc("unregister_push", { p_token: now.token });
+  await rpc("register_push", { p_token: now.token, p_platform: platform, p_lang: now.lang, p_tz: now.tz });
+  try { localStorage.setItem(PUSH_KEY, JSON.stringify({ ...now, at: Date.now() })); } catch (e) {}
+}
+// one after the other; what fails (no connection) is tried again at the next start, return or sign-in
+let saving = Promise.resolve();
+const savePhoneSoon = () => { saving = saving.then(savePhone).catch(() => {}); };
+// Apple and Google both ask for this at every start: the address of a phone can change. The answer is "registration".
+const refreshPhone = () => PushNotifications.checkPermissions().then((p) => { if (p.receive === "granted") return PushNotifications.register(); }).catch(() => {});
 const push = {
   // asked from the page (My atlas › Account), never at the first start: Apple and Google both advise it
   async enable() {
@@ -177,16 +208,15 @@ const push = {
   async status() { return native ? (await PushNotifications.checkPermissions()).receive : "unavailable"; },
 };
 if (native) {
-  PushNotifications.addListener("registration", ({ value }) => {
-    pushToken = value;
-    const lang = (() => { try { return localStorage.getItem("owa.lang") || "en"; } catch (e) { return "en"; } })();
-    rpc("register_push", { p_token: value, p_platform: platform, p_lang: lang, p_tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return null; } })() }).catch(() => {});
-  });
+  PushNotifications.addListener("registration", ({ value }) => { pushToken = value; savePhoneSoon(); });
   PushNotifications.addListener("pushNotificationActionPerformed", ({ notification }) => {
     const link = notification && notification.data && notification.data.link; // e.g. "?t=<id>" or "?daily=1"
     if (link && /^\?[\w=&%-]+$/.test(link)) location.href = "/index.html" + link;
   });
-  // a token registered before sign-in is moved to the account once there is one
-  PushNotifications.checkPermissions().then((p) => { if (p.receive === "granted") PushNotifications.register(); }).catch(() => {});
+  refreshPhone();
+  App.addListener("resume", refreshPhone);
+  // signing in moves the phone to the account. Signing out and a new language are seen when the app is left
+  window.addEventListener("owa:auth", savePhoneSoon);
+  App.addListener("pause", savePhoneSoon);
 }
 window.OWA_APP.push = push;
