@@ -11088,5 +11088,196 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "dark night page, gold rounded frame with a crop of the reel A map",
+  "title": "Côte de Beaune reel teaser: Four villages. Only one has a grand cru. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Aloxe-Corton",
+   "Savigny-lès-Beaune",
+   "Beaune",
+   "Pommard"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "8342791107945778108",
+  "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Alsace",
+  "title": "Alsace quiz: Why can't Alsace say Tokay? Get all 4?",
+  "hook": "Why can't Alsace say Tokay? Get all 4?",
+  "places": [
+   "Alsace"
+  ],
+  "question_keys": [
+   "north-france-alsace#q12",
+   "north-france-alsace#q10",
+   "north-france-alsace#q16",
+   "north-france-alsace#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-4972345499469397618",
+  "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "dark full-bleed map, flat gold villages, Corton and Corton-Charlemagne wine red, cream name chips on the hook, text centred at the bottom; reels.py in the run folder (two_colour_reel.py helpers); hook 5.5, three 5.3, answer 5.5, only red 6.0, member 3.4 s; preset alpine seed 107, music: waltz, 26.1 s",
+  "title": "Four villages. Only one has a grand cru. (Savigny-lès-Beaune, Beaune, Pommard: premier crus, no grand cru; Aloxe-Corton: Corton and Corton-Charlemagne; Corton the only red grand cru of the Côte de Beaune, atlas note on the Corton page)",
+  "hook": "Four villages. Only one has a grand cru.",
+  "places": [
+   "Aloxe-Corton",
+   "Savigny-lès-Beaune",
+   "Beaune",
+   "Pommard",
+   "Corton",
+   "Corton-Charlemagne"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8786982870637788510",
+  "voice": "am_michael",
+  "music": "waltz"
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW LAYOUT colour: dark olive panel on top with left-aligned text and red coloured name, dark map below, Montepulciano wine red, Montalcino gold, chips, commune-outline footnote; preset warm seed 108, music: ambient, 31.4 s",
+  "title": "Montepulciano wine. No Montepulciano grape. Why? (Vino Nobile at least 70% Sangiovese called Prugnolo Gentile; Brunello is Sangiovese in Montalcino; Montepulciano grape mainly Abruzzo; source study.json italy-toscana)",
+  "hook": "Montepulciano wine. No Montepulciano grape. Why?",
+  "places": [
+   "Vino Nobile di Montepulciano",
+   "Brunello di Montalcino"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: name-confusion why hook (town vs grape) on a famous Tuscan pair, no sizes",
+  "metricool_uuid": "3263822609765846551",
+  "voice": "af_heart",
+  "music": "ambient"
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8279265440997358733",
+  "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Graves",
+  "title": "Graves quiz: Gravel, châteaux, sweet gold. Get all 4?",
+  "hook": "Gravel, châteaux, sweet gold. Get all 4?",
+  "places": [
+   "Graves"
+  ],
+  "question_keys": [
+   "bordeaux-graves-sauternes#q11",
+   "bordeaux-graves-sauternes#q13",
+   "bordeaux-graves-sauternes#q14",
+   "bordeaux-graves-sauternes#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-2395896638158255932",
+  "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: which statement about Chablis Grand Cru is true (answer A, one appellation with seven climats, given on the 20:20 story), with yesterday's Cîteaux answer (A, 1098)",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bourgogne-chablis#q16"
+  ],
+  "experiment": "",
+  "metricool_uuid": "2154288925883256143",
+  "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark night page, gold rounded frame, shots.py place screen (Corton)",
+  "title": "Inside the Atlas story: 'Tap any grand cru. Get its story.' (Corton place sheet, ties to reel A)",
+  "hook": "",
+  "places": [
+   "Corton"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3190968674857992373",
+  "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: why Northern Rhône vines are tied to échalas (answer B, slope and wind, still to show), with the Chablis Grand Cru answer (A)",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "rhone-south-northern-rhone#q12"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-8925365244808967978",
+  "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 452 confirmed (443 on 20 Dec, +9; 421 on 14 Dec). Followers 8,479 on 2026-12-20 (8,369 on 19 Dec, +110; 7,861 on 13 Dec, about 88 a day this week; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-21",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Échalas answer (B) still to show. Week 14 to 20 Dec (reels, one day of data for 20 Dec): median reel 2,722 views (target 3,000; week before 2,016); map reel A median 2,394, map reel B median 2,722 (week before 746); deep dives 2,994; skip rate 59.8% (68.1% the week before); watch time 8.8 s (6.6 s). Account views 15,356 a day (11,768 the week before; target 17,000). Best reels: Corton deep dive 5,223, Barolo why 4,970, Cornas deep dive 4,895, Four Chablis names 4,750. Best post: Sweet gold of Bordeaux quiz 2,513 (week); What's new 757. Inside reel 20 Dec Romanée-Conti 1,729 after one day (67.4% skip, best Inside so far). Why and only-one hooks keep the lowest skip; Chianti yes or no on the light layout weakest map reel (1,336). Voices today: am_michael (10:05) then af_heart (12:10); tomorrow avoid af_heart first. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Tuesday: size game allowed in slot B. auto-media force-pushed (orphan) and cleared. Weekly report sent.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
