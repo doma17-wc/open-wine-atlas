@@ -92,6 +92,14 @@ WHAT = {"region": "a wine region", "appellation": "an appellation", "subzone": "
         "premier_cru appellation": "a premier cru appellation", "premier_cru subzone": "a premier cru sub-zone", "premier_cru vineyard": "a premier cru climat",
         "docg appellation": "a DOCG appellation", "doca appellation": "a DOCa appellation", "pago appellation": "a Vino de Pago appellation",
         "docg subzone": "a DOCG sub-zone", "doca subzone": "a DOCa sub-zone"}
+
+
+def level_label(r):
+    """The word shown next to a place. In the United States every place is an AVA, also one that lies inside another:
+    Americans do not call Napa Valley a sub-zone. The map says the same (badge in web/index.src.html)."""
+    return "AVA" if r[2] == "US" else LEVEL.get(r[3], "")
+
+
 # The name English speakers search for, where it differs from the local name the registers use.
 EN_NAME = {"Bourgogne": "Burgundy", "Vallée de la Loire": "Loire Valley", "Vallée du Rhône": "Rhône Valley", "Sud-Ouest": "South West France",
            "Corse": "Corsica", "Piemonte": "Piedmont", "Toscana": "Tuscany", "Lombardia": "Lombardy", "Sicilia": "Sicily", "Sardegna": "Sardinia",
@@ -193,7 +201,7 @@ def page(title, desc, path, body, jsonld=None, image=None):
 <header class="top"><a class="brand" href="/">Open Wine Atlas</a><nav><a href="/">Map</a><a href="/places/">All places</a><a href="/records/">Records</a></nav></header>
 {body}
 <footer>Open Wine Atlas is built only from open official registers and open data. Outlines, rules and facts come from the sources
-named on each page. <a href="/places/">All wine places</a> · <a href="/">Open the map</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms of Use</a> · <a href="/legal">Legal notice</a></footer>
+named on each page. <a href="/places/">All wine places</a> · <a href="/">Open the map</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms of Use</a> · <a href="/legal">Legal notice</a></footer>
 </div>
 </body>
 </html>
@@ -312,9 +320,12 @@ def main():
         wt = world_type(r, d)
         lvl = "vineyard_DE" if level == "vineyard" and cc == "DE" else level
         what = ("a " + wt) if wt else WHAT.get(f"{rank} {level}") or WHAT.get(lvl) or "a place"
+        us = cc == "US" and not wt
+        if us:
+            what = "an American Viticultural Area (AVA)"
         area = d.get("area_ha")
         towns = [cap(x) for x in d.get("gemarkungen") or d.get("communes") or []]
-        t = f"{name} is {what}{' of ' + parent if parent else ''} in {cname_run(cc)}"
+        t = f"{name} is {what}{(' within ' if us else ' of ') + parent if parent else ''} in {cname_run(cc)}"
         if area:
             t += f", covering {fmt_n(area, 1)} ha"
         if towns:
@@ -390,13 +401,13 @@ def main():
         lvl = "vineyard_DE" if level == "vineyard" and cc == "DE" else level
         if wt and tn.lower().endswith(" " + wt.lower()):
             wt = ""  # "Rivadavia IG: IG of Mendoza" says it twice
-        what = re.sub(r"^an? ", "", ("a " + wt) if wt else WHAT.get(f"{rank} {level}") or WHAT.get(lvl) or "a place")
+        what = re.sub(r"^an? ", "", ("a " + wt) if wt else "American Viticultural Area" if cc == "US" else WHAT.get(f"{rank} {level}") or WHAT.get(lvl) or "a place")
         city = d.get("near_city")
         near = f"near {city[0]}" if city and city[1] < 60 and norm(city[0]) not in norm(name) else ""
         if style:
             t = f"{tn}: {style}" + (f" {frm} {fmt_list(mains)}" if mains else "") + ", " + ", ".join(x for x in (near, parent, cname(cc)) if x) + "."
         else:
-            t = f"{tn}: {what}{' of ' + parent if parent else ''} in {cname_run(cc)}{', ' + near if near else ''}."
+            t = f"{tn}: {what}{(' within ' if cc == 'US' and not wt else ' of ') + parent if parent else ''} in {cname_run(cc)}{', ' + near if near else ''}."
         tr, area = d.get("terrain") or {}, d.get("area_ha")
         slope = tr.get("s", [0])[0] if isinstance(tr.get("s"), list) else 0
         rules = "grape rules, " if wines else ""
@@ -557,7 +568,7 @@ def main():
         badges = ""
         if rank in RANK:
             badges += f'<span class="badge {"top" if rank in ("grand_cru", "docg", "doca", "pago") else "pc"}">{RANK[rank]}</span>'
-        badges += f'<span class="badge">{esc(LEVEL.get(level, level))}</span>'
+        badges += f'<span class="badge">{esc("AVA · nested" if cc == "US" and level == "subzone" else level_label(r) or level)}</span>'
 
         b = [crumbs_html(pid), f'<div class="eyebrow">{esc(cname(cc))} · {esc(typ)}</div>', f"<h1>{esc(name)}</h1>", f"<div>{badges}</div>",
              f'<p class="lead">{esc(summ)}</p>']
@@ -567,9 +578,9 @@ def main():
                  '<p class="note">The map shows the official outline with relief, 3D terrain, slope and exposure, climate and soil.</p>')
         # A page that answers "<place> map" should show one. First step: appellations and regions only (about 1,700 pages),
         # to measure what the image function costs before the vineyard sites get it too. Same image as og:image.
-        has_map = level in ("appellation", "region")
+        has_map = level in ("appellation", "region", "subzone")
         if has_map:
-            kind = (LEVEL.get(level, "place")).lower()
+            kind = "AVA" if cc == "US" else (LEVEL.get(level, "place")).lower()
             b.append(f'<figure class="map"><a href="/#{esc(pid)}"><img src="/api/story?id={esc(pid)}&amp;format=square" width="1080" height="1080" '
                      f'loading="lazy" decoding="async" alt="Map of {esc(name)}: outline of the {esc(kind)} in {esc(cname(cc))}"></a>'
                      f'<figcaption>Map of {esc(name)}. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
@@ -701,10 +712,18 @@ def main():
         kids = [k for k in kids if k[2] == cc and k[1] != pid]
         tkids = [c for c in (nodes.get(pid, [None, None, None, []])[3] or []) if c in by_id and c not in {k[1] for k in kids}]
         kids += [by_id[c] for c in tkids]
+        # the register's own "contains" list names the same places, sometimes one more (Los Carneros lies in Napa Valley
+        # and in Sonoma Valley): one list with all of them, not two lists that differ by one name
+        listed = {k[1] for k in kids}
+        for x in d.get("contains") or []:
+            it = by_name.get(norm(x))
+            if it and it[2] == cc and it[1] != pid and it[1] not in listed:
+                kids.append(it)
+                listed.add(it[1])
         if kids:
             kids.sort(key=lambda k: (0 if k[4] in ("grand_cru", "docg", "doca", "pago") else 1 if k[4] == "premier_cru" else 2, k[0]))
             b.append(f"<h2>Inside {esc(name)} · {len(kids)}</h2><ul class=\"cols\">" +
-                     "".join(f"<li>{link(k[1])}<span class=\"k\">{esc(RANK.get(k[4]) or LEVEL.get(k[3], ''))}</span></li>" for k in kids) + "</ul>")
+                     "".join(f"<li>{link(k[1])}<span class=\"k\">{esc(RANK.get(k[4]) or level_label(k))}</span></li>" for k in kids) + "</ul>")
         areas = [c for c in (nodes.get(pid, [None, None, None, []])[3] or []) if c not in by_id and c in nodes and c in url_of]
         if areas:  # the Bereiche of a German region and the like: pages of their own, which only their own places linked to
             b.append(f"<h2>Areas of {esc(name)} · {len(areas)}</h2><ul class=\"cols\">" +
@@ -712,6 +731,11 @@ def main():
         for key, label in (("within", "Within"), ("contains", "Contains")):
             if d.get(key):
                 items = [by_name.get(norm(x)) for x in d[key]]
+                # already on the page: everything it contains is in the list above, the one place it lies within is in the key facts
+                if key == "contains" and all(it and it[1] in listed for it in items):
+                    continue
+                if key == "within" and prec and all(it and it[1] == prec[1] for it in items):
+                    continue
                 b.append(f"<h2>{label}</h2><ul class=\"cols\">" + "".join(f"<li>{link(it[1]) if it else esc(x)}</li>" for x, it in zip(d[key], items)) + "</ul>")
         nb = [n for n in d.get("neighbours", []) if n in by_id]
         if nb:
@@ -727,7 +751,7 @@ def main():
                 up = parent_of.get(up)
             sname = cname(cc) if not up or (up.startswith("g:") and "/" not in up) else EN_NAME.get(node_name(up), node_name(up))
             b.append(f"<h2>More wine places in {link(up, sname) if up else esc(sname)}</h2><ul class=\"cols\">" +
-                     "".join(f"<li>{link(c)}<span class=\"k\">{esc(RANK.get(by_id[c][4]) or LEVEL.get(by_id[c][3], ''))}</span></li>" for c in sib) + "</ul>")
+                     "".join(f"<li>{link(c)}<span class=\"k\">{esc(RANK.get(by_id[c][4]) or level_label(by_id[c]))}</span></li>" for c in sib) + "</ul>")
 
         if d.get("wineries"):
             b.append(f"<h2>Wineries · {d.get('wineries_count', len(d['wineries']))}</h2><ul class=\"cols\">" +
@@ -821,7 +845,7 @@ def main():
         for c in nodes[k][3] or []:
             if c in by_id:
                 r = by_id[c]
-                out.append(f"<li>{link(c)}<span class=\"k\">{esc(RANK.get(r[4]) or LEVEL.get(r[3], ''))}</span></li>")
+                out.append(f"<li>{link(c)}<span class=\"k\">{esc(RANK.get(r[4]) or level_label(r))}</span></li>")
             elif c in nodes:
                 out.append(f"<li>{link(c)}<span class=\"k\">{nodes[c][4] if len(nodes[c]) > 4 else ''} places</span></li>")
         return "<ul class=\"cols\">" + "".join(out) + "</ul>"
@@ -1021,6 +1045,7 @@ def main():
     # ---------- wine certifications compared (web/build_certifications.py, from web/data/certifications.json)
     import build_certifications
     urls.append((build_certifications.build(), "monthly", "0.8"))
+    urls.append(("/about", "monthly", "0.6"))
 
     # ---------- sitemap, robots
     # Countries and regions first: they carry the links to every place, and a crawler with a page budget reads the

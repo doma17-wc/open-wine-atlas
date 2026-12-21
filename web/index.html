@@ -1190,7 +1190,7 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
       <a class="link-btn web-only" href="/certifications" style="color:inherit;text-decoration:none" hidden data-i18n>Wine certifications compared</a>
     </div>
   </div>
-  <p class="legal-links web-only" hidden><a href="/privacy" data-i18n>Privacy</a> · <a href="/terms" data-i18n>Terms of Use</a> · <a href="/legal" data-i18n>Legal notice</a></p>
+  <p class="legal-links web-only" hidden><a href="/about" data-i18n>About</a> · <a href="/privacy" data-i18n>Privacy</a> · <a href="/terms" data-i18n>Terms of Use</a> · <a href="/legal" data-i18n>Legal notice</a></p>
   </div>
 </div>
 
@@ -1300,6 +1300,8 @@ const SOURCES = {
   dem: { name: "Mapterhorn terrain tiles: IGN RGE ALTI, DGM1 (German Länder), swissALTI3D, IGN MDT, Copernicus GLO-30 and others", license: "Open licences, see attribution", url: "https://mapterhorn.com/attribution" },
 };
 const LEVEL_LABEL = { region: N_("Wine region"), appellation: N_("Appellation"), subzone: N_("Sub-zone"), vineyard: N_("Vineyard site"), vineyard_area: N_("Vineyard area") };
+// In the United States every place is an AVA, also one inside another: nobody there calls Napa Valley a sub-zone.
+const levelLabel = (level, cc) => cc === "US" ? "AVA" : LEVEL_LABEL[level] || "";
 const RANK_LABEL = { grand_cru: "Grand cru", premier_cru: "Premier cru", docg: "DOCG", doca: "DOCa", pago: "Vino de Pago" };
 // label tables written in English above and below are translated in place once the language file is in
 const LOCALIZE = [LEVEL_LABEL];
@@ -3488,7 +3490,7 @@ function openWinery(f) {
   if (p.web) rows.push([t_("Website"), '<a href="' + esc(/^https?:/.test(p.web) ? p.web : "https://" + p.web) + '" target="_blank" rel="noopener">' + esc(p.web.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>"]);
   html += '<div class="sec"><h3>' + t_("Key facts") + '</h3><dl class="facts">' + rows.map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>").join("") + "</dl></div>";
   if (inside.length) html += '<div class="sec"><h3>' + t_("Appellations here · {n}", { n: inside.length }) + '</h3><div class="sub-list">' +
-    inside.map((x) => '<button data-goto="' + esc(x.id) + '"><span>' + esc(x.name) + '</span><span class="r">' + esc(RANK_LABEL[x.rank] || LEVEL_LABEL[x.level] || "") + "</span></button>").join("") + "</div></div>";
+    inside.map((x) => '<button data-goto="' + esc(x.id) + '"><span>' + esc(x.name) + '</span><span class="r">' + esc(RANK_LABEL[x.rank] || levelLabel(x.level, x.country)) + "</span></button>").join("") + "</div></div>";
   const osm = /-osm-([nwr])(\d+)$/.exec(p.id || "");
   html += '<div class="sec"><h3>' + t_("Read and look further") + '</h3><div class="links">' +
     (osm ? '<a href="https://www.openstreetmap.org/' + { n: "node", w: "way", r: "relation" }[osm[1]] + "/" + osm[2] + '" target="_blank" rel="noopener">OpenStreetMap</a>' : "") +
@@ -3535,7 +3537,7 @@ map.on("mousemove", (e) => {
     if (!hovered) { hovered = f; setState(f, "hover", true); }
     map.getCanvas().style.cursor = "pointer";
     const p = f.properties;
-    tag.innerHTML = esc(p.name) + "<small>" + esc(RANK_LABEL[p.rank] || LEVEL_LABEL[p.level] || "") + "</small>";
+    tag.innerHTML = esc(p.name) + "<small>" + esc(RANK_LABEL[p.rank] || levelLabel(p.level, p.country)) + "</small>";
     tag.style.left = e.point.x + "px"; tag.style.top = e.point.y + "px"; tag.hidden = false;
   } else { map.getCanvas().style.cursor = ""; tag.hidden = true; }
 });
@@ -3881,13 +3883,13 @@ function summary(p, d, pd) {
     return t_("{name} is a classified estate of {parent}: {ranks}.", { name: esc(p.name), parent: esc(p.parent), ranks: fmtList(c) }) + (at ? " " + at : "");
   }
   const what = wt ? t_("a {type}", { type: lc(t_(wt)) }) : p.src === "bxcc" ? t_("a classified estate") : p.src === "champ" ? t_(DEEP_WHAT[p.rank] || (/^fr-champ-z-/.test(p.id) ? N_("a vineyard zone") : N_("a village")))
-    : t_(WHAT[p.rank + " " + p.level] || WHAT[lvlKey] || WHAT.place);
+    : p.country === "US" ? t_("an American Viticultural Area (AVA)") : t_(WHAT[p.rank + " " + p.level] || WHAT[lvlKey] || WHAT.place);
   const area = liveVines(d) ? null : d.area_ha ?? (p.src === "chreg" || p.src === "champ" || p.src === "itdeep" ? d.vine_area_ha : null) ?? null;
   let towns = d.gemarkungen?.length ? d.gemarkungen : d.communes;
   if (towns?.length === 1 && norm(towns[0]) === norm(p.name)) towns = null;
   let t = t_("{name} is {what}{of} in {country}{area}{towns}.", {
     name: esc(p.name), what,
-    of: p.parent ? t_(" of {parent}", { parent: esc(p.parent) }) : "",
+    of: p.parent ? t_(p.country === "US" && !wt ? " within {parent}" : " of {parent}", { parent: esc(p.parent) }) : "",
     country: esc(cnameRun(p.country)),
     area: area ? t_(", covering {ha} ha", { ha: fmtN(area, 1) }) : "",
     towns: towns?.length && towns.length <= 3 ? t_(" in {list}", { list: esc(fmtList(towns)) }) : towns?.length ? t_(" across {n} communes", { n: towns.length }) : "",
@@ -4116,7 +4118,7 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   const kids = (children.get(norm(p.name)) || []).filter((k) => k[1] !== p.id && !(d.estates && /^fr-bxcc-/.test(k[1])));
   if (kids.length) {
     html += '<div class="sec"><h3>' + t_("Inside {name} · {n}", { name: esc(p.name), n: kids.length }) + '</h3><div class="sub-list">' +
-      kids.slice(0, 120).map((k) => '<button data-goto="' + esc(k[1]) + '"><span>' + esc(shortName(k[0], p.name)) + '</span><span class="r">' + esc(RANK_LABEL[k[4]] || LEVEL_LABEL[k[3]] || "") + "</span></button>").join("") +
+      kids.slice(0, 120).map((k) => '<button data-goto="' + esc(k[1]) + '"><span>' + esc(shortName(k[0], p.name)) + '</span><span class="r">' + esc(RANK_LABEL[k[4]] || levelLabel(k[3], k[2])) + "</span></button>").join("") +
       (kids.length > 120 ? '<span class="note">' + t_("and {n} more. Use search to find them.", { n: kids.length - 120 }) + "</span>" : "") + "</div></div>";
   }
 
@@ -4274,7 +4276,7 @@ function renderResults() {
       '</span><span class="m">' + esc(t_(GEO_KIND[r.geo.kind] || "")) + (r.geo.ele ? " · " + fmt(r.geo.ele) + " m" : "") +
       (r.geo.alts.length ? " · " + esc(r.geo.alts.slice(0, 2).join(", ")) : "") + '</span><span class="c" style="color:var(--river)">' + geoGlyph(r.geo.kind) + "</span></button></li>"
     : '<li><button role="option" aria-selected="' + (i === active) + '" data-i="' + i + '"><span class="n">' + esc(r[0]) +
-    '</span><span class="m">' + esc(RANK_LABEL[r[4]] || LEVEL_LABEL[r[3]]) + (r[7] ? " · " + esc(r[7].split(", ")[0]) : "") + (r[5] ? " · " + esc(r[5]) : "") + '</span><span class="c">' + r[2] + "</span></button></li>").join("");
+    '</span><span class="m">' + esc(RANK_LABEL[r[4]] || levelLabel(r[3], r[2])) + (r[7] ? " · " + esc(r[7].split(", ")[0]) : "") + (r[5] ? " · " + esc(r[5]) : "") + '</span><span class="c">' + r[2] + "</span></button></li>").join("");
   resEl.hidden = false;
 }
 const geoGlyph = (k) => '<svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true">' + (k === "peak" || k === "range" ? '<path d="M1 9l4-7 3 4 2-2 3 5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>'
@@ -4914,7 +4916,7 @@ function renderSetSheet() {
   const hs = items.filter((x) => x.ha != null).map((x) => x.ha), big = Math.max(...hs), small = Math.min(...hs);
   if (vs) {
     const [a, b] = items;
-    html += '<div class="vs">' + items.map((x) => '<button data-goto="' + esc(x.id) + '"><span class="k">' + esc(RANK_LABEL[x.r[4]] || t_(LEVEL_LABEL[x.r[3]] || "")) + " · " + esc(cname(x.r[2])) + "</span>" +
+    html += '<div class="vs">' + items.map((x) => '<button data-goto="' + esc(x.id) + '"><span class="k">' + esc(RANK_LABEL[x.r[4]] || t_(levelLabel(x.r[3], x.r[2]))) + " · " + esc(cname(x.r[2])) + "</span>" +
       "<b>" + esc(x.name) + '</b><span class="num">' + (x.ha != null ? haTxt(x.ha) : "–") + "</span></button>").join("") + "</div>";
     if (allHa && a.ha !== b.ha) {
       const [lg, sm] = a.ha > b.ha ? [a, b] : [b, a], x = lg.ha / sm.ha;
