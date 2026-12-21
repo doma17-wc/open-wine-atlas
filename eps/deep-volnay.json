@@ -1,0 +1,670 @@
+{
+ "slug": "deep-volnay",
+ "id": "fr-inao-a240",
+ "duration": 58.2,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "dusk",
+  52
+ ],
+ "markers": [
+  {
+   "lng": 4.84,
+   "lat": 47.024,
+   "label": "Beaune",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": 4.7825,
+   "lat": 47.0012,
+   "label": "Volnay",
+   "shots": [
+    1,
+    2
+   ]
+  },
+  {
+   "lng": 4.77,
+   "lat": 46.9776,
+   "label": "Meursault",
+   "shots": [
+    1,
+    2
+   ]
+  },
+  {
+   "lng": 4.7745,
+   "lat": 46.9875,
+   "label": "Santenots",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": 4.8367,
+   "lat": 47.0561,
+   "label": "Savigny-lès-Beaune · 246 m",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "open",
+   "dur": 2.4,
+   "fps": 15,
+   "pad": {
+    "top": 420,
+    "bottom": 0
+   },
+   "cam": [
+    [
+     0,
+     4.7795,
+     46.9905,
+     13.05,
+     -28,
+     44
+    ],
+    [
+     2.4,
+     4.7785,
+     46.9905,
+     13.55,
+     -16,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.0,
+   "fps": 15,
+   "pad": {
+    "top": 236,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.7785,
+     46.9915,
+     13.4,
+     0,
+     0
+    ],
+    [
+     1.4,
+     4.7785,
+     46.9915,
+     13.3,
+     0,
+     0
+    ],
+    [
+     3.6,
+     4.8,
+     47.0,
+     11.75,
+     0,
+     0
+    ],
+    [
+     7.0,
+     4.8,
+     47.0,
+     11.8,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "santenots",
+   "dur": 9.2,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.7795,
+     46.995,
+     13.3,
+     200,
+     44
+    ],
+    [
+     9.2,
+     4.7768,
+     46.9908,
+     13.55,
+     214,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 9.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 420
+   },
+   "terrain": 3.2,
+   "cam": [
+    [
+     0,
+     4.783,
+     46.9975,
+     13.2,
+     262,
+     64
+    ],
+    [
+     9.0,
+     4.7825,
+     46.9978,
+     13.4,
+     300,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "soil",
+   "dur": 5.8,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.7805,
+     46.9955,
+     13.55,
+     -70,
+     46
+    ],
+    [
+     5.8,
+     4.7805,
+     46.9958,
+     13.8,
+     -84,
+     52
+    ]
+   ],
+   "layers": {
+    "slope": true,
+    "alt": true,
+    "altOpacity": 0.25,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "heat",
+   "dur": 6.5,
+   "fps": 10,
+   "pad": {
+    "top": 236,
+    "bottom": 640
+   },
+   "cam": [
+    [
+     0,
+     4.79,
+     47.0,
+     12.6,
+     0,
+     0
+    ],
+    [
+     2.4,
+     4.808,
+     47.022,
+     11.25,
+     0,
+     0
+    ],
+    [
+     6.5,
+     4.808,
+     47.022,
+     11.2,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rules",
+   "dur": 6.0,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 640
+   },
+   "cam": [
+    [
+     0,
+     4.784,
+     46.999,
+     13.7,
+     150,
+     42
+    ],
+    [
+     6.0,
+     4.784,
+     46.999,
+     13.95,
+     128,
+     48
+    ]
+   ],
+   "layers": {
+    "aspect": true,
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 13.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.7835,
+     46.995,
+     12.9,
+     0,
+     0
+    ],
+    [
+     13.0,
+     4.7835,
+     46.995,
+     13.1,
+     -6,
+     8
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.3,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Volnay",
+   "sub": "Why is this Volnay<br>grown in Meursault?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.4,
+   "t1": 42.4,
+   "items": [
+    "Place",
+    "Santenots",
+    "Terrain",
+    "Soil",
+    "Heat",
+    "Rules"
+   ],
+   "spans": [
+    [
+     3.4,
+     8.5
+    ],
+    [
+     8.5,
+     17.2
+    ],
+    [
+     17.2,
+     25.7
+    ],
+    [
+     25.7,
+     31.0
+    ],
+    [
+     31.0,
+     37.0
+    ],
+    [
+     37.0,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.5,
+   "t1": 5.9,
+   "kicker": "Layer 1 · The place",
+   "n": "241.6",
+   "u": "ha",
+   "c": "of red wine only, 5&nbsp;km south-west of Beaune.",
+   "src": "Open Wine Atlas, INAO area · INAO rules",
+   "count": {
+    "v": 241.6,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 6.0,
+   "t1": 8.4,
+   "kicker": "Layer 1 · The place",
+   "n": "29",
+   "u": "premiers crus",
+   "c": "They cover 59% of the appellation. There is no grand cru.",
+   "src": "INAO rules · Open Wine Atlas",
+   "count": {
+    "v": 29,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 8.6,
+   "t1": 12.9,
+   "kicker": "Layer 2 · Santenots",
+   "n": "29",
+   "u": "ha",
+   "c": "Santenots lies in Meursault. Its red is sold as Volnay premier cru.",
+   "src": "INAO rules: the area covers Meursault and Volnay · Open Wine Atlas",
+   "count": {
+    "v": 29.0,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 13.0,
+   "t1": 17.0,
+   "kicker": "Layer 2 · Santenots",
+   "n": "2%",
+   "u": "",
+   "c": "of Meursault's own wine is red. Its Santenots Blancs and Santenots du Milieu are white only.",
+   "src": "INAO rules, Meursault"
+  },
+  {
+   "kind": "card",
+   "t0": 17.3,
+   "t1": 21.3,
+   "kicker": "Layer 3 · Terrain",
+   "n": "146",
+   "u": "m",
+   "c": "of climb, from 230&nbsp;m at the foot to 376&nbsp;m.",
+   "src": "Open Wine Atlas terrain",
+   "count": {
+    "v": 146,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 21.4,
+   "t1": 25.5,
+   "kicker": "Layer 3 · Terrain",
+   "n": "East",
+   "u": "",
+   "c": "The slope faces the rising sun. On average it looks south-east.",
+   "src": "INAO rules · Open Wine Atlas terrain, aspect"
+  },
+  {
+   "kind": "card",
+   "t0": 25.8,
+   "t1": 30.8,
+   "kicker": "Layer 4 · Soil",
+   "n": "Limestone",
+   "u": "",
+   "c": "Callovian limestone at the foot. Oxfordian marl higher up, under most vines.",
+   "src": "INAO rules, link to the origin"
+  },
+  {
+   "kind": "card",
+   "t0": 31.1,
+   "t1": 36.8,
+   "kicker": "Layer 5 · Heat",
+   "n": "16.7",
+   "u": "°C",
+   "c": "mean from April to October. Rain: 753&nbsp;mm a year.",
+   "src": "Météo-France normals 1991–2020 · Savigny-lès-Beaune, 246&nbsp;m",
+   "count": {
+    "v": 16.7,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "months",
+    "a": [
+     3.1,
+     4.25,
+     8.2,
+     11.45,
+     15.45,
+     19.15,
+     21.2,
+     20.9,
+     16.8,
+     12.25,
+     6.85,
+     3.7
+    ],
+    "hot": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "max": 24,
+    "labels": [
+     {
+      "m": 6,
+      "v": 21.2,
+      "text": "21.2"
+     },
+     {
+      "m": 0,
+      "v": 3.1,
+      "text": "3.1"
+     }
+    ],
+    "legend": "Monthly mean temperature, °C. Bright bars: April to October"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 37.1,
+   "t1": 42.2,
+   "kicker": "Layer 6 · Rules",
+   "n": "9,000",
+   "u": "vines/ha",
+   "c": "at least. Pinot Noir, with at most 15% white vines mixed in.",
+   "src": "INAO rules",
+   "count": {
+    "v": 9000,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 42.6,
+   "t1": 45.9,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "In which village does Santenots grow?<br>A&nbsp;&nbsp;Pommard<br>B&nbsp;&nbsp;Meursault<br>C&nbsp;&nbsp;Beaune",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 46.0,
+   "t1": 49.3,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "How many premiers crus has Volnay?<br>A&nbsp;&nbsp;19<br>B&nbsp;&nbsp;29<br>C&nbsp;&nbsp;39",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 49.4,
+   "t1": 52.7,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "Which rock lies at the foot?<br>A&nbsp;&nbsp;Callovian limestone<br>B&nbsp;&nbsp;Granite<br>C&nbsp;&nbsp;Schist",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 52.8,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Volnay",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for each wine place",
+   "next": "Follow for the next one: Crozes-Hermitage",
+   "srcs": "Sources: INAO · Météo-France normals · Open Wine Atlas"
+  }
+ ],
+ "hl": [
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-a204",
+   "color": "#f3e3ae",
+   "fill": 0.1,
+   "line": 1.4,
+   "shots": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-a240",
+   "color": "#b8404c",
+   "fill": 0.42,
+   "line": 1.2,
+   "shots": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-d1259",
+   "layer": "crus",
+   "color": "#efc96f",
+   "fill": 0.62,
+   "line": 1.6,
+   "shots": [
+    0,
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-a240",
+   "color": "#f6eedd",
+   "fill": 0.0,
+   "line": 2.0,
+   "shots": [
+    3
+   ]
+  }
+ ],
+ "cover": {
+  "shot": 2,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Volnay",
+  "size": 190,
+  "sub": "Why is this Volnay<br>grown in Meursault?"
+ }
+}

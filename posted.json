@@ -1042,6 +1042,23 @@
     "https://www.champagne.fr/en/about-champagne/a-great-blended-wine/the-champagne-region",
     "https://www.decanter.com/premium/village-profile-cramant-champagne-438927/"
    ]
+  },
+  {
+   "slug": "deep-volnay",
+   "place": "Volnay",
+   "slot": "2026-12-21T17:50+01:00",
+   "hook": "Why is this Volnay grown in Meursault?",
+   "classic": true,
+   "style": "Three-colour map: Volnay tinted wine red, its premier cru Santenots tinted gold (new hl 'layer':'crus' option), the Meursault appellation outlined cream, so the hook is visible from frame 0; 2.4 s pitched push-in from the Meursault side (zoom 13.05 to 13.55, bearing -28 to -16, pitch 44-50, no globe, labels off); layers Place, Santenots, Terrain, Soil, Heat, Rules (Santenots second answers the hook; Rain folded into the Heat card; Sun and Grapes chart dropped); santenots shot pitched 44-50 looking SSW from Volnay village to Santenots with Volnay, Meursault and Santenots markers; one 3D shot terrain 3.2 from the east looking west, bearing 262 to 300; soil shot with Slope, rules shot with Aspect; heat shot flat zoomed out to the Savigny station, mean temperature months chart; quiz on a calm wide flat shot; 58.2 s; cover from the santenots shot; music dusk seed 52 (waltz); voice af_heart (en-us).",
+   "music": "waltz",
+   "voice": "af_heart",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-7265523792115839141",
+   "sources": [
+    "https://extranet.inao.gouv.fr/fichier/CDC-Volnay-250910-PNO.pdf",
+    "https://extranet.inao.gouv.fr/fichier/pno-cdc-AOC-Meursault-cn250612.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf",
+    "web/data/details-fr.json"
+   ]
   }
  ]
 }

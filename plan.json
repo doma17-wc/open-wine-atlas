@@ -744,8 +744,9 @@
    "series": "",
    "not_before": "2026-12-21",
    "why": "Burgundy study path: red-only Pinot Noir village of the Côte de Beaune between Pommard and Meursault",
-   "status": "planned",
-   "note": "Added 2026-12-15 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges and the nearest Météo-France 1991-2020 fiche."
+   "status": "posted",
+   "note": "Added 2026-12-15 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges and the nearest Météo-France 1991-2020 fiche. 2026-12-21: made. Hook from INAO Volnay spec (area = communes Meursault and Volnay) + atlas geodata (Santenots premier cru 29.0 ha wholly in Meursault). Climate reused from Savigny-lès-Beaune 21590001 (facts/deep-pommard.json). New hl key 'layer' (e.g. 'crus') in deep_map.mjs tints a premier cru.",
+   "slot": "2026-12-21T17:50+01:00"
   },
   {
    "slug": "deep-crozes-hermitage",
@@ -806,6 +807,16 @@
    "why": "Champagne study path: the wooded plateau between Reims and Épernay where black grapes lead, home of Bouzy, Ambonnay, Verzenay; New Year week",
    "status": "planned",
    "note": "Added 2026-12-20 to keep 6+ planned and 5+ classics. Slot 17:50. UMC zone table for shares (see facts/deep-cote-des-blancs.json); Reims-Prunay 1991-2020 normals in facts/deep-champagne.json. For Champagne communes use hl source \"ov\" and hideIds."
+  },
+  {
+   "slug": "deep-clos-de-vougeot",
+   "place": "Clos de Vougeot",
+   "atlas_id": "fr-inao-a162",
+   "series": "",
+   "not_before": "2026-12-28",
+   "why": "Burgundy study path: the walled grand cru of the Côte de Nuits, one wall and many owners",
+   "status": "planned",
+   "note": "Added 2026-12-21 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Dijon-Longvic Météo-France normals."
   }
  ]
 }

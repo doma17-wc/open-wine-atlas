@@ -40,7 +40,7 @@ const applyHl = () => (spec.hl || spec.hideIds) ? page.evaluate((hl, hide) => {
   }
   hl.forEach((h, i) => {
     if (m.getLayer("dd-hl-f" + i) || !m.getSource(h.source)) return;
-    const base = { source: h.source, "source-layer": "appellations", filter: ["==", ["get", "id"], h.id], layout: { visibility: "none" } };
+    const base = { source: h.source, "source-layer": h.layer || "appellations", filter: ["==", ["get", "id"], h.id], layout: { visibility: "none" } };
     m.addLayer({ id: "dd-hl-f" + i, type: "fill", ...base, paint: { "fill-color": h.color, "fill-opacity": h.fill ?? 0.3 } }, m.getLayer("dd-mk-halo") ? "dd-mk-halo" : undefined);
     m.addLayer({ id: "dd-hl-l" + i, type: "line", ...base, paint: { "line-color": h.color, "line-width": h.line ?? 1.6 } }, m.getLayer("dd-mk-halo") ? "dd-mk-halo" : undefined);
   });

@@ -1,0 +1,106 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "sr": 24000,
+ "lines": [
+  {
+   "start": 0.15,
+   "end_max": 3.2,
+   "dur": 2.05,
+   "speed": 1.0,
+   "text": "Why is this Volnay grown in Meursault?",
+   "phonemes": "wˌaɪ ɪz ðɪs vɔlnˈeɪ ɡɹˈoʊn ɪn mɜːsˈoʊ?",
+   "ok": true
+  },
+  {
+   "start": 3.65,
+   "end_max": 8.1,
+   "dur": 3.37,
+   "speed": 1.0,
+   "text": "This is Volnay. Red only, and twenty-nine premiers crus.",
+   "phonemes": "ðɪs ɪz vɔlnˈeɪ. ɹˈɛd ˈoʊnli, ænd twˈɛntinˈaɪn pɹɛmjˈeɪ kɹˈuː.",
+   "ok": true
+  },
+  {
+   "start": 8.75,
+   "end_max": 12.6,
+   "dur": 3.5,
+   "speed": 1.05,
+   "text": "Santenots lies in Meursault, but its red is labelled Volnay.",
+   "phonemes": "sɑːntənˈoʊ lˈaɪz ɪn mɜːsˈoʊ, bˌʌt ɪts ɹˈɛd ɪz lˈeɪbəld vɔlnˈeɪ.",
+   "ok": true
+  },
+  {
+   "start": 13.15,
+   "end_max": 16.7,
+   "dur": 3.18,
+   "speed": 1.0,
+   "text": "Meursault is mostly white. Only two percent is red.",
+   "phonemes": "mɜːsˈoʊ ɪz mˈoʊstli wˈaɪt. ˈoʊnli tˈuː pɚsˈɛnt ɪz ɹˈɛd.",
+   "ok": true
+  },
+  {
+   "start": 17.45,
+   "end_max": 21.0,
+   "dur": 2.56,
+   "speed": 1.0,
+   "text": "The slope climbs a hundred and forty-six metres.",
+   "phonemes": "ðə slˈoʊp klˈaɪmz ɐ hˈʌndɹɪd ænd fˈɔːɹɾisˈɪks mˈiːɾɚz.",
+   "ok": true
+  },
+  {
+   "start": 21.55,
+   "end_max": 25.2,
+   "dur": 2.43,
+   "speed": 1.0,
+   "text": "It faces east, towards the rising sun.",
+   "phonemes": "ɪt fˈeɪsᵻz ˈiːst, təwˈɔːɹdz ðə ɹˈaɪzɪŋ sˈʌn.",
+   "ok": true
+  },
+  {
+   "start": 25.95,
+   "end_max": 30.5,
+   "dur": 3.84,
+   "speed": 1.0,
+   "text": "Limestone at the foot. Marl higher up, under most of the vines.",
+   "phonemes": "lˈaɪmstoʊn æt ðə fˈʊt. mˈɑːɹl hˈaɪɚɹ ˈʌp, ˌʌndɚ mˈoʊst əv ðə vˈaɪnz.",
+   "ok": true
+  },
+  {
+   "start": 31.25,
+   "end_max": 36.5,
+   "dur": 3.63,
+   "speed": 1.0,
+   "text": "From April to October, the mean is sixteen point seven degrees.",
+   "phonemes": "fɹʌm ˈeɪpɹəl tʊ ɑːktˈoʊbɚ, ðə mˈiːn ɪz sˈɪkstiːn pˈɔɪnt sˈɛvən dᵻɡɹˈiːz.",
+   "ok": true
+  },
+  {
+   "start": 37.25,
+   "end_max": 41.9,
+   "dur": 3.69,
+   "speed": 1.0,
+   "text": "At least nine thousand vines per hectare, mostly Pinot Noir.",
+   "phonemes": "æt lˈiːst nˈaɪn θˈaʊzənd vˈaɪnz pɜː hˈɛktɛɹ, mˈoʊstli pˈiːnoʊ nwˈɑːɹ.",
+   "ok": true
+  },
+  {
+   "start": 42.75,
+   "end_max": 52.4,
+   "dur": 3.67,
+   "speed": 1.0,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "phonemes": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt.",
+   "ok": true
+  },
+  {
+   "start": 52.95,
+   "end_max": 57.9,
+   "dur": 4.52,
+   "speed": 1.0,
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "phonemes": "stˈʌdi ɪɾ æɾ ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm. fˈɑːloʊ fɚðə nˈɛkst dˈiːp dˈaɪv.",
+   "ok": true
+  }
+ ]
+}
