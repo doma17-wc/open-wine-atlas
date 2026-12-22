@@ -1059,6 +1059,24 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21590001.pdf",
     "web/data/details-fr.json"
    ]
+  },
+  {
+   "slug": "deep-crozes-hermitage",
+   "place": "Crozes-Hermitage",
+   "slot": "2026-12-22T17:50+01:00",
+   "hook": "Why is it 16 times bigger than Hermitage?",
+   "classic": true,
+   "style": "Split comparison with the famous neighbour all through: Crozes-Hermitage tinted gold, Hermitage tinted wine red; 2.2 s flat pull-back from the Hermitage hill out to the whole appellation (zoom 12.7 to 10.55, no globe, labels off), faint Crozes fill under the hook so the title reads; layers Place, History, Terrain, Soil, Heat, Rules (new History layer second answers the hook: 1937 one commune, 1952 eleven; area compare chart Crozes 2,139 ha vs Hermitage 137 ha; Rain folded into the Heat card, Sun dropped); history shot pitched 44-50 over Crozes village looking SSE to the plain; one 3D shot terrain 2.4 from the south-east over the flat southern terraces looking NW to N at the hill and the granite north (bearing 318 to 344) with Slope; soil shot low over the Chassis plain near Pont-de-l'Isère with Slope; heat shot flat zooming out east to the Romans station, mean temperature months chart; rules shot over the Gervans granite slopes looking WNW with Aspect; quiz on a calm wide flat shot; 58.2 s; cover from the 3D shot; music warm seed 74 (waltz); voice bf_emma (female, en-gb), music -4 dB base, ducked a further 6 dB under voice.",
+   "voice": "bf_emma",
+   "music": "waltz",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-1940058507163910025",
+   "sources": [
+    "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf",
+    "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-crozes-hermitage",
+    "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-hermitage",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
+    "Open Wine Atlas web/data/details-fr.json"
+   ]
   }
  ]
 }

@@ -1,0 +1,226 @@
+{
+ "slug": "deep-crozes-hermitage",
+ "place": "Crozes-Hermitage",
+ "atlas_id": "fr-inao-a280",
+ "made": "2026-12-22",
+ "hook": {
+  "text": "Why is it 16 times bigger than Hermitage?",
+  "value": 15.61,
+  "source": "Inter Rhône key figures 2025: Crozes-Hermitage 2,139 ha in production, Hermitage 137 ha; 2139/137 = 15.61, rounded to 16",
+  "url": [
+   "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-crozes-hermitage",
+   "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-hermitage"
+  ]
+ },
+ "topical": "No dated event used; Rhône study path (study.json lesson 'Hermitage and Crozes-Hermitage': surrounds the hill, largest Northern Rhône appellation, flatter land in the south).",
+ "station": {
+  "name": "Romans",
+  "id": "26281001",
+  "height_m": 156,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
+  "lat": 45.05,
+  "lon": 4.9986,
+  "tmean": [
+   4.4,
+   5.4,
+   9.1,
+   12.2,
+   16.3,
+   20.2,
+   22.3,
+   22.1,
+   17.9,
+   13.7,
+   8.4,
+   5
+  ],
+  "precip_mm": [
+   52.3,
+   41.8,
+   51.5,
+   72.9,
+   83.7,
+   66.1,
+   59,
+   68.8,
+   104.4,
+   115.8,
+   106,
+   54.4
+  ],
+  "note": "Same official fiche as facts/deep-hermitage.json and facts/deep-cornas.json. 3.8 km east of the appellation's east edge. No sunshine normals at this station, so no Sun layer."
+ },
+ "derived": {
+  "ratio_prod_area": 15.61,
+  "ratio_atlas_area": 29.05,
+  "aproct_tmean": 17.81,
+  "rain_year": 876.7,
+  "relief_m": 260,
+  "km_romans_to_east_edge": 3.8,
+  "km_romans_to_centre": 12.9
+ },
+ "derived_code": "work/deep-crozes-hermitage/derive.py",
+ "claims": [
+  {
+   "claim": "2,139 ha in production in 2025",
+   "value": 2139,
+   "source": "Inter Rhône",
+   "url": "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-crozes-hermitage"
+  },
+  {
+   "claim": "Hermitage 137 ha in production in 2025",
+   "value": 137,
+   "source": "Inter Rhône",
+   "url": "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-hermitage"
+  },
+  {
+   "claim": "11 communes",
+   "value": 11,
+   "source": "INAO cahier des charges I.1 (10 whole communes plus the Mercurol part of Mercurol-Veaunes); Inter Rhône '11 communes'",
+   "url": [
+    "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf",
+    "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-crozes-hermitage"
+   ]
+  },
+  {
+   "claim": "north of Valence, facing Tournon, east bank",
+   "source": "INAO X: 'localisée au nord de la ville de Valence, face à la commune de Tournon'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "claim": "18 km from Valence",
+   "value": 18,
+   "source": "Open Wine Atlas near_city",
+   "url": "web/data/details-fr.json (fr-inao-a280, fr-inao-a282)"
+  },
+  {
+   "claim": "AOC 4 March 1937, only the commune of Crozes-Hermitage",
+   "source": "INAO X: 'par décret du 4 Mars 1937, seule cette commune peut bénéficier de la dénomination'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "claim": "extended to 11 communes in 1952",
+   "source": "INAO X: 'passe d'une seule à 11 communes dès 1952'; Inter Rhône: 'It was not until 1952 that the 10 surrounding communes were officially included'",
+   "url": [
+    "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf",
+    "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-crozes-hermitage"
+   ]
+  },
+  {
+   "claim": "south and east flatter, Quaternary terraces of pebbles from the Alps",
+   "source": "INAO X: 'Plus au sud et à l'est, le territoire est moins accidenté, plus plat et ouvert ... succession de terrasses de l'ère Quaternaire, composées de cailloutis issus de l'érosion des massifs alpins voisins'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "claim": "north: Tournon granite on the hillsides",
+   "source": "INAO X: 'substrat d'âge primaire constitué de « granite de Tournon »'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "claim": "rounded pebbles (galets roulés) on the Chassis terrace near Pont-de-l'Isère",
+   "source": "INAO X",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "claim": "mean slope 4.9° (Crozes) vs 14.0° (Hermitage)",
+   "value": [
+    4.9,
+    14.0
+   ],
+   "source": "Open Wine Atlas terrain.s mean",
+   "url": "web/data/details-fr.json (fr-inao-a280, fr-inao-a282)"
+  },
+  {
+   "claim": "outline from 115 m to 375 m, relief 260 m",
+   "value": [
+    115,
+    375
+   ],
+   "source": "Open Wine Atlas terrain.e min, max",
+   "url": "web/data/details-fr.json (fr-inao-a280, fr-inao-a282)"
+  },
+  {
+   "claim": "mean temperature April to October 17.8 °C at Romans",
+   "value": 17.81,
+   "source": "Météo-France normals 1991-2020, computed",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf"
+  },
+  {
+   "claim": "rain 877 mm a year at Romans",
+   "value": 876.7,
+   "source": "Météo-France normals 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf"
+  },
+  {
+   "claim": "red: Syrah at least 85%, Marsanne and Roussanne up to 15%",
+   "value": [
+    85,
+    15
+   ],
+   "source": "INAO V.1 a, V.2 a, IX.1 a",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "claim": "white: Marsanne and Roussanne",
+   "source": "INAO V.1 b",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "claim": "red and white only",
+   "source": "INAO III",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "claim": "min density 4,000 vines/ha (Hermitage 6,000)",
+   "value": [
+    4000,
+    6000
+   ],
+   "source": "INAO VI.1; Open Wine Atlas",
+   "url": [
+    "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf",
+    "web/data/details-fr.json (fr-inao-a280, fr-inao-a282)"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "When did it grow to 11 communes?",
+   "options": [
+    "A 1937",
+    "B 1952",
+    "C 1989"
+   ],
+   "answer": "B 1952",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "q": "What is the main red grape?",
+   "options": [
+    "A Grenache",
+    "B Pinot Noir",
+    "C Syrah"
+   ],
+   "answer": "C Syrah",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  },
+  {
+   "q": "What lies on the southern terraces?",
+   "options": [
+    "A Chalk",
+    "B Alpine pebbles",
+    "C Slate"
+   ],
+   "answer": "B Alpine pebbles",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNO2024AOPCrozesHermitage.pdf"
+  }
+ ],
+ "dropped": [
+  "Sunshine: no official normals at Romans",
+  "Production in hl and yield: not needed",
+  "INAO text is a 2024 modification draft (homologated text 7 Dec 2020); only rules stable in both are used",
+  "Crozes village 1937 parcel names: too detailed"
+ ]
+}

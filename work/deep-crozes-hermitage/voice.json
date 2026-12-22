@@ -1,0 +1,115 @@
+{
+ "voice": "bf_emma",
+ "lang": "en-gb",
+ "tool": "social/tools/autopilot/voice_tts.py",
+ "lines": [
+  {
+   "i": 0,
+   "start": 0.15,
+   "segment_end": 3.0,
+   "text": "Why is it sixteen times bigger than Hermitage?",
+   "dur": 2.43,
+   "tempo": 1.06,
+   "sounds": "wˌaɪ ɪz ɪt sˈɪkstiːn tˈaɪmz bˈɪɡə ðɐn ˌɛɹmɪtˈɑːʒ?"
+  },
+  {
+   "i": 1,
+   "start": 3.35,
+   "segment_end": 5.9,
+   "text": "Over two thousand one hundred hectares.",
+   "dur": 2.15,
+   "tempo": 1.0,
+   "sounds": "ˌəʊvə tˈuː θˈaʊzənd wˈɒn hˈʌndɹɪd hˈɛkteəz."
+  },
+  {
+   "i": 2,
+   "start": 6.15,
+   "segment_end": 8.6,
+   "text": "Eleven communes, north of Valence.",
+   "dur": 2.05,
+   "tempo": 1.0,
+   "sounds": "ɪlˈɛvən kˈɒmjuːnz, nˈɔːθ ɒv vælˈɑːns."
+  },
+  {
+   "i": 3,
+   "start": 8.95,
+   "segment_end": 12.6,
+   "text": "In nineteen thirty-seven, it was one village only.",
+   "dur": 2.82,
+   "tempo": 1.0,
+   "sounds": "ɪn nˈaɪntiːn θˈɜːtisˈɛvən, ɪt wɒz wˈɒn vˈɪlɪdʒ ˈəʊnli."
+  },
+  {
+   "i": 4,
+   "start": 12.85,
+   "segment_end": 16.5,
+   "text": "In nineteen fifty-two, it grew round the hill, onto flat land.",
+   "dur": 3.33,
+   "tempo": 1.0,
+   "sounds": "ɪn nˈaɪntiːn fˈɪftitˈuː, ɪt ɡɹˈuː ɹˈaʊnd ðə hˈɪl, ˌɒntʊ flˈat lˈand."
+  },
+  {
+   "i": 5,
+   "start": 16.95,
+   "segment_end": 20.8,
+   "text": "So the slope is gentle, under five degrees. The hill has fourteen.",
+   "dur": 3.52,
+   "tempo": 1.08,
+   "sounds": "sˌəʊ ðə slˈəʊp ɪz dʒˈɛntəl, ˌʌndə fˈaɪv dɪɡɹˈiːz. ðə hˈɪl hɐz fˈɔːtiːn."
+  },
+  {
+   "i": 6,
+   "start": 21.05,
+   "segment_end": 24.8,
+   "text": "Only the north is steep, up to three seventy-five metres.",
+   "dur": 3.38,
+   "tempo": 1.0,
+   "sounds": "ˈəʊnli ðə nˈɔːθ ɪz stˈiːp, ˌʌp tə θɹˈiː sˈɛvəntifˈaɪv mˈiːtəz."
+  },
+  {
+   "i": 7,
+   "start": 25.15,
+   "segment_end": 30.5,
+   "text": "The south is terraces of pebbles carried from the Alps. The north is granite.",
+   "dur": 4.2,
+   "tempo": 1.0,
+   "sounds": "ðə sˈaʊθ ɪz tˈɛɹɪsɪz ɒv pˈɛbəlz kˈaɹid fɹʌmðɪ ˈalps. ðə nˈɔːθ ɪz ɡɹˈanɪt."
+  },
+  {
+   "i": 8,
+   "start": 30.85,
+   "segment_end": 36.5,
+   "text": "From April to October, it averages seventeen point eight degrees.",
+   "dur": 3.79,
+   "tempo": 1.0,
+   "sounds": "fɹɒm ˈeɪpɹəl tʊ ɒktˈəʊbə, ɪt ˈavɹɪdʒɪz sˈɛvəntˌiːn pˈɔɪnt ˈeɪt dɪɡɹˈiːz."
+  },
+  {
+   "i": 9,
+   "start": 36.85,
+   "segment_end": 42.3,
+   "text": "The red is at least eighty-five percent Syrah. The white is Marsanne and Roussanne.",
+   "dur": 4.44,
+   "tempo": 1.0,
+   "sounds": "ðə ɹˈɛd ɪz at lˈiːst ˈeɪtifˈaɪv pəsˈɛnt sɪɹˈɑː. ðə wˈaɪt ɪz mæɹsˈɑːn and ɹuːsˈɑːn."
+  },
+  {
+   "i": 10,
+   "start": 42.65,
+   "segment_end": 52.6,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "dur": 3.36,
+   "tempo": 1.0,
+   "sounds": "tˈɛst jɔːsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈansəz ɪnðə fˈɜːst kˈɒmɛnt."
+  },
+  {
+   "i": 11,
+   "start": 52.85,
+   "segment_end": 58.2,
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "dur": 4.29,
+   "tempo": 1.0,
+   "sounds": "stˈʌdi ɪt at ˈəʊpən wˈaɪn ˈætləs dˈɒt kˈɒm. fˈɒləʊ fəðə nˈɛkst dˈiːp dˈaɪv."
+  }
+ ]
+}

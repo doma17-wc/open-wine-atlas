@@ -1,0 +1,661 @@
+{
+ "slug": "deep-crozes-hermitage",
+ "id": "fr-inao-a280",
+ "duration": 58.2,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "warm",
+  74
+ ],
+ "markers": [
+  {
+   "lng": 4.8466,
+   "lat": 45.0768,
+   "label": "Hermitage",
+   "shots": [
+    3
+   ]
+  },
+  {
+   "lng": 4.8486,
+   "lat": 45.0939,
+   "label": "Crozes-Hermitage village",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": 4.8656,
+   "lat": 45.0006,
+   "label": "Pont-de-l'Isère",
+   "shots": [
+    2,
+    4
+   ]
+  },
+  {
+   "lng": 4.9986,
+   "lat": 45.05,
+   "label": "Romans · 156 m",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "open",
+   "dur": 2.2,
+   "fps": 15,
+   "pad": {
+    "top": 420,
+    "bottom": 0
+   },
+   "cam": [
+    [
+     0,
+     4.8466,
+     45.0768,
+     12.7,
+     0,
+     0
+    ],
+    [
+     2.2,
+     4.884,
+     45.078,
+     10.55,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.5,
+   "fps": 15,
+   "pad": {
+    "top": 236,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.884,
+     45.078,
+     10.55,
+     0,
+     0
+    ],
+    [
+     2.0,
+     4.884,
+     45.082,
+     10.62,
+     0,
+     0
+    ],
+    [
+     7.5,
+     4.884,
+     45.082,
+     10.68,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "history",
+   "dur": 8.4,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.858,
+     45.082,
+     11.55,
+     160,
+     44
+    ],
+    [
+     8.4,
+     4.862,
+     45.074,
+     11.85,
+     172,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 8.8,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 420
+   },
+   "terrain": 2.4,
+   "cam": [
+    [
+     0,
+     4.885,
+     45.066,
+     11.45,
+     318,
+     62
+    ],
+    [
+     8.8,
+     4.878,
+     45.072,
+     11.65,
+     344,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "soil",
+   "dur": 6.2,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.872,
+     45.018,
+     12.2,
+     18,
+     42
+    ],
+    [
+     6.2,
+     4.874,
+     45.022,
+     12.5,
+     34,
+     48
+    ]
+   ],
+   "layers": {
+    "slope": true,
+    "alt": true,
+    "altOpacity": 0.25,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "heat",
+   "dur": 6.5,
+   "fps": 10,
+   "pad": {
+    "top": 236,
+    "bottom": 640
+   },
+   "cam": [
+    [
+     0,
+     4.884,
+     45.08,
+     11.0,
+     0,
+     0
+    ],
+    [
+     2.4,
+     4.94,
+     45.072,
+     10.7,
+     0,
+     0
+    ],
+    [
+     6.5,
+     4.94,
+     45.072,
+     10.67,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rules",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 640
+   },
+   "cam": [
+    [
+     0,
+     4.842,
+     45.104,
+     12.6,
+     290,
+     46
+    ],
+    [
+     6.3,
+     4.842,
+     45.106,
+     12.85,
+     306,
+     52
+    ]
+   ],
+   "layers": {
+    "aspect": true,
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 15.8,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.884,
+     45.082,
+     10.75,
+     0,
+     0
+    ],
+    [
+     15.8,
+     4.884,
+     45.082,
+     10.9,
+     -5,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.0,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Crozes-Hermitage",
+   "sub": "Why is it 16 times<br>bigger than Hermitage?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.1,
+   "t1": 42.4,
+   "items": [
+    "Place",
+    "History",
+    "Terrain",
+    "Soil",
+    "Heat",
+    "Rules"
+   ],
+   "spans": [
+    [
+     3.1,
+     8.7
+    ],
+    [
+     8.7,
+     16.7
+    ],
+    [
+     16.7,
+     24.9
+    ],
+    [
+     24.9,
+     30.6
+    ],
+    [
+     30.6,
+     36.6
+    ],
+    [
+     36.6,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.2,
+   "t1": 5.9,
+   "kicker": "Layer 1 · The place",
+   "n": "2,139",
+   "u": "ha",
+   "c": "in production in 2025. Hermitage, the hill inside it: 137&nbsp;ha.",
+   "src": "Inter Rhône key figures 2025",
+   "count": {
+    "v": 2139,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "nt": "Hectares in production, 2025",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Crozes-Hermitage",
+      "v": 2139
+     },
+     {
+      "label": "Hermitage",
+      "v": 137
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 6.0,
+   "t1": 8.6,
+   "kicker": "Layer 1 · The place",
+   "n": "11",
+   "u": "communes",
+   "c": "on the east bank of the Rhône, 18&nbsp;km north of Valence.",
+   "src": "INAO rules · Open Wine Atlas",
+   "count": {
+    "v": 11,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 8.8,
+   "t1": 12.6,
+   "kicker": "Layer 2 · History",
+   "n": "1937",
+   "u": "",
+   "c": "The AOC starts with one commune only: Crozes-Hermitage itself.",
+   "src": "INAO rules: decree of 4 March 1937"
+  },
+  {
+   "kind": "card",
+   "t0": 12.7,
+   "t1": 16.5,
+   "kicker": "Layer 2 · History",
+   "n": "1952",
+   "u": "",
+   "c": "It grows to 11 communes, around the hill and south onto flat land.",
+   "src": "INAO rules · Inter Rhône"
+  },
+  {
+   "kind": "card",
+   "t0": 16.8,
+   "t1": 20.8,
+   "kicker": "Layer 3 · Terrain",
+   "n": "4.9",
+   "u": "°",
+   "c": "mean slope. On the Hermitage hill: 14.0°.",
+   "src": "Open Wine Atlas terrain",
+   "count": {
+    "v": 4.9,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 20.9,
+   "t1": 24.8,
+   "kicker": "Layer 3 · Terrain",
+   "n": "375",
+   "u": "m",
+   "c": "at the top, in the north. By the Rhône it drops to 115&nbsp;m.",
+   "src": "Open Wine Atlas terrain",
+   "count": {
+    "v": 375,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 25.0,
+   "t1": 30.5,
+   "kicker": "Layer 4 · Soil",
+   "n": "Pebbles",
+   "u": "",
+   "c": "South and east: terraces of stones carried from the Alps. North: Tournon granite.",
+   "src": "INAO rules, link to the origin"
+  },
+  {
+   "kind": "card",
+   "t0": 30.7,
+   "t1": 36.5,
+   "kicker": "Layer 5 · Heat",
+   "n": "17.8",
+   "u": "°C",
+   "c": "mean from April to October. Rain: 877&nbsp;mm a year.",
+   "src": "Météo-France normals 1991–2020 · Romans, 156&nbsp;m",
+   "count": {
+    "v": 17.8,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "months",
+    "a": [
+     4.4,
+     5.4,
+     9.1,
+     12.2,
+     16.3,
+     20.2,
+     22.3,
+     22.1,
+     17.9,
+     13.7,
+     8.4,
+     5
+    ],
+    "hot": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "max": 25,
+    "labels": [
+     {
+      "m": 6,
+      "v": 22.3,
+      "text": "22.3"
+     },
+     {
+      "m": 0,
+      "v": 4.4,
+      "text": "4.4"
+     }
+    ],
+    "legend": "Monthly mean temperature, °C. Bright bars: April to October"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 36.7,
+   "t1": 42.3,
+   "kicker": "Layer 6 · Rules",
+   "n": "85%",
+   "u": "",
+   "c": "Syrah at least in the red, up to 15% Marsanne and Roussanne. Whites: those two only.",
+   "src": "INAO rules"
+  },
+  {
+   "kind": "card",
+   "t0": 42.5,
+   "t1": 45.8,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "When did it grow to 11 communes?<br>A&nbsp;&nbsp;1937<br>B&nbsp;&nbsp;1952<br>C&nbsp;&nbsp;1989",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 45.9,
+   "t1": 49.2,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "What is the main red grape?<br>A&nbsp;&nbsp;Grenache<br>B&nbsp;&nbsp;Pinot Noir<br>C&nbsp;&nbsp;Syrah",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 49.3,
+   "t1": 52.6,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "What lies on the southern terraces?<br>A&nbsp;&nbsp;Chalk<br>B&nbsp;&nbsp;Alpine pebbles<br>C&nbsp;&nbsp;Slate",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 52.7,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Crozes-Hermitage",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for each wine place",
+   "next": "Follow for the next one: Morey-Saint-Denis",
+   "srcs": "Sources: INAO · Inter Rhône · Météo-France normals · Open Wine Atlas"
+  }
+ ],
+ "hl": [
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a280",
+   "color": "#efc96f",
+   "fill": 0.1,
+   "line": 0.6,
+   "shots": [
+    0
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a280",
+   "color": "#efc96f",
+   "fill": 0.3,
+   "line": 1.1,
+   "shots": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a280",
+   "color": "#efc96f",
+   "fill": 0.22,
+   "line": 0.8,
+   "shots": [
+    3
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a282",
+   "color": "#b8404c",
+   "fill": 0.55,
+   "line": 1.4,
+   "shots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Crozes-Hermitage",
+  "size": 150,
+  "sub": "Why is it 16 times<br>bigger than Hermitage?"
+ }
+}
