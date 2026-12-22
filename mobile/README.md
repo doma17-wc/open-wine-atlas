@@ -23,9 +23,9 @@ One page, three places: the site (`web/`), the iOS app and the Android app. The 
 
 ## With or without Premium
 
-The first version in the stores sells nothing: `"premium": false` in `app.config.json`. The app then carries no offer and no
+Version 1.0 in the stores sells nothing: `"premium": false` in `app.config.json`. From 1.1 it is `true`. Without Premium the app carries no offer and no
 RevenueCat, shows nothing of Premium whatever the database says (`APP_FREE` in `web/index.src.html`), and has the daily
-challenge open. To bring Premium back, change three places, which the build compares:
+challenge open. To switch, change three places, which the build compares:
 
 1. `app.config.json`: `"premium": true`
 2. `capacitor.config.json`: add `@revenuecat/purchases-capacitor` to `includePlugins`
@@ -57,7 +57,7 @@ npm run ios                       # opens Xcode (on a Mac)
    Set `aps-environment` to `production` for the store build.
 3. **Android**: put `google-services.json` from Firebase in `android/app/`. Create the upload key and keep it safe
    (Play App Signing keeps the app key).
-4. **RevenueCat**: products `owa_premium_monthly` (7.90), `owa_premium_annual` (69) and `owa_premium_annual_founding`
+4. **RevenueCat**: products `owa_premium_monthly` (8.00), `owa_premium_annual` (69) and `owa_premium_annual_founding`
    (39, introductory offer 19 the first year, the launch price) in App Store Connect and Play Console,
    entitlement `premium`, offering `default` (and `founding` for the launch price). Put the public SDK keys in
    `app.config.json`. The webhook to `functions/v1/revenuecat` is set up (17 December 2026) and needs no password: the
