@@ -11279,5 +11279,194 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "dark page, faded flat-gold crop of the reel A map, story-teaser",
+  "title": "Beaujolais windmill reel teaser: Four crus. One is named after a windmill. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Fleurie",
+   "Chénas",
+   "Juliénas",
+   "Moulin-à-Vent"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "839581102974126211",
+  "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Bourgogne, answers map Bourgogne Passe-tout-grains",
+  "title": "Burgundy quiz: Burgundy basics. Get all 4?",
+  "hook": "Burgundy basics. Get all 4?",
+  "places": [
+   "Bourgogne",
+   "Bourgogne Passe-tout-grains"
+  ],
+  "question_keys": [
+   "bourgogne-overview#q13",
+   "bourgogne-overview#q16",
+   "bourgogne-overview#q12",
+   "bourgogne-overview#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-6357778265930905603",
+  "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: dark map, flat gold crus, Moulin-à-Vent wine red, cream rounded text card at the bottom with dark ink and red keyword, gold name chips, close-up on card 3; reel.py in the run folder (two_colour_reel.py helpers); hook 3.8, villages 5.0, windmill 6.0, two villages 6.4, member 3.7 s; preset south seed 110, music: waltz, 25.2 s",
+  "title": "Four crus. One is named after a windmill. (Fleurie, Chénas, Juliénas named after their villages; Moulin-à-Vent means windmill, the old windmill at Romanèche-Thorins; cru over Romanèche-Thorins and Chénas, 706.5 ha, red from Gamay; communes and area from details-fr.json, windmill from general knowledge)",
+  "hook": "Four crus. One is named after a windmill.",
+  "places": [
+   "Fleurie",
+   "Chénas",
+   "Juliénas",
+   "Moulin-à-Vent"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "9137808031072930913",
+  "voice": "bm_george",
+  "music": "waltz"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW LAYOUT: map top 1150 px full width, deep slate panel below with gold side bar and left-aligned text, Sancerre pink-red, Pouilly-Fumé gold, Loire label; preset dusk seed 111, music: ambient, 29.7 s",
+  "title": "Sancerre can be red. Pouilly-Fumé never. Why? (Sancerre left bank 3,624.6 ha, white Sauvignon Blanc, red and rosé Pinot Noir; Pouilly-Fumé right bank 2,026.5 ha, white only Sauvignon Blanc, Blanc Fumé; Chasselas = Pouilly-sur-Loire; source study.json north-france-loire-centre)",
+  "hook": "Sancerre can be red. Pouilly-Fumé never. Why?",
+  "places": [
+   "Sancerre",
+   "Pouilly-Fumé"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6341863609541636472",
+  "voice": "bf_emma",
+  "music": "ambient"
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-9026283720401010196",
+  "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Barolo, answers map Gattinara",
+  "title": "Piedmont quiz: Nebbiolo, alias Spanna. Get all 4?",
+  "hook": "Nebbiolo, alias Spanna. Get all 4?",
+  "places": [
+   "Barolo",
+   "Gattinara"
+  ],
+  "question_keys": [
+   "italy-piemonte#q12",
+   "italy-piemonte#q16",
+   "italy-piemonte#q9",
+   "italy-piemonte#q13"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1780213310712268086",
+  "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Sancerre soil for aromatic early wines (answer A, caillottes, given on the 20:20 story), with yesterday's échalas answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-loire-centre#q13"
+  ],
+  "experiment": "",
+  "metricool_uuid": "4194014229296661748",
+  "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, gold rounded frame, shots.py review-hub (top crop)",
+  "title": "Inside the Atlas story: 'Missed a question? It comes back.' (review box)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "1335437785393221185",
+  "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: grapes of red Coteaux du Giennois (answer C, Pinot Noir and Gamay, still to show), with the caillottes answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-loire-centre#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-3167189875120586298",
+  "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 454 confirmed (452 on 21 Dec, +2). Followers 8,479 on 2026-12-20 (last row in Metricool).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-22",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Giennois answer (C, Pinot Noir and Gamay) still to show. Data 15 to 21 Dec: Montepulciano why 3,101 after one day (skip 54.1%), Four villages only one grand cru 2,745 after one day (57.2%), Barolo two styles 5,166, Four Chablis 4,858, Corton deep dive 5,491. Quizzes 1,143 to 2,555, Graves quiz weakest (1,143 after one day). shots.py beaujolais-top shows \"The vineyard map could not be loaded right now\" on the place sheet: do not use it. No size game this week yet (Tuesday slot B used for a why vs). Burgundy this week: Mon (A). Voices today: bm_george (10:05) then bf_emma (12:10). Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Tomorrow is Wednesday: 09:05 study buddy quiz. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
