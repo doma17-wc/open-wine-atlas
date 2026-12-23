@@ -218,7 +218,7 @@ function facts(d) {
     const label = m ? m[1].split(",").slice(0, 2).map((x) => x.trim()).join(", ") : rock;
     out.push(["Bedrock", label.charAt(0).toUpperCase() + label.slice(1) + (pct && pct < 100 ? " " + pct + "%" : "")]);
   }
-  if (d.registered) out.push(["Protected since", String(d.registered).slice(0, 4)]);
+  if (d.registered) out.push([d.eu_register ? "EU register since" : "Protected since", String(d.registered).slice(0, 4)]);
   if (d.plots > 1) out.push(["Separate plots", String(d.plots)]);
   if (d.max_yield_hl_ha) out.push(["Max. yield", fmt(d.max_yield_hl_ha, 1) + " hl/ha"]);
   return out;

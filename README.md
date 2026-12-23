@@ -334,8 +334,8 @@ Large appellations are measured on coarser cells, so slope and aspect are shown 
 
 * Data schema: see [SCHEMA.md](SCHEMA.md). One schema for every country.
 * Adding a region: write one script that converts an official dataset into the schema. See [CONTRIBUTING.md](CONTRIBUTING.md).
-* Fixing a place: open an issue or send a suggestion from the map ("Suggest a correction").
-* Code: MIT. Data: each layer keeps the licence of its source, see [DATA_LICENSE.md](DATA_LICENSE.md).
+* Fixing a place: send a suggestion from the map ("Suggest a correction").
+* Code, lessons, questions and editorial texts: © Open Wine Atlas, all rights reserved. Data: each layer keeps the licence of its source, see [DATA_LICENSE.md](DATA_LICENSE.md).
 
 ## How outlines are drawn outside the EU and the US
 

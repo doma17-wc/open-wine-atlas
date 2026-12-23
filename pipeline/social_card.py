@@ -73,7 +73,7 @@ def facts_for(r, d):
     if mains:
         out.append(("Grapes", ", ".join(mains[:4]) + (" and more" if len(mains) > 4 else "")))
     if d.get("registered"):
-        out.append(("Protected since", d["registered"][:4]))
+        out.append(("EU register since" if d.get("eu_register") else "Protected since", d["registered"][:4]))
     elif d.get("max_yield_hl_ha") not in (None, "na"):
         out.append(("Max yield", f"{d['max_yield_hl_ha']} hl/ha"))
     if d.get("bedrock") and len(out) < 3:

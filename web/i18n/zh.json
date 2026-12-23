@@ -700,7 +700,7 @@
  "My study set": "我的学习范围",
  "Mâconnais": "Mâconnais",
  "Médoc": "Médoc",
- "Médoc appellation covering five communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "Médoc的法定产区，涵盖五个市镇，拥有的1855年列级酒庄比其他任何产区都多。Château Margaux是一级庄。酒款以芬芳和精致著称。",
+ "Médoc appellation covering five villages in four communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "Médoc的法定产区，涵盖四个市镇中的五个村庄，拥有的1855年列级酒庄比其他任何产区都多。Château Margaux是一级庄。酒款以芬芳和精致著称。",
  "Médoc commune with three of the five first growths of the 1855 classification: Lafite Rothschild, Latour and Mouton Rothschild. Cabernet Sauvignon on deep gravel gives powerful, long-lived wines.": "Médoc村庄，拥有1855年分级五家一级庄中的三家：Lafite Rothschild、Latour和Mouton Rothschild。深厚砾石土上的Cabernet Sauvignon造就强劲、耐陈年的葡萄酒。",
  "Name": "名称",
  "Names as Liv-ex publishes them. The atlas places each wine on the site, appellation or region its record names; the number next to a wine is its LWIN.": "名称按Liv-ex发布的原样。地图集把每款葡萄酒放在其记录所写的园地、产区或地区；葡萄酒旁的数字是它的LWIN。",
@@ -1958,5 +1958,12 @@
  "No subscription was found for this {store} account.": "未找到此 {store} 账户的订阅。",
  "Premium is back.": "Premium 已恢复。",
  "This does not stop your Premium subscription: cancel it in the store first.": "这不会停止你的 Premium 订阅，请先在商店中取消。",
- "Manage": "管理"
+ "Manage": "管理",
+ "On the EU register since": "欧盟注册日期",
+ "The map cannot start: 3D graphics (WebGL) are switched off in this browser. Turn on hardware acceleration in its settings, or try another browser.": "地图无法启动：此浏览器已关闭 3D 图形（WebGL）。请在设置中开启硬件加速，或换用其他浏览器。",
+ "The map could not load. Check your connection and reload the page.": "地图无法加载。请检查网络连接并重新加载页面。",
+ "The map is taking longer than usual. If nothing appears, reload the page.": "地图加载时间比平时长。如果没有显示，请重新加载页面。",
+ "Read about all the places without the map": "不使用地图，阅读所有产地的介绍",
+ "Suggestions reach the atlas team by email. We check every one against its source.": "建议会通过电子邮件发送给地图集团队。我们会根据来源逐一核实。",
+ "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "邮件程序会打开并填好内容，请在那里发送。如果没有打开，请写信至 hello@openwineatlas.com。"
 }
