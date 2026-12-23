@@ -700,7 +700,7 @@
  "My study set": "나의 학습 세트",
  "Mâconnais": "Mâconnais",
  "Médoc": "Médoc",
- "Médoc appellation covering five communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "다섯 코뮌에 걸친 Médoc의 원산지 명칭으로, 1855년 등급 샤토가 어느 곳보다 많다. Château Margaux가 1등급이다. 와인은 향기와 섬세함으로 알려져 있다.",
+ "Médoc appellation covering five villages in four communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "네 코뮌의 다섯 마을에 걸친 Médoc의 원산지 명칭으로, 1855년 등급 샤토가 어느 곳보다 많다. Château Margaux가 1등급이다. 와인은 향기와 섬세함으로 알려져 있다.",
  "Médoc commune with three of the five first growths of the 1855 classification: Lafite Rothschild, Latour and Mouton Rothschild. Cabernet Sauvignon on deep gravel gives powerful, long-lived wines.": "1855년 분류의 다섯 1등급 중 세 곳, Lafite Rothschild, Latour, Mouton Rothschild가 있는 Médoc 코뮌이다. 깊은 자갈 토양의 Cabernet Sauvignon이 힘 있고 오래가는 와인을 만든다.",
  "Name": "이름",
  "Names as Liv-ex publishes them. The atlas places each wine on the site, appellation or region its record names; the number next to a wine is its LWIN.": "이름은 Liv-ex가 공개한 그대로입니다. 아틀라스는 각 와인을 기록에 적힌 밭, 원산지 명칭 또는 지역에 배치합니다. 와인 옆 번호는 LWIN입니다.",
@@ -1958,5 +1958,12 @@
  "No subscription was found for this {store} account.": "이 {store} 계정의 구독을 찾을 수 없습니다.",
  "Premium is back.": "Premium이 복원되었습니다.",
  "This does not stop your Premium subscription: cancel it in the store first.": "이 작업으로 Premium 구독이 중지되지는 않습니다. 먼저 스토어에서 해지하세요.",
- "Manage": "관리"
+ "Manage": "관리",
+ "On the EU register since": "EU 등록일",
+ "The map cannot start: 3D graphics (WebGL) are switched off in this browser. Turn on hardware acceleration in its settings, or try another browser.": "지도를 시작할 수 없습니다. 이 브라우저에서 3D 그래픽(WebGL)이 꺼져 있습니다. 설정에서 하드웨어 가속을 켜거나 다른 브라우저를 사용해 보세요.",
+ "The map could not load. Check your connection and reload the page.": "지도를 불러오지 못했습니다. 연결을 확인하고 페이지를 새로고침하세요.",
+ "The map is taking longer than usual. If nothing appears, reload the page.": "지도를 불러오는 데 평소보다 오래 걸리고 있습니다. 아무것도 나타나지 않으면 페이지를 새로고침하세요.",
+ "Read about all the places without the map": "지도 없이 모든 장소 정보 읽기",
+ "Suggestions reach the atlas team by email. We check every one against its source.": "제안은 이메일로 아틀라스 팀에 전달됩니다. 모든 제안을 출처와 대조해 확인합니다.",
+ "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "본문이 입력된 상태로 이메일 프로그램이 열립니다. 거기서 보내세요. 열리지 않으면 hello@openwineatlas.com으로 보내 주세요."
 }

@@ -706,7 +706,7 @@
  "My study set": "Il mio set di studio",
  "Mâconnais": "Mâconnais",
  "Médoc": "Médoc",
- "Médoc appellation covering five communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "Denominazione del Médoc che comprende cinque comuni, con più crus classés del 1855 di qualunque altra. Château Margaux è il premier grand cru. I vini sono noti per profumo e finezza.",
+ "Médoc appellation covering five villages in four communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "Denominazione del Médoc che comprende cinque villaggi in quattro comuni, con più crus classés del 1855 di qualunque altra. Château Margaux è il premier grand cru. I vini sono noti per profumo e finezza.",
  "Médoc commune with three of the five first growths of the 1855 classification: Lafite Rothschild, Latour and Mouton Rothschild. Cabernet Sauvignon on deep gravel gives powerful, long-lived wines.": "Comune del Médoc con tre dei cinque premiers grands crus della classificazione del 1855: Lafite Rothschild, Latour e Mouton Rothschild. Il Cabernet Sauvignon su ghiaie profonde dà vini potenti e longevi.",
  "Name": "Nome",
  "Names as Liv-ex publishes them. The atlas places each wine on the site, appellation or region its record names; the number next to a wine is its LWIN.": "Nomi come li pubblica Liv-ex. L'atlante colloca ogni vino sul vigneto, la denominazione o la regione indicati nella sua scheda; il numero accanto a un vino è il suo LWIN.",
@@ -1988,5 +1988,12 @@
  "No subscription was found for this {store} account.": "Nessun abbonamento trovato per questo account {store}.",
  "Premium is back.": "Premium è di nuovo attivo.",
  "This does not stop your Premium subscription: cancel it in the store first.": "Questo non ferma il tuo abbonamento Premium: disdicilo prima nello store.",
- "Manage": "Gestisci"
+ "Manage": "Gestisci",
+ "On the EU register since": "Nel registro UE dal",
+ "The map cannot start: 3D graphics (WebGL) are switched off in this browser. Turn on hardware acceleration in its settings, or try another browser.": "La mappa non può partire: la grafica 3D (WebGL) è disattivata in questo browser. Attiva l'accelerazione hardware nelle impostazioni o prova un altro browser.",
+ "The map could not load. Check your connection and reload the page.": "Non è stato possibile caricare la mappa. Controlla la connessione e ricarica la pagina.",
+ "The map is taking longer than usual. If nothing appears, reload the page.": "La mappa ci mette più del solito. Se non appare nulla, ricarica la pagina.",
+ "Read about all the places without the map": "Leggi le schede di tutti i luoghi senza la mappa",
+ "Suggestions reach the atlas team by email. We check every one against its source.": "Le proposte arrivano al team dell'atlante per email. Le verifichiamo tutte con la loro fonte.",
+ "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "Il tuo programma di posta si apre con il testo. Invialo da lì. Se non si apre nulla, scrivi a hello@openwineatlas.com."
 }

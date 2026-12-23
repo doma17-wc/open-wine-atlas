@@ -29,6 +29,31 @@ SITE = "https://www.openwineatlas.com"
 esc = lambda s: html.escape(str(s), quote=True)
 
 
+def licences_page():
+    """/licences: DATA_LICENSE.md as a page, in the look of the legal notice, so the credits can be read without the repository."""
+    root = os.path.dirname(HERE)
+    md = open(os.path.join(root, "DATA_LICENSE.md"), encoding="utf-8").read().split("\n", 1)[1]
+    legal = open(os.path.join(HERE, "legal.html"), encoding="utf-8").read()
+    inline = lambda t: re.sub(r"`[^`]*`(, )?", "", re.sub(r"(https?://[^\s),]+)", r'<a href="\1" rel="noopener">\1</a>', esc(t))).replace(" ()", "").strip()
+    out = []
+    for block in re.split(r"\n\s*\n", md.strip()):
+        rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in block.split("\n") if l.startswith("|")]
+        if rows:
+            for layer, lic, by in rows[2:]:
+                out.append(f"<h3>{inline(layer)}</h3><p>{inline(lic)}<br>{inline(by)}</p>")
+        else:
+            out.append("<p>" + inline(" ".join(block.split()).replace(" (see LICENSE)", "")) + "</p>")
+    head = legal[:legal.index("<h1>")].replace("<title>Legal notice", "<title>Data licences").replace("openwineatlas.com/legal", "openwineatlas.com/licences")
+    head = re.sub(r'(name="description" content=")[^"]*', r"\1Where the data of Open Wine Atlas comes from, the licence of each layer and the credit it asks for.", head)
+    foot = legal[legal.index("<footer>"):].replace(' aria-current="page"', "")
+    with open(os.path.join(HERE, "licences.html"), "w", encoding="utf-8") as f:
+        f.write(head + "<h1>Data licences</h1>\n" + "\n".join(out) + "\n\n  " + foot)
+    return "/licences"
+
+
+EU_REG = set("AT BE BG CY CZ DE DK ES FR GB GR HR HU IT LU MT NL PT RO SI SK".split())
+
+
 def clip(s, n=155):
     """A meta description that ends on a whole word, never mid-word."""
     s = " ".join(str(s).split())
@@ -357,6 +382,10 @@ def main():
         m = re.match(r"(.+?[.!?])(?:\s|$)", " ".join(str(t).split()))
         return m.group(1) if m else " ".join(str(t).split())
 
+    def pid_drawn(pid):
+        # outlines that are the vineyard area itself; elsewhere whole communes take in mountains without vines (pipeline/records.py)
+        return pid.startswith(("fr-inao-", "de-rlp-", "us-ava-"))
+
     def meta_desc(r, d, pd, tn):
         """The line under the title in search results. It leads with what the place is known for (the atlas note,
         or the wine style and grapes), then where it is, then what the page holds. The lead on the page keeps the full facts."""
@@ -407,6 +436,19 @@ def main():
                 break
         if slope >= 15 and len(t) + 17 <= 155:
             t += f" Mean slope {round(slope)}°."
+        # a line far shorter than the space search results give is filled with facts of this place, then with what the page offers
+        more = []
+        e = tr.get("e")
+        if e and pid_drawn(r[1]) and e[1] > e[0]:
+            more.append(f" Elevation {fmt_n(e[0])}–{fmt_n(e[1])} m.")
+        if len(d.get("communes") or []) > 1:
+            more.append(f" {len(d['communes'])} communes.")
+        if (d.get("wineries_count") or 0) > 1:
+            more.append(f" {fmt_n(d['wineries_count'])} wineries on the map.")
+        more += [" Explore the outline, relief and climate on the interactive map.", " Explore it on the interactive map."]
+        for x in more:
+            if len(t) < 120 and len(t) + len(x) <= 155:
+                t += x
         return clip(t)
 
     SECT16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
@@ -583,7 +625,9 @@ def main():
         add("Type", esc(typ))
         add("Within", link(prec[1]) if prec else "")
         add("Category", esc(d.get("category", "")))
-        add("Protected since", esc(d.get("registered", "")))
+        # the EU date, not the national one (Margaux: AOC 1954, EU 1973); the map says the same (EU_REG in index.src.html)
+        eu_reg = cc in EU_REG and not any("legifrance" in u for _, u in d.get("refs", []))
+        add("On the EU register since" if eu_reg else "Protected since", esc(d.get("registered", "")))
         outline_kind = ("outline of the administrative units" if d.get("admin_units") else
                         "registered outline" if d.get("outline_quality") and not ((pid.startswith("ch-reg-") or pid.startswith("fr-champ-") or pid.startswith("it-deep-") or "-eupdo-" in pid) and d.get("communes"))
                         else "outline of listed communes")
@@ -908,7 +952,7 @@ def main():
                                                "and open data, with the source and its licence named on every place page."),
                                "url": SITE + "/places/",
                                "creator": {"@type": "Organization", "name": "Open Wine Atlas", "url": SITE + "/"},
-                               "license": "https://github.com/doma17-wc/open-wine-atlas/blob/main/DATA_LICENSE.md",
+                               "license": SITE + "/licences",
                                "spatialCoverage": f"Worldwide, {len(countries)} countries",
                                "keywords": ["wine appellations", "AOC", "DOC", "DOCG", "PDO", "AVA", "Einzellage", "vineyards", "terroir", "wine map"],
                                "isBasedOn": ["EU register of geographical indications", "INAO, Délimitation parcellaire des AOC viticoles",
@@ -1021,6 +1065,7 @@ def main():
     # ---------- wine certifications compared (web/build_certifications.py, from web/data/certifications.json)
     import build_certifications
     urls.append((build_certifications.build(), "monthly", "0.8"))
+    urls.append((licences_page(), "monthly", "0.3"))
 
     # ---------- sitemap, robots
     # Countries and regions first: they carry the links to every place, and a crawler with a page budget reads the

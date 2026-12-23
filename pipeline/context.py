@@ -5,7 +5,8 @@ For every place with a centre it adds to its details record:
 
   near_town   [name, km, bearing]        nearest town of 5,000 people or more (GeoNames, CC BY 4.0)
   near_city   [name, km, bearing, pop]   nearest city of 30,000 people or more (GeoNames, CC BY 4.0)
-  sea_km      distance from the centre to the nearest sea coast (Natural Earth, public domain)
+  sea_km      distance from the centre to the nearest sea coast (Natural Earth, public domain),
+              measured to the open sea beside the Gironde and the Loire estuaries
   rivers      [[name, km], …]            named rivers near the place (Natural Earth, public domain)
   lakes       [[name, km], …]            named lakes within 30 km (Natural Earth, public domain)
   lat_twins   [id, …]                    wine regions and appellations on other continents at the same latitude
@@ -29,7 +30,8 @@ import re
 import sys
 
 import numpy as np
-from shapely.geometry import Point, shape
+from shapely.affinity import scale
+from shapely.geometry import LineString, Point, box, shape
 from shapely.ops import nearest_points
 from shapely.strtree import STRtree
 
@@ -92,6 +94,43 @@ def load_lines(*names, name_field="name"):
     return geoms, labels
 
 
+# Natural Earth draws the shore of a tidal estuary as sea coast, so Margaux came out 2.3 km from the sea. These two reach far
+# inland beside vineyards: the shore inside the box is left out and the sea starts at the mouth.
+ESTUARIES = [
+    (box(-1.075, 44.7, -0.2, 45.62), LineString([(-1.07, 45.57), (-1.03, 45.62)])),   # Gironde: Pointe de Grave to Royan
+    (box(-2.17, 47.15, -1.4, 47.40), LineString([(-2.17, 47.23), (-2.17, 47.28)])),   # Loire: Mindin to Saint-Nazaire
+]
+
+
+def open_coast(geoms):
+    out = []
+    for g in geoms:
+        for area, _ in ESTUARIES:
+            if g.intersects(area):
+                g = g.difference(area)
+        if not g.is_empty:
+            out += [g] if g.geom_type == "LineString" else [x for x in g.geoms if x.geom_type == "LineString"]
+    # short pieces: a search then looks at the shore nearby, not at the whole coast of a continent
+    out = [LineString(g.coords[i:i + 41]) for g in out for i in range(0, len(g.coords) - 1, 40)]
+    return out + [mouth for _, mouth in ESTUARIES]
+
+
+def sea_distance(tree, geoms, lat, lon):
+    """Kilometres to the nearest coast. A degree of longitude is shorter than one of latitude, so the shore is compared
+    with the longitudes scaled; in plain degrees Margaux came out nearer to Arcachon than to the ocean in the west."""
+    k = max(0.05, math.cos(math.radians(lat)))
+    pt = Point(lon * k, lat)
+    for rad in (0.5, 2, 6, 20, 60):
+        best = None
+        for i in tree.query(box(lon - rad / k, lat - rad, lon + rad / k, lat + rad)):
+            q = nearest_points(pt, scale(geoms[i], xfact=k, yfact=1, origin=(0, 0)))[1]
+            km = hav(lat, lon, q.y, q.x / k)
+            best = km if best is None else min(best, km)
+        if best is not None and best <= rad * 110:
+            return best
+    return best
+
+
 def near_lines(tree, geoms, labels, lat, lon, max_km, seen_key=lambda s: s, lang=""):
     """Named lines (or polygons) within max_km of the point, nearest first, one entry per name."""
     pt = Point(lon, lat)
@@ -147,6 +186,7 @@ def main():
 
     towns, cities, big = Towns(5000), Towns(30000), Towns(100000)
     coast_g, _ = load_lines("ne_10m_coastline", name_field=None)
+    coast_g = open_coast(coast_g)
     coast_tree = STRtree(coast_g)
     riv_g, riv_l = load_lines("ne_10m_rivers_lake_centerlines", "ne_10m_rivers_europe", "ne_10m_rivers_north_america")
     riv_tree = STRtree(riv_g)
@@ -189,17 +229,7 @@ def main():
         if c:
             out["near_city"] = [c["name"], round(hav(c["latitude"], c["longitude"], lat, lon)), bearing(c["latitude"], c["longitude"], lat, lon), c["population"]]
 
-        pt = Point(lon, lat)
-        best = None
-        for rad in (0.5, 2, 6, 20, 60):
-            cand = coast_tree.query(pt.buffer(rad))
-            if len(cand):
-                for i in cand:
-                    q = nearest_points(pt, coast_g[i])[1]
-                    km = hav(lat, lon, q.y, q.x)
-                    best = km if best is None else min(best, km)
-                if best is not None and best < rad * 111 * 0.6:
-                    break
+        best = sea_distance(coast_tree, coast_g, lat, lon)
         if best is not None:
             out["sea_km"] = round(best) if best >= 10 else round(best, 1)
 
