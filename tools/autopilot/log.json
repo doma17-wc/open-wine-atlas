@@ -11468,5 +11468,191 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "dark page, faded light Paper map of reel A behind, story-teaser",
+  "title": "Pouillys reel teaser: Three Pouillys. One is 22 times bigger. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Pouilly-Fuissé",
+   "Pouilly-Vinzelles",
+   "Pouilly-Loché"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "5901587150498383061",
+  "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "study buddy quiz carousel, 3 questions, 5 slides, hook map Châteauneuf-du-Pape, answers map Crozes-Hermitage (hook h1 at 92 px via a run copy of render.py, the long buddy line does not fit at 112 px)",
+  "title": "Rhône quiz: Tag the friend you study with. Who gets 3 out of 3?",
+  "hook": "Tag the friend you study with. Who gets 3 out of 3?",
+  "places": [
+   "Châteauneuf-du-Pape",
+   "Crozes-Hermitage"
+  ],
+  "question_keys": [
+   "rhone-south-northern-rhone#q16",
+   "rhone-south-southern-rhone#q9",
+   "rhone-south-southern-rhone#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "8053747959729441365",
+  "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "cluster story",
+  "style": "NEW LOOK: light Paper map full bleed, Pouilly-Fuissé gold, Loché and Vinzelles wine red, dark rounded text card at the bottom with gold kicker and pink numbers, dark brand pill on top, chips; close-up on card 3; runs/2026-12-23/reel_a.py (stills.py base light); hook 3.4, PF 7.9, next door 7.1, premiers crus 8.6, member 3.3 s; preset warm seed 113, music: waltz, 30.6 s",
+  "title": "Three Pouillys. One is 22 times bigger. (Pouilly-Fuissé 800.7 ha, Pouilly-Vinzelles 72.6 ha, Pouilly-Loché 35.2 ha from details-fr.json, 800.7/35.2 = 22.7; four communes, rocks of Solutré and Vergisson, 22 premiers crus in 2020 first in the Mâconnais from study.json bourgogne-chalonnaise-maconnais; Loché and Vinzelles also have premiers crus from 2024, so no 'only one' claim)",
+  "hook": "Three Pouillys. One is 22 times bigger.",
+  "places": [
+   "Pouilly-Fuissé",
+   "Pouilly-Vinzelles",
+   "Pouilly-Loché"
+  ],
+  "question_keys": [],
+  "experiment": "Mâconnais cluster with a size-ratio story hook (first Mâconnais map reel in a month)",
+  "metricool_uuid": "-1250510341456706998",
+  "voice": "af_heart",
+  "music": "waltz"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "only one vs",
+  "style": "NEW COLOUR: dark navy recoloured map below, text top left with a gold side bar, Saint-Émilion gold, Pomerol rose red, chips; close-up on Pomerol card 4; runs/2026-12-23/reel_b.py; hook 4.0, 1955 8.3, ranks 8.2, Pomerol 7.0, member 3.9 s; preset japan seed 114, music: ambient, 31.7 s",
+  "title": "Two neighbours. Only one has a classification. (Saint-Émilion classification first 1955, revised about every ten years, three ranks, only Saint-Émilion Grand Cru wines; Pomerol never classified, red only, Merlot-led: study.json bordeaux-right-bank; Pomerol 963.9 ha details-fr.json)",
+  "hook": "Two neighbours. Only one has a classification.",
+  "places": [
+   "Saint-Emilion",
+   "Pomerol"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "1289209084586117018",
+  "voice": "bm_fable",
+  "music": "ambient"
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4499399754069357749",
+  "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Bolgheri, answers map Chianti Classico",
+  "title": "Italy quiz: Bolgheri to Prosecco. Get all 4?",
+  "hook": "Bolgheri to Prosecco. Get all 4?",
+  "places": [
+   "Bolgheri",
+   "Chianti Classico"
+  ],
+  "question_keys": [
+   "italy-toscana#q13",
+   "italy-toscana#q15",
+   "italy-veneto#q16",
+   "italy-veneto#q15"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-3581978255591718030",
+  "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Jasnières river (answer D, Loir, given on the 20:20 story), with yesterday's Giennois answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-loire-centre#q11"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1935373367445376869",
+  "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, gold rounded frame, shots.py game-chain (lower crop, Higher or lower: Does Corton lie north or south of Musigny?)",
+  "title": "Inside the Atlas story: 'North or south? Test your map sense.' (study game)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-9214410285234632246",
+  "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: why Saint-Nicolas-de-Bourgueil is lighter (answer D, sandier soils, still to show), with the Jasnières answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-loire-centre#q16"
+  ],
+  "experiment": "",
+  "metricool_uuid": "2422103165794730719",
+  "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 459 confirmed (454 on 22 Dec, +5). Followers 8,550 on 2026-12-21 (8,479 on 20 Dec, +71; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-23",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Bourgueil answer (D, sandier soils) still to show. Data 16 to 22 Dec (reels): Montepulciano why 4,359 (skip 51.4%), Sancerre red why 4,315 after one day (52.5%), Barolo two styles 5,251, Four Chablis 4,958, Chambertin two names 4,012 (50.5%), Corton deep dive 5,606; windmill cluster 1,146 after one day (56.7%, weak); question vs at 12:10 keeps beating slot A. Quizzes 1,394 to 2,548. Skip italy-toscana#q11 (explain says eight Chianti subzones; there are seven): do not use. Burgundy this week: Mon (A), Wed (A, Mâconnais). Voices today: af_heart (10:05) then bm_fable (12:10). Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Pronounce.json: added Pouillys, Classé. Tomorrow Thursday: no size game. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
