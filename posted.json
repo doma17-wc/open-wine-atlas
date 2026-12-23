@@ -1077,6 +1077,26 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
     "Open Wine Atlas web/data/details-fr.json"
    ]
+  },
+  {
+   "slug": "deep-morey-saint-denis",
+   "place": "Morey-Saint-Denis",
+   "slot": "2026-12-23T17:50+01:00",
+   "hook": "Why did Morey take a vineyard's name?",
+   "classic": true,
+   "style": "Grand cru line as the subject: the four Morey grands crus tinted wine red with the namesake Clos Saint-Denis in gold, the appellation outlined cream, Bonnes-Mares faint red; 2.2 s pitched push-in over the grands crus (zoom 13.6 to 14.05, bearing -24 to -12, pitch 42-48, no globe, labels off), hook and title over the tinted crus from frame 0; layers Place, Name, Grands crus, Terrain, Rain, Rules (new Name layer second answers the hook: Morey-en-Montagne, 1927; grand cru area compare chart; Sun and Heat dropped); name shot close over Clos Saint-Denis looking W (bearing 250 to 266) pitched 44-50 with a marker; new 3D tracking shot (terrain 2.2, pitch 64-66, bearing 282) dollying north to south along the grand cru line from Clos de la Roche to Clos de Tart; terrain shot looking ENE down the slope with Slope; rain shot flat zooming out to Dijon-Longvic, months chart vs Bordeaux-Mérignac; rules shot over Clos de Tart looking WNW with Aspect; quiz on a calm wide flat shot; 56.7 s; cover from the 3D shot; music dusk seed 63 (ambient); voice bm_george (male, en-gb), music -4 dB base, ducked a further 6 dB under voice.",
+   "voice": "bm_george",
+   "music": "ambient",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=3204777315778907909",
+   "sources": [
+    "https://www.inao.gouv.fr/node/2744/printable/pdf",
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-dadbd313-febb-4831-b81d-9ddfaef3575c/telechargement",
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-c984dfd1-de81-4722-a9f6-9ace397bb3e4/telechargement",
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-79ea026e-4653-4237-b6d3-7d5ce4572023/telechargement",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+    "Open Wine Atlas web/data/details-fr.json"
+   ]
   }
  ]
 }

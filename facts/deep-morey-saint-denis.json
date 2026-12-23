@@ -1,0 +1,266 @@
+{
+ "slug": "deep-morey-saint-denis",
+ "place": "Morey-Saint-Denis",
+ "atlas_id": "fr-inao-a208",
+ "made": "2026-12-23",
+ "hook": {
+  "text": "Why did Morey take a vineyard's name?",
+  "answer": "In 1927 the commune, formerly Morey-en-Montagne, added the name of its most prestigious cru, Clos Saint-Denis (INAO).",
+  "sources": [
+   {
+    "name": "INAO product sheet Morey-Saint-Denis: 'La commune de Morey s'appelait anciennement \"Morey-en-Montagne\". En 1927, elle décide d'adjoindre à son nom celui de son cru le plus prestigieux, devenant ainsi Morey-Saint-Denis.'",
+    "url": "https://www.inao.gouv.fr/node/2744/printable/pdf"
+   }
+  ]
+ },
+ "topical": "No dated event this week; plan 'why' is the Burgundy study path (lesson 'Morey-Saint-Denis and Chambolle-Musigny'). Kept, no event hook.",
+ "station": {
+  "name": "Dijon-Longvic",
+  "id": "21473001",
+  "height_m": 219,
+  "lat": 47.26778,
+  "lon": 5.08806,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf",
+  "note": "Values reused from facts/deep-gevrey-chambertin.json and deep-chambolle-musigny.json (same fiche). Nearest Météo-France fiche with sunshine."
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "precip_year": 924.9,
+  "sun_year": 2069.8
+ },
+ "monthly": {
+  "precip_mm": [
+   56.8,
+   42.9,
+   48.2,
+   57.5,
+   76.1,
+   65.8,
+   64.9,
+   62,
+   56.4,
+   73.6,
+   77.6,
+   61.6
+  ],
+  "precip_year_printed": 743.4,
+  "sun_h": [
+   60.8,
+   95.1,
+   159.8,
+   193.7,
+   215.5,
+   240.3,
+   256.9,
+   239.7,
+   190.9,
+   118,
+   66.5,
+   52.9
+  ],
+  "sun_year_printed": 1890.0,
+  "tm": [
+   2.7,
+   3.8,
+   7.5,
+   10.7,
+   14.6,
+   18.5,
+   20.8,
+   20.4,
+   16.4,
+   11.8,
+   6.5,
+   3.4
+  ],
+  "tx": [
+   5.6,
+   7.6,
+   12.5,
+   16.2,
+   20,
+   24.2,
+   26.7,
+   26.2,
+   21.7,
+   16.1,
+   9.7,
+   6.1
+  ],
+  "tn": [
+   -0.2,
+   0,
+   2.6,
+   5.2,
+   9.2,
+   12.8,
+   14.9,
+   14.6,
+   11,
+   7.6,
+   3.3,
+   0.7
+  ]
+ },
+ "derived": {
+  "station_to_aoc_centre_km": {
+   "value": 12.14,
+   "how": "haversine Dijon-Longvic 47.26778,5.08806 to atlas centre 47.19837,4.96398 (not shown)"
+  },
+  "precip_apr_oct_mm": {
+   "value": 456.3,
+   "shown": "456",
+   "how": "sum(precip_mm[3:10])"
+  },
+  "precip_year": {
+   "value": 743.4,
+   "printed": 743.4,
+   "shown": "743"
+  },
+  "bordeaux_year_shown": {
+   "value": 924.9,
+   "shown": "925"
+  },
+  "area_shown": {
+   "value": 150.5,
+   "shown": "151",
+   "how": "round(150.5)"
+  }
+ },
+ "claims": [
+  {
+   "claim": "Appellation area 150.5 ha (shown 151) in one commune only, Morey-Saint-Denis",
+   "source": "Open Wine Atlas INAO geodata fr-inao-a208 area_ha; INAO sheet 'L'aire géographique couvre la seule commune de Morey-Saint-Denis'",
+   "url": "https://www.inao.gouv.fr/node/2744/printable/pdf"
+  },
+  {
+   "claim": "13 km south-south-west of Dijon (shown as 'south-south-west of Dijon')",
+   "value": 13,
+   "source": "Open Wine Atlas near_city ['Dijon',13,'SSW'] for fr-inao-a208",
+   "url": "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+  },
+  {
+   "claim": "Between Gevrey-Chambertin and Chambolle-Musigny",
+   "source": "Open Wine Atlas bbox: Gevrey-Chambertin north (lat 47.204-47.239), Chambolle-Musigny south (47.174-47.195); study lesson",
+   "url": "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+  },
+  {
+   "claim": "Old name Morey-en-Montagne; in 1927 it added the name of its most prestigious cru (Clos Saint-Denis)",
+   "value": 1927,
+   "source": "INAO sheet",
+   "url": "https://www.inao.gouv.fr/node/2744/printable/pdf"
+  },
+  {
+   "claim": "The slope lies below the limestone plateau (INAO: relief separating the limestone plateaus of the Hautes Côtes in the west from the Bresse plain in the east)",
+   "source": "INAO sheet",
+   "url": "https://www.inao.gouv.fr/node/2744/printable/pdf"
+  },
+  {
+   "claim": "4 grands crus: Clos de la Roche, Clos Saint-Denis, Clos de Tart, Clos des Lambrays; 20 premiers crus",
+   "value": [
+    4,
+    20
+   ],
+   "source": "INAO sheet: '20 lieux-dits classés en premiers crus et 4 climats classés en Grands Crus (AOP Clos de la Roche, AOP Clos Saint-Denis, AOP Clos de Tart et AOP Clos des Lambrays)'",
+   "url": "https://www.inao.gouv.fr/node/2744/printable/pdf"
+  },
+  {
+   "claim": "A small part of Bonnes-Mares lies in Morey",
+   "source": "Open Wine Atlas communes of fr-inao-a137: Chambolle-Musigny, Morey-Saint-Denis; study lesson",
+   "url": "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+  },
+  {
+   "claim": "Grand cru areas: Clos de la Roche 16.9 ha (largest), Clos des Lambrays 8.8, Clos de Tart 7.5, Clos Saint-Denis 6.6",
+   "value": [
+    16.9,
+    8.8,
+    7.5,
+    6.6
+   ],
+   "source": "Open Wine Atlas INAO geodata area_ha fr-inao-a160, a163, a161, a164",
+   "url": "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+  },
+  {
+   "claim": "Terrain 245 to 368 m, mean 281 m, dominant aspect E (101 degrees)",
+   "value": [
+    245,
+    281,
+    368
+   ],
+   "source": "Open Wine Atlas terrain fr-inao-a208",
+   "url": "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+  },
+  {
+   "claim": "Rain 743 mm a year at Dijon-Longvic (219 m), 456 mm April to October; Bordeaux-Mérignac 925 mm",
+   "source": "Météo-France 1991-2020 fiches 21473001 and 33281001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  },
+  {
+   "claim": "Grands crus: Pinot Noir principal; accessory Chardonnay, Pinot Blanc, Pinot Gris up to 15% per parcel in Clos Saint-Denis (and Clos de la Roche), 5% in Clos de Tart",
+   "source": "Cahiers des charges Clos Saint-Denis (décret 2011-1331), Clos de la Roche (décret 2011-1451), Clos de Tart (décret 2011-1646)",
+   "url": [
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-dadbd313-febb-4831-b81d-9ddfaef3575c/telechargement",
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-79ea026e-4653-4237-b6d3-7d5ce4572023/telechargement",
+    "https://info.agriculture.gouv.fr/boagri/document_administratif-c984dfd1-de81-4722-a9f6-9ace397bb3e4/telechargement"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "When did Morey add Saint-Denis to its name?",
+   "options": [
+    "1866",
+    "1927",
+    "1952"
+   ],
+   "answer": "B 1927",
+   "source": "https://www.inao.gouv.fr/node/2744/printable/pdf"
+  },
+  {
+   "q": "How many grands crus does INAO list for Morey?",
+   "options": [
+    "2",
+    "4",
+    "9"
+   ],
+   "answer": "B 4",
+   "source": "https://www.inao.gouv.fr/node/2744/printable/pdf"
+  },
+  {
+   "q": "Which is the largest grand cru of Morey?",
+   "options": [
+    "Clos de Tart",
+    "Clos Saint-Denis",
+    "Clos de la Roche"
+   ],
+   "answer": "C Clos de la Roche (16.9 ha)",
+   "source": "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+  }
+ ],
+ "dropped": [
+  "Aligoté in white Monts Luisants (atlas INAO data lists it, but the official village cahier des charges could not be read; dropped)",
+  "Clos des Lambrays promotion date (atlas 1982-12-31 vs study lesson 1981; not shown)",
+  "Clos de Tart history (12th century, monopole): not in an official source read today"
+ ]
+}

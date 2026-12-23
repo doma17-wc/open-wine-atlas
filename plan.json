@@ -766,8 +766,9 @@
    "series": "",
    "not_before": "2026-12-23",
    "why": "Burgundy study path: the Côte de Nuits village between Gevrey-Chambertin and Chambolle-Musigny, home of Clos de la Roche, Clos Saint-Denis and Clos de Tart",
-   "status": "planned",
-   "note": "Added 2026-12-16 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Dijon-Longvic Météo-France normals."
+   "status": "posted",
+   "note": "Added 2026-12-16 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Dijon-Longvic Météo-France normals.",
+   "slot": "2026-12-23T17:50+01:00"
   },
   {
    "slug": "deep-chassagne-montrachet",
@@ -818,6 +819,16 @@
    "why": "Burgundy study path: the walled grand cru of the Côte de Nuits, one wall and many owners",
    "status": "planned",
    "note": "Added 2026-12-21 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Dijon-Longvic Météo-France normals."
+  },
+  {
+   "slug": "deep-tavel",
+   "place": "Tavel",
+   "atlas_id": "fr-inao-a287",
+   "series": "",
+   "not_before": "2026-12-29",
+   "why": "Rhône study path: the southern Rhône cru for rosé only, on the west bank opposite Châteauneuf-du-Pape",
+   "status": "planned",
+   "note": "Added 2026-12-23 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France normals for a nearby station (Avignon or Orange)."
   }
  ]
 }

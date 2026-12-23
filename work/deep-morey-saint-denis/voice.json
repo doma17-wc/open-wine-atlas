@@ -1,0 +1,106 @@
+{
+ "voice": "bm_george",
+ "lang": "en-gb",
+ "tool": "social/tools/autopilot/voice_tts.py",
+ "lines": [
+  {
+   "i": 0,
+   "start": 0.15,
+   "segment_end": 3.0,
+   "text": "Why did Morey take a vineyard's name?",
+   "dur": 2.46,
+   "tempo": 1.05,
+   "sounds": "wˌaɪ dˈɪd məʊɹˈeɪ tˈeɪk ɐ vˈɪnjədz nˈeɪm?"
+  },
+  {
+   "i": 1,
+   "start": 3.35,
+   "segment_end": 8.1,
+   "text": "One commune, between Gevrey-Chambertin and Chambolle-Musigny.",
+   "dur": 4.28,
+   "tempo": 1.05,
+   "sounds": "wˈɒn kˈɒmjuːn, bɪtwˈiːn ʒəvɹˈeɪ ʃɑːmbɛɹtˈæn and ʃɑːmbˈɔl muːziːnjˈiː."
+  },
+  {
+   "i": 2,
+   "start": 8.45,
+   "segment_end": 12.0,
+   "text": "The village was once Morey-en-Montagne.",
+   "dur": 3.0,
+   "tempo": 1.1,
+   "sounds": "ðə vˈɪlɪdʒ wɒz wˈʌns məʊɹˈeɪ ɑːn məʊntˈɑːnjə."
+  },
+  {
+   "i": 3,
+   "start": 12.2,
+   "segment_end": 15.85,
+   "text": "In nineteen twenty-seven it added Clos Saint-Denis.",
+   "dur": 3.34,
+   "tempo": 1.1,
+   "sounds": "ɪn nˈaɪntiːn twˈɛntisˈɛvən ɪt ˈadɪd klˈəʊ sˌæn dənˈiː."
+  },
+  {
+   "i": 4,
+   "start": 16.15,
+   "segment_end": 20.4,
+   "text": "Four grands crus, and twenty premiers crus.",
+   "dur": 2.76,
+   "tempo": 1.0,
+   "sounds": "fˈɔː ɡɹˈɑːn kɹˈuː, and twˈɛnti pɹəmjˈeɪ kɹˈuː."
+  },
+  {
+   "i": 5,
+   "start": 20.65,
+   "segment_end": 24.9,
+   "text": "Clos de la Roche is the largest, almost seventeen hectares.",
+   "dur": 3.84,
+   "tempo": 1.08,
+   "sounds": "klˈəʊ də lɑː ɹˈɔʃ ɪz ðə lˈɑːdʒɪst, ˈɔːlməʊst sˈɛvəntˌiːn hˈɛkteəz."
+  },
+  {
+   "i": 6,
+   "start": 25.25,
+   "segment_end": 30.5,
+   "text": "The vines average two hundred and eighty-one metres, on an east-facing slope.",
+   "dur": 4.77,
+   "tempo": 1.08,
+   "sounds": "ðə vˈaɪnz ˈavɹɪdʒ tˈuː hˈʌndɹɪd and ˈeɪtiwˈɒn mˈiːtəz, ˌɒn ɐn ˈiːstfˈeɪsɪŋ slˈəʊp."
+  },
+  {
+   "i": 7,
+   "start": 30.85,
+   "segment_end": 36.5,
+   "text": "Dijon: seven hundred and forty-three millimetres of rain a year. Bordeaux gets more.",
+   "dur": 5.31,
+   "tempo": 1.1,
+   "sounds": "diːʒˈɔːn: sˈɛvən hˈʌndɹɪd and fˈɔːtiθɹˈiː mˈɪlɪmˌiːtəz ɒv ɹˈeɪn ɐ jˈiə. bɔːɹdˈəʊ ɡˈɛts mˈɔː."
+  },
+  {
+   "i": 8,
+   "start": 36.85,
+   "segment_end": 42.1,
+   "text": "Grands crus are Pinot Noir. Clos de Tart allows five percent of other grapes.",
+   "dur": 4.84,
+   "tempo": 1.1,
+   "sounds": "ɡɹˈɑːn kɹˈuː ɑː pˌiːnəʊ nwˈɑːɹ. klˈəʊ də tˈɑːɹ ɐlˈaʊz fˈaɪv pəsˈɛnt ɒv ˈʌðə ɡɹˈeɪps."
+  },
+  {
+   "i": 9,
+   "start": 42.45,
+   "segment_end": 51.5,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "dur": 4.0,
+   "tempo": 1.0,
+   "sounds": "tˈɛst jɔːsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈansəz ɪnðə fˈɜːst kˈɒmɛnt."
+  },
+  {
+   "i": 10,
+   "start": 51.75,
+   "segment_end": 56.7,
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "dur": 4.5,
+   "tempo": 1.1,
+   "sounds": "stˈʌdi ɪt at ˈəʊpən wˈaɪn ˈætləs dˈɒt kˈɒm. fˈɒləʊ fəðə nˈɛkst dˈiːp dˈaɪv."
+  }
+ ]
+}
