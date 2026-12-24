@@ -11654,5 +11654,196 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "dark green page, faded green recoloured map of reel A, gold kicker, runs/2026-12-24/stories.py",
+  "title": "Côte de Beaune reel teaser: Three Chardonnay villages. Only one has no grand cru. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Meursault",
+   "Puligny-Montrachet",
+   "Chassagne-Montrachet"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "8971703243372253164",
+  "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Médoc",
+  "title": "Bordeaux quiz: Médoc by the water. Get all 4?",
+  "hook": "Médoc by the water. Get all 4?",
+  "places": [
+   "Médoc"
+  ],
+  "question_keys": [
+   "bordeaux-left-bank#q15",
+   "bordeaux-left-bank#q16",
+   "bordeaux-overview#q11",
+   "bordeaux-overview#q9"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1686947167652563856",
+  "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: forest green recoloured dark map full bleed, flat gold villages with a dark line between Meursault and Puligny, grand crus wine red with cream parcel lines, text bottom left on a green gradient with a short gold rule, brand top left, gold chips with arrows for the villages off screen; close-up on cards 2 and 3; runs/2026-12-24/reel_a.py; hook 4.3, share 5.5, Montrachet 4.6, Meursault 6.5, member 3.3 s; preset alpine seed 116, music: waltz, 24.5 s",
+  "title": "Three Chardonnay villages. Only one has no grand cru. (Puligny and Chassagne share Montrachet 8 ha and Bâtard-Montrachet 11.8 ha, plus Chevalier, Bienvenues-Bâtard, Criots-Bâtard: five white grand crus, Chardonnay only, details-fr.json communes and grapes; Meursault no grand cru, premier crus Perrières and Charmes in the atlas)",
+  "hook": "Three Chardonnay villages. Only one has no grand cru.",
+  "places": [
+   "Meursault",
+   "Puligny-Montrachet",
+   "Chassagne-Montrachet",
+   "Montrachet",
+   "Bâtard-Montrachet",
+   "Chevalier-Montrachet",
+   "Bienvenues-Bâtard-Montrachet",
+   "Criots-Bâtard-Montrachet"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-1903013207451219929",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW LAYOUT: aubergine page, map in a rounded square card (960 px) with a thin amber frame in the middle, centred title above, italic line below, Sauternes amber, Barsac rose (Barsac painted on top by compositing a second still, because the Sauternes outline covers it), chips; runs/2026-12-24/reel_b.py; hook 3.4, five villages 5.75, Barsac 3.1, either name 6.0, member 3.3 s; preset dusk seed 117, music: ambient, 21.9 s",
+  "title": "Barsac can say Sauternes. Why? (Sauternes 3,056.7 ha over Sauternes, Bommes, Fargues, Preignac, Barsac; Barsac 843.8 ha own AOC; either name: study.json bordeaux-graves-sauternes#q7 and #q10; areas details-fr.json)",
+  "hook": "Barsac can say Sauternes. Why?",
+  "places": [
+   "Sauternes",
+   "Barsac"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "3281078641364585628",
+  "voice": "am_fenrir"
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-6394607519156319143",
+  "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Mosel",
+  "title": "Mosel quiz: A black cat on the label. Get all 4?",
+  "hook": "A black cat on the label. Get all 4?",
+  "places": [
+   "Mosel"
+  ],
+  "question_keys": [
+   "germany-austria-mosel#q7",
+   "germany-austria-mosel#q11",
+   "germany-austria-mosel#q12",
+   "germany-austria-mosel#q13"
+  ],
+  "experiment": "EXPERIMENT: first Mosel quiz in weeks, hook from a funny label name (Zeller Schwarze Katz)",
+  "metricool_uuid": "1046194344593739682",
+  "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: grape of Vouvray (answer B, Chenin Blanc, given on the 20:20 story), with yesterday's Bourgueil answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-loire-centre#q1"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-2749337388508952408",
+  "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, gold rounded frame, shots.py pair-rc-montrachet (lower crop), ties to reel A",
+  "title": "Inside the Atlas story: 'Any two grand crus. Same scale.' (compare, Montrachet next to Romanée-Conti)",
+  "hook": "",
+  "places": [
+   "Montrachet",
+   "Romanée-Conti"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-70559941749880655",
+  "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: Loire name Côt (answer A, Malbec, still to show), with the Vouvray answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-loire-centre#q9"
+  ],
+  "experiment": "",
+  "metricool_uuid": "1766288757499907229",
+  "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 460 confirmed (459 on 23 Dec, +1). Followers 8,703 on 2026-12-23 (8,609 on 22 Dec, +94; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-24",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Côt answer (A, Malbec) still to show. Data 16 to 23 Dec (reels): Sancerre red why 7,312 (skip 50.8%, 107 shares, best map reel so far), Montepulciano why 4,704 (50.7%), Four villages only one grand cru 3,558 (55.1%), Saint-Émilion vs Pomerol 2,698 after one day (52.3%), Pouillys 2,049 after one day (60.7%), windmill 1,395 (weak). The question vs at 12:10 keeps beating slot A; size-ratio hooks skip more than why hooks. Quizzes 1,078 (study buddy Rhône) to 2,583. stills.py hangs at maxzoom 16.5 (Puligny grand crus): use 15.6. When a big outline covers a smaller one (Sauternes over Barsac, villages over grand crus), paint the small one alone in a second still and composite. pronounce.json: added Bommes, Fargues, Preignac. Burgundy this week: Mon (A), Wed (A), Thu (A). Voices today: af_bella (10:05) then am_fenrir (12:10); tomorrow avoid am_fenrir first. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Friday: 15:05 is What's new. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
