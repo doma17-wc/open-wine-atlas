@@ -2,7 +2,7 @@
   "appId": "com.openwineatlas.app",
   "appName": "Wine Atlas",
   "webDir": "www",
-  "includePlugins": ["@capacitor/app", "@capacitor/browser", "@capacitor/haptics", "@capacitor/keyboard", "@capacitor/push-notifications", "@capacitor/share", "@capacitor/splash-screen", "@capacitor/status-bar"],
+  "includePlugins": ["@capacitor/app", "@capacitor/browser", "@capacitor/haptics", "@capacitor/keyboard", "@capacitor/push-notifications", "@capacitor/share", "@capacitor/splash-screen", "@capacitor/status-bar", "@revenuecat/purchases-capacitor"],
   "server": {
     "androidScheme": "https",
     "allowNavigation": ["www.openwineatlas.com", "openwineatlas.com", "budizvexjzlbzzcmlaey.supabase.co"]

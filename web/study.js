@@ -47,7 +47,7 @@ const save = () => O.saveMY("study");
 // study tools still being tried out (the study plan, practice tests, levels, progress on the map): the atlas owner only
 const preview = () => !!O.studyOpen;
 const planOpen = () => !!(O.plan && O.plan.open);
-const dailyOpen = () => planOpen() || !!O.APP_FREE;   // the apps without Premium have the daily challenge from the start
+const dailyOpen = () => planOpen() || !!O.NATIVE;   // the apps have the daily challenge from the start, with or without Premium
 const premium = () => !planOpen() || !!O.studyOpen;   // before the opening nothing asks for Premium
 const dayStr = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 // full study = signed in with a free account (account.js). owa.auth covers the moment before account.js has loaded the session.
@@ -1558,7 +1558,7 @@ function soonHtml() {
     (!member() && O.plan.phase === "launch"
       ? joinHtml(t_("Open until {day}", { day: O.planDay(O.plan.launch_until) }), t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map.") + " " + t_("All you need is an account."), "study_dash")
       : premiumHtml(t_("Learn it, remember it, be ready for your exam."), t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map."), "study")) + "</section>";
-  if (O.APP_FREE) return "";   // Apple sends back apps that announce what is not there yet
+  if (O.NATIVE) return "";   // Apple sends back apps that announce what is not there yet
   return '<section class="sd sd-soon"><div class="sd-lh"><b>' + t_("Study dashboard") + '</b><span class="xsoon">' + t_("Coming soon") + "</span></div>" +
     "<p>" + t_("Your exam and its date, a plan for each day, timed practice tests, levels and your progress coloured on the map.") + "</p>" +
     '<p class="note">' + t_("It is in private preview with a small group of students. It opens to everyone soon.") + "</p></section>";
