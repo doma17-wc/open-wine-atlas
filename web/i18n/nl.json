@@ -700,7 +700,7 @@
  "My study set": "Mijn studieset",
  "Mâconnais": "Mâconnais",
  "Médoc": "Médoc",
- "Médoc appellation covering five communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "Herkomstbenaming in de Médoc die vijf gemeenten omvat, met meer grands crus classés van 1855 dan elke andere. Château Margaux is de premier grand cru classé. De wijnen staan bekend om hun geurigheid en finesse.",
+ "Médoc appellation covering five villages in four communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "Herkomstbenaming in de Médoc die vijf dorpen in vier gemeenten omvat, met meer grands crus classés van 1855 dan elke andere. Château Margaux is de premier grand cru classé. De wijnen staan bekend om hun geurigheid en finesse.",
  "Médoc commune with three of the five first growths of the 1855 classification: Lafite Rothschild, Latour and Mouton Rothschild. Cabernet Sauvignon on deep gravel gives powerful, long-lived wines.": "Médoc-gemeente met drie van de vijf premiers grands crus classés van de classificatie van 1855: Lafite Rothschild, Latour en Mouton Rothschild. Cabernet Sauvignon op diep grind geeft krachtige wijnen die lang kunnen rijpen.",
  "Name": "Naam",
  "Names as Liv-ex publishes them. The atlas places each wine on the site, appellation or region its record names; the number next to a wine is its LWIN.": "Namen zoals Liv-ex ze publiceert. De atlas plaatst elke wijn op de wijngaard, appellatie of regio die het gegeven noemt; het nummer naast een wijn is de LWIN.",
@@ -1958,5 +1958,12 @@
  "No subscription was found for this {store} account.": "Er is geen abonnement gevonden voor dit {store}-account.",
  "Premium is back.": "Premium is weer actief.",
  "This does not stop your Premium subscription: cancel it in the store first.": "Je Premium-abonnement stopt hierdoor niet: zeg het eerst op in de store.",
- "Manage": "Beheren"
+ "Manage": "Beheren",
+ "On the EU register since": "In het EU-register sinds",
+ "The map cannot start: 3D graphics (WebGL) are switched off in this browser. Turn on hardware acceleration in its settings, or try another browser.": "De kaart kan niet starten: 3D-graphics (WebGL) staan uit in deze browser. Zet hardwareversnelling aan in de instellingen of probeer een andere browser.",
+ "The map could not load. Check your connection and reload the page.": "De kaart kon niet worden geladen. Controleer je verbinding en laad de pagina opnieuw.",
+ "The map is taking longer than usual. If nothing appears, reload the page.": "De kaart doet er langer over dan normaal. Verschijnt er niets, laad de pagina dan opnieuw.",
+ "Read about all the places without the map": "Lees over alle plaatsen zonder de kaart",
+ "Suggestions reach the atlas team by email. We check every one against its source.": "Suggesties komen per e-mail bij het atlasteam. We controleren elke suggestie aan de hand van de bron.",
+ "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "Je e-mailprogramma opent met de tekst. Verstuur hem daar. Opent er niets, schrijf dan naar hello@openwineatlas.com."
 }

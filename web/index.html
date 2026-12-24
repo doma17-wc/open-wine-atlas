@@ -425,6 +425,9 @@ form.suggest textarea { min-height: 90px; resize: vertical; }
 /* ---------- loading + attribution + hover tag */
 .loading { position: absolute; left: 50%; bottom: calc(22px + var(--sab)); transform: translateX(-50%); z-index: 5;
   padding: 8px 14px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font: 500 12px var(--f-mono); color: var(--muted); }
+.loading.fail { bottom: auto; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 32px)); box-sizing: border-box; padding: 18px 20px;
+  border-radius: 14px; font: 400 15px/1.5 var(--f-body); color: var(--parchment); }
+.loading.fail p { margin: 0 0 10px; } .loading.fail p:last-child { margin: 0; } .loading.fail a { color: var(--gold); }
 .attrib { position: absolute; right: 16px; bottom: calc(10px + var(--sab)); z-index: 2; font-size: 11px; color: var(--dim);
   max-width: calc(100% - 32px); text-align: right; }
 .attrib button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line2); }
@@ -1264,6 +1267,8 @@ const LANG = { FR: "fr", IT: "it", ES: "es", DE: "de", CH: "de", AT: "de", PT: "
   SI: "sl", CZ: "cs", SK: "sk", BE: "fr", CY: "el", NL: "nl", GB: "en", MT: "en", DK: "da", LU: "fr", US: "en",
   AU: "en", NZ: "en", ZA: "en", CL: "es", AR: "es", BR: "pt", UY: "es", CA: "en", MX: "es", GE: "en", MD: "ro", UA: "en", AM: "en",
   TR: "tr", IL: "en", LB: "en", RS: "en", MK: "en", ME: "en", BA: "en", JP: "en", CN: "en", IN: "en" };
+// countries whose names carry the date of the EU register of protected names
+const EU_REG = new Set("AT BE BG CY CZ DE DK ES FR GB GR HR HU IT LU MT NL PT RO SI SK".split(" "));
 const EUROPE = [[-9.5, 36.2], [17.5, 54.5]];
 const VIEWS = { FR: [[-5.2, 42.3], [8.3, 51.1]], IT: [[6.6, 36.6], [18.6, 47.1]], ES: [[-9.4, 36.0], [3.4, 43.8]],
   DE: [[5.9, 47.3], [15.0, 55.1]], CH: [[5.95, 45.8], [10.5, 47.85]], AT: [[9.5, 46.4], [17.2, 49.0]], PT: [[-9.6, 36.9], [-6.2, 42.2]],
@@ -1277,7 +1282,7 @@ const VIEWS = { FR: [[-5.2, 42.3], [8.3, 51.1]], IT: [[6.6, 36.6], [18.6, 47.1]]
 const SOURCES = {
   inao: { name: "INAO, Délimitation parcellaire des AOC viticoles (2026-08-31)", license: "Licence Ouverte 2.0", url: "https://www.data.gouv.fr/datasets/5aaf6b7ec751df67b0d7a87f" },
   eupdo: { name: "Candiago et al. 2022, A geospatial inventory of regulatory information for wine PDOs in Europe", license: "CC BY 4.0", url: "https://www.nature.com/articles/s41597-022-01513-0" },
-  regup: { name: "Legal texts of the EU, Italy, Spain and the US named on each sheet; outlines from ISTAT, IGN España and the TTB", license: "CC BY 4.0; public domain", url: "https://github.com/doma17-wc/open-wine-atlas/blob/main/pipeline/lists/register_updates.json" },
+  regup: { name: "Legal texts of the EU, Italy, Spain and the US named on each sheet; outlines from ISTAT, IGN España and the TTB", license: "CC BY 4.0; public domain", url: "https://www.openwineatlas.com/licences" },
   rlp: { name: "Landwirtschaftskammer Rheinland-Pfalz, Weinbergsrolle (2021-10-06)", license: "dl-de/by-2-0", url: "https://www.lwk-rlp.de/weinbau/rebflaechen/weinlagen" },
   champ: { name: "Champagne AOC product specification (communes) and the Comité Champagne; échelle des crus ratings; commune outlines from IGN ADMIN EXPRESS (france-geojson)", license: "Licence Ouverte 2.0 (boundaries); CC BY 4.0 (editorial)", url: "https://github.com/doma17-wc/open-wine-atlas/blob/main/pipeline/lists/champagne.json" },
   bxcc: { name: "Official classifications of Bordeaux: 1855 (Médoc, Sauternes and Barsac), Graves 1959, Saint-Émilion 2022; locations from Wikipedia and OpenStreetMap", license: "CC BY 4.0 (editorial); ODbL 1.0 (OpenStreetMap locations)", url: "https://github.com/doma17-wc/open-wine-atlas/blob/main/pipeline/lists/bordeaux_classified.json" },
@@ -1293,7 +1298,7 @@ const SOURCES = {
   geob: { name: "geoBoundaries gbOpen (Runfola et al. 2020): the administrative units named in each country's wine law", license: "Per country: CC BY, ODbL, OGL or public domain (shown on each place)", url: "https://www.geoboundaries.org" },
   wao: { name: "Wine Australia, Wine Geographical Indications Australia (official GI layer)", license: "CC BY 4.0", url: "https://wineaustralia-opendata-wineaustralia.hub.arcgis.com/datasets/2dd4c385f0ed4d109c2e18ae99e819e2" },
   wa: { name: "Wine Australia, Register of Protected GIs (outlines via adynak/WineRegions)", license: "CC BY 4.0 (Wine Australia)", url: "https://www.wineaustralia.com/labelling/register-of-protected-gis-and-other-terms/geographical-indications" },
-  marker: { name: "Open Wine Atlas contributors: location of the namesake town", license: "CC BY 4.0", url: "https://github.com/doma17-wc/open-wine-atlas" },
+  marker: { name: "Open Wine Atlas contributors: location of the namesake town", license: "© Open Wine Atlas", url: "https://www.openwineatlas.com/licences" },
   ne: { name: "Natural Earth 1:10m rivers, lakes, mountain ranges and peaks", license: "Public domain", url: "https://www.naturalearthdata.com" },
   geonames: { name: "GeoNames, towns of 5,000 people or more", license: "CC BY 4.0", url: "https://www.geonames.org" },
   ofm: { name: "OpenFreeMap vector tiles (OpenMapTiles schema, data © OpenStreetMap contributors)", license: "ODbL 1.0 (data), CC BY 4.0 (OpenMapTiles)", url: "https://openfreemap.org" },
@@ -1336,6 +1341,23 @@ function t_(s, vars) {
 const I18N_READY = UILANG === "en" ? Promise.resolve() :
   fetch("i18n/" + UILANG + ".json").then((r) => r.ok ? r.json() : {}).then((d) => { DICT = d || {}; }).catch(() => {});
 document.documentElement.lang = UILANG;
+// The map can fail to start: no 3D graphics (WebGL) in this browser, or the map library did not arrive. Then the page says so
+// and shows the way to the place pages, which work without the map. Before, "Loading the atlas…" stayed for ever.
+function mapFail(why) {
+  const text = { webgl: N_("The map cannot start: 3D graphics (WebGL) are switched off in this browser. Turn on hardware acceleration in its settings, or try another browser."),
+    library: N_("The map could not load. Check your connection and reload the page."),
+    slow: N_("The map is taking longer than usual. If nothing appears, reload the page.") }[why];
+  I18N_READY.then(() => {
+    if (why === "slow" && MAP_STARTED) return;
+    const link = '<a href="https://www.openwineatlas.com/places/">' + t_("Read about all the places without the map") + "</a>";
+    const box = $("loading");
+    box.classList.add("fail"); box.setAttribute("role", "alert"); box.hidden = false;
+    box.innerHTML = "<p>" + esc(t_(text)) + "</p><p>" + link + "</p>";
+    if (why !== "slow") $("tree").innerHTML = '<p class="note ex-wait">' + link + "</p>";
+  });
+}
+let MAP_STARTED = false;
+if (!window.maplibregl || !window.pmtiles) { mapFail("library"); throw new Error("map library missing"); }
 // country names in the interface language (the browser knows them all)
 const REGION_NAMES = (() => { try { return new Intl.DisplayNames([LOCALE], { type: "region" }); } catch (e) { return null; } })();
 function cname(cc) {
@@ -1360,13 +1382,12 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "22efae0fd4";
+const DATA_V = "94990db2b3";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
 const jsUrl = (u) => DATA_V === "dev" ? u : u + "?v=" + DATA_V;
 const QS = new URLSearchParams(location.search);
-const REPO = "https://github.com/doma17-wc/open-wine-atlas";
 // Terrain: Mapterhorn terrarium tiles (national lidar models where open, Copernicus GLO-30 elsewhere)
 const DEM_URL = QS.get("dem") || "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp";
 const DEM_TILE = 512, DEM_MAX = 14;
@@ -1503,7 +1524,8 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // after a change of language the page reloads where it was
 const SAVED_VIEW = (() => { try { const v = JSON.parse(sessionStorage.getItem("owa.view")); sessionStorage.removeItem("owa.view"); return v; } catch (e) { return null; } })();
 const INTRO = startGlobe && !REDUCED && !location.hash.slice(1) && !QS.get("u") && !SAVED_VIEW;
-const map = new maplibregl.Map({
+const startMap = (o) => { try { return new maplibregl.Map(o); } catch (e) { mapFail("webgl"); throw e; } };
+const map = startMap({
   container: "map",
   style: {
     version: 8,
@@ -1520,6 +1542,7 @@ const map = new maplibregl.Map({
   dragRotate: true, pitchWithRotate: true,
 });
 window.__map = map; // handy for debugging in the console
+setTimeout(() => { if (!MAP_STARTED) mapFail("slow"); }, 20000);
 // the left rail covers part of the map on wide screens: give the map that much padding, so the globe, the flat
 // world and every flight are centred in the free part of the screen. Fits add their own padding on top.
 // panel sizes, set by the sidebar and sheet buttons (see "panel sizes" below)
@@ -3996,8 +4019,11 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   if (d.plots > 1) rows.push([N_("Separate plots"), '<span class="num">' + d.plots + "</span>"]);
   if (d.extent_km) rows.push([N_("Extent N–S × E–W"), '<span class="num">' + fmtN(d.extent_km[0], 2) + " × " + fmtN(d.extent_km[1], 2) + " km</span>"]);
   if (d.lat) rows.push([d.outline_quality === "point" ? N_("Location") : N_("Centre"), '<span class="num">' + Math.abs(d.lat).toFixed(4) + "° " + (d.lat < 0 ? "S" : "N") + ", " + Math.abs(d.lon).toFixed(4) + "° " + (d.lon < 0 ? "W" : "E") + "</span>"]);
+  // the EU date is the day the name entered the EU system (1973 for the older French, Italian and German names), often long
+  // after the national law: Margaux is an AOC since 1954. Montpeyroux (2026) carries the date of its French order.
   const reg = d.registered || pd.registered;
-  if (reg) rows.push([N_("Protected since"), '<span class="num">' + esc(String(reg).slice(0, 10)) + "</span>" + (d.registered ? "" : ' <span class="note">' + t_("appellation") + "</span>")]);
+  const euReg = EU_REG.has(p.country) && !((d.registered ? d : pd).refs || []).some(([, u]) => /legifrance/.test(u));
+  if (reg) rows.push([euReg ? N_("On the EU register since") : N_("Protected since"), '<span class="num">' + esc(String(reg).slice(0, 10)) + "</span>" + (d.registered ? "" : ' <span class="note">' + t_("appellation") + "</span>")]);
   if (d.category) rows.push([N_("Wine types"), esc(String(d.category).split(/, |\//).map((x) => t_(x.trim())).join(" · "))]);
   if (!d.wines && !pd.wines) {
     if (d.max_yield_hl_ha) rows.push([N_("Max. yield"), '<span class="num">' + fmtN(d.max_yield_hl_ha, 1) + " hl/ha</span>"]);
@@ -5348,7 +5374,7 @@ async function openSuggest(p) {
     '<div class="sec"><h3>' + t_("Recent suggestions") + '</h3><div class="queue" id="queue"><span class="note">' + t_("Loading…") + '</span></div></div>');
   const db = WEB ? null : await getDb();
   const queue = $("queue");
-  if (WEB) { queue.innerHTML = '<span class="note">' + t_("Suggestions open as a GitHub issue, where anyone can follow the review.") + ' <a href="' + REPO + '/issues" target="_blank" rel="noopener">' + t_("See open suggestions") + '</a>.</span>'; }
+  if (WEB) { queue.innerHTML = '<span class="note">' + t_("Suggestions reach the atlas team by email. We check every one against its source.") + '</span>'; }
   else if (!db) { queue.innerHTML = '<span class="note">' + t_("Suggestions are stored when you open the atlas signed in to Claude. You can still copy your text and send it to the maintainers.") + '</span>'; }
   else {
     const unsub = db.collection("suggestions").orderBy("at", "desc").limit(8).onSnapshot((snap) => {
@@ -5364,9 +5390,9 @@ async function openSuggest(p) {
     const doc = { place: $("s-place").value.trim(), kind: $("s-kind").value, text: $("s-text").value.trim(), source: $("s-src").value.trim(),
       placeId: p ? p.id : "", at: new Date().toISOString(), status: "open" };
     if (WEB) {
-      const body = "**Place:** " + doc.place + (doc.placeId ? " (`" + doc.placeId + "`)" : "") + "\n**Type:** " + doc.kind + "\n\n" + doc.text + "\n\n**Source:** " + (doc.source || "none given");
-      window.open(REPO + "/issues/new?labels=suggestion&title=" + encodeURIComponent(doc.kind + ": " + doc.place) + "&body=" + encodeURIComponent(body), "_blank", "noopener");
-      msg.textContent = t_("GitHub opens in a new tab. Check the text and submit the issue there.");
+      const body = "Place: " + doc.place + (doc.placeId ? " (" + doc.placeId + ")" : "") + "\nType: " + doc.kind + "\n\n" + doc.text + "\n\nSource: " + (doc.source || "none given");
+      location.href = "mailto:hello@openwineatlas.com?subject=" + encodeURIComponent(doc.kind + ": " + doc.place) + "&body=" + encodeURIComponent(body);
+      msg.textContent = t_("Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.");
       return;
     }
     if (!db) { msg.textContent = t_("Not saved: this view has no shared storage. Copy your text and send it to the maintainers."); return; }
@@ -6603,6 +6629,8 @@ document.addEventListener("keydown", (e) => {
 // the interface texts as soon as the language file is in
 I18N_READY.then(() => { localizeConsts(); applyStatic(); renderLangMenu(); });
 map.on("load", async () => {
+  MAP_STARTED = true;
+  $("loading").classList.remove("fail"); $("loading").removeAttribute("role");
   try {
     await I18N_READY;
     showLoading(t_("Loading the atlas…"));

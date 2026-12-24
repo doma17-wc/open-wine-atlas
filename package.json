@@ -2,7 +2,7 @@
   "name": "open-wine-atlas",
   "private": true,
   "description": "Open Wine Atlas: build tools. The site itself is static (web/).",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "build:web": "python3 web/build_web.py"
   },

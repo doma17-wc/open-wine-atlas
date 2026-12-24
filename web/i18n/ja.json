@@ -700,7 +700,7 @@
  "My study set": "学習セット",
  "Mâconnais": "Mâconnais",
  "Médoc": "Médoc",
- "Médoc appellation covering five communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "5つのコミューンにまたがるMédocの原産地呼称で、1855年の格付けシャトーの数はどこよりも多く、Château Margauxが第1級です。ワインは香りの高さと繊細さで知られます。",
+ "Médoc appellation covering five villages in four communes, with more classified growths from 1855 than any other. Château Margaux is the first growth. The wines are known for fragrance and finesse.": "4つのコミューンにある5つの村にまたがるMédocの原産地呼称で、1855年の格付けシャトーの数はどこよりも多く、Château Margauxが第1級です。ワインは香りの高さと繊細さで知られます。",
  "Médoc commune with three of the five first growths of the 1855 classification: Lafite Rothschild, Latour and Mouton Rothschild. Cabernet Sauvignon on deep gravel gives powerful, long-lived wines.": "1855年の格付けの第1級5つのうち3つ、Lafite Rothschild、Latour、Mouton Rothschildを擁するMédocのコミューン。深い砂利質土壌のCabernet Sauvignonが、力強く長命なワインを生みます。",
  "Name": "名前",
  "Names as Liv-ex publishes them. The atlas places each wine on the site, appellation or region its record names; the number next to a wine is its LWIN.": "名称はLiv-exの公開どおりです。アトラスは各ワインを記録に記された畑・アペラシオン・地域に配置しています。ワインの横の番号はLWINです。",
@@ -1958,5 +1958,12 @@
  "No subscription was found for this {store} account.": "この{store}アカウントのサブスクリプションは見つかりませんでした。",
  "Premium is back.": "Premiumが復元されました。",
  "This does not stop your Premium subscription: cancel it in the store first.": "これだけではPremiumの登録は停止されません。先にストアで解約してください。",
- "Manage": "管理"
+ "Manage": "管理",
+ "On the EU register since": "EU登録日",
+ "The map cannot start: 3D graphics (WebGL) are switched off in this browser. Turn on hardware acceleration in its settings, or try another browser.": "地図を開始できません。このブラウザでは3Dグラフィックス（WebGL）が無効です。設定でハードウェアアクセラレーションを有効にするか、別のブラウザをお試しください。",
+ "The map could not load. Check your connection and reload the page.": "地図を読み込めませんでした。接続を確認し、ページを再読み込みしてください。",
+ "The map is taking longer than usual. If nothing appears, reload the page.": "地図の読み込みに時間がかかっています。何も表示されない場合は、ページを再読み込みしてください。",
+ "Read about all the places without the map": "地図なしですべての場所の情報を読む",
+ "Suggestions reach the atlas team by email. We check every one against its source.": "ご提案はメールでアトラスのチームに届きます。すべて出典と照合して確認します。",
+ "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "本文が入った状態でメールソフトが開きます。そこから送信してください。開かない場合は hello@openwineatlas.com までご連絡ください。"
 }
