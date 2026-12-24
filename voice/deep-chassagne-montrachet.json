@@ -1,0 +1,118 @@
+{
+ "voice": "af_bella",
+ "lang": "en-us",
+ "tool": "social/tools/autopilot/voice_tts.py + voice_mix.py",
+ "music_duck_db": 6,
+ "lines": [
+  {
+   "t0": 0.15,
+   "t1": 2.39,
+   "segment": [
+    0,
+    3.0
+   ],
+   "text": "Famous for white. Yet a third is red.",
+   "sounds": "fˈeɪməs fɔːɹ wˈaɪt. jˈɛt ɐ θˈɜːd ɪz ɹˈɛd."
+  },
+  {
+   "t0": 3.35,
+   "t1": 7.76,
+   "segment": [
+    3.1,
+    8.2
+   ],
+   "text": "Three hundred fifty five hectares, named for Montrachet in eighteen seventy eight.",
+   "sounds": "θɹˈiː hˈʌndɹɪd fˈɪfti fˈaɪv hˈɛktɛɹz, nˈeɪmd fɔːɹ mˌɔːnɹæʃˈeɪ ɪn ˈeɪtiːn sˈɛvənti ˈeɪt."
+  },
+  {
+   "t0": 8.45,
+   "t1": 11.1,
+   "segment": [
+    8.3,
+    12.0
+   ],
+   "text": "Thirty five percent of the vines are Pinot Noir.",
+   "sounds": "θˈɜːɾi fˈaɪv pɚsˈɛnt ʌvðə vˈaɪnz ɑːɹ pˌiːnoʊ nwˈɑːɹ."
+  },
+  {
+   "t0": 12.25,
+   "t1": 15.43,
+   "segment": [
+    12.1,
+    15.85
+   ],
+   "text": "Five thousand three hundred hectolitres of red a year.",
+   "sounds": "fˈaɪv θˈaʊzənd θɹˈiː hˈʌndɹɪd hˈɛktəlˌiːɾɚz ʌv ɹˈɛd ɐ jˈɪɹ."
+  },
+  {
+   "t0": 16.15,
+   "t1": 19.67,
+   "segment": [
+    16.0,
+    20.4
+   ],
+   "text": "Three grands crus, all white. Two are shared with Puligny.",
+   "sounds": "θɹˈiː ɡɹˈɑːn kɹˈuː, ˈɔːl wˈaɪt. tˈuː ɑːɹ ʃˈɛɹd wɪð puːliːnjˈiː."
+  },
+  {
+   "t0": 20.65,
+   "t1": 24.39,
+   "segment": [
+    20.5,
+    24.9
+   ],
+   "text": "Criots-Bâtard-Montrachet, the smallest, lies wholly in Chassagne.",
+   "sounds": "kɹijˈoʊ bætˈɑːɹ mˌɔːnɹæʃˈeɪ, ðə smˈɔːlɪst, lˈaɪz hˈoʊli ˈɪn ʃæsˈɑːnj."
+  },
+  {
+   "t0": 25.25,
+   "t1": 29.53,
+   "segment": [
+    25.1,
+    30.5
+   ],
+   "text": "Its limestone is cut as stone above the village. The soils drain well.",
+   "sounds": "ɪts lˈaɪmstoʊn ɪz kˈʌt æz stˈoʊn əbˌʌv ðə vˈɪlɪdʒ. ðə sˈɔɪlz dɹˈeɪn wˈɛl."
+  },
+  {
+   "t0": 30.85,
+   "t1": 34.64,
+   "segment": [
+    30.7,
+    36.5
+   ],
+   "text": "From April to October, the mean is sixteen point seven degrees.",
+   "sounds": "fɹʌm ˈeɪpɹəl tʊ ɑːktˈoʊbɚ, ðə mˈiːn ɪz sˈɪkstiːn pˈɔɪnt sˈɛvən dᵻɡɹˈiːz."
+  },
+  {
+   "t0": 36.85,
+   "t1": 41.56,
+   "segment": [
+    36.7,
+    42.1
+   ],
+   "text": "At least nine thousand vines per hectare. White Chardonnay, red Pinot Noir.",
+   "sounds": "æt lˈiːst nˈaɪn θˈaʊzənd vˈaɪnz pɜː hˈɛktɛɹ. wˈaɪt ʃˌɑːɹdənˈeɪ, ɹˈɛd pˌiːnoʊ nwˈɑːɹ."
+  },
+  {
+   "t0": 42.45,
+   "t1": 46.17,
+   "segment": [
+    42.3,
+    51.5
+   ],
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "sounds": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt."
+  },
+  {
+   "t0": 51.75,
+   "t1": 56.26,
+   "segment": [
+    51.6,
+    56.7
+   ],
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "sounds": "stˈʌdi ɪɾ æt ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm. fˈɑːloʊ fɚðə nˈɛkst dˈiːp dˈaɪv."
+  }
+ ]
+}

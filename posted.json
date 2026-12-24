@@ -1097,6 +1097,24 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
     "Open Wine Atlas web/data/details-fr.json"
    ]
+  },
+  {
+   "slug": "deep-chassagne-montrachet",
+   "place": "Chassagne-Montrachet",
+   "slot": "2026-12-24T17:50+01:00",
+   "hook": "Famous for white. A third is red.",
+   "classic": true,
+   "style": "Grands crus tinted gold (Montrachet, Bâtard, Criots) on a cream Chassagne outline, Puligny outlined; 2.2 s flat top-down pull-back with a 30 degree turn from the grands crus out to the whole appellation (zoom 14.2 to 12.95, no globe, labels off), hook and title from frame 0; layers Place, Colour, Grands crus, Stone, Climate, Rules (new Colour layer second answers the hook: 35% Pinot Noir, white vs red production compare chart; new Stone layer on the calcaire de Chassagne quarry; Sun dropped, Rain folded into Climate); colour shot flies NNE pitched 44-50 from the southern premiers crus to Montrachet; 3D slow orbit terrain 2.4 round the grands crus from the east, bearing 236 to 298, pitch 62-66; stone shot looking W at the slope above the village with Slope; climate flat zoom out to the Savigny marker, mean temperature months chart; rules shot over the south with Aspect; quiz on a calm wide flat shot; 56.7 s; cover from the 3D orbit; music warm seed 80 (waltz); voice af_bella (female, en-us), music ducked 6 dB under voice.",
+   "music": "waltz",
+   "voice": "af_bella",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-2053759767355965036",
+   "sources": [
+    "INAO product specification Chassagne-Montrachet (EU PDO-FR-A1021)",
+    "INAO product sheet",
+    "BIVB",
+    "Météo-France normals 1991-2020 (Savigny-lès-Beaune)",
+    "Open Wine Atlas (INAO geodata)"
+   ]
   }
  ]
 }

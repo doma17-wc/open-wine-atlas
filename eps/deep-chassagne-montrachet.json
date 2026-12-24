@@ -1,0 +1,672 @@
+{
+ "slug": "deep-chassagne-montrachet",
+ "id": "fr-inao-a154",
+ "duration": 56.7,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "warm",
+  80
+ ],
+ "markers": [
+  {
+   "lng": 4.73787,
+   "lat": 46.94478,
+   "label": "Montrachet",
+   "shots": [
+    2,
+    3
+   ]
+  },
+  {
+   "lng": 4.8367,
+   "lat": 47.0561,
+   "label": "Savigny-lès-Beaune · 246 m",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "hl": [
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-a154",
+   "color": "#f6eedd",
+   "fill": 0.07,
+   "line": 1.6,
+   "shots": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-a207",
+   "color": "#efc96f",
+   "fill": 0.65,
+   "line": 1.5,
+   "shots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-a130",
+   "color": "#efc96f",
+   "fill": 0.65,
+   "line": 1.5,
+   "shots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-a178",
+   "color": "#efc96f",
+   "fill": 0.65,
+   "line": 1.5,
+   "shots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "source": "fr-dijon",
+   "id": "fr-inao-a219",
+   "color": "#f6eedd",
+   "fill": 0.0,
+   "line": 1.0,
+   "shots": [
+    1,
+    3
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "open",
+   "dur": 2.2,
+   "fps": 15,
+   "pad": {
+    "top": 380,
+    "bottom": 140
+   },
+   "cam": [
+    [
+     0,
+     4.7385,
+     46.9435,
+     14.2,
+     -30,
+     0
+    ],
+    [
+     2.2,
+     4.7313,
+     46.9345,
+     12.95,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.0,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     4.7313,
+     46.9345,
+     12.95,
+     0,
+     0
+    ],
+    [
+     7.0,
+     4.73,
+     46.9335,
+     12.6,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "colour",
+   "dur": 8.2,
+   "fps": 10,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     4.717,
+     46.927,
+     14.1,
+     18,
+     44
+    ],
+    [
+     8.2,
+     4.733,
+     46.9395,
+     14.3,
+     28,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "crus3d",
+   "dur": 9.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 420
+   },
+   "cam": [
+    [
+     0,
+     4.7345,
+     46.9405,
+     13.95,
+     236,
+     62
+    ],
+    [
+     9.6,
+     4.7345,
+     46.9405,
+     14.1,
+     298,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.4
+  },
+  {
+   "name": "stone",
+   "dur": 6.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     4.7265,
+     46.9355,
+     14.4,
+     286,
+     44
+    ],
+    [
+     6.0,
+     4.7265,
+     46.9355,
+     14.6,
+     270,
+     50
+    ]
+   ],
+   "layers": {
+    "slope": true,
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "climate",
+   "dur": 6.6,
+   "fps": 10,
+   "pad": {
+    "top": 250,
+    "bottom": 600
+   },
+   "cam": [
+    [
+     0,
+     4.7313,
+     46.9345,
+     12.6,
+     0,
+     0
+    ],
+    [
+     6.6,
+     4.79,
+     47.0,
+     10.4,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rules",
+   "dur": 6.2,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     4.7195,
+     46.925,
+     14.5,
+     300,
+     42
+    ],
+    [
+     6.2,
+     4.7195,
+     46.925,
+     14.75,
+     316,
+     48
+    ]
+   ],
+   "layers": {
+    "aspect": true,
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.4,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.7313,
+     46.9345,
+     12.8,
+     0,
+     0
+    ],
+    [
+     14.4,
+     4.7313,
+     46.9345,
+     13.0,
+     6,
+     8
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.0,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Chassagne-<br>Montrachet",
+   "sub": "Famous for white.<br>A third is red."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.1,
+   "t1": 42.2,
+   "items": [
+    "Place",
+    "Colour",
+    "Grands crus",
+    "Stone",
+    "Climate",
+    "Rules"
+   ],
+   "spans": [
+    [
+     3.1,
+     8.2
+    ],
+    [
+     8.2,
+     15.9
+    ],
+    [
+     15.9,
+     25.0
+    ],
+    [
+     25.0,
+     30.6
+    ],
+    [
+     30.6,
+     36.6
+    ],
+    [
+     36.6,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.2,
+   "t1": 5.6,
+   "kicker": "Layer 1 · The place",
+   "n": "355",
+   "u": "ha",
+   "c": "of appellation land in two communes: Chassagne-Montrachet and Remigny.",
+   "src": "Open Wine Atlas (INAO geodata) · INAO",
+   "count": {
+    "v": 354.9,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 5.7,
+   "t1": 8.1,
+   "kicker": "Layer 1 · The place",
+   "n": "1878",
+   "u": "",
+   "c": "Chassagne adds the name of its most famous cru, Montrachet. Today: 55 premiers crus.",
+   "src": "INAO · BIVB"
+  },
+  {
+   "kind": "card",
+   "t0": 8.3,
+   "t1": 12.0,
+   "kicker": "Layer 2 · Colour",
+   "n": "35",
+   "u": "%",
+   "c": "of the vines are Pinot Noir. The north of the commune, by Montrachet, is given to white.",
+   "src": "INAO product specification",
+   "count": {
+    "v": 35,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 12.1,
+   "t1": 15.85,
+   "kicker": "Layer 2 · Colour",
+   "n": "5,300",
+   "u": "hl",
+   "c": "of red a year, against about 10,400&nbsp;hl of white: one bottle in three is red.",
+   "src": "INAO product specification (2008)",
+   "count": {
+    "v": 5300,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "nt": "Average yearly production · hl",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "White",
+      "v": 10400,
+      "d": 0
+     },
+     {
+      "label": "Red",
+      "v": 5300,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 16.0,
+   "t1": 20.4,
+   "kicker": "Layer 3 · Grands crus",
+   "n": "3",
+   "u": "grands crus",
+   "c": "all white. Montrachet and Bâtard-Montrachet are shared with Puligny.",
+   "src": "INAO · Open Wine Atlas",
+   "count": {
+    "v": 3,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 20.5,
+   "t1": 24.9,
+   "kicker": "Layer 3 · Grands crus",
+   "n": "1.6",
+   "u": "ha",
+   "c": "Criots-Bâtard-Montrachet, the smallest, lies wholly in Chassagne.",
+   "src": "Open Wine Atlas (INAO geodata)",
+   "count": {
+    "v": 1.6,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "nt": "Whole grand cru · ha",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Bâtard-Montrachet",
+      "v": 11.8,
+      "d": 1
+     },
+     {
+      "label": "Montrachet",
+      "v": 8.0,
+      "d": 1
+     },
+     {
+      "label": "Criots-Bâtard-Montrachet",
+      "v": 1.6,
+      "d": 1
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 25.1,
+   "t1": 30.5,
+   "kicker": "Layer 4 · Stone",
+   "n": "Calcaire de Chassagne",
+   "u": "",
+   "c": "a limestone cut as marble-like stone in a quarry above the village. The soils are thin and drain well.",
+   "src": "INAO product specification"
+  },
+  {
+   "kind": "card",
+   "t0": 30.7,
+   "t1": 36.5,
+   "kicker": "Layer 5 · Climate",
+   "n": "16.7",
+   "u": "°C",
+   "c": "mean from April to October at Savigny-lès-Beaune, 246&nbsp;m. Rain: 753&nbsp;mm a year.",
+   "src": "Météo-France normals 1991–2020",
+   "count": {
+    "v": 16.74,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "months",
+    "a": [
+     3.1,
+     4.25,
+     8.2,
+     11.45,
+     15.45,
+     19.15,
+     21.2,
+     20.9,
+     16.8,
+     12.25,
+     6.85,
+     3.7
+    ],
+    "max": 25,
+    "bands": [],
+    "hot": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Savigny-lès-Beaune 246&nbsp;m &nbsp;·&nbsp; mean °C"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 36.7,
+   "t1": 42.1,
+   "kicker": "Layer 6 · Rules",
+   "n": "9,000",
+   "u": "vines/ha",
+   "c": "at least. White: Chardonnay, Pinot Blanc. Red: Pinot Noir, with some white grapes allowed.",
+   "src": "INAO rules (cahier des charges)",
+   "count": {
+    "v": 9000,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 42.3,
+   "t1": 45.3,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "Which grand cru lies wholly in Chassagne?<br>A&nbsp;&nbsp;Chevalier-Montrachet<br>B&nbsp;&nbsp;Criots-Bâtard-Montrachet<br>C&nbsp;&nbsp;Bienvenues-Bâtard-Montrachet",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 45.4,
+   "t1": 48.4,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "About what share of Chassagne's vines is Pinot Noir?<br>A&nbsp;&nbsp;5%<br>B&nbsp;&nbsp;35%<br>C&nbsp;&nbsp;70%",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 48.5,
+   "t1": 51.5,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "How many premiers crus does Chassagne have?<br>A&nbsp;&nbsp;17<br>B&nbsp;&nbsp;31<br>C&nbsp;&nbsp;55",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 51.6,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Chassagne-<br>Montrachet",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for each wine place",
+   "next": "Follow for the next one: Saint-Joseph",
+   "srcs": "Sources: INAO · BIVB · Météo-France normals 1991–2020 · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Chassagne-Montrachet",
+  "size": 118,
+  "sub": "Famous for white.<br>A third is red."
+ }
+}
