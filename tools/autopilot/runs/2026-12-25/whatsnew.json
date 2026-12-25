@@ -1,0 +1,7 @@
+{"slides": [
+ {"kind": "cover", "eyebrow": "19 to 25 December 2026", "title": "What's new in the Atlas", "text": "Three changes you can use today.", "shots": ["margaux-eu.png"]},
+ {"kind": "shots", "eyebrow": "1 · Distance to the sea", "title": "Margaux is 43 km from the sea", "text": "Measured to the open coast. The Gironde shore no longer counts as sea.", "shots": ["margaux-sea.png"], "crop": [578]},
+ {"kind": "shots", "eyebrow": "2 · EU register", "title": "When a name entered the EU register", "text": "European names now show that date on their sheet.", "shots": ["margaux-eu.png"], "crop": [578]},
+ {"kind": "shots", "eyebrow": "3 · Suggest a correction", "title": "Seen a mistake? Tell us", "text": "Suggestions reach the atlas team by email. We check each one against its source.", "shots": ["suggest.png"], "crop": [80]},
+ {"kind": "end", "eyebrow": "Open Wine Atlas", "title": "See what's new", "list": ["Distance to the open sea", "EU register dates", "Corrections by email"], "url": "openwineatlas.com"}
+]}

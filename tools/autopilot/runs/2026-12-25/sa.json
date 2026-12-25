@@ -1,0 +1,6 @@
+{"base":"dark","w":1080,"h":1920,"first":"fr-champ-51613","nocrus":true,
+ "shots":[
+  {"name":"a0","bbox":[4.0918,49.1197,4.1932,49.214],"pad":{"top":640,"bottom":260,"left":90,"right":90},"maxzoom":14,"gold":["fr-champ-51338","fr-champ-51613","fr-champ-51614","fr-champ-51536"],"red":[]},
+  {"name":"a1","bbox":[4.0918,49.1197,4.1932,49.214],"pad":{"top":640,"bottom":260,"left":90,"right":90},"maxzoom":14,"gold":["fr-champ-51338","fr-champ-51614","fr-champ-51536"],"red":["fr-champ-51613"]}
+ ],
+ "pts":{"ma":[4.109,49.16],"vz":[4.1399,49.1642],"vy":[4.1659,49.1512],"si":[4.1404,49.1962]}}

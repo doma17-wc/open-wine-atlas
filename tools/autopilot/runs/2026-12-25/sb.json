@@ -1,0 +1,5 @@
+{"base":"light","w":1080,"h":1920,"first":"fr-inao-a119","nocrus":true,
+ "shots":[
+  {"name":"b0","bbox":[0.7136,47.3502,0.9411,47.503],"pad":{"top":700,"bottom":300,"left":80,"right":80},"maxzoom":13,"gold":["fr-inao-a119"],"red":["fr-inao-a94"]}
+ ],
+ "pts":{"vo":[0.80,47.45],"mo":[0.88,47.374],"loire":[0.80,47.395]}}

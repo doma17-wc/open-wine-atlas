@@ -502,7 +502,53 @@ async def s_conneaut(pg, a):
     await _sheet(pg, "us-ava-conneaut_creek", 8000)
 
 
+async def _sheet_row(pg, pid, text, off=180):
+    """A place sheet, expanded, scrolled so the row whose label starts with `text` sits `off` px below the top of the sheet."""
+    await _sheet(pg, pid, 8000)
+    btn = pg.locator('button[aria-label="Expand"]:visible').first
+    if await btn.count():
+        await btn.click()
+        await pg.wait_for_timeout(1200)
+    await pg.evaluate("""([t, off]) => { const b = document.getElementById('sh-body');
+        const e = [...b.querySelectorAll('th, td, dt, div, span')].find(x => x.children.length === 0 && x.innerText.trim().startsWith(t));
+        if (!e) throw new Error('no row ' + t);
+        b.scrollTop += e.getBoundingClientRect().top - b.getBoundingClientRect().top - off; }""", [text, off])
+    await pg.wait_for_timeout(1500)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(600)
+
+
+async def s_margaux_sea(pg, a):
+    await _sheet_row(pg, "fr-inao-a52", "To the sea")
+
+
+async def s_margaux_eu(pg, a):
+    await _sheet_row(pg, "fr-inao-a52", "On the EU register since", 30)
+
+
+async def s_vouvray_eu(pg, a):
+    await _sheet_row(pg, "fr-inao-a119", "On the EU register since")
+
+
+async def s_suggest(pg, a):
+    """The Suggest a correction form of a place sheet (Margaux), with the note on how suggestions reach the team."""
+    await _sheet(pg, "fr-inao-a52", 8000)
+    await pg.evaluate("() => document.getElementById('suggestHere').click()")
+    await pg.wait_for_timeout(2000)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(600)
+
+
+async def s_verzenay_top(pg, a):
+    await _sheet(pg, "fr-champ-51613", 8000)
+
+
 SCENES = {
+    "margaux-sea": ("Place sheet: Margaux, distance to the sea (open coast, Dec 2026)", None, s_margaux_sea),
+    "margaux-eu": ("Place sheet: Margaux, on the EU register since", None, s_margaux_eu),
+    "vouvray-eu": ("Place sheet: Vouvray, on the EU register since", None, s_vouvray_eu),
+    "suggest": ("Suggest a correction form (Margaux), by email", None, s_suggest),
+    "verzenay-top": ("Place sheet: Verzenay grand cru village, top", None, s_verzenay_top),
     "hengst-top": ("Place sheet: Alsace grand cru Hengst", None, s_hengst_top),
     "hengst-wines": ("Place sheet: Hengst, wines in the specification (white and red)", None, s_hengst_wines),
     "canelli": ("Place sheet: Canelli DOCG", None, s_canelli),

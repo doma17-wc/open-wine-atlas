@@ -11845,5 +11845,184 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "midnight navy page, faded navy map of reel A, gold kicker, runs/2026-12-25/stories.py",
+  "title": "Champagne reel teaser: A lighthouse in the vines. Why? Sub: A Champagne grand cru. Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Verzenay"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "1568751505725539678",
+  "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Champagne",
+  "title": "Sparkling quiz: Christmas bubbles. Get all 4?",
+  "hook": "Christmas bubbles. Get all 4?",
+  "places": [
+   "Champagne"
+  ],
+  "question_keys": [
+   "sparkling-sweet-fortified-traditional#q14",
+   "sparkling-sweet-fortified-traditional#q2",
+   "sparkling-sweet-fortified-traditional#q15",
+   "sparkling-sweet-fortified-traditional#q10"
+  ],
+  "experiment": "EXPERIMENT: first quiz from the Sparkling, sweet and fortified path, Christmas hook",
+  "metricool_uuid": "2442410724287203691",
+  "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "question cluster",
+  "style": "NEW LOOK: midnight navy recoloured dark map full bleed, flat gold commune outlines with navy dividing lines, Verzenay wine red, centred text on top with gold kicker brand line, gold name chips at commune centres; runs/2026-12-25/reel_a.py; hook 3.4, villages 5.96, Verzenay 6.46, answer 5.9, member 3.3 s; preset japan seed 118, music: waltz, 25.4 s",
+  "title": "A lighthouse in the vines. Why? (Montagne de Reims grand crus Mailly-Champagne, Verzenay, Verzy, Sillery, all échelle 100%, details-fr.json; Verzenay 418.4 ha vines (UMC); Pinot Noir and north-facing slopes at Verzenay: study.json north-france-champagne-region#q14; the Phare de Verzenay: own knowledge, said only as an advert for Champagne built over a century ago)",
+  "hook": "A lighthouse in the vines. Why?",
+  "places": [
+   "Mailly-Champagne",
+   "Verzenay",
+   "Verzy",
+   "Sillery"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: Champagne on Christmas Day, landmark story hook (lighthouse) as a why question",
+  "metricool_uuid": "-8416485482800922612",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW LAYOUT: cream paper page, light INAO parcel map full bleed below, left-aligned dark text on top, wine red brand line, Vouvray ochre and Montlouis wine red parcel fills, white-text chips, blue italic river names Loire and Cher; runs/2026-12-25/reel_b.py; hook 3.41, grape 6.42, river 6.11, answer 7.49, member 3.39 s; preset south seed 120, music: ambient, 27.2 s",
+  "title": "Same grape. Same river. Two names. Why? (Vouvray 3,280.5 ha north bank, Montlouis-sur-Loire 1,502.9 ha south bank between Loire and Cher, details-fr.json; both Chenin Blanc dry to sweet and sparkling, sandier soils and lighter wines in Montlouis: study.json north-france-loire-centre lesson text)",
+  "hook": "Same grape. Same river. Two names. Why?",
+  "places": [
+   "Vouvray",
+   "Montlouis-sur-Loire"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "4102151075930392636",
+  "voice": "am_michael"
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-3621103245475559283",
+  "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "15:05",
+  "type": "post",
+  "format": "whats-new",
+  "style": "render.py feature, 5 slides, crop 578 and 80; new shots.py scenes margaux-sea, margaux-eu, suggest, verzenay-top (also vouvray-eu, unused: offline vineyard note)",
+  "title": "What's new in the Atlas: distance to the open sea (Margaux 43 km, was 2.3), On the EU register since, corrections by email (PR #91, 23 Dec)",
+  "hook": "What's new in the Atlas",
+  "places": [
+   "Margaux"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-3371120591056712770",
+  "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: which grand cru lies on the Côte des Blancs (answer C, Le Mesnil-sur-Oger, given on the 20:20 story), with yesterday's Côt answer (A, Malbec) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-champagne-region#q9"
+  ],
+  "experiment": "",
+  "metricool_uuid": "2240388951125214520",
+  "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, gold rounded frame, shots.py verzenay-top (map and sheet head), ties to reel A",
+  "title": "Inside the Atlas story: 'Tap any Champagne grand cru.' (Verzenay place sheet)",
+  "hook": "",
+  "places": [
+   "Verzenay"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-2356541444370577126",
+  "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: Prosecco UNESCO landscape 2019 (answer A, Conegliano and Valdobbiadene hills, still to show), with the Le Mesnil answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "sparkling-sweet-fortified-tank#q9"
+  ],
+  "experiment": "",
+  "metricool_uuid": "4669467447493282257",
+  "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 462 confirmed (460 on 24 Dec, +2). Followers 8,762 on 2026-12-24 (8,703 on 23 Dec, +59; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-25",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Prosecco UNESCO answer (A, Conegliano and Valdobbiadene hills) still to show. Data 17 to 24 Dec (reels): Sancerre red why 7,725 (skip 50.8%), Montepulciano why 4,891 (50.5%), Saint-Emilion vs Pomerol 3,727 (50.2%, 59 saves), Four villages only one grand cru 3,698, Chambertin two names 4,086, Three Chardonnay villages 2,171 after one day (63.3%), Barsac why 1,916 after one day (64.1%). Slot B why questions on two places keep leading; slot A only-one clusters 1,400 to 3,700. Today recreated the Sancerre pattern (two names facing across the Loire) with Vouvray and Montlouis. Champagne grand cru outlines are whole communes: use vine_area_ha (UMC) and say ha of vines. stills.py flat fill merges neighbouring gold communes: reel_a.py paints the lighter outline pixels navy to keep the borders. Offline shots of place sheets show \"The vineyard map could not be loaded right now\" under Area: crop it out. Burgundy this week: Mon (A), Wed (A), Thu (A). Voices today: bf_emma (10:05) then am_michael (12:10); tomorrow avoid am_michael first. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Size games this week: none (Sat allowed). auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]
