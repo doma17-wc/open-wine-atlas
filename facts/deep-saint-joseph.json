@@ -1,0 +1,194 @@
+{
+ "slug": "deep-saint-joseph",
+ "place": "Saint-Joseph",
+ "atlas_id": "fr-inao-a284",
+ "made": "2026-12-25",
+ "hook": {
+  "text": "Why is it 60 km long?",
+  "source": "INAO spec X.1.a: 'Le vignoble s'étend sur 60 kilomètres environ, selon un axe nord-sud surplombant le Rhône'; answer in X.1.b: 1956 six communes around Tournon, 1969 'étendue à 20 autres communes ... jusqu'au territoire de l'AOC Condrieu, au nord'",
+  "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf",
+  "note": "Atlas outline extent 57.7 km; Inter Rhône says about 50 km. On screen the INAO figure is used, labelled as such."
+ },
+ "topical": "No dated event used; Rhône study path. Released on 25 December.",
+ "station": {
+  "name": "Romans",
+  "id": "26281001",
+  "height_m": 156,
+  "lat": 45.05,
+  "lon": 4.9986,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
+  "precip_mm": [
+   52.3,
+   41.8,
+   51.5,
+   72.9,
+   83.7,
+   66.1,
+   59,
+   68.8,
+   104.4,
+   115.8,
+   106,
+   54.4
+  ],
+  "note": "Values from facts/deep-crozes-hermitage.json (same official fiche). Near the south end of the appellation, 13 km east of Tournon across the Rhône. No sunshine at this station."
+ },
+ "comparison_station": {
+  "name": "Lyon-Bron",
+  "id": "69029001",
+  "height_m": 202,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_69029001.pdf",
+  "precip_mm": [
+   49.8,
+   41.6,
+   49.4,
+   68.9,
+   80.9,
+   74.1,
+   67.4,
+   65.5,
+   82.5,
+   99.8,
+   87.2,
+   53.7
+  ],
+  "note": "Values from facts/deep-cote-rotie.json"
+ },
+ "derived": {
+  "rain_year_romans": 876.7,
+  "rain_year_lyon": 820.8,
+  "romans_son_rain": 326.2,
+  "romans_son_share_pct": 37.2,
+  "romans_wettest_month": "October 115.8 mm",
+  "km_romans_to_tournon": 13.1,
+  "area_halving": "6800 -> 3400 ha (INAO), atlas area_ha 3436.9",
+  "code": "python: sums of monthly values; haversine for km"
+ },
+ "claims": [
+  {
+   "claim": "about 60 km north to south",
+   "value": 60,
+   "source": "INAO spec X.1.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "right (west) bank of the Rhône, between Condrieu (north) and Saint-Péray/Cornas (south)",
+   "source": "INAO spec X.1.a; study.json lesson",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "26 communes: 23 Ardèche, 3 Loire",
+   "value": 26,
+   "source": "INAO spec IV.1 and X.1.a; atlas communes list",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "1,504 ha in production in 2025",
+   "value": 1504,
+   "source": "Inter Rhône key figures 2025",
+   "url": "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-saint-joseph"
+  },
+  {
+   "claim": "AOC recognised by decree of 15 June 1956, on 6 communes around Tournon",
+   "value": 1956,
+   "source": "INAO spec I and X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "named after a lieu-dit (vineyard) of Tournon; used by the Jesuits of Tournon from the 17th century",
+   "source": "INAO spec X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "1969: extended to 20 more communes, up to the Condrieu AOC in the north",
+   "value": 1969,
+   "source": "INAO spec X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "altitude 111 to 394 m",
+   "value": [
+    111,
+    394
+   ],
+   "source": "Open Wine Atlas terrain e",
+   "url": "web/data/details-fr.json (fr-inao-a284)"
+  },
+  {
+   "claim": "very steep slopes, narrow terraces",
+   "source": "INAO spec X: 'une topographie de très fortes pentes', 'terrasses étroites'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "1980s revision halved the delimited area from 6,800 to 3,400 ha, bringing vines back to the slopes",
+   "value": [
+    6800,
+    3400
+   ],
+   "source": "INAO spec X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "bedrock 67% metamorphic (schist, gneiss), 25% granite",
+   "value": [
+    67,
+    25
+   ],
+   "source": "Open Wine Atlas bedrock",
+   "url": "web/data/details-fr.json (fr-inao-a284)"
+  },
+  {
+   "claim": "gneiss and micaschist; porphyroid granite at Glun and Mauves; Syrah on warm, often crumbly soils",
+   "source": "INAO spec X.1.a: 'granites porphyroïdes des communes de Glun et de Mauves'; 'sols ... chauds, souvent friables (gore, micaschistes)'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "877 mm rain a year at Romans; 821 mm at Lyon-Bron; wettest month October, autumn wettest season",
+   "value": [
+    876.7,
+    820.8
+   ],
+   "source": "Météo-France normals 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf"
+  },
+  {
+   "claim": "red: Syrah at least 90%, Marsanne and Roussanne accessory; white: Marsanne and Roussanne",
+   "value": 90,
+   "source": "INAO spec V and IX.1.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  },
+  {
+   "claim": "grapes harvested by hand",
+   "source": "INAO spec: 'récoltés manuellement'",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How many communes were in it in 1956? A 6 B 16 C 26",
+   "answer": "A 6",
+   "source": "INAO spec X.1.b"
+  },
+  {
+   "q": "Which bank of the Rhône is it on? A East B West C Both",
+   "answer": "B West",
+   "source": "INAO spec X.1.a"
+  },
+  {
+   "q": "How much Syrah at least in the red? A 85% B 90% C 100%",
+   "answer": "B 90%",
+   "source": "INAO spec IX.1.a"
+  }
+ ],
+ "dropped": [
+  "Sunshine: no sunshine normals at Romans",
+  "Greek planting (Inter Rhône only, not in INAO spec)",
+  "Monastery origin of the name (Inter Rhône only)",
+  "Wikipedia not read (fetch timeout)",
+  "Mauves and Glun not spoken (not in the pronunciation list); they stay on screen"
+ ]
+}

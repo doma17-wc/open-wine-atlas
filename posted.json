@@ -1115,6 +1115,23 @@
     "Météo-France normals 1991-2020 (Savigny-lès-Beaune)",
     "Open Wine Atlas (INAO geodata)"
    ]
+  },
+  {
+   "slug": "deep-saint-joseph",
+   "place": "Saint-Joseph",
+   "slot": "2026-12-25T17:50+01:00",
+   "hook": "Why is it 60 km long?",
+   "classic": true,
+   "style": "Long-strip look: the whole 58 km outline north-up and tinted gold from frame 0 under the hook (flat 2.2 s pull-back, zoom 8.55 to 8.3, no globe, labels off), Condrieu and Cornas tinted at the two ends on the place shot, Chavanay and Tournon markers; layers Place, History, Terrain, Rock, Rain, Rules (History second answers the hook: 1956 six communes around Tournon, 1969 twenty more up to Condrieu; terrain card with the 1980s halving compare chart 6,800 vs 3,400 ha; Sun and Heat dropped); history shot dives from the whole strip into Tournon (zoom 8.05 to 10.7, pitch 0 to 38, fps 15); new 3D tracking shot (terrain 2.2, pitch 60-62) dollying south along the west-bank slopes looking west, bearing 256 to 268; rock shot over Mauves and Glun with Slope; rain flat zoom out east to the Romans marker, months chart Romans vs Lyon-Bron; rules shot over the north near Chavanay with Aspect; quiz on the calm whole strip; 58.4 s; cover from the 3D shot; music south seed 58 (waltz); voice af_heart (female, en-us), one voice line per layer, music -4 dB base, ducked a further 6 dB under voice.",
+   "music": "waltz",
+   "voice": "af_heart",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=2431754815852070779",
+   "sources": [
+    "INAO Saint-Joseph specification (PNO2023)",
+    "Inter Rhône key figures 2025",
+    "Météo-France normals 1991-2020 (Romans, Lyon-Bron)",
+    "Open Wine Atlas"
+   ]
   }
  ]
 }

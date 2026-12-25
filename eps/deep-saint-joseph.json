@@ -1,0 +1,662 @@
+{
+ "slug": "deep-saint-joseph",
+ "id": "fr-inao-a284",
+ "duration": 58.4,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "south",
+  58
+ ],
+ "markers": [
+  {
+   "lng": 4.7272,
+   "lat": 45.4169,
+   "label": "Chavanay",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": 4.8331,
+   "lat": 45.0675,
+   "label": "Tournon",
+   "shots": [
+    1,
+    2
+   ]
+  },
+  {
+   "lng": 4.9986,
+   "lat": 45.05,
+   "label": "Romans · 156 m",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "open",
+   "dur": 2.2,
+   "fps": 15,
+   "pad": {
+    "top": 420,
+    "bottom": 0
+   },
+   "cam": [
+    [
+     0,
+     4.782,
+     45.177,
+     8.55,
+     0,
+     0
+    ],
+    [
+     2.2,
+     4.782,
+     45.177,
+     8.3,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 7.5,
+   "fps": 15,
+   "pad": {
+    "top": 220,
+    "bottom": 460
+   },
+   "cam": [
+    [
+     0,
+     4.782,
+     45.177,
+     8.3,
+     0,
+     0
+    ],
+    [
+     2.0,
+     4.782,
+     45.177,
+     8.0,
+     0,
+     0
+    ],
+    [
+     7.5,
+     4.782,
+     45.177,
+     8.05,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "markers": true,
+    "alt": true,
+    "altOpacity": 0.25
+   },
+   "labels": false
+  },
+  {
+   "name": "history",
+   "dur": 8.4,
+   "fps": 15,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.782,
+     45.177,
+     8.05,
+     0,
+     0
+    ],
+    [
+     3.0,
+     4.83,
+     45.07,
+     10.4,
+     0,
+     24
+    ],
+    [
+     8.4,
+     4.83,
+     45.068,
+     10.7,
+     8,
+     38
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 9.0,
+   "fps": 6,
+   "terrain": 2.2,
+   "pad": {
+    "top": 0,
+    "bottom": 250
+   },
+   "cam": [
+    [
+     0,
+     4.776,
+     45.2,
+     12.2,
+     256,
+     60
+    ],
+    [
+     9.0,
+     4.784,
+     45.14,
+     12.2,
+     268,
+     62
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rock",
+   "dur": 6.2,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.825,
+     45.03,
+     12.0,
+     300,
+     42
+    ],
+    [
+     6.2,
+     4.826,
+     45.034,
+     12.3,
+     314,
+     48
+    ]
+   ],
+   "layers": {
+    "slope": true,
+    "alt": true,
+    "altOpacity": 0.25,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rain",
+   "dur": 6.5,
+   "fps": 10,
+   "pad": {
+    "top": 236,
+    "bottom": 640
+   },
+   "cam": [
+    [
+     0,
+     4.83,
+     45.06,
+     10.9,
+     0,
+     0
+    ],
+    [
+     2.4,
+     4.9,
+     45.06,
+     10.15,
+     0,
+     0
+    ],
+    [
+     6.5,
+     4.9,
+     45.06,
+     10.12,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rules",
+   "dur": 6.3,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 640
+   },
+   "cam": [
+    [
+     0,
+     4.745,
+     45.37,
+     11.9,
+     290,
+     46
+    ],
+    [
+     6.3,
+     4.745,
+     45.372,
+     12.15,
+     304,
+     52
+    ]
+   ],
+   "layers": {
+    "aspect": true,
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 15.8,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.782,
+     45.177,
+     8.3,
+     0,
+     0
+    ],
+    [
+     15.8,
+     4.782,
+     45.177,
+     8.42,
+     -5,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.0,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Saint-Joseph",
+   "sub": "Why is it<br>60&nbsp;km long?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.1,
+   "t1": 42.6,
+   "items": [
+    "Place",
+    "History",
+    "Terrain",
+    "Rock",
+    "Rain",
+    "Rules"
+   ],
+   "spans": [
+    [
+     3.1,
+     8.7
+    ],
+    [
+     8.7,
+     16.7
+    ],
+    [
+     16.7,
+     25.1
+    ],
+    [
+     25.1,
+     30.8
+    ],
+    [
+     30.8,
+     36.8
+    ],
+    [
+     36.8,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.2,
+   "t1": 5.9,
+   "kicker": "Layer 1 · The place",
+   "n": "60",
+   "u": "km",
+   "c": "north to south on the west bank of the Rhône, from Condrieu to Cornas.",
+   "src": "INAO rules: “60 kilomètres environ”",
+   "count": {
+    "v": 60,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 6.0,
+   "t1": 8.6,
+   "kicker": "Layer 1 · The place",
+   "n": "26",
+   "u": "communes",
+   "c": "in the Ardèche and the Loire. 1,504&nbsp;ha in production in 2025.",
+   "src": "INAO rules · Inter Rhône key figures 2025",
+   "count": {
+    "v": 26,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 8.8,
+   "t1": 12.6,
+   "kicker": "Layer 2 · History",
+   "n": "1956",
+   "u": "",
+   "c": "The AOC starts on 6 communes around Tournon, named after one vineyard there.",
+   "src": "INAO rules: decree of 15 June 1956"
+  },
+  {
+   "kind": "card",
+   "t0": 12.7,
+   "t1": 16.5,
+   "kicker": "Layer 2 · History",
+   "n": "1969",
+   "u": "",
+   "c": "20 more communes join, north all the way to Condrieu.",
+   "src": "INAO rules, link to the origin"
+  },
+  {
+   "kind": "card",
+   "t0": 16.8,
+   "t1": 20.8,
+   "kicker": "Layer 3 · Terrain",
+   "n": "394",
+   "u": "m",
+   "c": "at the top. By the Rhône it drops to 111&nbsp;m. Very steep slopes, narrow terraces.",
+   "src": "Open Wine Atlas terrain · INAO rules",
+   "count": {
+    "v": 394,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 20.9,
+   "t1": 25.0,
+   "kicker": "Layer 3 · Terrain",
+   "n": "Halved",
+   "u": "",
+   "c": "In the 1980s the area went from 6,800 to 3,400&nbsp;ha, back onto the slopes.",
+   "src": "INAO rules, link to the origin",
+   "nt": "Delimited area, ha",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Before",
+      "v": 6800
+     },
+     {
+      "label": "After the revision",
+      "v": 3400
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 25.2,
+   "t1": 30.7,
+   "kicker": "Layer 4 · Rock",
+   "n": "67",
+   "u": "%",
+   "c": "metamorphic rock: gneiss and schist. Granite: 25%, around Mauves and Glun.",
+   "src": "Open Wine Atlas bedrock · INAO rules",
+   "count": {
+    "v": 67,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 30.9,
+   "t1": 36.7,
+   "kicker": "Layer 5 · Rain",
+   "n": "877",
+   "u": "mm",
+   "c": "a year at Romans, near the south end. Lyon-Bron, further north: 821&nbsp;mm.",
+   "src": "Météo-France normals 1991–2020 · Romans, 156&nbsp;m · Lyon-Bron, 202&nbsp;m",
+   "count": {
+    "v": 877,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "months",
+    "a": [
+     52.3,
+     41.8,
+     51.5,
+     72.9,
+     83.7,
+     66.1,
+     59,
+     68.8,
+     104.4,
+     115.8,
+     106,
+     54.4
+    ],
+    "b": [
+     49.8,
+     41.6,
+     49.4,
+     68.9,
+     80.9,
+     74.1,
+     67.4,
+     65.5,
+     82.5,
+     99.8,
+     87.2,
+     53.7
+    ],
+    "hot": [
+     8,
+     9,
+     10
+    ],
+    "max": 120,
+    "labels": [
+     {
+      "m": 9,
+      "v": 115.8,
+      "text": "116"
+     }
+    ],
+    "legend": "Monthly rain, mm. Romans (bars) and Lyon-Bron. Wettest: autumn"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 36.9,
+   "t1": 42.5,
+   "kicker": "Layer 6 · Rules",
+   "n": "90%",
+   "u": "",
+   "c": "Syrah at least in the red, the rest Marsanne and Roussanne. Picked by hand.",
+   "src": "INAO rules"
+  },
+  {
+   "kind": "card",
+   "t0": 42.7,
+   "t1": 46.0,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "How many communes were in it in 1956?<br>A&nbsp;&nbsp;6<br>B&nbsp;&nbsp;16<br>C&nbsp;&nbsp;26",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 46.1,
+   "t1": 49.4,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "Which bank of the Rhône is it on?<br>A&nbsp;&nbsp;East<br>B&nbsp;&nbsp;West<br>C&nbsp;&nbsp;Both",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 49.5,
+   "t1": 52.8,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "How much Syrah at least in the red?<br>A&nbsp;&nbsp;85%<br>B&nbsp;&nbsp;90%<br>C&nbsp;&nbsp;100%",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 52.9,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Saint-Joseph",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for each wine place",
+   "next": "Follow for the next one: Pouilly-Fuissé",
+   "srcs": "Sources: INAO · Inter Rhône · Météo-France normals · Open Wine Atlas"
+  }
+ ],
+ "hl": [
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a284",
+   "color": "#efc96f",
+   "fill": 0.35,
+   "line": 1.1,
+   "shots": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a284",
+   "color": "#efc96f",
+   "fill": 0.2,
+   "line": 0.8,
+   "shots": [
+    3,
+    4
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a270",
+   "color": "#c9825a",
+   "fill": 0.4,
+   "line": 1.0,
+   "shots": [
+    1,
+    2
+   ]
+  },
+  {
+   "source": "fr-valence",
+   "id": "fr-inao-a271",
+   "color": "#b8404c",
+   "fill": 0.5,
+   "line": 1.0,
+   "shots": [
+    1,
+    2
+   ]
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Saint-Joseph",
+  "size": 150,
+  "sub": "Why is it<br>60&nbsp;km long?"
+ }
+}

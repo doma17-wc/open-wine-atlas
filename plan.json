@@ -788,8 +788,9 @@
    "series": "",
    "not_before": "2026-12-25",
    "why": "Rhône study path: the long, narrow appellation on the west bank between Condrieu and Cornas, Syrah with up to 10% Marsanne and Roussanne",
-   "status": "planned",
-   "note": "Added 2026-12-18 to keep 6+ planned and 5+ classics. Slot 17:50. Rules: https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf; normals at Romans 26281001 already in facts/deep-cornas.json."
+   "status": "posted",
+   "note": "Added 2026-12-18 to keep 6+ planned and 5+ classics. Slot 17:50. Rules: https://extranet.inao.gouv.fr/fichier/PNO2023SaintJoseph.pdf; normals at Romans 26281001 already in facts/deep-cornas.json.",
+   "slot": "2026-12-25T17:50+01:00"
   },
   {
    "slug": "deep-pouilly-fuisse",
@@ -840,6 +841,16 @@
    "why": "Loire study path: the Cabernet Franc red of Saumur on tuffeau chalk, the stone of the Loire châteaux and cellars",
    "status": "planned",
    "note": "Added 2026-12-24 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Saumur or Angers-Beaucouzé (see facts/deep-savennieres.json)."
+  },
+  {
+   "slug": "deep-saint-peray",
+   "place": "Saint-Péray",
+   "atlas_id": "fr-inao-a285",
+   "series": "",
+   "not_before": "2026-12-31",
+   "why": "Rhône study path: the southernmost northern Rhône appellation, white only from Marsanne and Roussanne, still and traditional-method sparkling; New Year's Eve",
+   "status": "planned",
+   "note": "Added 2026-12-25 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Romans 26281001 normals in facts/deep-saint-joseph.json."
   }
  ]
 }

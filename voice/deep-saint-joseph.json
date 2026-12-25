@@ -1,0 +1,71 @@
+{
+ "voice": "af_heart",
+ "lang": "en-us",
+ "note": "one line per layer (spans the layer's cards)",
+ "lines": [
+  {
+   "t0": 0.15,
+   "t1": 2.75,
+   "text": "Why is Saint-Joseph sixty kilometres long?",
+   "dur": 2.49,
+   "ph": "wˈaɪ ɪz sˌæn ʒoʊzˈɛf sˈɪksti kˈɪləmˌiːɾɚz lˈɔŋ?"
+  },
+  {
+   "t0": 3.25,
+   "t1": 8.4,
+   "text": "Along the west bank of the Rhône, from Condrieu to Cornas: twenty-six communes.",
+   "dur": 4.79,
+   "ph": "ɐlˈɔŋ ðə wˈɛst bˈæŋk ʌvðə ɹˈoʊn, fɹʌm kˌɔːndɹijˈø tuː kɔɹnˈɑːs: twˈɛntisˈɪks kˈɑːmjuːnz."
+  },
+  {
+   "t0": 8.85,
+   "t1": 16.4,
+   "text": "In nineteen fifty-six, six communes around Tournon. In nineteen sixty-nine, twenty more, up to Condrieu.",
+   "dur": 6.87,
+   "ph": "ɪn nˈaɪntiːn fˈɪftisˈɪks, sˈɪks kˈɑːmjuːnz ɚɹˈaʊnd tuːɹnˈɔːn. ɪn nˈaɪntiːn sˈɪkstinˈaɪn, twˈɛnti mˈɔːɹ, ˈʌp tuː kˌɔːndɹijˈø."
+  },
+  {
+   "t0": 16.85,
+   "t1": 24.8,
+   "text": "Terraces climb to three hundred and ninety-four metres. In the nineteen-eighties, the area was halved, back onto the slopes.",
+   "dur": 7.05,
+   "ph": "tˈɛɹɪsᵻz klˈaɪm tə θɹˈiː hˈʌndɹɪd ænd nˈaɪntifˈɔːɹ mˈiːɾɚz. ɪnðə nˈaɪntiːnˈeɪɾiz, ðɪ ˈɛɹiə wʌz hˈævd, bˈæk ˌɑːntʊ ðə slˈoʊps."
+  },
+  {
+   "t0": 25.25,
+   "t1": 30.5,
+   "text": "Mostly gneiss and schist, with some granite: warm, crumbly soils for Syrah.",
+   "dur": 4.48,
+   "ph": "mˈoʊstli nˈaɪs ænd ʃˈɪst, wɪð sˌʌm ɡɹˈænɪt: wˈɔːɹm, kɹˈʌmbli sˈɔɪlz fɔːɹ sɪɹˈɑː."
+  },
+  {
+   "t0": 30.95,
+   "t1": 36.5,
+   "text": "About eight hundred and seventy-seven millimetres of rain a year, the wettest months in autumn.",
+   "dur": 4.95,
+   "ph": "ɐbˌaʊt ˈeɪt hˈʌndɹɪd ænd sˈɛvəntisˈɛvən mˈɪlɪmˌiːɾɚz ʌv ɹˈeɪn ɐ jˈɪɹ, ðə wˈɛɾɪst mˈʌnθs ɪn ˈɔːɾʌm."
+  },
+  {
+   "t0": 36.95,
+   "t1": 42.3,
+   "text": "Reds are at least ninety percent Syrah, with Marsanne and Roussanne, picked by hand.",
+   "dur": 4.76,
+   "ph": "ɹˈɛdz ɑːɹ æt lˈiːst nˈaɪnti pɚsˈɛnt sɪɹˈɑː, wɪð mæɹsˈɑːn ænd ɹuːsˈɑːn, pˈɪkt baɪ hˈænd."
+  },
+  {
+   "t0": 42.85,
+   "t1": 52.5,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "dur": 3.62,
+   "ph": "tˈɛst jɔːɹsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈænsɚz ɪnðə fˈɜːst kˈɑːmɛnt."
+  },
+  {
+   "t0": 53.05,
+   "t1": 58.0,
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "dur": 4.29,
+   "ph": "stˈʌdi ɪɾ æt ˈoʊpən wˈaɪn ˈætləs dˈɑːt kˈɑːm. fˈɑːloʊ fɚðə nˈɛkst dˈiːp dˈaɪv."
+  }
+ ],
+ "mix": "music -4 dB base, ducked a further 6 dB under voice (0.25 s envelope), voice +6 dB, high-pass 80 Hz, loudnorm -14 LUFS"
+}
