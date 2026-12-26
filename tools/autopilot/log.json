@@ -12024,5 +12024,188 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "moss green page, faded moss map of reel A, gold kicker, runs/2026-12-26/stories.py",
+  "title": "Piedmont reel teaser: Three Nebbiolo names. Only one also makes white. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Barolo",
+   "Barbaresco",
+   "Roero"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-8194708876469711876",
+  "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Alsace",
+  "title": "Alsace quiz: Noble grapes only? Get all 4?",
+  "hook": "Noble grapes only? Get all 4?",
+  "places": [
+   "Alsace"
+  ],
+  "question_keys": [
+   "north-france-alsace#q14",
+   "north-france-alsace#q7",
+   "north-france-alsace#q9",
+   "north-france-alsace#q5"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-8451359496601776526",
+  "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: moss green recoloured dark map, flat gold commune outlines, Roero wine red, text top left with gold brand line and short gold rule, gold chips (pink for Roero); runs/2026-12-26/reel_a.py; hook 4.39, Barolo and Barbaresco 5.48, Roero 4.92, answer 3.64, member 3.65 s; preset alpine seed 121, music: waltz, 22.4 s",
+  "title": "Three Nebbiolo names. Only one also makes white. (Barolo and Barbaresco red only, Nebbiolo N only in details-it.json; Langhe south of the Tanaro, Roero north with sandier soils, Roero DOCG Nebbiolo reds and Arneis whites: study.json italy-piemonte; outlines whole communes, no areas quoted)",
+  "hook": "Three Nebbiolo names. Only one also makes white.",
+  "places": [
+   "Barolo",
+   "Barbaresco",
+   "Roero"
+  ],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "-4060964071144732759",
+  "voice": "bm_george"
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW COLOUR: oxblood recoloured dark map in the top half, text bottom left over an oxblood gradient with a short gold rule, brand pill top right, Graves gold, Pessac-Léognan coral pink composited from a second still (Graves outline covers it), Bordeaux chip; runs/2026-12-26/reel_b.py; hook 3.99, Graves 4.53, classification 5.18, 1987 6.26, member 3.3 s; preset warm seed 123, music: ambient, 23.6 s",
+  "title": "All 16 classified Graves châteaux are here. Why? (Graves 15,696.9 ha, Pessac-Léognan 4,487.3 ha, 10 communes all also in the Graves commune list: details-fr.json; classification 1953 revised 1959, one rank, 16 châteaux all within Pessac-Léognan, AOC 1987: study.json bordeaux-graves-sauternes; no château named)",
+  "hook": "All 16 classified Graves châteaux are here. Why?",
+  "places": [
+   "Graves",
+   "Pessac-Léognan"
+  ],
+  "question_keys": [],
+  "experiment": "EXPERIMENT: why hook built on a classification fact rather than grape or colour",
+  "metricool_uuid": "4991279950569489177",
+  "voice": "af_heart"
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "8807416423170326837",
+  "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Rioja",
+  "title": "Rioja quiz: Tempranillo country. Get all 4?",
+  "hook": "Tempranillo country. Get all 4?",
+  "places": [
+   "Rioja"
+  ],
+  "question_keys": [
+   "iberia-rioja-navarra#q13",
+   "iberia-rioja-navarra#q11",
+   "iberia-rioja-navarra#q16",
+   "iberia-rioja-navarra#q14"
+  ],
+  "experiment": "",
+  "metricool_uuid": "-4049290873987970950",
+  "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: what Mercurey mainly produces (answer B, red from Pinot Noir, given on the 20:20 story), with yesterday's Prosecco UNESCO answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "bourgogne-chalonnaise-maconnais#q2"
+  ],
+  "experiment": "",
+  "metricool_uuid": "503228689161666936",
+  "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, gold rounded frame, shots.py games (crop y 200 to 1020, six games grid)",
+  "title": "Inside the Atlas story: 'Six games. Which one is yours?' (study games list)",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "2861265639309525611",
+  "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: riddling machine (answer B, gyropalette, still to show), with the Mercurey answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question_keys": [
+   "north-france-champagne-method#q14"
+  ],
+  "experiment": "",
+  "metricool_uuid": "5083394778161106617",
+  "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 466 confirmed (462 on 25 Dec, +4). Followers 8,819 on 2026-12-25 (8,762 on 24 Dec, +57; target 120).",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-26",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Gyropalette answer (B) still to show. Data 18 to 25 Dec (reels): Sancerre red why 8,091 (skip 50.7%, 113 saves), Montepulciano why 4,994 (50.3%), Saint-Emilion vs Pomerol 3,936 (50.3%, 32 shares), Four villages only one grand cru 3,808, Vouvray vs Montlouis why 3,159 after one day (56.1%), Lighthouse Champagne 1,713 after one day (63.5%, weak), Barsac why 2,315, Three Chardonnay villages 2,562. Slot B why questions on two famous places keep leading. Quizzes 1,193 to 2,639; What's new 493. Used up: all Piemonte, Graves-Sauternes, Left Bank, Southern Rhône and Côte de Nuits questions. Petit Chablis has the same outline as Chablis (whole communes): no vs. Graves outline covers Pessac-Léognan: composite. pronounce.json: added Tanaro, châteaux. Burgundy this week: Mon (A), Wed (A), Thu (A). Voices today: bm_george (10:05) then af_heart (12:10); tomorrow avoid af_heart first. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Size games this week: none. Tomorrow Sunday: 12:10 is Inside the Atlas. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question_keys": [],
+  "experiment": "",
+  "metricool_uuid": "",
+  "voice": false
  }
 ]

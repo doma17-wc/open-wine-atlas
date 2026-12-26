@@ -1,0 +1,6 @@
+{"base":"dark","w":1080,"h":1920,"first":"fr-inao-a61","nocrus":true,
+ "shots":[
+  {"name":"b0","bbox":[-0.6815,44.4852,-0.1786,44.8298],"pad":{"top":200,"bottom":780,"left":90,"right":90},"maxzoom":12,"gold":["fr-inao-a37"],"red":[]},
+  {"name":"b1","bbox":[-0.6815,44.4852,-0.1786,44.8298],"pad":{"top":200,"bottom":780,"left":90,"right":90},"maxzoom":12,"gold":[],"red":["fr-inao-a61"]}
+ ],
+ "pts":{"pl":[-0.58,44.75],"gr":[-0.33,44.58],"bx":[-0.575,44.84],"ga":[-0.36,44.66]}}

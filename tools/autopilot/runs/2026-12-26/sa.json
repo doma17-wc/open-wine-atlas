@@ -1,0 +1,7 @@
+{"base":"dark","w":1080,"h":1920,"first":"it-eupdo-PDO-IT-A1261","nocrus":true,
+ "shots":[
+  {"name":"a0","bbox":[7.7482,44.5594,8.1521,44.8596],"pad":{"top":760,"bottom":220,"left":70,"right":70},"maxzoom":13,"gold":["it-eupdo-PDO-IT-A1389","it-eupdo-PDO-IT-A1399","it-eupdo-PDO-IT-A1261"],"red":[]},
+  {"name":"a1","bbox":[7.7482,44.5594,8.1521,44.8596],"pad":{"top":760,"bottom":220,"left":70,"right":70},"maxzoom":13,"gold":["it-eupdo-PDO-IT-A1389","it-eupdo-PDO-IT-A1399"],"red":[]},
+  {"name":"a2","bbox":[7.7482,44.5594,8.1521,44.8596],"pad":{"top":760,"bottom":220,"left":70,"right":70},"maxzoom":13,"gold":["it-eupdo-PDO-IT-A1389","it-eupdo-PDO-IT-A1399"],"red":["it-eupdo-PDO-IT-A1261"]}
+ ],
+ "pts":{"bl":[7.92,44.61],"bb":[8.08,44.69],"ro":[7.95,44.78],"ta":[7.95,44.693],"alba":[8.035,44.70]}}
