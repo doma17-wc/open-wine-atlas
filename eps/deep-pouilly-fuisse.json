@@ -1,0 +1,663 @@
+{
+ "slug": "deep-pouilly-fuisse",
+ "id": "fr-inao-a216",
+ "duration": 56.2,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "warm",
+  69
+ ],
+ "markers": [
+  {
+   "lng": 4.74464,
+   "lat": 46.28772,
+   "label": "Pouilly-Fuissé",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": 2.9439,
+   "lat": 47.30578,
+   "label": "Pouilly-Fumé",
+   "shots": [
+    2
+   ]
+  },
+  {
+   "lng": 4.7192,
+   "lat": 46.2992,
+   "label": "Roche de Solutré",
+   "shots": [
+    3
+   ]
+  },
+  {
+   "lng": 4.7161,
+   "lat": 46.3142,
+   "label": "Roche de Vergisson",
+   "shots": [
+    3
+   ]
+  },
+  {
+   "lng": 4.7942,
+   "lat": 46.2944,
+   "label": "Mâcon · 219 m",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "hl": [
+  {
+   "source": "fr-macon",
+   "id": "fr-inao-a216",
+   "color": "#efc96f",
+   "fill": 0.35,
+   "line": 1.6,
+   "shots": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "source": "fr-macon",
+   "id": "fr-inao-a216",
+   "color": "#f6eedd",
+   "fill": 0.0,
+   "line": 1.6,
+   "shots": [
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "source": "fr-macon",
+   "id": "fr-inao-d2865",
+   "layer": "crus",
+   "color": "#efc96f",
+   "fill": 0.6,
+   "line": 1.4,
+   "shots": [
+    3,
+    4
+   ]
+  },
+  {
+   "source": "fr-tours",
+   "id": "fr-inao-a101",
+   "color": "#f6eedd",
+   "fill": 0.35,
+   "line": 1.4,
+   "shots": [
+    2
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "open",
+   "dur": 2.4,
+   "fps": 6,
+   "pad": {
+    "top": 380,
+    "bottom": 140
+   },
+   "cam": [
+    [
+     0,
+     4.738,
+     46.296,
+     12.85,
+     262,
+     58
+    ],
+    [
+     2.4,
+     4.733,
+     46.298,
+     13.05,
+     270,
+     60
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.0
+  },
+  {
+   "name": "place",
+   "dur": 6.5,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     4.737,
+     46.288,
+     11.25,
+     0,
+     0
+    ],
+    [
+     6.5,
+     4.737,
+     46.288,
+     11.05,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "name",
+   "dur": 8.0,
+   "fps": 15,
+   "pad": {
+    "top": 120,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.737,
+     46.288,
+     11.05,
+     0,
+     0
+    ],
+    [
+     8.0,
+     3.84,
+     46.8,
+     7.0,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "crus3d",
+   "dur": 9.6,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 420
+   },
+   "cam": [
+    [
+     0,
+     4.713,
+     46.307,
+     12.95,
+     240,
+     62
+    ],
+    [
+     9.6,
+     4.713,
+     46.307,
+     13.1,
+     300,
+     66
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.2
+  },
+  {
+   "name": "rock",
+   "dur": 6.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     4.727,
+     46.309,
+     13.9,
+     282,
+     44
+    ],
+    [
+     6.0,
+     4.727,
+     46.309,
+     14.1,
+     268,
+     50
+    ]
+   ],
+   "layers": {
+    "slope": true,
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "climate",
+   "dur": 6.6,
+   "fps": 10,
+   "pad": {
+    "top": 250,
+    "bottom": 600
+   },
+   "cam": [
+    [
+     0,
+     4.737,
+     46.288,
+     11.05,
+     0,
+     0
+    ],
+    [
+     6.6,
+     4.765,
+     46.292,
+     10.6,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rules",
+   "dur": 6.2,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     4.757,
+     46.262,
+     13.9,
+     300,
+     42
+    ],
+    [
+     6.2,
+     4.757,
+     46.262,
+     14.15,
+     316,
+     48
+    ]
+   ],
+   "layers": {
+    "aspect": true,
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 14.4,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.737,
+     46.288,
+     11.2,
+     0,
+     0
+    ],
+    [
+     14.4,
+     4.737,
+     46.288,
+     11.4,
+     6,
+     8
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.15,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Pouilly-Fuissé",
+   "sub": "Not Pouilly-Fumé.<br>Not even the same grape."
+  },
+  {
+   "kind": "chips",
+   "t0": 3.2,
+   "t1": 42.2,
+   "items": [
+    "Place",
+    "Name",
+    "Premiers crus",
+    "Rock",
+    "Climate",
+    "Rules"
+   ],
+   "spans": [
+    [
+     3.2,
+     8.2
+    ],
+    [
+     8.2,
+     15.9
+    ],
+    [
+     15.9,
+     25.0
+    ],
+    [
+     25.0,
+     30.6
+    ],
+    [
+     30.6,
+     36.6
+    ],
+    [
+     36.6,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.25,
+   "t1": 5.6,
+   "kicker": "Layer 1 · The place",
+   "n": "801",
+   "u": "ha",
+   "c": "of appellation land in four communes: Chaintré, Fuissé, Solutré-Pouilly and Vergisson.",
+   "src": "Open Wine Atlas (INAO geodata) · INAO",
+   "count": {
+    "v": 800.7,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 5.7,
+   "t1": 8.1,
+   "kicker": "Layer 1 · The place",
+   "n": "1936",
+   "u": "",
+   "c": "the year of the appellation. It is white only, from Chardonnay alone.",
+   "src": "INAO product specification"
+  },
+  {
+   "kind": "card",
+   "t0": 8.3,
+   "t1": 12.0,
+   "kicker": "Layer 2 · The name",
+   "n": "178",
+   "u": "km",
+   "c": "to Pouilly-Fumé, on the Loire. Its grape is Sauvignon Blanc. Here: Chardonnay.",
+   "src": "INAO product specifications · Open Wine Atlas",
+   "count": {
+    "v": 177.8,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 12.1,
+   "t1": 15.85,
+   "kicker": "Layer 2 · The name",
+   "n": "801",
+   "u": "ha",
+   "c": "here, against 2,027&nbsp;ha of Pouilly-Fumé. Two Pouillys, two grapes.",
+   "src": "Open Wine Atlas (INAO geodata)",
+   "count": {
+    "v": 800.7,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "nt": "Appellation area · ha",
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Pouilly-Fumé",
+      "v": 2027,
+      "d": 0
+     },
+     {
+      "label": "Pouilly-Fuissé",
+      "v": 801,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 16.0,
+   "t1": 20.4,
+   "kicker": "Layer 3 · Premiers crus",
+   "n": "22",
+   "u": "premiers crus",
+   "c": "approved by INAO on 3&nbsp;September 2020: the first in the Mâconnais.",
+   "src": "INAO press release, 3 Sept 2020",
+   "count": {
+    "v": 22,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 20.5,
+   "t1": 24.9,
+   "kicker": "Layer 3 · Premiers crus",
+   "n": "24",
+   "u": "%",
+   "c": "of the appellation: 194&nbsp;ha, often on the back slopes of the rocks of Solutré and Vergisson.",
+   "src": "INAO press release · INAO product specification",
+   "count": {
+    "v": 24,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 25.1,
+   "t1": 30.5,
+   "kicker": "Layer 4 · Rock",
+   "n": "220–420",
+   "u": "m",
+   "c": "is where the vines grow, below the rocks. Jurassic limestone and marl make thin, stony soils that drain fast.",
+   "src": "INAO product specification"
+  },
+  {
+   "kind": "card",
+   "t0": 30.7,
+   "t1": 36.5,
+   "kicker": "Layer 5 · Climate",
+   "n": "17.0",
+   "u": "°C",
+   "c": "mean from April to October at Mâcon, 219&nbsp;m. Dijon, further north: 16.2&nbsp;°C.",
+   "src": "Météo-France normals 1991–2020",
+   "count": {
+    "v": 17.03,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "months",
+    "a": [
+     3.5,
+     4.6,
+     8.5,
+     11.7,
+     15.7,
+     19.5,
+     21.5,
+     21.1,
+     17,
+     12.7,
+     7.4,
+     4.1
+    ],
+    "b": [
+     2.7,
+     3.8,
+     7.5,
+     10.7,
+     14.6,
+     18.5,
+     20.8,
+     20.4,
+     16.4,
+     11.8,
+     6.5,
+     3.4
+    ],
+    "max": 25,
+    "bands": [],
+    "hot": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Mâcon 219&nbsp;m &nbsp; ▢ Dijon-Longvic 219&nbsp;m &nbsp;·&nbsp; mean °C"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 36.7,
+   "t1": 42.1,
+   "kicker": "Layer 6 · Rules",
+   "n": "8,000",
+   "u": "vines/ha",
+   "c": "at least. A premier cru needs 12% natural alcohol, the village wine 11%.",
+   "src": "INAO rules (cahier des charges)",
+   "count": {
+    "v": 8000,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 42.3,
+   "t1": 45.2,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "Which grape makes Pouilly-Fuissé?<br>A&nbsp;&nbsp;Sauvignon Blanc<br>B&nbsp;&nbsp;Chardonnay<br>C&nbsp;&nbsp;Aligoté",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 45.3,
+   "t1": 48.2,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "When did its premiers crus arrive?<br>A&nbsp;&nbsp;1936<br>B&nbsp;&nbsp;1990<br>C&nbsp;&nbsp;2020",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 48.3,
+   "t1": 51.2,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "How many premiers crus does it have?<br>A&nbsp;&nbsp;12<br>B&nbsp;&nbsp;22<br>C&nbsp;&nbsp;32",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 51.3,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Pouilly-Fuissé",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for each wine place",
+   "next": "Follow for the next one: Montagne de Reims",
+   "srcs": "Sources: INAO · Météo-France normals 1991–2020 · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Pouilly-Fuissé",
+  "size": 118,
+  "sub": "Not Pouilly-Fumé.<br>Not even the same grape."
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "slug": "deep-pouilly-fuisse",
+ "place": "Pouilly-Fuissé",
+ "atlas_id": "fr-inao-a216",
+ "hook": {
+  "text": "Not Pouilly-Fumé. Not even the same grape.",
+  "basis": "Pouilly-Fuissé is Chardonnay only; Pouilly-Fumé is Sauvignon B only",
+  "sources": [
+   "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf",
+   "https://extranet.inao.gouv.fr/fichier/3-CDC-Pouilly-Fumé-PNO.pdf"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Appellation area",
+   "value": 800.7,
+   "unit": "ha",
+   "shown": "801 ha / about eight hundred",
+   "source": "Open Wine Atlas web/data/details-fr.json (INAO geodata, source_date 2026-08-31) area_ha fr-inao-a216"
+  },
+  {
+   "claim": "Four communes: Chaintré, Fuissé, Solutré-Pouilly, Vergisson",
+   "source": "INAO cahier des charges",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf"
+  },
+  {
+   "claim": "AOC initially recognised by decree of 11 September 1936",
+   "value": 1936,
+   "source": "INAO cahier des charges",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf"
+  },
+  {
+   "claim": "Grape: Chardonnay B only ('Les vins sont issus du seul cépage chardonnay B.')",
+   "source": "INAO cahier des charges",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf"
+  },
+  {
+   "claim": "Pouilly-Fumé: Sauvignon B only; communes on the Loire (Pouilly-sur-Loire etc.)",
+   "source": "INAO cahier des charges Pouilly-Fumé",
+   "url": "https://extranet.inao.gouv.fr/fichier/3-CDC-Pouilly-Fumé-PNO.pdf"
+  },
+  {
+   "claim": "Distance between atlas centroids of Pouilly-Fuissé (46.28772,4.74464) and Pouilly-Fumé (47.30578,2.9439)",
+   "value": 177.8,
+   "unit": "km",
+   "shown": "178 km",
+   "computation": "haversine R=6371 km",
+   "source": "Open Wine Atlas web/data/details-fr.json (INAO geodata, source_date 2026-08-31)"
+  },
+  {
+   "claim": "Pouilly-Fumé appellation area",
+   "value": 2026.5,
+   "unit": "ha",
+   "shown": "2,027 ha",
+   "source": "Open Wine Atlas web/data/details-fr.json (INAO geodata, source_date 2026-08-31) area_ha fr-inao-a101"
+  },
+  {
+   "claim": "22 climats recognised with the mention premier cru by the INAO national committee on 3 September 2020; first premiers crus of the Mâconnais communal appellations",
+   "value": 22,
+   "source": "INAO press release 3 Sept 2020",
+   "url": "https://inao.gouv.fr/en/premier-cru-label-pouilly-fuisse-pdo-cp"
+  },
+  {
+   "claim": "Premiers crus cover 194 ha, 24% of the PDO area",
+   "value": 194,
+   "unit": "ha",
+   "pct": 24,
+   "source": "INAO press release 3 Sept 2020",
+   "url": "https://inao.gouv.fr/en/premier-cru-label-pouilly-fuisse-pdo-cp",
+   "crosscheck": "atlas fr-inao-d2865 area_ha 193.4, share_of_parent 24.2"
+  },
+  {
+   "claim": "Premier cru climats often on the back slopes of the rocks (mont Pouilly, Roche de Solutré, Roche de Vergisson)",
+   "source": "INAO cahier des charges",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf"
+  },
+  {
+   "claim": "Parcels between 220 and 420 m altitude",
+   "source": "INAO cahier des charges",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf",
+   "crosscheck": "atlas terrain e = [212,304,447,244,376]"
+  },
+  {
+   "claim": "Soils on Jurassic limestones and marls; most common soils thin, stony and very free-draining ('maigres et caillouteux, très filtrants')",
+   "source": "INAO cahier des charges",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf"
+  },
+  {
+   "claim": "Minimum planting density 8000 vines/ha",
+   "value": 8000,
+   "source": "INAO cahier des charges",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf"
+  },
+  {
+   "claim": "Minimum natural alcohol: 11% AOC, 12% premier cru",
+   "source": "INAO cahier des charges (2019 PNO draft)",
+   "url": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf"
+  },
+  {
+   "claim": "Mâcon 71105001, alt 219 m, 46°17'40\"N 4°47'39\"E, monthly mean temp 1991-2020",
+   "values": [
+    3.5,
+    4.6,
+    8.5,
+    11.7,
+    15.7,
+    19.5,
+    21.5,
+    21.1,
+    17,
+    12.7,
+    7.4,
+    4.1
+   ],
+   "source": "Météo-France fiche climatologique 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_71105001.pdf"
+  },
+  {
+   "claim": "Mâcon April-October mean temperature",
+   "value": 17.03,
+   "unit": "°C",
+   "shown": "17.0 °C / seventeen degrees",
+   "computation": "mean of Apr..Oct monthly means"
+  },
+  {
+   "claim": "Dijon-Longvic 21473001, alt 219 m, monthly mean temp 1991-2020",
+   "values": [
+    2.7,
+    3.8,
+    7.5,
+    10.7,
+    14.6,
+    18.5,
+    20.8,
+    20.4,
+    16.4,
+    11.8,
+    6.5,
+    3.4
+   ],
+   "source": "Météo-France fiche climatologique 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  },
+  {
+   "claim": "Dijon-Longvic April-October mean temperature",
+   "value": 16.17,
+   "unit": "°C",
+   "shown": "16.2 °C / sixteen degrees",
+   "computation": "mean of Apr..Oct monthly means"
+  },
+  {
+   "claim": "Mâcon annual precipitation 833.7 mm, sunshine 1943.0 h; Dijon 743.4 mm, 1890.0 h",
+   "source": "Météo-France 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_71105001.pdf",
+   "note": "caption only"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which grape makes Pouilly-Fuissé?",
+   "options": [
+    "Sauvignon Blanc",
+    "Chardonnay",
+    "Aligoté"
+   ],
+   "answer": "B Chardonnay",
+   "source": "https://extranet.inao.gouv.fr/fichier/PNOCDCAOC-PouillyFuissé20191114.pdf"
+  },
+  {
+   "q": "When did its premiers crus arrive?",
+   "options": [
+    "1936",
+    "1990",
+    "2020"
+   ],
+   "answer": "C 2020",
+   "source": "https://inao.gouv.fr/en/premier-cru-label-pouilly-fuisse-pdo-cp"
+  },
+  {
+   "q": "How many premiers crus does it have?",
+   "options": [
+    "12",
+    "22",
+    "32"
+   ],
+   "answer": "B 22",
+   "source": "https://inao.gouv.fr/en/premier-cru-label-pouilly-fuisse-pdo-cp"
+  }
+ ],
+ "dropped": [
+  "Rock heights (Solutré 493 m, Vergisson 485/487 m) only from Wikipedia with conflicting figures: left out",
+  "Premier cru yields: draft cahier text garbled (568/628): left out",
+  "Why the premiers crus took until 2020: no sourced reason beyond the 2010 request and 10 years of work: left out"
+ ]
+}

@@ -799,8 +799,9 @@
    "series": "",
    "not_before": "2026-12-26",
    "why": "Burgundy study path: the best known white of the Mâconnais, Chardonnay below the rocks of Solutré and Vergisson, with premiers crus",
-   "status": "planned",
-   "note": "Added 2026-12-19 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules and premier cru date in the INAO cahier des charges; Mâcon Météo-France normals 1991-2020."
+   "status": "posted",
+   "note": "Added 2026-12-19 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules and premier cru date in the INAO cahier des charges; Mâcon Météo-France normals 1991-2020.",
+   "slot": "2026-12-26T17:50+01:00"
   },
   {
    "slug": "deep-montagne-de-reims",
@@ -851,6 +852,16 @@
    "why": "Rhône study path: the southernmost northern Rhône appellation, white only from Marsanne and Roussanne, still and traditional-method sparkling; New Year's Eve",
    "status": "planned",
    "note": "Added 2026-12-25 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Romans 26281001 normals in facts/deep-saint-joseph.json."
+  },
+  {
+   "slug": "deep-vacqueyras",
+   "place": "Vacqueyras",
+   "atlas_id": "fr-inao-a288",
+   "series": "",
+   "not_before": "2027-01-01",
+   "why": "Rhône study path: southern Rhône cru below the Dentelles de Montmirail, next to Gigondas; red, white and rosé",
+   "status": "planned",
+   "note": "Added 2026-12-26 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Carpentras or Orange."
   }
  ]
 }

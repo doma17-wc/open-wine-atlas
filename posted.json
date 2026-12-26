@@ -1132,6 +1132,24 @@
     "Météo-France normals 1991-2020 (Romans, Lyon-Bron)",
     "Open Wine Atlas"
    ]
+  },
+  {
+   "slug": "deep-pouilly-fuisse",
+   "place": "Pouilly-Fuissé",
+   "slot": "2026-12-26T17:50+01:00",
+   "hook": "Not Pouilly-Fumé. Not even the same grape.",
+   "classic": true,
+   "style": "Confusion hook with the famous namesake: Pouilly-Fuissé tinted gold; 2.4 s slow 3D push-in from the east towards the rocks of Solutré and Vergisson (terrain 2.0, zoom 12.85 to 13.05, bearing 262 to 270, pitch 58-60, no globe, labels off), hook and title from frame 0; layers Place, Name, Premiers crus, Rock, Climate, Rules (new Name layer second answers the hook: flat zoom out from the appellation to central France (zoom 11.05 to 7.0, fps 15) with Pouilly-Fuissé and Pouilly-Fumé markers, 178 km, area compare chart; Sun dropped, Rain in caption only); 3D slow orbit round the two rocks (terrain 2.2, bearing 240 to 300, pitch 62-66) with the 22 premiers crus tinted gold (hl layer crus, fr-inao-d2865) and rock markers; rock shot looking W at Vergisson with Slope; climate flat zoom out east to the Mâcon station, mean temperature months chart Mâcon vs Dijon-Longvic; rules shot over Fuissé and Chaintré with Aspect; quiz on a calm wide flat shot (3 x 2.9 s); 56.2 s; cover from the 3D orbit; music warm seed 69 (ambient), base 0.63, ducked 6 dB under voice; voice bm_fable (male, en-gb).",
+   "music": "ambient",
+   "voice": "bm_fable",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=7050777117909206108",
+   "sources": [
+    "INAO Pouilly-Fuissé specification (PNO 2019)",
+    "INAO press release 3 Sept 2020",
+    "INAO Pouilly-Fumé specification (PNO)",
+    "Météo-France fiches climatologiques 1991-2020 Mâcon 71105001, Dijon-Longvic 21473001",
+    "Open Wine Atlas (INAO geodata)"
+   ]
   }
  ]
 }
