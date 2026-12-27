@@ -1,0 +1,1100 @@
+{
+ "slug": "deep-montagne-de-reims",
+ "id": "fr-champ-z-montagne-de-reims",
+ "duration": 61.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "dusk",
+  77
+ ],
+ "markers": [
+  {
+   "lng": 4.0317,
+   "lat": 49.2583,
+   "label": "Reims",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": 3.958,
+   "lat": 49.0405,
+   "label": "Épernay",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": 4.1399,
+   "lat": 49.1642,
+   "label": "Verzenay",
+   "shots": [
+    1,
+    2
+   ]
+  },
+  {
+   "lng": 4.1388,
+   "lat": 49.0883,
+   "label": "Bouzy",
+   "shots": [
+    1,
+    7
+   ]
+  },
+  {
+   "lng": 4.172,
+   "lat": 49.076,
+   "label": "Ambonnay",
+   "shots": [
+    7
+   ]
+  },
+  {
+   "lng": 4.1305,
+   "lat": 49.1665,
+   "label": "Verzenay",
+   "shots": [
+    4
+   ]
+  },
+  {
+   "lng": 4.1553,
+   "lat": 49.2097,
+   "label": "Reims-Prunay · 95 m",
+   "shots": [
+    6
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "open",
+   "dur": 2.2,
+   "fps": 15,
+   "pad": {
+    "top": 430,
+    "bottom": 0
+   },
+   "cam": [
+    [
+     0,
+     4.12,
+     49.128,
+     9.95,
+     0,
+     0
+    ],
+    [
+     2.2,
+     4.12,
+     49.128,
+     10.3,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.3
+   },
+   "labels": false
+  },
+  {
+   "name": "place",
+   "dur": 8.8,
+   "fps": 15,
+   "pad": {
+    "top": 236,
+    "bottom": 480
+   },
+   "cam": [
+    [
+     0,
+     4.12,
+     49.128,
+     10.15,
+     0,
+     0
+    ],
+    [
+     2.6,
+     4.0,
+     49.236,
+     9.15,
+     0,
+     0
+    ],
+    [
+     8.8,
+     4.0,
+     49.236,
+     9.27,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "north",
+   "dur": 9.5,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 420
+   },
+   "cam": [
+    [
+     0,
+     4.141,
+     49.152,
+     12.85,
+     176,
+     62
+    ],
+    [
+     9.5,
+     4.139,
+     49.149,
+     13.0,
+     198,
+     64
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "aspect": true,
+    "alt": true,
+    "altOpacity": 0.35,
+    "markers": true
+   },
+   "labels": false,
+   "terrain": 2.4
+  },
+  {
+   "name": "south",
+   "dur": 6.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 420
+   },
+   "cam": [
+    [
+     0,
+     4.14,
+     49.099,
+     12.85,
+     -8,
+     60
+    ],
+    [
+     6.0,
+     4.141,
+     49.102,
+     13.0,
+     10,
+     62
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "aspect": true,
+    "alt": true,
+    "altOpacity": 0.35,
+    "markers": true
+   },
+   "labels": false,
+   "terrain": 2.4
+  },
+  {
+   "name": "terrain",
+   "dur": 5.8,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.118,
+     49.17,
+     12.4,
+     200,
+     42
+    ],
+    [
+     5.8,
+     4.122,
+     49.166,
+     12.65,
+     214,
+     50
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "slope": true,
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 6.2,
+   "fps": 10,
+   "pad": {
+    "top": 236,
+    "bottom": 610
+   },
+   "cam": [
+    [
+     0,
+     4.02,
+     49.236,
+     9.2,
+     0,
+     0
+    ],
+    [
+     6.2,
+     4.04,
+     49.226,
+     9.4,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.3
+   },
+   "labels": false
+  },
+  {
+   "name": "heat",
+   "dur": 6.2,
+   "fps": 10,
+   "pad": {
+    "top": 236,
+    "bottom": 610
+   },
+   "cam": [
+    [
+     0,
+     4.125,
+     49.185,
+     10.4,
+     0,
+     0
+    ],
+    [
+     6.2,
+     4.155,
+     49.224,
+     10.9,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.6,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "style",
+   "dur": 5.8,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.148,
+     49.08,
+     12.3,
+     -20,
+     40
+    ],
+    [
+     5.8,
+     4.15,
+     49.083,
+     12.55,
+     -6,
+     48
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.3,
+    "markers": true
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 15.0,
+   "fps": 6,
+   "pad": {
+    "top": 0,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     4.1,
+     49.14,
+     10.05,
+     0,
+     0
+    ],
+    [
+     15.0,
+     4.1,
+     49.14,
+     10.2,
+     4,
+     6
+    ]
+   ],
+   "layers": {
+    "pts": false,
+    "alt": true,
+    "altOpacity": 0.45
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.3,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Montagne de Reims",
+   "sub": "<span style=\"font-size:80px\">Pinot Noir.<br>Facing north.</span>"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.4,
+   "t1": 46.5,
+   "items": [
+    "Place",
+    "Aspect",
+    "Terrain",
+    "Grapes",
+    "Heat",
+    "Style"
+   ],
+   "spans": [
+    [
+     3.4,
+     10.2
+    ],
+    [
+     10.2,
+     24.7
+    ],
+    [
+     24.7,
+     30.0
+    ],
+    [
+     30.0,
+     35.7
+    ],
+    [
+     35.7,
+     41.4
+    ],
+    [
+     41.4,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.5,
+   "t1": 7.0,
+   "kicker": "Layer 1 · The place",
+   "n": "7,966",
+   "u": "ha",
+   "c": "of vines round the wooded plateau between Reims and Épernay.",
+   "src": "Union des Maisons de Champagne · Open Wine Atlas",
+   "count": {
+    "v": 7966,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 7.1,
+   "t1": 10.1,
+   "kicker": "Layer 1 · The place",
+   "n": "9",
+   "u": "of 17",
+   "c": "Champagne grand cru villages are here, Verzenay and Bouzy among them.",
+   "src": "Open Wine Atlas, échelle des crus",
+   "count": {
+    "v": 9,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 10.3,
+   "t1": 14.7,
+   "kicker": "Layer 2 · Aspect",
+   "n": "Facing north",
+   "u": "",
+   "c": "Grand cru Verzenay lies on the north flank of the plateau. Pinot Noir still leads.",
+   "src": "Union des Maisons de Champagne · Open Wine Atlas"
+  },
+  {
+   "kind": "card",
+   "t0": 14.8,
+   "t1": 19.1,
+   "kicker": "Layer 2 · Aspect",
+   "n": "51",
+   "u": "%",
+   "c": "of the sloping ground in Verzenay faces north, between north-west and north-east.",
+   "src": "Mapterhorn terrain · IGN commune outline · Open Wine Atlas",
+   "count": {
+    "v": 51,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 19.3,
+   "t1": 24.6,
+   "kicker": "Layer 2 · Aspect",
+   "n": "60",
+   "u": "%",
+   "c": "of Bouzy's sloping ground faces south, across the plateau. Two faces, one hill.",
+   "src": "Mapterhorn terrain · IGN commune outline · Open Wine Atlas",
+   "count": {
+    "v": 60,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "compare",
+    "rows": [
+     {
+      "label": "Verzenay, north-facing %",
+      "v": 51.2,
+      "d": 0
+     },
+     {
+      "label": "Mailly-Champagne",
+      "v": 39.5,
+      "d": 0
+     },
+     {
+      "label": "Bouzy",
+      "v": 12.3,
+      "d": 0
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 24.8,
+   "t1": 29.9,
+   "kicker": "Layer 3 · Terrain",
+   "n": "200",
+   "u": "m",
+   "c": "of height in Verzenay, from 86&nbsp;m on the plain to 286&nbsp;m in the forest on top.",
+   "src": "Mapterhorn terrain · IGN commune outline",
+   "count": {
+    "v": 200,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 30.1,
+   "t1": 35.6,
+   "kicker": "Layer 4 · Grapes",
+   "n": "40.5",
+   "u": "%",
+   "c": "of the vines are Pinot Noir, the most of any grape here.",
+   "src": "Union des Maisons de Champagne",
+   "count": {
+    "v": 40.5,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "shares",
+    "rows": [
+     {
+      "label": "Pinot Noir",
+      "v": 40.5
+     },
+     {
+      "label": "Meunier",
+      "v": 33.0
+     },
+     {
+      "label": "Chardonnay",
+      "v": 26.4
+     }
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 35.8,
+   "t1": 41.3,
+   "kicker": "Layer 5 · Heat",
+   "n": "15.0",
+   "u": "°C",
+   "c": "is the April to October average. Cool, so acidity stays high.",
+   "src": "Météo-France · Reims-Prunay, 95&nbsp;m · 1991–2020",
+   "count": {
+    "v": 15.0,
+    "d": 1
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "months",
+    "a": [
+     3.5,
+     4.2,
+     7.2,
+     10.0,
+     13.6,
+     16.8,
+     19.1,
+     18.8,
+     15.3,
+     11.6,
+     6.9,
+     4.2
+    ],
+    "hot": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "max": 25,
+    "labels": [
+     {
+      "m": 6,
+      "v": 19.1,
+      "text": "19.1"
+     },
+     {
+      "m": 0,
+      "v": 3.5,
+      "text": "3.5"
+     }
+    ],
+    "legend": "Monthly mean temperature, °C. Bright: April to October"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 41.5,
+   "t1": 46.5,
+   "kicker": "Layer 6 · The style",
+   "n": "Bouzy rouge",
+   "u": "",
+   "c": "is a light, still red Pinot Noir from grand cru Bouzy, sold as Coteaux Champenois.",
+   "src": "Open Wine Atlas study lesson · Decanter"
+  },
+  {
+   "kind": "card",
+   "t0": 46.7,
+   "t1": 49.9,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "Which grape is most planted here?<br>A&nbsp;&nbsp;Chardonnay<br>B&nbsp;&nbsp;Meunier<br>C&nbsp;&nbsp;Pinot Noir",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 50.0,
+   "t1": 53.2,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "Which way do most of Verzenay's slopes face?<br>A&nbsp;&nbsp;North<br>B&nbsp;&nbsp;South<br>C&nbsp;&nbsp;East",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 53.3,
+   "t1": 56.5,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "How many grand cru villages are here?<br>A&nbsp;&nbsp;Six<br>B&nbsp;&nbsp;Nine<br>C&nbsp;&nbsp;Seventeen",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 56.7,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Montagne de Reims",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for 4,600 wine places",
+   "next": "Follow for the next one: Clos de Vougeot",
+   "srcs": "Sources: Union des Maisons de Champagne · Météo-France · Mapterhorn · IGN · Open Wine Atlas"
+  }
+ ],
+ "hl": [
+  {
+   "source": "ov",
+   "id": "fr-champ-z-montagne-de-reims",
+   "color": "#b8404c",
+   "fill": 0.4,
+   "line": 1.4,
+   "shots": [
+    0
+   ]
+  },
+  {
+   "source": "ov",
+   "id": "fr-champ-z-montagne-de-reims",
+   "color": "#b8404c",
+   "fill": 0.22,
+   "line": 1.4,
+   "shots": [
+    1,
+    5,
+    8
+   ]
+  },
+  {
+   "source": "ov",
+   "id": "fr-champ-z-montagne-de-reims",
+   "color": "#b8404c",
+   "fill": 0.12,
+   "line": 0,
+   "shots": [
+    6
+   ]
+  },
+  {
+   "source": "ov",
+   "id": "fr-champ-51613",
+   "color": "#efc96f",
+   "fill": 0.5,
+   "line": 1.2,
+   "shots": [
+    0,
+    1
+   ]
+  },
+  {
+   "source": "ov",
+   "id": "fr-champ-51079",
+   "color": "#efc96f",
+   "fill": 0.5,
+   "line": 1.2,
+   "shots": [
+    0,
+    1
+   ]
+  },
+  {
+   "source": "ov",
+   "id": "fr-champ-51613",
+   "color": "#efc96f",
+   "fill": 0.0,
+   "line": 2,
+   "shots": [
+    2,
+    4
+   ]
+  },
+  {
+   "source": "ov",
+   "id": "fr-champ-51079",
+   "color": "#efc96f",
+   "fill": 0.0,
+   "line": 2,
+   "shots": [
+    3,
+    7
+   ]
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.5,
+  "kicker": "Deep dive · France",
+  "title": "Montagne<br>de Reims",
+  "size": 160,
+  "sub": "Pinot Noir.<br>Facing north."
+ },
+ "hideIds": [
+  "fr-champ-02042",
+  "fr-champ-02051",
+  "fr-champ-02053",
+  "fr-champ-02084",
+  "fr-champ-02094",
+  "fr-champ-02098",
+  "fr-champ-02114",
+  "fr-champ-02146",
+  "fr-champ-02163",
+  "fr-champ-02166",
+  "fr-champ-02168",
+  "fr-champ-02186",
+  "fr-champ-02187",
+  "fr-champ-02213",
+  "fr-champ-02228",
+  "fr-champ-02239",
+  "fr-champ-02242",
+  "fr-champ-02268",
+  "fr-champ-02290",
+  "fr-champ-02292",
+  "fr-champ-02328",
+  "fr-champ-02347",
+  "fr-champ-02389",
+  "fr-champ-02484",
+  "fr-champ-02510",
+  "fr-champ-02521",
+  "fr-champ-02524",
+  "fr-champ-02540",
+  "fr-champ-02554",
+  "fr-champ-02555",
+  "fr-champ-02595",
+  "fr-champ-02596",
+  "fr-champ-02645",
+  "fr-champ-02653",
+  "fr-champ-02701",
+  "fr-champ-02748",
+  "fr-champ-02818",
+  "fr-champ-10002",
+  "fr-champ-10007",
+  "fr-champ-10008",
+  "fr-champ-10011",
+  "fr-champ-10012",
+  "fr-champ-10022",
+  "fr-champ-10025",
+  "fr-champ-10029",
+  "fr-champ-10032",
+  "fr-champ-10033",
+  "fr-champ-10034",
+  "fr-champ-10039",
+  "fr-champ-10041",
+  "fr-champ-10048",
+  "fr-champ-10058",
+  "fr-champ-10068",
+  "fr-champ-10069",
+  "fr-champ-10070",
+  "fr-champ-10071",
+  "fr-champ-10076",
+  "fr-champ-10079",
+  "fr-champ-10097",
+  "fr-champ-10102",
+  "fr-champ-10103",
+  "fr-champ-10111",
+  "fr-champ-10113",
+  "fr-champ-10119",
+  "fr-champ-10126",
+  "fr-champ-10136",
+  "fr-champ-10137",
+  "fr-champ-10141",
+  "fr-champ-10150",
+  "fr-champ-10155",
+  "fr-champ-10160",
+  "fr-champ-10170",
+  "fr-champ-10176",
+  "fr-champ-10187",
+  "fr-champ-10197",
+  "fr-champ-10199",
+  "fr-champ-10232",
+  "fr-champ-10242",
+  "fr-champ-10248",
+  "fr-champ-10250",
+  "fr-champ-10261",
+  "fr-champ-10262",
+  "fr-champ-10264",
+  "fr-champ-10288",
+  "fr-champ-10295",
+  "fr-champ-10296",
+  "fr-champ-10306",
+  "fr-champ-10317",
+  "fr-champ-10330",
+  "fr-champ-10364",
+  "fr-champ-10366",
+  "fr-champ-10374",
+  "fr-champ-10384",
+  "fr-champ-10390",
+  "fr-champ-10404",
+  "fr-champ-10420",
+  "fr-champ-10427",
+  "fr-champ-10438",
+  "fr-champ-10439",
+  "fr-champ-10440",
+  "fr-champ-51002",
+  "fr-champ-51005",
+  "fr-champ-51007",
+  "fr-champ-51014",
+  "fr-champ-51020",
+  "fr-champ-51028",
+  "fr-champ-51029",
+  "fr-champ-51030",
+  "fr-champ-51036",
+  "fr-champ-51038",
+  "fr-champ-51039",
+  "fr-champ-51040",
+  "fr-champ-51042",
+  "fr-champ-51044",
+  "fr-champ-51045",
+  "fr-champ-51048",
+  "fr-champ-51049",
+  "fr-champ-51050",
+  "fr-champ-51052",
+  "fr-champ-51056",
+  "fr-champ-51058",
+  "fr-champ-51061",
+  "fr-champ-51063",
+  "fr-champ-51069",
+  "fr-champ-51072",
+  "fr-champ-51073",
+  "fr-champ-51076",
+  "fr-champ-51079",
+  "fr-champ-51081",
+  "fr-champ-51085",
+  "fr-champ-51086",
+  "fr-champ-51088",
+  "fr-champ-51089",
+  "fr-champ-51090",
+  "fr-champ-51092",
+  "fr-champ-51093",
+  "fr-champ-51102",
+  "fr-champ-51103",
+  "fr-champ-51105",
+  "fr-champ-51109",
+  "fr-champ-51111",
+  "fr-champ-51112",
+  "fr-champ-51119",
+  "fr-champ-51120",
+  "fr-champ-51121",
+  "fr-champ-51122",
+  "fr-champ-51124",
+  "fr-champ-51136",
+  "fr-champ-51140",
+  "fr-champ-51142",
+  "fr-champ-51145",
+  "fr-champ-51152",
+  "fr-champ-51153",
+  "fr-champ-51157",
+  "fr-champ-51158",
+  "fr-champ-51163",
+  "fr-champ-51171",
+  "fr-champ-51172",
+  "fr-champ-51173",
+  "fr-champ-51177",
+  "fr-champ-51181",
+  "fr-champ-51186",
+  "fr-champ-51188",
+  "fr-champ-51190",
+  "fr-champ-51192",
+  "fr-champ-51194",
+  "fr-champ-51195",
+  "fr-champ-51196",
+  "fr-champ-51198",
+  "fr-champ-51199",
+  "fr-champ-51200",
+  "fr-champ-51201",
+  "fr-champ-51202",
+  "fr-champ-51204",
+  "fr-champ-51210",
+  "fr-champ-51217",
+  "fr-champ-51218",
+  "fr-champ-51225",
+  "fr-champ-51230",
+  "fr-champ-51238",
+  "fr-champ-51239",
+  "fr-champ-51245",
+  "fr-champ-51247",
+  "fr-champ-51249",
+  "fr-champ-51252",
+  "fr-champ-51254",
+  "fr-champ-51256",
+  "fr-champ-51266",
+  "fr-champ-51267",
+  "fr-champ-51273",
+  "fr-champ-51275",
+  "fr-champ-51281",
+  "fr-champ-51282",
+  "fr-champ-51287",
+  "fr-champ-51291",
+  "fr-champ-51294",
+  "fr-champ-51298",
+  "fr-champ-51305",
+  "fr-champ-51308",
+  "fr-champ-51309",
+  "fr-champ-51310",
+  "fr-champ-51314",
+  "fr-champ-51320",
+  "fr-champ-51321",
+  "fr-champ-51325",
+  "fr-champ-51327",
+  "fr-champ-51328",
+  "fr-champ-51333",
+  "fr-champ-51338",
+  "fr-champ-51342",
+  "fr-champ-51344",
+  "fr-champ-51346",
+  "fr-champ-51348",
+  "fr-champ-51362",
+  "fr-champ-51363",
+  "fr-champ-51364",
+  "fr-champ-51365",
+  "fr-champ-51367",
+  "fr-champ-51374",
+  "fr-champ-51375",
+  "fr-champ-51376",
+  "fr-champ-51378",
+  "fr-champ-51379",
+  "fr-champ-51384",
+  "fr-champ-51387",
+  "fr-champ-51390",
+  "fr-champ-51392",
+  "fr-champ-51393",
+  "fr-champ-51396",
+  "fr-champ-51398",
+  "fr-champ-51403",
+  "fr-champ-51410",
+  "fr-champ-51413",
+  "fr-champ-51414",
+  "fr-champ-51416",
+  "fr-champ-51418",
+  "fr-champ-51421",
+  "fr-champ-51422",
+  "fr-champ-51425",
+  "fr-champ-51429",
+  "fr-champ-51431",
+  "fr-champ-51437",
+  "fr-champ-51440",
+  "fr-champ-51444",
+  "fr-champ-51445",
+  "fr-champ-51448",
+  "fr-champ-51450",
+  "fr-champ-51454",
+  "fr-champ-51457",
+  "fr-champ-51461",
+  "fr-champ-51465",
+  "fr-champ-51466",
+  "fr-champ-51468",
+  "fr-champ-51471",
+  "fr-champ-51472",
+  "fr-champ-51479",
+  "fr-champ-51480",
+  "fr-champ-51484",
+  "fr-champ-51496",
+  "fr-champ-51518",
+  "fr-champ-51523",
+  "fr-champ-51526",
+  "fr-champ-51527",
+  "fr-champ-51529",
+  "fr-champ-51532",
+  "fr-champ-51534",
+  "fr-champ-51535",
+  "fr-champ-51536",
+  "fr-champ-51558",
+  "fr-champ-51562",
+  "fr-champ-51563",
+  "fr-champ-51564",
+  "fr-champ-51568",
+  "fr-champ-51576",
+  "fr-champ-51577",
+  "fr-champ-51580",
+  "fr-champ-51581",
+  "fr-champ-51582",
+  "fr-champ-51584",
+  "fr-champ-51585",
+  "fr-champ-51586",
+  "fr-champ-51589",
+  "fr-champ-51591",
+  "fr-champ-51592",
+  "fr-champ-51597",
+  "fr-champ-51599",
+  "fr-champ-51601",
+  "fr-champ-51602",
+  "fr-champ-51605",
+  "fr-champ-51609",
+  "fr-champ-51611",
+  "fr-champ-51612",
+  "fr-champ-51613",
+  "fr-champ-51614",
+  "fr-champ-51622",
+  "fr-champ-51624",
+  "fr-champ-51627",
+  "fr-champ-51629",
+  "fr-champ-51631",
+  "fr-champ-51633",
+  "fr-champ-51636",
+  "fr-champ-51637",
+  "fr-champ-51641",
+  "fr-champ-51643",
+  "fr-champ-51644",
+  "fr-champ-51645",
+  "fr-champ-51647",
+  "fr-champ-51657",
+  "fr-champ-52140",
+  "fr-champ-52426",
+  "fr-champ-77117",
+  "fr-champ-77331",
+  "fr-champ-77397",
+  "fr-champ-z-cote-de-sezanne",
+  "fr-champ-z-cote-des-bar",
+  "fr-champ-z-cote-des-blancs",
+  "fr-champ-z-montagne-de-reims",
+  "fr-champ-z-montgueux",
+  "fr-champ-z-val-du-petit-morin",
+  "fr-champ-z-vallee-de-la-marne",
+  "fr-champ-z-vitryat",
+  "fr-eupdo-PDO-FR-A1359"
+ ]
+}

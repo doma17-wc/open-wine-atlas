@@ -1150,6 +1150,25 @@
     "Météo-France fiches climatologiques 1991-2020 Mâcon 71105001, Dijon-Longvic 21473001",
     "Open Wine Atlas (INAO geodata)"
    ]
+  },
+  {
+   "slug": "deep-montagne-de-reims",
+   "place": "Montagne de Reims",
+   "slot": "2026-12-27T17:50+01:00",
+   "hook": "Pinot Noir. Facing north.",
+   "classic": true,
+   "style": "Two faces of one plateau: zone tinted wine red, Verzenay and Bouzy gold from frame 0; 2.2 s flat push-in over the Grande Montagne (zoom 9.95 to 10.3, no globe, labels off); place shot pulls out to the whole zone with Reims and Épernay markers; layers Place, Aspect, Terrain, Grapes, Heat, Style (new Aspect layer answers the hook with DEM-computed north-facing shares: Verzenay 51%, Mailly 40%, Bouzy 12%, compare chart); two mirrored 3D shots with the Aspect overlay (terrain 2.4): looking south up Verzenay's north face (bearing 176 to 198) then looking north up Bouzy's south face (bearing -8 to 10); terrain shot pitched 42-50 with Slope over the Verzenay forest edge; grapes flat wide with shares chart; heat flat to the Reims-Prunay marker, mean temperature months chart; style shot pitched 40-48 over Bouzy and Ambonnay; quiz on a calm wide flat shot (3 x 3.2 s); 61.5 s; cover from the Bouzy 3D shot; music dusk seed 77 (waltz), base -4 dB, ducked a further 6 dB under voice; voice bf_emma (female, en-gb).",
+   "music": "waltz",
+   "voice": "bf_emma",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=3102227392667796279",
+   "sources": [
+    "https://maisons-champagne.com/en/appellation/geographical-area/the-montagne-de-reims/",
+    "https://marne.gouv.fr/contenu/telechargement/45115/327996/file/731155252256REIMS-PRUNAY.pdf",
+    "https://mapterhorn.com/attribution",
+    "https://github.com/gregoiredavid/france-geojson",
+    "https://www.decanter.com/wine/wine-regions/champagne-report-the-two-faces-of-the-montagne-de-reims/",
+    "Open Wine Atlas study.json Champagne lessons"
+   ]
   }
  ]
 }

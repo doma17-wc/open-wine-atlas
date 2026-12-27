@@ -1,0 +1,105 @@
+{
+ "slug": "deep-montagne-de-reims",
+ "voice": "bf_emma",
+ "lang": "en-gb",
+ "tool": "social/tools/autopilot/voice_tts.py",
+ "mix": "music base -4 dB, ducked a further 6 dB under voice, 0.25 s envelope, HP 80 Hz, loudnorm -14 LUFS",
+ "lines": [
+  {
+   "t0": 0.15,
+   "t_end_max": 3.0,
+   "dur": 1.77,
+   "speed": 1.0,
+   "text": "Pinot Noir. Facing north.",
+   "ph": "pˌiːnəʊ nwˈɑːɹ. fˈeɪsɪŋ nˈɔːθ."
+  },
+  {
+   "t0": 3.65,
+   "t_end_max": 6.7,
+   "dur": 3.01,
+   "speed": 1.0,
+   "text": "Nearly 8,000 hectares of vines cover this plateau.",
+   "ph": "nˌiəli ˈeɪt θˈaʊzənd hˈɛkteəz ɒv vˈaɪnz kˈʌvə ðɪs plˈatəʊ."
+  },
+  {
+   "t0": 7.25,
+   "t_end_max": 9.8,
+   "dur": 2.03,
+   "speed": 1.0,
+   "text": "Nine of its villages are grand cru.",
+   "ph": "nˈaɪn ɒv ɪts vˈɪlɪdʒɪz ɑː ɡɹˈɑːn kɹˈuː."
+  },
+  {
+   "t0": 10.45,
+   "t_end_max": 14.4,
+   "dur": 3.95,
+   "speed": 1.0,
+   "text": "Grand cru Verzenay sits on the north flank, yet Pinot Noir leads.",
+   "ph": "ɡɹˈɑːn kɹˈuː vˌɛɹzənˈeɪ sˈɪts ɒnðə nˈɔːθ flˈaŋk, jˈɛt pˌiːnəʊ nwˈɑːɹ lˈiːdz."
+  },
+  {
+   "t0": 14.95,
+   "t_end_max": 18.8,
+   "dur": 3.02,
+   "speed": 1.0,
+   "text": "Fifty-one percent of its sloping ground faces north.",
+   "ph": "fˈɪftiwˈɒn pəsˈɛnt ɒv ɪts slˈəʊpɪŋ ɡɹˈaʊnd fˈeɪsɪz nˈɔːθ."
+  },
+  {
+   "t0": 19.45,
+   "t_end_max": 24.3,
+   "dur": 4.71,
+   "speed": 1.06,
+   "text": "Across the plateau, Bouzy faces the other way. Sixty percent of its slopes look south.",
+   "ph": "əkɹˌɒs ðə plˈatəʊ, buːzˈiː fˈeɪsɪz ðɪ ˈʌðə wˈeɪ. sˈɪksti pəsˈɛnt ɒv ɪts slˈəʊps lˈʊk sˈaʊθ."
+  },
+  {
+   "t0": 24.95,
+   "t_end_max": 29.6,
+   "dur": 4.43,
+   "speed": 1.0,
+   "text": "In Verzenay the land climbs 200 metres, from the plain to the forest.",
+   "ph": "ˈɪn vˌɛɹzənˈeɪ ðə lˈand klˈaɪmz tˈuːhˈʌndɹɪd mˈiːtəz, fɹʌmðə plˈeɪn tə ðə fˈɒɹɪst."
+  },
+  {
+   "t0": 30.25,
+   "t_end_max": 35.3,
+   "dur": 4.83,
+   "speed": 1.04,
+   "text": "Pinot Noir covers 40.5 percent of the vines, ahead of Meunier and Chardonnay.",
+   "ph": "pˌiːnəʊ nwˈɑːɹ kˈʌvəz fˈɔːti pɔɪnt fˈaɪv pəsˈɛnt ɒvðə vˈaɪnz, ɐhˈɛd ɒv mɜːnjˈeɪ and ʃˌɑːɹdənˈeɪ."
+  },
+  {
+   "t0": 35.95,
+   "t_end_max": 41.0,
+   "dur": 5.03,
+   "speed": 1.05,
+   "text": "From April to October, Reims averages 15 degrees. Cool, so acidity stays high.",
+   "ph": "fɹɒm ˈeɪpɹəl tʊ ɒktˈəʊbə, ɹˈæns ˈavɹɪdʒɪz fˈɪftiːn dɪɡɹˈiːz. kˈuːl, sˌəʊ asˈɪdɪti stˈeɪz hˈaɪ."
+  },
+  {
+   "t0": 41.65,
+   "t_end_max": 46.2,
+   "dur": 4.38,
+   "speed": 1.0,
+   "text": "Bouzy is also known for a still red Pinot Noir, sold as Coteaux Champenois.",
+   "ph": "buːzˈiː ɪz ˈɔːlsəʊ nˈəʊn fəɹə stˈɪl ɹˈɛd pˌiːnəʊ nwˈɑːɹ, sˈəʊld az kəʊtˈəʊ ʃɑːmpənwˈɑː."
+  },
+  {
+   "t0": 46.85,
+   "t_end_max": 53.0,
+   "dur": 3.36,
+   "speed": 1.0,
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "ph": "tˈɛst jɔːsˈɛlf. θɹˈiː kwˈɛstʃənz. ˈansəz ɪnðə fˈɜːst kˈɒmɛnt."
+  },
+  {
+   "t0": 56.85,
+   "t_end_max": 61.2,
+   "dur": 4.29,
+   "speed": 1.0,
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "ph": "stˈʌdi ɪt at ˈəʊpən wˈaɪn ˈætləs dˈɒt kˈɒm. fˈɒləʊ fəðə nˈɛkst dˈiːp dˈaɪv."
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "slug": "deep-montagne-de-reims",
+ "place": "Montagne de Reims",
+ "atlas_id": "fr-champ-z-montagne-de-reims",
+ "made": "2026-12-27",
+ "hook": {
+  "text": "Pinot Noir. Facing north.",
+  "type": "contrast",
+  "source": "Open Wine Atlas study lesson Champagne: 'Its slopes face many directions, some even north, as at Verzenay. Pinot Noir dominates'; UMC: Verzenay, Mailly and Verzy in 'the folds and creases of its northern flank'; DEM computation below (51% of Verzenay's sloping ground faces N)",
+  "url": "https://maisons-champagne.com/en/appellation/geographical-area/the-montagne-de-reims/"
+ },
+ "station": {
+  "name": "Reims-Prunay",
+  "id": "51449002",
+  "height_m": 95,
+  "lat": 49.2097,
+  "lon": 4.1553,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "tmean": [
+   3.5,
+   4.2,
+   7.2,
+   10.0,
+   13.6,
+   16.8,
+   19.1,
+   18.8,
+   15.3,
+   11.6,
+   6.9,
+   4.2
+  ],
+  "url": "https://marne.gouv.fr/contenu/telechargement/45115/327996/file/731155252256REIMS-PRUNAY.pdf",
+  "note": "Reused from facts/deep-champagne.json (Météo-France Synthèse climatologique, 1991-2020 normals). No sunshine normal, so no Sun layer."
+ },
+ "facts": [
+  {
+   "claim": "Vineyard area of the Montagne de Reims zone (94 villages), shown 7,966",
+   "value": 7965.9,
+   "unit": "ha",
+   "source": "Union des Maisons de Champagne, geographical area table",
+   "url": "https://maisons-champagne.com/en/appellation/geographical-area/the-montagne-de-reims/"
+  },
+  {
+   "claim": "Grape shares: Pinot Noir 40.54, Meunier 32.96, Chardonnay 26.37 (shown 40.5 / 33.0 / 26.4)",
+   "value": 40.54,
+   "unit": "%",
+   "source": "Union des Maisons de Champagne",
+   "url": "https://maisons-champagne.com/en/appellation/geographical-area/the-montagne-de-reims/"
+  },
+  {
+   "claim": "Wooded plateau between Reims and Épernay ('a broad, undulating headland of forests and thickets')",
+   "source": "Union des Maisons de Champagne; Open Wine Atlas atlas_note",
+   "url": "https://maisons-champagne.com/en/appellation/geographical-area/the-montagne-de-reims/"
+  },
+  {
+   "claim": "9 of the 17 grand cru villages: Ambonnay, Beaumont-sur-Vesle, Bouzy, Mailly-Champagne, Puisieulx, Sillery, Val de Livre (Louvois), Verzenay, Verzy",
+   "value": 9,
+   "unit": "of 17",
+   "source": "Open Wine Atlas search.json / details-fr.json note '94 communes: 9 grand cru'; Wikipedia 'contains nine Grands Crus villages'; atlas study lesson: 17 grand cru villages",
+   "url": "https://en.wikipedia.org/wiki/Montagne_de_Reims"
+  },
+  {
+   "claim": "Verzenay is a grand cru on the north flank; Pinot Noir leads in the Montagne",
+   "source": "UMC ('northern flank', Verzenay, Mailly, Verzy; 'predominantly planted to the Pinot Noir'); Open Wine Atlas study lesson",
+   "url": "https://maisons-champagne.com/en/appellation/geographical-area/the-montagne-de-reims/"
+  },
+  {
+   "claim": "Share of sloping ground (slope >= 2°) facing north (315-45°) in the commune: Verzenay 51.2%, Mailly-Champagne 39.5%, Bouzy 12.3%; Bouzy facing south (135-225°) 59.9%",
+   "value": {
+    "Verzenay_N": 51.2,
+    "Mailly_N": 39.5,
+    "Bouzy_N": 12.3,
+    "Bouzy_S": 59.9
+   },
+   "unit": "%",
+   "source": "Computed from Mapterhorn z13 terrain tiles inside IGN ADMIN EXPRESS commune outlines (france-geojson), the same outlines as the atlas",
+   "url": "https://mapterhorn.com/attribution",
+   "code": "numpy gradient on terrarium-decoded DEM; aspect=atan2(-dz/dx,-dz/dy); see /home/claude/work-mr/run.py (copied in facts as 'dem_detail')"
+  },
+  {
+   "claim": "Verzenay commune lowest and highest point 86 and 286 m, difference 200 m",
+   "value": 200,
+   "unit": "m",
+   "source": "Computed from Mapterhorn z13 terrain inside the IGN outline of Verzenay; max 285.75 - min 86.0 = 199.75",
+   "url": "https://mapterhorn.com/attribution"
+  },
+  {
+   "claim": "Forest on top of the plateau (top of Verzenay is woodland)",
+   "source": "UMC 'headland of forests and thickets'; Open Wine Atlas",
+   "url": "https://maisons-champagne.com/en/appellation/geographical-area/the-montagne-de-reims/"
+  },
+  {
+   "claim": "April to October mean temperature Reims-Prunay, mean(tmean[3:10])",
+   "value": 15.03,
+   "unit": "°C",
+   "source": "Météo-France 1991-2020 normals",
+   "url": "https://marne.gouv.fr/contenu/telechargement/45115/327996/file/731155252256REIMS-PRUNAY.pdf"
+  },
+  {
+   "claim": "July mean 19.1 °C, January mean 3.5 °C",
+   "source": "Météo-France 1991-2020 normals"
+  },
+  {
+   "claim": "WSET cool climate up to about 16.5 °C growing season average; cool climates keep acidity high",
+   "value": 16.5,
+   "unit": "°C",
+   "source": "Open Wine Atlas study lesson Climate"
+  },
+  {
+   "claim": "Bouzy rouge: a light red Pinot Noir from the grand cru of Bouzy, sold as Coteaux Champenois (still wine)",
+   "source": "Open Wine Atlas study lesson Champagne still wines; Decanter: 'Bouzy and Ambonnay are the traditional homes of red Pinot Noir ... still Coteaux Champenois'",
+   "url": "https://www.decanter.com/wine/wine-regions/champagne-report-the-two-faces-of-the-montagne-de-reims/"
+  }
+ ],
+ "dem_detail": {
+  "Verzenay": {
+   "min": 86.0,
+   "max": 285.75,
+   "mean": 167.94250275899358,
+   "n_px": 270026,
+   "slope_px": 175672,
+   "north_pct": 51.2,
+   "south_pct": 11.0,
+   "east_pct": 22.0,
+   "west_pct": 15.8
+  },
+  "Mailly-Champagne": {
+   "min": 98.5,
+   "max": 285.25,
+   "mean": 189.22104119190334,
+   "n_px": 261095,
+   "slope_px": 193956,
+   "north_pct": 39.5,
+   "south_pct": 20.3,
+   "east_pct": 11.8,
+   "west_pct": 28.5
+  },
+  "Bouzy": {
+   "min": 99.5,
+   "max": 268.25,
+   "mean": 152.10527226072628,
+   "n_px": 159002,
+   "slope_px": 118689,
+   "north_pct": 12.3,
+   "south_pct": 59.9,
+   "east_pct": 17.5,
+   "west_pct": 10.3
+  }
+ },
+ "quiz": [
+  {
+   "q": "Which grape is most planted here?",
+   "options": [
+    "Chardonnay",
+    "Meunier",
+    "Pinot Noir"
+   ],
+   "answer": "C, Pinot Noir (40.5%)",
+   "source": "UMC"
+  },
+  {
+   "q": "Which way do most of Verzenay's slopes face?",
+   "options": [
+    "North",
+    "South",
+    "East"
+   ],
+   "answer": "A, north (51%)",
+   "source": "Computed from Mapterhorn terrain; UMC northern flank"
+  },
+  {
+   "q": "How many grand cru villages are here?",
+   "options": [
+    "Six",
+    "Nine",
+    "Seventeen"
+   ],
+   "answer": "B, nine",
+   "source": "Open Wine Atlas; Wikipedia"
+  }
+ ],
+ "dropped": [
+  "Why the north face ripens Pinot (storm shelter, late ripening): only in Decanter, not an official source",
+  "Plateau height 298 m: Decanter only, not checked",
+  "Rain: Reims-Prunay 621 mm kept out to keep 6 layers",
+  "Sunshine: no normal at Reims-Prunay",
+  "UMC '2,000 hectares' sentence conflicts with its own 7,965.9 ha table; table used"
+ ]
+}
