@@ -12207,5 +12207,192 @@
   "experiment": "",
   "metricool_uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "slate blue page, faded slate map of reel A, gold kicker, runs/2026-12-27/stories.py",
+  "title": "Anjou reel teaser: Three Chenin names. Only one is a grand cru. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Savennières",
+   "Bonnezeaux",
+   "Quarts de Chaume"
+  ],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "-8573248590977938440",
+  "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Mâcon, answers map Pouilly-Fuissé",
+  "title": "Burgundy quiz: Bouzeron to Pouilly-Fuissé. Get all 4?",
+  "hook": "Bouzeron to Pouilly-Fuissé. Get all 4?",
+  "places": [
+   "Mâcon",
+   "Pouilly-Fuissé"
+  ],
+  "question keys": [
+   "bourgogne-chalonnaise-maconnais#q9",
+   "bourgogne-chalonnaise-maconnais#q11",
+   "bourgogne-chalonnaise-maconnais#q12",
+   "bourgogne-chalonnaise-maconnais#q16"
+  ],
+  "experiment": "",
+  "metricool uuid": "8669652481850887535",
+  "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: slate blue recoloured dark map in the top 60%, flat gold appellations, Quarts de Chaume coral, gold brand pill top centre, text centred at the bottom with a short coral rule, gold chips, italic blue river names Loire and Layon, close-up on card 4; runs/2026-12-27/reel_a.py; hook 3.69, Savennières 4.52, Bonnezeaux 3.87, Quarts de Chaume 6.97, member 3.3 s; preset dusk seed 126, music: ambient, 22.7 s",
+  "title": "Three Chenin names. Only one is a grand cru. (Savennières 349.9 ha north bank, dry Savennières Secs; Bonnezeaux 154.3 ha, Coteaux du Layon area, sweet; Quarts de Chaume 48.8 ha, sweet, max yield 25 hl/ha; areas and wines details-fr.json; Loire first grand cru 2011: study.json north-france-loire-west#q6; Savennières north bank, Layon sweet: #q12 lesson text)",
+  "hook": "Three Chenin names. Only one is a grand cru.",
+  "places": [
+   "Savennières",
+   "Bonnezeaux",
+   "Quarts de Chaume"
+  ],
+  "question keys": null,
+  "experiment": "EXPERIMENT: first Anjou reel, a grand cru story on a less famous Loire cluster",
+  "metricool uuid": "3117219227527365733",
+  "voice": "bf_emma"
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "inside",
+  "style": "inside.py, 6 screens plus end card, harpsi seed 127, music: waltz, 25.4 s; new shots.py scenes lang-it-barolo, lang-fr-rc, lang-es-rioja, lang-de-mosel, lang-ja-champagne, lang-menu (lang:xx storage seed); screens y 560 to 780, menu 0 to 260",
+  "title": "Inside the Atlas: interface languages (Barolo in Italian, Romanée-Conti in French, Rioja in Spanish, Mosel in German, Champagne in Japanese, the menu of ten languages)",
+  "hook": "Study Barolo in Italian?",
+  "places": [
+   "Barolo",
+   "Romanée-Conti",
+   "Rioja",
+   "Mosel",
+   "Champagne"
+  ],
+  "question keys": null,
+  "experiment": "EXPERIMENT: feature shown as a question about the viewer (which language do you study in)",
+  "metricool uuid": "-3805869988617172551",
+  "voice": "bm_fable"
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "-911512202771411471",
+  "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Ribera del Duero",
+  "title": "Spain quiz: Ribera, Toro, Rías Baixas. Get all 4?",
+  "hook": "Ribera, Toro, Rías Baixas. Get all 4?",
+  "places": [
+   "Ribera del Duero"
+  ],
+  "question keys": [
+   "iberia-duero-northwest#q9",
+   "iberia-duero-northwest#q11",
+   "iberia-duero-northwest#q2",
+   "iberia-duero-northwest#q12"
+  ],
+  "experiment": "",
+  "metricool uuid": "-6405275523191452352",
+  "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: which bank Savennières lies on (answer D, north bank, given on the 20:20 story), with yesterday's gyropalette answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "north-france-loire-west#q12"
+  ],
+  "experiment": "",
+  "metricool uuid": "-7272938909724491123",
+  "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, gold rounded frame, shots.py lang-menu (crop y 140 to 1140), ties to reel B",
+  "title": "Inside the Atlas story: 'Which language do you study in?' (language menu)",
+  "hook": "",
+  "places": [],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "-8840126676043151131",
+  "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: which is NOT a sweet Chenin appellation (answer C, Saumur-Champigny, still to show), with the Savennières answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "north-france-loire-west#q15"
+  ],
+  "experiment": "",
+  "metricool uuid": "-8259671883673678188",
+  "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 469 confirmed (466 on 26 Dec, +3). Followers 8,892 on 2026-12-26 (8,819 on 25 Dec, +73; target 120).",
+  "hook": "",
+  "places": [],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-27",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Saumur-Champigny answer (C) still to show. Data 19 to 26 Dec (reels): Sancerre red why 8,519 (skip 50.4%, 123 shares), Corton deep dive 5,786, Montepulciano why 5,120 (50.3%), Saint-Joseph deep dive 4,529, Vouvray vs Montlouis why 4,260 (54.5%), Saint-Emilion vs Pomerol 4,125 (49.9%, 33 saves), Three Nebbiolo only one 3,900 after one day (50.5%, best slot A of the week), Graves classification why 862 after one day (67.6%, weak: classification hooks do not work). Quizzes 1,025 to 2,688; What's new 707. stills.py hung on the second shot of a three-shot spec today: run each shot as its own spec (sa_a1.json, sa_a2.json). Burgundy this week: Mon (A), Wed (A), Thu (A). Voices today: bf_emma (10:05) then bm_fable (12:10); tomorrow avoid bm_fable first. Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Size games this week: none. Inside features shown: study, Burgundy deep, producer search, games, place sheet, records, compare, languages (27 Dec). Tomorrow Monday: weekly report. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
  }
 ]

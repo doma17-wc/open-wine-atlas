@@ -67,6 +67,35 @@ async def first_mc_with_place(pg, atlas, title_sel="#quiz .qz-q"):
     return None
 
 
+
+async def s_lang_sheet_it(pg, a):
+    await _sheet(pg, "it-eupdo-PDO-IT-A1389", 8000)
+
+
+async def s_lang_sheet_fr(pg, a):
+    await _sheet(pg, "fr-inao-a222", 8000)
+
+
+async def s_lang_sheet_es(pg, a):
+    await _sheet(pg, "es-eupdo-PDO-ES-A0117", 8000)
+
+
+async def s_lang_sheet_ja(pg, a):
+    await _sheet(pg, "fr-eupdo-PDO-FR-A1359", 8000)
+
+
+async def s_lang_sheet_de(pg, a):
+    await _sheet(pg, "de-eupdo-PDO-DE-A1270", 8000)
+
+
+async def s_lang_menu(pg, a):
+    await _sheet(pg, "fr-inao-a222", 8000)
+    await pg.evaluate("document.querySelector('.sheet')?.classList.remove('open')")
+    await pg.wait_for_timeout(600)
+    await pg.locator("#miniLang:visible, #langBtn:visible").first.click()
+    await pg.wait_for_timeout(1500)
+
+
 # each scene: (description, storage, async function(pg, atlas))
 async def s_study_hub(pg, a):
     await open_dash(pg, "study")
@@ -610,6 +639,12 @@ SCENES = {
     "rec-rangen": ("Place sheet: Alsace grand cru Rangen", None, s_rec_rangen),
     "rec-rangen-chips": ("Place sheet: Rangen, its records chips", None, s_rec_rangen_chips),
     "rec-rangen-map": ("Map: Rangen above Thann, sheet closed", None, s_rec_rangen_map),
+    "lang-it-barolo": ("Interface in Italian: Barolo place sheet", "lang:it", s_lang_sheet_it),
+    "lang-fr-rc": ("Interface in French: Romanée-Conti place sheet", "lang:fr", s_lang_sheet_fr),
+    "lang-es-rioja": ("Interface in Spanish: Rioja place sheet", "lang:es", s_lang_sheet_es),
+    "lang-ja-champagne": ("Interface in Japanese: Champagne place sheet", "lang:ja", s_lang_sheet_ja),
+    "lang-de-mosel": ("Interface in German: Mosel place sheet", "lang:de", s_lang_sheet_de),
+    "lang-menu": ("The language menu (English interface)", None, s_lang_menu),
 }
 
 
@@ -636,6 +671,8 @@ async def run(a):
                     storage["deep.bourgogne"] = ["fr-inao-d455", "fr-inao-d597", "fr-inao-d1076"]
                 if seed == "notes":
                     storage["notes"] = note_seed()
+                if seed and seed.startswith("lang:"):
+                    storage["lang"] = seed[5:]
                 pg = await owa.atlas_page(br, base, a.libs, W, H, SCALE, mobile=True, storage=storage, supabase_stub=a.stub)
                 errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))

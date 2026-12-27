@@ -1,0 +1,7 @@
+{"base":"dark","w":1080,"h":1920,"first":"fr-inao-a103","nocrus":true,
+ "shots":[
+  {"name":"a0","bbox":[-0.708,47.262,-0.469,47.44],"pad":{"top":200,"bottom":860,"left":90,"right":90},"maxzoom":13,"gold":["fr-inao-a112","fr-inao-a80","fr-inao-a103"],"red":[]},
+  {"name":"a1","bbox":[-0.708,47.262,-0.469,47.44],"pad":{"top":200,"bottom":860,"left":90,"right":90},"maxzoom":13,"gold":["fr-inao-a112","fr-inao-a80"],"red":["fr-inao-a103"]},
+  {"name":"a2","bbox":[-0.672,47.300,-0.622,47.338],"pad":{"top":200,"bottom":860,"left":90,"right":90},"maxzoom":14.2,"gold":[],"red":["fr-inao-a103"]}
+ ],
+ "pts":{"sv":[-0.654,47.392],"bz":[-0.49,47.269],"qc":[-0.645,47.3195],"loire":[-0.585,47.383],"layon":[-0.60,47.29]}}
