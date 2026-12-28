@@ -8,7 +8,7 @@ Voice (every reel has one since 18 Nov 2026; since 28 Dec 2026 Stefano wants ONE
 
 1. `python3 voice_tts.py DIR/lines.json DIR` with `{"speed": 0.95, "lines": [{"text"}]}`, names in their normal spelling. It writes `DIR/run.sql` and `DIR/get.sql`.
 2. Run `run.sql` with the Supabase connector (execute_sql, project budizvexjzlbzzcmlaey), wait about 25 seconds, run `get.sql` with `_save_result_to_file` true. These two statements touch only `voice_runs` and `net`, never the atlas data.
-3. `python3 voice_tts.py --build DIR` finds the saved result by itself, writes `l0.wav`, `l1.wav` ... and prints each duration and any name NOT PLACED. Reword that line (name at the end of a sentence, or after a comma) and run again. Never publish a line with a name that was not placed.
+3. `python3 voice_tts.py --build DIR` finds the saved result by itself (else add its path at the end), writes `l0.wav`, `l1.wav` ... and prints each duration and any name NOT PLACED. Reword that line (name at the end of a sentence, or after a comma) and run again. Never publish a line with a name that was not placed.
 
 The Google key lives only in the Supabase secret; never print it or ask for it. The function stops at 500,000 characters a month (Google gives 1,000,000 free). `native/` keeps the name recordings already made: commit it. If Google or Supabase does not answer after two tries, use `voice_kokoro.py lines.json DIR` (the old offline voice, with `"voice": "am_michael", "lang": "en-us"` in lines.json and the kokoro files in `/home/claude/tts`) and tell Stefano.
 

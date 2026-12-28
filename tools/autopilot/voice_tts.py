@@ -6,7 +6,7 @@ country, put into the English sentence. The key stays in the edge function "voic
      Stops when a name is not in pronounce.json (exit 2). Else prints two SQL statements (also DIR/run.sql, DIR/get.sql).
   2. Run the first with the Supabase connector (execute_sql, project budizvexjzlbzzcmlaey), wait 25 seconds, then run the
      second with _save_result_to_file true. No rows or fewer than asked: wait 15 seconds and run the second again.
-  3. voice_tts.py --build DIR            writes l0.wav, l1.wav ... and DIR/spoken.json, prints every duration and check.
+  3. voice_tts.py --build DIR [FILE]     (FILE = the saved result, only if it is not found by itself) writes l0.wav, l1.wav ... and DIR/spoken.json, prints every duration and check.
 Names already made are kept in native/ and used again, so a name sounds the same in every video.
 Only if Supabase or Google does not answer: voice_kokoro.py has the old voice."""
 import sys, os, json, re, uuid, glob, io, base64, difflib, unicodedata, subprocess
@@ -85,8 +85,9 @@ def plan(src, out):
 
 # ---------- building
 def fetch(ids):
-    got = {}
-    for f in sorted(glob.glob("/tmp/claude-tool-results/*/*"), key=os.path.getmtime):
+    got = {}; home = os.path.expanduser("~")
+    places = sys.argv[3:] or glob.glob("/tmp/claude-tool-results/**/*", recursive=True) + glob.glob(home + "/.claude/projects/**/tool-results/*", recursive=True)
+    for f in sorted((f for f in places if os.path.isfile(f)), key=os.path.getmtime):
         s = open(f, encoding="utf-8", errors="ignore").read()
         if not any(i in s for i in ids): continue
         s = s.replace("\\", "")
