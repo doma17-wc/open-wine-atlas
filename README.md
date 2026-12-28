@@ -267,10 +267,13 @@ cadastral parcels (IGN) can be switched on from zoom 14.
   its region (`web/data/vintages.json`, 13 regions, 2005 to 2024).
 * Soil: texture, pH, stones and organic carbon from SoilGrids 2.0 (250 m model).
 * Rock: up to five points inside the outline read from the geological maps gathered by Macrostrat (state surveys at
-  about 1:100,000 in much of the US, BRGM 1:1,000,000 in France) and, in Switzerland, from GeoCover.
+  about 1:100,000 in much of the US), in Switzerland from GeoCover and in the wine areas of France from BRGM's
+  1:50,000 map, stored in `web/data/geol-fr.*` (`python3 pipeline/fr_geology.py`).
 * Reading the ground (`web/ground.js`): sun and shadow for any day and hour, with the shadows the hills cast and the
   hours of direct sun of the place; a cross-section through a place or between two clicks; the geological map (BRGM
-  1:50,000, GeoCover, Macrostrat); a 3D flight over the classified places of a region.
+  1:50,000, GeoCover, Macrostrat) with a key: every colour in view is read from the picture and named by the rock
+  mapped at the same spots, or, by default, drawn anew in fifteen rock types with one colour for the whole world
+  (`web/rocks.js`: the words of each map decide the type); a 3D flight over the classified places of a region.
 * The search reads a whole label ("Domaine Méo-Camuzet Clos de Vougeot Grand Cru 2019") when no single name holds every word.
 * Wikipedia summary when an article clearly matches the place.
 

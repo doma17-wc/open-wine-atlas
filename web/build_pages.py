@@ -648,7 +648,7 @@ def main():
         add = lambda k, v: v not in (None, "", "na", []) and facts.append((k, v))
         add("Official name", esc(d.get("official_name", "")) if d.get("official_name") and d.get("official_name") != name else "")
         add("Type", esc(typ))
-        add("Within", link(prec[1]) if prec else "")
+        add(us_in(d, parent).strip().capitalize(), link(prec[1]) if prec else "")
         add("Category", esc(d.get("category", "")))
         # the EU date, not the national one (Margaux: AOC 1954, EU 1973); the map says the same (EU_REG in index.src.html)
         eu_reg = cc in EU_REG and not any("legifrance" in u for _, u in d.get("refs", []))

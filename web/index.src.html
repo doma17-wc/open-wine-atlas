@@ -1292,7 +1292,7 @@ const SOURCES = {
   geonames: { name: "GeoNames, towns of 5,000 people or more", license: "CC BY 4.0", url: "https://www.geonames.org" },
   ofm: { name: "OpenFreeMap vector tiles (OpenMapTiles schema, data © OpenStreetMap contributors)", license: "ODbL 1.0 (data), CC BY 4.0 (OpenMapTiles)", url: "https://openfreemap.org" },
   macro: { name: "Macrostrat, the geological maps of the world in one place (each map named on the sheet)", license: "CC BY 4.0", url: "https://macrostrat.org" },
-  brgm: { name: "BRGM, carte géologique de la France 1/50 000", license: "Licence Ouverte 2.0", url: "https://infoterre.brgm.fr" },
+  brgm: { name: "BRGM, carte géologique de la France 1/50 000 (BD Charm-50, 2019)", license: "Licence Ouverte 2.0", url: "https://www.brgm.fr" },
   geocov: { name: "swisstopo, GeoCover (geological vector map of Switzerland)", license: "Open use, attribution", url: "https://www.geologieportal.ch" },
   dem: { name: "Mapterhorn terrain tiles: IGN RGE ALTI, DGM1 (German Länder), swissALTI3D, IGN MDT, Copernicus GLO-30 and others", license: "Open licences, see attribution", url: "https://mapterhorn.com/attribution" },
 };
@@ -6692,6 +6692,10 @@ function loadPassport() {
 function openPassport(h) { loadPassport().then(() => window.OWA_PASSPORT && window.OWA_PASSPORT.open(h)); }
 // reading the ground (sun and shadow, geological map, cross-section, flight) lives in /ground.js, loaded with the first place
 let grLoading = null;
+let rkLoading = null; // the colours of the rocks (rocks.js), needed by ground.js
+const loadRocks = () => window.OWA_ROCKS ? Promise.resolve() : rkLoading || (rkLoading = new Promise((ok, no) => {
+  const sc = document.createElement("script"); sc.src = jsUrl("/rocks.js"); sc.async = true; sc.onload = ok; sc.onerror = () => { rkLoading = null; no(new Error("rocks.js")); }; document.head.appendChild(sc);
+}));
 function loadGround() {
   if (!WEB || window.OWA_GROUND) return Promise.resolve();
   return grLoading || (grLoading = new Promise((ok) => {
@@ -6798,7 +6802,7 @@ if (WEB) {
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
     get preview() { return PREVIEW; }, setPreview, get studyOpen() { return STUDY; }, get plan() { return PLAN; }, get invited() { return ACCESS && !PLAN.sim; }, setPlan, planDay, NATIVE, APP_FREE, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for ground.js
-    ground: { mercX, latOfY, demTile, DEM_TILE, DEM_MAX, SECTORS, REDUCED, geometryFor, idle: () => nextIdle(), pickLayers: () => [...pickLayers].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none"), fitPad, set3d, setMapOnly, applyLayout, statsOf, deepRegionOf, signedIn: deepSignedIn,
+    ground: { rocks: loadRocks, archive: (file) => loadArchive(file).then(() => protocol.tiles.get(dv(base + "data/" + file))), dataUrl: (file) => dv(base + "data/" + file), mercX, latOfY, demTile, DEM_TILE, DEM_MAX, SECTORS, REDUCED, geometryFor, idle: () => nextIdle(), pickLayers: () => [...pickLayers].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none"), fitPad, set3d, setMapOnly, applyLayout, statsOf, deepRegionOf, signedIn: deepSignedIn,
       get current() { return CURRENT; }, get is3d() { return is3d; }, get mapOnly() { return UI.mapOnly; } },
     // for forum.js
     sharedNotes: (n) => { if (CURRENT) { CURRENT.shared = n; refreshActs(); } }, // for passport.js
