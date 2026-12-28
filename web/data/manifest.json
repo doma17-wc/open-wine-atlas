@@ -211,6 +211,18 @@
     -69.9269,
     49.0026
    ]
+  },
+  {
+   "file": "ca-vines.pmtiles",
+   "minzoom": 7,
+   "maxzoom": 13,
+   "bounds": [
+    -124.2728,
+    32.5859,
+    -114.6199,
+    41.7982
+   ],
+   "label": "California"
   }
  ]
 }
