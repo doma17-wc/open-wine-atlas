@@ -135,7 +135,7 @@ def from_data():
 
 def main():
     keys = from_source(os.path.join(WEB, "index.src.html"))
-    for f, ctx in (("study.js", "study"), ("account.js", "account"), ("forum.js", "forum"), ("passport.js", "passport"), ("notes.js", "tasting notes"), ("classroom.js", "classroom"), ("store.js", "store")):
+    for f, ctx in (("study.js", "study"), ("account.js", "account"), ("forum.js", "forum"), ("passport.js", "passport"), ("notes.js", "tasting notes"), ("classroom.js", "classroom"), ("store.js", "store"), ("ground.js", "reading the ground")):
         for k in from_script(os.path.join(WEB, f)):
             keys.setdefault(k, ctx)
     for k, ctx in from_data().items():

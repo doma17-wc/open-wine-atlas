@@ -889,6 +889,10 @@ body.quizzing .mcrumbs, body.quizzing .sheet, body.quizzing #tag, body.quizzing 
 .seg button:last-child { border-right: 0; }
 .seg button[aria-checked="true"] { background: var(--parchment); color: var(--night); }
 .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.gr-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.fly-btn { all: unset; cursor: pointer; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border: 1px solid var(--gold-line); border-radius: var(--r); background: var(--gold-bg); color: var(--gold); font-size: 14px; }
+.fly-btn:hover { border-color: var(--gold); } .fly-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fly-btn small { font: 500 11px var(--f-mono); color: var(--muted); }
 .ovleg { font-size: 11.5px; color: var(--muted); display: grid; gap: 4px; }
 .ovleg .ramp { height: 8px; border-radius: 4px; }
 .ovleg .ticks { display: flex; justify-content: space-between; font: 10.5px var(--f-mono); }
@@ -1140,6 +1144,8 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
     </div>
     <div class="ovleg" id="ovLegend"></div>
     <label class="cad"><input type="checkbox" id="lg-cad"><span data-i18n>Cadastral parcels (France, zoom in)</span></label>
+    <div class="hd" data-i18n>Read the ground</div>
+    <div class="gr-tools"><button class="mini-btn" data-ground="sun" aria-pressed="false" data-i18n>Sun and shadow</button><button class="mini-btn" data-ground="section" aria-pressed="false" data-i18n>Cross-section</button><button class="mini-btn" data-ground="rock" aria-pressed="false" data-i18n>Geological map</button></div>
   </div>
   <div class="legend" id="legend">
     <div class="hd" data-i18n>Layers</div>
@@ -1276,6 +1282,9 @@ const SOURCES = {
   ne: { name: "Natural Earth 1:10m rivers, lakes, mountain ranges and peaks", license: "Public domain", url: "https://www.naturalearthdata.com" },
   geonames: { name: "GeoNames, towns of 5,000 people or more", license: "CC BY 4.0", url: "https://www.geonames.org" },
   ofm: { name: "OpenFreeMap vector tiles (OpenMapTiles schema, data © OpenStreetMap contributors)", license: "ODbL 1.0 (data), CC BY 4.0 (OpenMapTiles)", url: "https://openfreemap.org" },
+  macro: { name: "Macrostrat, the geological maps of the world in one place (each map named on the sheet)", license: "CC BY 4.0", url: "https://macrostrat.org" },
+  brgm: { name: "BRGM, carte géologique de la France 1/50 000", license: "Licence Ouverte 2.0", url: "https://infoterre.brgm.fr" },
+  geocov: { name: "swisstopo, GeoCover (geological vector map of Switzerland)", license: "Open use, attribution", url: "https://www.geologieportal.ch" },
   dem: { name: "Mapterhorn terrain tiles: IGN RGE ALTI, DGM1 (German Länder), swissALTI3D, IGN MDT, Copernicus GLO-30 and others", license: "Open licences, see attribution", url: "https://mapterhorn.com/attribution" },
 };
 const LEVEL_LABEL = { region: N_("Wine region"), appellation: N_("Appellation"), subzone: N_("Sub-zone"), vineyard: N_("Vineyard site"), vineyard_area: N_("Vineyard area") };
@@ -2093,7 +2102,7 @@ const INK = {
     halo: "rgba(246,242,234,.92)", winery: "#5b5047", wlabel: "#5b5047", night: "#f6f2ea",
     shade: ["rgba(70,50,30,0.38)", "rgba(255,255,255,0.35)", "rgba(70,50,30,0.18)"] },
 };
-INK.satellite = { ...INK.dark, bg: "#000000", halo: "rgba(0,0,0,.82)", label: "#f3ead9", parchment: "#f6eedf", border: "rgba(255,255,255,.35)", ctry: "#e8e2d6",
+INK.satellite = { ...INK.dark, bg: "#071222", halo: "rgba(0,0,0,.82)", label: "#f3ead9", parchment: "#f6eedf", border: "rgba(255,255,255,.35)", ctry: "#e8e2d6",
   river: "#6fa9d4", riverLabel: "#cfe5f6", relief: "#e6dccb", town: "#ece6dc" };
 INK.topo = { ...INK.light, halo: "rgba(255,255,255,.92)" };
 let baseMap = "dark", overlay = "relief", P = INK.dark;
@@ -2395,6 +2404,8 @@ function addRasters() {
     map.addSource(id, { type: "raster", tiles, tileSize: 256, ...src });
     map.addLayer({ id, type: "raster", source: id, layout: { visibility: "none" }, ...lyr }, "land");
   };
+  // under the satellite pictures: the land in a quiet green, so a picture that is late or missing never leaves a black hole
+  map.addLayer({ id: "sat-land", type: "fill", source: "base", "source-layer": "countries", layout: { visibility: "none" }, paint: { "fill-color": "#1c2618" } }, "land");
   add("sat-eox", ["https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg"],
     { maxzoom: 15, attribution: '<a href="https://s2maps.eu">Sentinel-2 cloudless 2025</a> by EOX (Copernicus Sentinel data 2025)' },
     { paint: { "raster-saturation": -0.1 } });
@@ -2457,6 +2468,7 @@ function applyTheme() {
   if (SET) markSet();
   setP("relief", "hillshade-shadow-color", P.shade[0]); setP("relief", "hillshade-highlight-color", P.shade[1]); setP("relief", "hillshade-accent-color", P.shade[2]);
   ["sat-eox", "sat-es", "sat-fr", "sat-ch", "sat-us"].forEach((id) => setVis(id, baseMap === "satellite"));
+  setVis("sat-land", baseMap === "satellite");
   setVis("topo", baseMap === "topo");
   // the cadastre is drawn in dark ink: invert it on the dark map
   setP("cadastre", "raster-brightness-min", baseMap === "dark" ? 1 : 0); setP("cadastre", "raster-brightness-max", baseMap === "dark" ? 0 : 1);
@@ -2471,10 +2483,10 @@ const OV_LEGEND = {
   slope: '<div class="ramp" style="background:linear-gradient(90deg,rgba(242,230,160,.15),#f2e6a0 12%,#f0b85a 30%,#e07b39 52%,#c4442c 75%,#8e1f3a)"></div><div class="ticks"><span>3°</span><span>10°</span><span>18°</span><span>28°</span><span>40°+</span></div><span>' + N_("Zoom in to see slopes (from zoom 8).") + '</span>',
   aspect: '<div class="sw8">' + ["N", "NE", "E", "SE", "S", "SW", "W", "NW"].map((d, k) => '<span><i style="background:rgb(' + ASPECT_RGB[k].join(",") + ')"></i>' + d + "</span>").join("") + '</div><span>' + N_("The direction each slope faces. Flat ground stays clear. From zoom 8.") + '</span>',
 };
-function setBase(b) {
+function setBase(b, save = true) {
   baseMap = INK[b] ? b : "dark";
   document.querySelectorAll("#baseSeg button").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.base === baseMap)));
-  applyTheme(); store.set("base", baseMap);
+  applyTheme(); if (save) store.set("base", baseMap);
 }
 function setOverlay(o) {
   overlay = OV_LEGEND[o] !== undefined ? o : "relief";
@@ -3568,6 +3580,7 @@ map.on("mousemove", (e) => {
 map.on("mouseout", () => { tag.hidden = true; setWHover(null); });
 map.on("click", (e) => {
   if (QUIZ_ON) { if (window.OWA_QUIZ_CLICK) window.OWA_QUIZ_CLICK(e); return; }
+  if (window.OWA_GROUND && window.OWA_GROUND.click(e)) return;
   const w = pickWinery(e.point);
   if (w) { openWinery(w); return; }
   const gh = pickGeo(e.point);
@@ -3829,6 +3842,7 @@ async function select(p, feature) {
     fillVines(p, d, tok, CURRENT && CURRENT.areaHtml);
     fillVintages(p, d, pd, tok);
     fillSoil(p, d, rec, tok);
+    loadGround().then(() => { const W = window.OWA_GROUND; if (W && tok === sheetToken) { W.rockSection(p, d, rec, () => tok === sheetToken); W.placeOpened(); } });
     fillWiki(p, tok);
     fillRecordBadges(p, tok);
     BACK.to(encodeURIComponent(p.id));
@@ -4071,9 +4085,12 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   if (WEB) {
     const wait = (t) => '<div class="note terrain-wait"><i></i>' + t_(t) + "</div>";
     html += '<div class="sec" id="terrain-sec"><h3>' + t_("Terrain") + "</h3>" + wait(N_("Measuring elevation, slope and aspect…")) + "</div>";
+    html += '<div class="gr-tools"><button class="mini-btn" data-ground="sun" aria-pressed="false">' + t_("Sun and shadow") + "</button>" +
+      (d.outline_quality === "point" ? "" : '<button class="mini-btn" data-ground="section" data-ground-arg="here" aria-pressed="false">' + t_("Cross-section") + "</button>") + "</div>";
     html += '<div class="sec" id="climate-sec"><h3>' + t_("Climate") + "</h3>" + wait(N_("Reading 35 years of weather…")) + "</div>";
     html += '<div class="sec" id="vint-sec"><h3>' + t_("Vintages") + '</h3><div id="vint-ed"></div><div id="vint-clim">' + wait(N_("Ranking the vintages…")) + "</div></div>";
     html += '<div class="sec" id="soil-sec"><h3>' + t_("Soil") + "</h3>" + wait(N_("Reading the soil model…")) + "</div>";
+    html += '<div class="sec" id="rock-sec" hidden></div>';
   }
 
   // wine rules
@@ -4289,13 +4306,46 @@ function search(q) {
     if (out.length > 600) break;
   }
   const geo = QF.places ? searchGeo(n, words).sort((a, b) => a[0] - b[0]).slice(0, 6) : [];
-  return out.concat(geo, QF.producers ? searchProducers(n, words) : [], QF.wines ? searchWines(n, words) : [])
+  const found = out.concat(geo, QF.producers ? searchProducers(n, words) : [], QF.wines ? searchWines(n, words) : [])
     .sort((a, b) => a[0] - b[0]).slice(0, 30).map((x) => x[1]);
+  return found.length || words.length < 3 ? found : searchLabel(n);
+}
+// nothing holds every word: read the text as a wine label ("Domaine Méo-Camuzet Clos de Vougeot Grand Cru 2019"). The
+// producer whose full name stands in it, the place with the longest name in it (one the producer makes wine from, if
+// there is a choice) and the wine that shares most words with the rest. Only full names count, nothing is guessed.
+const LABEL_NOISE = new Set("domaine chateau maison weingut azienda agricola cantina cantine tenuta bodega bodegas quinta winery estate vineyards cellars champagne cave caves clos cru grand premier 1er vieilles vignes village villages wine vin vino wein the de du des la le les et and di del della y el von der".split(" "));
+function searchLabel(n) {
+  const text = " " + n.replace(/\b(19|20)\d\d\b/g, " ").replace(/\s+/g, " ").trim() + " ", has = (k) => k.length > 2 && text.includes(" " + k + " ");
+  const strong = (k) => k.split(" ").some((w) => w.length > 2 && !LABEL_NOISE.has(w));
+  const bare = (k) => k.replace(/^(domaine|chateau|maison|weingut|champagne|cantina|tenuta|bodegas?)( (de|du|des|la|le|les|di|del|della))* /, "");
+  let prods = [];
+  if (PROD) for (const x of PROD.p) { const k = has(x._k) ? x._k : bare(x._k); if (has(k) && strong(k) && k.length > 4) prods.push([k.length, x]); }
+  prods = prods.sort((a, b) => b[0] - a[0] || b[1][3] - a[1][3]).slice(0, 3).map((x) => x[1]);
+  // the words that name the producer do not name the place
+  const p0 = prods[0], rest = p0 ? text.replace(" " + (has(p0._k) ? p0._k : bare(p0._k)) + " ", " ") : text;
+  const from = new Set(p0 ? p0[2].map(([i]) => PROD.places[i]) : []);
+  const places = INDEX.map((r) => { const k = norm(r[0]); return k.length > 3 && rest.includes(" " + k + " ") && strong(k) ? [k.length + (from.has(r[1]) ? 6 : 0) + (r[3] === "appellation" ? 0.5 : 0), r] : null; })
+    .filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 4).map((x) => x[1]);
+  // a short name that only stands inside a longer one found already (Santa in Santa Cruz Mountains) is not a find of its own
+  const inOther = (k, list) => list.some((o) => o !== k && (" " + o + " ").includes(" " + k + " "));
+  const pk = places.map((r) => norm(r[0]));
+  const place2 = places.filter((r) => !places.some((o) => o[2] !== r[2] && inOther(norm(r[0]), [norm(o[0])])));
+  if (p0) prods = prods.filter((x) => x === p0 || !inOther(bare(x._k), [p0._k, ...pk]) && rest.includes(" " + bare(x._k) + " "));
+  let wines = [];
+  if (WINES && p0 && winesOf) {
+    const ws = rest.trim().split(" ").filter((w) => w.length > 2 && !LABEL_NOISE.has(w));
+    wines = (winesOf.get(p0._i) || []).map((i) => { const k = " " + norm(WINES[i][0]) + " ", hit = ws.filter((w) => k.includes(" " + w + " ")).length; return [hit - k.length / 200, hit, i]; })
+      .filter((x) => x[1]).sort((a, b) => b[0] - a[0]).slice(0, 3).map((x) => ({ wine: WINES[x[2]], wi: x[2] }));
+  }
+  prods = prods.filter((x) => x === p0 || !wines.some((w) => (" " + norm(w.wine[0]) + " ").includes(" " + bare(x._k) + " ")));
+  const out = [...(QF.wines ? wines : []), ...(QF.places ? place2 : []), ...(QF.producers ? prods.map((x) => ({ prod: x })) : [])];
+  if (out.length) out.label = true;
+  return out;
 }
 function renderResults() {
   if (!current.length) { resEl.hidden = !qEl.value.trim(); resEl.innerHTML = qEl.value.trim() ? '<li class="note" style="padding:8px 10px">' +
     t_(QF.places && QF.producers && QF.wines ? "No place found. Try another spelling." : "Nothing found. Some kinds are switched off under the filter button.") + "</li>" : ""; return; }
-  resEl.innerHTML = current.map((r, i) => r.prod
+  resEl.innerHTML = (current.label ? '<li class="note" style="padding:6px 10px 2px">' + t_("Read from the label") + "</li>" : "") + current.map((r, i) => r.prod
     ? '<li><button role="option" aria-selected="' + (i === active) + '" data-i="' + i + '"><span class="n">' + esc(r.prod[0]) + '</span><span class="m">' + esc(prodMeta(r.prod)) +
       '</span><span class="c">' + r.prod[1] + "</span></button></li>"
     : r.wine
@@ -4798,6 +4848,7 @@ function renderGroupSheet(k) {
   else if (st.vin) tiles.push([st.vin, t_("climats and lieux-dits"), ""]);
   html += '<div class="gtiles n' + Math.min(4, tiles.length) + '">' + tiles.slice(0, 4).map(([v, l, c]) => '<div class="' + c + '"><b>' + fmt(v) + "</b><span>" + l + "</span></div>").join("") + "</div>";
 
+  if (WEB && n[1] !== "country") html += '<div id="fly-sec" hidden></div>';
   // what is inside, as a list that leads one level down
   const kids = kidsOf(k);
   if (kids.length) {
@@ -4828,8 +4879,20 @@ function renderGroupSheet(k) {
   $("sh-body").scrollTop = 0;
   $("sheet").classList.add("open");
   if (n[1] !== "country") fillProducers(k, sheetToken);
+  if (WEB && n[1] !== "country") fillFlight(k, cc, sheetToken);
   fillContext(k, sheetToken);
   if (WEB && n[1] !== "country") fillWiki({ name: n[0].replace(/^Bereich /, ""), parent: "", country: cc }, sheetToken);
+}
+
+// the flight over the classified places of a region (ground.js), offered when there are at least three
+function fillFlight(k, cc, token) {
+  loadGround().then(() => {
+    const box = token === sheetToken ? $("fly-sec") : null, L = box && window.OWA_GROUND ? window.OWA_GROUND.flightList(k) : null;
+    if (!L || !L.ids.length) return;
+    box.hidden = false;
+    box.innerHTML = '<button class="fly-btn" data-ground="flight" data-ground-arg="' + esc(k) + '"><span>' + t_("Fly over {name} in 3D", { name: esc(labelOf(k)) }) + "</span><small>" +
+      fmt(L.ids.length) + " " + (L.top ? esc(TOP_WORD[cc] || t_("top classified")) : t_("places")) + "</small></button>";
+  });
 }
 
 // ---------- reels and selections: several places lit together, as in the atlas' social videos
@@ -5354,7 +5417,7 @@ function openData() {
         [N_("Small GIs without an open boundary: markers"), "marker"],
         [N_("Rivers, lakes, mountain ranges and peaks"), "ne"], [N_("Towns and cities"), "geonames"]])
       .concat(WEB ? [[N_("Vineyards worldwide and their area; close up: small rivers, streams, villages and peaks"), "ofm"]] : [])
-      .concat(WEB ? [[N_("Relief, elevation, slope and aspect"), "dem"], [N_("Climate and vintage weather"), "meteo"], ["Soil", "soil"], [N_("Satellite map"), "eox"], [N_("Topographic map"), "otm"]] : [])
+      .concat(WEB ? [[N_("Relief, elevation, slope and aspect"), "dem"], [N_("Climate and vintage weather"), "meteo"], ["Soil", "soil"], [N_("Geological map"), "macro"], [N_("Geological map"), "brgm"], [N_("Geological map"), "geocov"], [N_("Satellite map"), "eox"], [N_("Topographic map"), "otm"]] : [])
       .map(([l, k]) => "<tr><td>" + t_(l) + '</td><td><a href="' + SOURCES[k].url + '" target="_blank" rel="noopener">' + esc(SOURCES[k].name) + "</a></td><td>" + esc(SOURCES[k].license) + "</td></tr>").join("") +
     "</table></div>" +
     '<p class="note">' + t_("Places per country:") + " " + Object.entries(counts).map(([c, n]) => c + " " + fmt(n)).join(" · ") + ". " +
@@ -6516,6 +6579,19 @@ function loadPassport() {
   }));
 }
 function openPassport(h) { loadPassport().then(() => window.OWA_PASSPORT && window.OWA_PASSPORT.open(h)); }
+// reading the ground (sun and shadow, geological map, cross-section, flight) lives in /ground.js, loaded with the first place
+let grLoading = null;
+function loadGround() {
+  if (!WEB || window.OWA_GROUND) return Promise.resolve();
+  return grLoading || (grLoading = new Promise((ok) => {
+    const sc = document.createElement("script"); sc.src = jsUrl("/ground.js"); sc.async = true; sc.onload = ok; sc.onerror = () => { grLoading = null; ok(); }; document.head.appendChild(sc);
+  }));
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ground]");
+  if (!b || !WEB || QUIZ_ON) return;
+  loadGround().then(() => { if (window.OWA_GROUND) window.OWA_GROUND.open(b.dataset.ground, b.dataset.groundArg); else toast(t_("This tool could not be loaded. Check your connection.")); });
+});
 // importing tasting notes from another tool lives in /import.js, loaded when someone opens it
 let impLoading = null;
 function loadImport() {
@@ -6609,6 +6685,9 @@ if (WEB) {
     tnode: (k) => tnode(k), kidsOf: (k) => kidsOf(k), pathOf: (k) => pathOf(k), get TREE() { return TREE; }, quizMark, quizPins, quizSeen, refreshTiles, toggleSaved, mapImage, setBase, get baseMap() { return baseMap; },
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
     get preview() { return PREVIEW; }, setPreview, get studyOpen() { return STUDY; }, get plan() { return PLAN; }, get invited() { return ACCESS && !PLAN.sim; }, setPlan, planDay, NATIVE, APP_FREE, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
+    // for ground.js
+    ground: { mercX, latOfY, demTile, DEM_TILE, DEM_MAX, SECTORS, REDUCED, geometryFor, idle: () => nextIdle(), pickLayers: () => [...pickLayers].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none"), fitPad, set3d, setMapOnly, applyLayout, statsOf, deepRegionOf, signedIn: deepSignedIn,
+      get current() { return CURRENT; }, get is3d() { return is3d; }, get mapOnly() { return UI.mapOnly; } },
     // for forum.js
     loadPassport, loadForum, openCommunity, openThread, openNotes,
     // for import.js
