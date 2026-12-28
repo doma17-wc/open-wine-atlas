@@ -1,0 +1,1430 @@
+{
+ "_about": "One note for every AVA, written for the atlas from the federal rule that set the area up (Federal Register, or the TTB scan for rules before 1994). Figures in braces are kept in the unit of the rule and expanded by us_notes.py: ac, ft, in, mi, mi2, dF (a temperature difference). 'url' is the rule the note was written from. 'dates' corrects dates that are wrong in the UC Davis data, with the publication date in the TTB list of established AVAs.",
+ "dates": {
+  "us-ava-alexandria_lakes": "2005-07-01",
+  "us-ava-alisos_canyon": "2020-08-25",
+  "us-ava-chehalem_mountains": "2006-11-27",
+  "us-ava-coombsville": "2011-12-14",
+  "us-ava-high_valley": "2005-07-01",
+  "us-ava-leelanau_peninsula": "1982-03-30",
+  "us-ava-mississippi_delta": "1984-08-30",
+  "us-ava-niagara_escarpment": "2005-09-08",
+  "us-ava-old_mission_peninsula": "1987-06-08",
+  "us-ava-ozark_highlands": "1987-08-31",
+  "us-ava-shenandoah_valley": "1982-12-28",
+  "us-ava-southeastern_new_england": "1984-03-28",
+  "us-ava-texas_hill_country": "1991-11-29",
+  "us-ava-tip_of_the_mitt": "2016-07-21",
+  "us-ava-umpqua_valley": "1984-03-29",
+  "us-ava-virginia_s_eastern_shore": "1991-01-02",
+  "us-ava-walla_walla_valley": "1984-02-06",
+  "us-ava-warren_hills": "1988-08-08",
+  "us-ava-yamhill_carlton": "2004-12-09"
+ },
+ "notes": [
+  {
+   "id": "us-ava-adelaida_district",
+   "note": "High, rolling limestone hills in the west of Paso Robles, at {900-2200 ft}. The sea has a modest influence and rain averages {25 in} a year, more than twice what falls in the east of the region. The climate sits between Winkler Regions II and III. About {1300 ac} were under vine when it was approved in 2014.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-alexander_valley",
+   "note": "The warm valley of the upper Russian River in the north of Sonoma County. It counts as coastal warm, with 2800 to 3500 degree days. Vines grow on alluvial soils of the valley floor and on the hills above. Cabernet Sauvignon leads, with old Zinfandel next to it.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Alexander_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-alexandria_lakes",
+   "note": "A small area in central Minnesota almost closed in by six lakes, formed by glaciers about 10,000 years ago. About {23.65 in} of rain a year. Home to one winery that works with cold-hardy grapes.",
+   "url": "https://www.federalregister.gov/documents/2005/07/01/05-13040/establishment-of-alexandria-lakes-viticultural-area-2002r-152p"
+  },
+  {
+   "id": "us-ava-alisos_canyon",
+   "note": "A canyon of the Santa Barbara wine country about {25 mi} from the Pacific, between the cool coast and the warm inland valleys. The petition calls it a Goldilocks zone for Rhône varieties. Soils come from sandstone and shale. Nine vineyards with {238 ac} of vines when it was approved in 2020.",
+   "url": "https://www.federalregister.gov/documents/2020/08/25/2020-16933/establishment-of-the-alisos-canyon-viticultural-area"
+  },
+  {
+   "id": "us-ava-alta_mesa",
+   "note": "Spanish for high table: a flat, raised terrace in the north of Lodi, built by the American and Cosumnes rivers. Heavy red clay loams of the San Joaquin series. Slightly warmer and less windy than the lowlands to the west, and planted mainly to red grapes.",
+   "url": "https://www.federalregister.gov/documents/2006/07/17/E6-11079/establishment-of-the-alta-mesa-borden-ranch-clements-hills-cosumnes-river-jahant-mokelumne-river-and"
+  },
+  {
+   "id": "us-ava-altus",
+   "note": "A plateau about {5 mi} long above the Arkansas River, below the Boston Mountains. The mountains keep out the worst of the winter, and cold air sinks to the river. Fine to gravelly loams, slightly to strongly acid. About {800 ac} of vines when it was approved in 1984. Its pioneers came from the wine countries of Europe.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Altus_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-ancient_lakes_of_columbia_valley",
+   "note": "Flats and cliffs around the lakes that the Ice Age floods left near Quincy, Washington. Cool for the Columbia Valley. Shallow loams over caliche and basalt. Riesling, Chardonnay and other white grapes with bright acidity. {1399 ac} in six vineyards when it was approved in 2012.",
+   "url": "https://www.federalregister.gov/documents/2012/10/18/2012-25639/establishment-of-the-ancient-lakes-of-columbia-valley-viticultural-area"
+  },
+  {
+   "id": "us-ava-anderson_valley",
+   "note": "One of the coolest wine valleys of California, open to the Pacific in the north-west. The deep end near Philo is the coolest, and Boonville further inland reaches Winkler Region II. Pinot Noir leads today, with Chardonnay and Gewurztraminer. About {600 ac} of vines when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Anderson_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-antelope_valley_of_the_california_high_desert",
+   "note": "High desert north of Los Angeles, about {665 mi2} at the western end of the Mojave. Hot, Winkler Region V with about 4,600 degree days, and a growing season of 240 to 260 days. Alluvial soils from granite. Only {128 ac} of vines in 2007.",
+   "url": "https://www.federalregister.gov/documents/2011/05/24/2011-12823/establishment-of-the-antelope-valley-of-the-california-high-desert-viticultural-area"
+  },
+  {
+   "id": "us-ava-appalachian_high_country",
+   "note": "The high mountains where North Carolina, Tennessee and Virginia meet. Cool, with an average of 51.5 °F (11 °C) and a season of about 139 days. Vineyards are steep, mostly on slopes of 30 degrees or more. Cold-hardy hybrids. {71 ac} in 21 vineyards when it was approved in 2016.",
+   "url": "https://www.federalregister.gov/documents/2016/10/27/2016-25970/establishment-of-the-appalachian-high-country-viticultural-area"
+  },
+  {
+   "id": "us-ava-applegate_valley",
+   "note": "A narrow valley in the south of Oregon, inside the Rogue Valley. Warm and dry in the shadow of the Siskiyou Mountains. Stream terraces and fans with granite soils, unlike the volcanic soils to the east. Syrah, Cabernet Sauvignon, Merlot, Tempranillo and Viognier. {235 ac} of vines when it was approved in 2000.",
+   "url": "https://www.federalregister.gov/documents/2000/12/14/00-31595/applegate-valley-viticultural-area-99r-112p"
+  },
+  {
+   "id": "us-ava-arkansas_mountain",
+   "note": "The mountain country of north-west Arkansas around the Arkansas River. The mountains give shelter from violent winds and sudden cold from the north.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Arkansas_Mountain_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-arroyo_grande_valley",
+   "note": "A valley close to the ocean with cool summer nights, often {30 dF} below the day. The valley floor runs from sea level to {400 ft} and the hills reach {1000 ft}. About {20 in} of rain a year. {350 ac} in four vineyards when it was approved in 1990. Pinot Noir and Chardonnay near the sea, old Zinfandel inland.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Arroyo_Grande_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-arroyo_seco",
+   "note": "A sheltered area where the Arroyo Seco river meets the Salinas Valley. An alluvial fan of gravelly and sandy loams, coarse and well drained. Winkler Region II, warmer than Gonzales in the north. About {8500 ac} of vines when it was approved in 1983. Chardonnay, Pinot Noir and Riesling.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Arroyo_Seco_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-atlas_peak",
+   "note": "A high valley ringed by volcanic ridges on the east side of Napa Valley. Most of it lies above {1400 ft}, around Atlas Peak at {2663 ft}. Afternoons cool down with sea air, but the fog of the main valley does not reach it. Almost all soils are volcanic. About {565 ac} of vines when it was approved in 1992.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Atlas_Peak_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-augusta",
+   "note": "The first American Viticultural Area, approved in 1980, before Napa Valley. A bowl of hills on the north bank of the Missouri River, with its own mild climate. Norton is the traditional red grape.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Augusta_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-ballard_canyon",
+   "note": "A north to south canyon in the middle of the Santa Ynez Valley, sheltered from the strong winds of its neighbours. Warmer than Sta. Rita Hills, cooler than Happy Canyon. Loam over clay on more than 95% of the land. Syrah is the main grape, and Rhône varieties were the reason to ask for the AVA.",
+   "url": "https://www.federalregister.gov/documents/2013/10/02/2013-23944/establishment-of-the-ballard-canyon-viticultural-area"
+  },
+  {
+   "id": "us-ava-bell_mountain",
+   "note": "The first wine area of Texas, approved in 1986. The southern slopes of a granite mountain north of Fredericksburg. Sandy loams that are slightly acid, while most of the Hill Country is limestone. About {45 ac} of vines at the time.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Bell_Mountain_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-ben_lomond_mountain",
+   "note": "A granite mountain above Santa Cruz, within the Santa Cruz Mountains and mostly above {800 ft}. It is the first high barrier for the weather from the ocean and catches much of the rain. Riesling made it famous in the 1880s.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Ben_Lomond_Mountain_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-benmore_valley",
+   "note": "A small, high valley in Lake County, ringed by peaks. Deep, well-drained loams on the valley floor, very different from the thin soils of the mountains around it.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Benmore_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-bennett_valley",
+   "note": "A sheltered valley between Taylor Mountain, Bennett Mountain and Sonoma Mountain. Fog and sea breezes enter through Crane Canyon and keep it cool. Volcanic soils on the foothills, mixed alluvium below. The modern revival began in 1975 with the planting of Matanzas Creek.",
+   "url": "https://www.federalregister.gov/documents/2003/10/30/03-27316/bennett-valley-viticultural-area-2002r-009t"
+  },
+  {
+   "id": "us-ava-beverly_washington",
+   "note": "A small AVA of {2415 ac} in Grant County, inside the Columbia Valley. The petition first asked for the name Wanapum Village. The name was changed after members of the Wanapum tribe raised concerns. Approved in 2024.",
+   "url": "https://www.federalregister.gov/documents/2023/10/05/2023-22213/proposed-establishment-of-the-wanapum-village-viticultural-area-proposed-name-change-to-beverly"
+  },
+  {
+   "id": "us-ava-big_valley_district_lake_county",
+   "note": "A flat plain at {1360 ft} on the south shore of Clear Lake, sloping gently to the water. Lake and river sediments, with clay loam and clay on most of the land. The lake brings a regular breeze. About {1800 ac} of vines in 43 vineyards when it was approved in 2013.",
+   "url": "https://www.federalregister.gov/documents/2013/10/02/2013-23939/establishment-of-the-big-valley-district-lake-county-and-kelsey-bench-lake-county-viticultural-areas"
+  },
+  {
+   "id": "us-ava-borden_ranch",
+   "note": "Very old river terraces and hills in the east of Lodi, with some of the oldest soils of the valley floor and a landscape of vernal pools and prairie mounds. Windy, and warmer and wetter than the lowlands to the west. Mainly red grapes.",
+   "url": "https://www.federalregister.gov/documents/2006/07/17/E6-11079/establishment-of-the-alta-mesa-borden-ranch-clements-hills-cosumnes-river-jahant-mokelumne-river-and"
+  },
+  {
+   "id": "us-ava-california_shenandoah_valley",
+   "note": "Rolling hills in Amador County with some of the oldest Zinfandel vineyards of California. Sierra series soils: sandy loams from decomposed granite, deep and well drained. The law adds California to the name because Virginia has a Shenandoah Valley too.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/California_Shenandoah_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-calistoga",
+   "note": "The warm northern end of Napa Valley, where days reach about 100 °F (38 °C) and cool air from the mountains brings nights down to about 50 °F (10 °C). Bedrock is volcanic throughout, from lava to ash and tuff. Stony, gravelly loams run from the slopes well out onto the valley floor. Cabernet Sauvignon leads, with old plantings of Petite Sirah and Zinfandel.",
+   "url": "https://www.federalregister.gov/documents/2009/12/08/E9-29217/establishment-of-the-calistoga-viticultural-area-2003r-496p"
+  },
+  {
+   "id": "us-ava-candy_mountain",
+   "note": "One of the smallest AVAs of the United States, {815 ac} on the south-west slope of a single hill near Richland, Washington, at {640-1320 ft}. Thin windblown silt and sand over basalt, which the roots reach. Bordeaux varieties and Syrah. {54 ac} of vines when it was approved in 2020.",
+   "url": "https://www.federalregister.gov/documents/2020/09/25/2020-18741/establishment-of-the-candy-mountain-viticultural-area-and-modification-of-the-yakima-valley"
+  },
+  {
+   "id": "us-ava-capay_valley",
+   "note": "A valley in Yolo County between the Blue Ridge and the Capay Hills, from {328 ft} on the floor to {2460 ft} on the ridge. Hot, dry summers and a long season, but budbreak comes one to two weeks later than in the Central Valley next door.",
+   "url": "https://www.federalregister.gov/documents/2002/12/20/02-31940/capay-valley-viticultural-area-99r-449p"
+  },
+  {
+   "id": "us-ava-cape_may_peninsula",
+   "note": "The southern tip of New Jersey, with water on three sides. Winkler Region III and milder winters than the Pine Barrens inland. Sandy soils. Albariño, Merlot, Tempranillo and Nebbiolo are among the grapes. {115 ac} in six vineyards when it was approved in 2018.",
+   "url": "https://www.federalregister.gov/documents/2018/04/06/2018-07094/establishment-of-the-cape-may-peninsula-viticultural-area"
+  },
+  {
+   "id": "us-ava-carmel_valley",
+   "note": "A mountain valley inland from Carmel, cool on paper with 2317 degree days. Tularcitos Ridge separates it from the Salinas Valley. {120 ac} of vines when it was approved at the end of 1982. Mostly red Bordeaux grapes.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Carmel_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-catoctin",
+   "note": "Hills and valleys in the west of Maryland, east of South Mountain. Mostly Myersville soils and {36-42 in} of rain a year. When it was approved in 1983 it held almost a third of the vineyards of Maryland.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Catoctin_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-cayuga_lake",
+   "note": "The slopes around the longest of the Finger Lakes, on shale soils. Cold air drains to the lake, which gives back its heat in autumn, so early frosts are rare. {460 ac} in 18 vineyards when it was approved in 1988. Riesling leads.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Cayuga_Lake_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-central_coast",
+   "note": "The long coastal belt from San Francisco Bay to Santa Barbara, with more than 40 smaller AVAs inside it. What joins them is the influence of the Pacific: valleys open to the sea are cool, those behind the ridges warm. By law Santa Cruz Mountains is not part of it.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Central_Coast_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-central_delaware_valley",
+   "note": "Both banks of the Delaware River between Pennsylvania and New Jersey, where the river softens the climate. {55 ac} in seven vineyards when it was approved in 1984.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Central_Delaware_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-chalk_hill",
+   "note": "Named after its white soil, which is volcanic ash and not chalk. Warmer than the rest of the Russian River Valley and cooler than Alexander Valley. Most of the land lies at {200-1330 ft}. About {36 in} of rain a year. About {1600 ac} of vines when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Chalk_Hill_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-chalone",
+   "note": "A high bench in the Gabilan Range at {1400-2000 ft}, below the Pinnacles. It lies above the fog and is about {10 dF} warmer in summer than the Salinas Valley. Volcanic and granite soils rich in limestone. One winery and {120 ac} of vines when it was approved in 1982.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Chalone_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-champlain_valley_of_new_york",
+   "note": "The narrow shore of Lake Champlain below the Adirondacks. The lake helps, but the season is still weeks shorter than on the Vermont side, so only the hardiest hybrids grow. {15.47 ac} in 11 vineyards when it was approved in 2016.",
+   "url": "https://www.federalregister.gov/documents/2016/08/22/2016-19992/establishment-of-the-champlain-valley-of-new-york-viticultural-area"
+  },
+  {
+   "id": "us-ava-chehalem_mountains",
+   "note": "The highest hills of the Willamette Valley, a ridge of about {20 mi} up to Bald Peak. Rain rises from {37 in} on the low slopes to almost {60 in} at the top. All three soil families of the region are here: volcanic, marine sediment and wind-blown loess. Mostly Pinot Noir. Ribbon Ridge and Laurelwood District lie inside it.",
+   "url": "https://www.federalregister.gov/documents/2006/11/27/E6-20018/establishment-of-the-chehalem-mountains-viticultural-area-2002r-214p"
+  },
+  {
+   "id": "us-ava-chiles_valley",
+   "note": "A narrow, high valley in the hills east of Napa Valley, with most vineyards at {800-1000 ft}. Cold air flows down from hills of up to {2200 ft}, so winters are colder and the season starts later than in Napa Valley. Fog also arrives much later. About {1000 ac} of vines when it was approved in 1999.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Chiles_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-cienega_valley",
+   "note": "A hilly valley at the foot of the Gabilan Range, close to the San Andreas Fault. Loams with good drainage, often over weathered granite. Cool ocean air passes on its way inland. Some very old vineyards.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Cienega_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-clarksburg",
+   "note": "Flat land at sea level in the Delta of the Sacramento River. On a hot day Sacramento is {8-10 dF} warmer. About {2300 ac} of vines when it was approved in 1984. The best known American home of Chenin Blanc, with Petite Sirah.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Clarksburg__final_rule.pdf"
+  },
+  {
+   "id": "us-ava-clear_lake",
+   "note": "The land around Clear Lake, a large natural lake at about {1300 ft}. The lake cools the air in summer, and cold nights balance the hot days. Mountains of over {4000 ft} surround it, with Mount Konocti, an old volcano, on the shore. More than {3000 ac} of vines when it was approved in 1984.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Clear_Lake_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-clements_hills",
+   "note": "High river terraces and hills in the south-east of Lodi, with older soils and volcanic sediments at the start of the Sierra foothills. Warmer and wetter than the lowlands to the west. Mainly red grapes.",
+   "url": "https://www.federalregister.gov/documents/2006/07/17/E6-11079/establishment-of-the-alta-mesa-borden-ranch-clements-hills-cosumnes-river-jahant-mokelumne-river-and"
+  },
+  {
+   "id": "us-ava-cole_ranch",
+   "note": "One of the smallest wine areas in the United States: a single ranch in a narrow mountain valley between Ukiah and Boonville, at about {1400 ft}. {61 ac} of vines when it was approved in 1983. More rain than Ukiah, {40-45 in} a year. Gravelly clay loams, and Riesling as the signature grape.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Cole_Ranch_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-columbia_gorge",
+   "note": "The gap where the Columbia River cuts through the Cascades, in Oregon and Washington. The climate changes with every few miles: {30 in} of rain in the west and {18 in} at the eastern end. Below {2000 ft}. Pinot Noir and Gewurztraminer in the west, warmer grapes in the east. {284 ac} of vines when it was approved in 2004.",
+   "url": "https://www.federalregister.gov/documents/2004/05/10/04-10513/columbia-gorge-viticultural-area-2002r-03p"
+  },
+  {
+   "id": "us-ava-columbia_hills",
+   "note": "An AVA of {29387 ac} in Klickitat County, Washington, inside the Columbia Valley, on the south slope of a ridge above the Columbia River. {10-20 in} of rain a year and 194 to 254 days without frost. Well-drained, coarse soils. {338 ac} of vines. In force since 16 September 2026.",
+   "url": "https://www.federalregister.gov/documents/2026/08/17/2026-16701/establishment-of-the-columbia-hills-viticultural-area"
+  },
+  {
+   "id": "us-ava-columbia_valley",
+   "note": "The great dry basin of eastern Washington, with a small part in Oregon. {15 in} of rain a year or less, more than 150 days without frost and 2000 to 3000 degree days in most places. Basalt hills under wind-blown and flood-laid soils. Almost all vines are irrigated. Cabernet Sauvignon, Riesling, Chardonnay, Merlot and Syrah.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Columbia_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-comptche",
+   "note": "A small natural clearing in the redwood forest of western Mendocino, at {187-400 ft}. Much cooler than the other AVAs of the county, about 2,260 degree days, and at the limit for wine grapes. Pinot Noir country. Shallow soils over fractured sandstone, with deeper clay loam on the bottomland.",
+   "url": "https://www.federalregister.gov/documents/2024/04/08/2024-07395/establishment-of-the-comptche-viticultural-area"
+  },
+  {
+   "id": "us-ava-conneaut_creek",
+   "note": "An AVA of about {37100 ac} along Conneaut Creek in Ashtabula County, Ohio, inside Lake Erie. The rule came out in December 2026 and the name may be used from 6 January 2027."
+  },
+  {
+   "id": "us-ava-contra_costa",
+   "note": "Low, warm land between San Francisco Bay and the Delta, most of it below {100 ft}. Heat rises from about 3,000 degree days in the west to more than 4,200 in the east. Zinfandel is the main grape, followed by Petite Sirah and Mourvèdre, with old vines in the sands around Oakley. About {1700 ac} of vines when it was approved in 2024.",
+   "url": "https://www.federalregister.gov/documents/2024/03/15/2024-05476/establishment-of-the-contra-costa-viticultural-area-and-modification-of-the-san-francisco-bay-and"
+  },
+  {
+   "id": "us-ava-coombsville",
+   "note": "A bowl in the hills east of the city of Napa, the remains of a collapsed volcano that opens towards San Pablo Bay. Volcanic bedrock on the slopes, gravels and lake deposits with diatomite below. Cooler than the valley further north but warmer than Los Carneros, about 2,550 degree days. Cabernet Sauvignon ripens late here. {1360 ac} of vines when it was approved in 2011.",
+   "url": "https://www.federalregister.gov/documents/2011/12/14/2011-32018/establishment-of-the-coombsville-viticultural-area"
+  },
+  {
+   "id": "us-ava-cosumnes_river",
+   "note": "Low meadows and riverbank woodland in the north-west of Lodi, along one of the last undammed rivers of the Sierra. Mixed young soils, a cool and windy climate, and mainly white grapes.",
+   "url": "https://www.federalregister.gov/documents/2006/07/17/E6-11079/establishment-of-the-alta-mesa-borden-ranch-clements-hills-cosumnes-river-jahant-mokelumne-river-and"
+  },
+  {
+   "id": "us-ava-covelo",
+   "note": "The round basin of Round Valley in the north-east of Mendocino County, closed by mountains that rise to {4000-7000 ft}. The frost-free season is only about 125 days. When it was approved in 2006 just {2 ac} were planted.",
+   "url": "https://www.federalregister.gov/documents/2006/02/16/06-1457/establishment-of-the-covelo-viticultural-area-2003r-412p"
+  },
+  {
+   "id": "us-ava-crest_of_the_blue_ridge_henderson_county",
+   "note": "Land on both sides of the Eastern Continental Divide around Hendersonville, North Carolina. Cooler than the foothills to the east and south and warmer than the mountains to the north and west, so early and later grapes both ripen. {70 ac} in 14 vineyards when it was approved in 2019.",
+   "url": "https://www.federalregister.gov/documents/2019/07/19/2019-15353/establishment-of-the-crest-of-the-blue-ridge-henderson-county-viticultural-area"
+  },
+  {
+   "id": "us-ava-creston_district",
+   "note": "Old river terraces and mountain foothills in the south-east of Paso Robles, at {1000-2000 ft}. Dry, with about {11.5 in} of rain a year, but cool enough at night for Winkler Region II.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-crystal_springs_of_napa_valley",
+   "note": "All hillside, with no flat land: the western slopes of the Vaca Range between {400-1400 ft}, north-east of St. Helena. Slopes of 15 to 40% face west and south-west and take the full afternoon sun. About {230 ac} in 30 vineyards when it was approved in 2024. The newest AVA of Napa Valley.",
+   "url": "https://www.federalregister.gov/documents/2024/10/16/2024-23655/establishment-of-the-crystal-springs-of-napa-valley-viticultural-area-modification-of-the-calistoga"
+  },
+  {
+   "id": "us-ava-cucamonga_valley",
+   "note": "Once one of the largest vineyards of California, today mostly covered by the towns east of Los Angeles. A deep fan of sand and silt below the San Gabriel Mountains. A hot climate, Winkler Region IV, eased by ocean wind. Old Zinfandel and Grenache survive.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Cucamonga_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-cumberland_valley",
+   "note": "A long limestone valley from the Potomac in Maryland to the Susquehanna in Pennsylvania. The floor lies around {600 ft}, between mountains of up to {2100 ft}. About {60 ac} of vines when it was approved in 1985.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Cumberland_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-dahlonega_plateau",
+   "note": "A rolling plateau in the foothills of the Blue Ridge in Georgia, at {1554 ft} on average. Milder than the mountains behind it, with a season of about 195 days. {110 ac} in eight vineyards when it was approved in 2018.",
+   "url": "https://www.federalregister.gov/documents/2018/06/29/2018-14035/establishment-of-the-dahlonega-plateau-viticultural-area"
+  },
+  {
+   "id": "us-ava-diablo_grande",
+   "note": "A single large estate in the hills west of the San Joaquin Valley. Cooler than most of the valley floor next to it. {35 ac} of vines when it was approved in 1998.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Diablo_Grande_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-diamond_mountain_district",
+   "note": "Volcanic slopes of the Mayacamas Mountains above Calistoga, from {400 ft} up. Clearly cooler by day than the valley floor below. Almost all the wine is Cabernet Sauvignon, known for firm tannin. About {450 ac} of vines when it was approved in 2001.",
+   "url": "https://www.federalregister.gov/documents/2001/06/01/01-13821/diamond-mountain-district-viticultural-area-99r-223p"
+  },
+  {
+   "id": "us-ava-dos_rios",
+   "note": "Steep, remote slopes in northern Mendocino where the Middle Fork meets the main Eel River, at {800-2000 ft}. Windy, with an annual average of 52 to 58 °F (11 to 14 °C). Poor, stony, well-drained soils from sandstone and schist.",
+   "url": "https://www.federalregister.gov/documents/2005/10/14/05-20546/establishment-of-the-dos-rios-viticultural-area-2004r-0173p"
+  },
+  {
+   "id": "us-ava-dry_creek_valley",
+   "note": "A valley known for Zinfandel, grown here since the 1800s. Warmer and wetter than the Russian River Valley to the south, and cooler than the land to the north because some fog still arrives. The hills are made of a gravelly rock called Dry Creek Conglomerate. About {5000 ac} of vines when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Dry_Creek_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-dundee_hills",
+   "note": "The red hills of the Willamette Valley. Old basalt lava broke down into deep red Jory clay loam, the best-known soil of Oregon. Above {200 ft} nights are warmer and frost and fog rarer than on the valley floor, and the Coast Range takes part of the rain. Pinot Noir and Chardonnay. {1264 ac} of vines when it was approved at the end of 2004.",
+   "url": "https://www.federalregister.gov/documents/2004/11/30/04-26330/establishment-of-the-dundee-hills-viticultural-area-2002r-218p"
+  },
+  {
+   "id": "us-ava-dunnigan_hills",
+   "note": "Gentle hills in the north-west of Yolo County, at {100-400 ft}, between the Sacramento Valley and the Coast Range. Gravelly loams with good drainage, unlike the flat valley floor. {1118 ac} of vines when it was approved in 1993.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Dunnigan_Hills_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-eagle_foothills",
+   "note": "The first AVA entirely in Idaho, on dry foothills north of Boise at {2490-3400 ft}. South-facing slopes, granite and volcanic sands. Cold air drains away to the lower land around it. It lies inside the Snake River Valley.",
+   "url": "https://www.federalregister.gov/documents/2015/11/25/2015-29986/establishment-of-the-eagle-foothills-viticultural-area"
+  },
+  {
+   "id": "us-ava-eagle_peak_mendocino_county",
+   "note": "Mountain land west of Redwood Valley, between the cool Pacific coast and the hot inland valleys. Cold air drains away at night, so the temperature swing is moderate. Shallow soils of the Franciscan formation on sandstone and shale. About {120 ac} in 16 vineyards when it was approved in 2014.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24177/establishment-of-the-eagle-peak-mendocino-county-viticultural-area-and-realignments-of-the-mendocino"
+  },
+  {
+   "id": "us-ava-eastern_connecticut_highlands",
+   "note": "Hilly to mountainous country between the Connecticut River valley and Rhode Island, at {200-1000 ft}. A shorter and cooler season than the coast, so growers rely on cold-hardy varieties. About {115 ac} in 16 vineyards when it was approved in 2019.",
+   "url": "https://www.federalregister.gov/documents/2019/10/11/2019-22265/establishment-of-the-eastern-connecticut-highlands-viticultural-area"
+  },
+  {
+   "id": "us-ava-edna_valley",
+   "note": "A valley open to the ocean, with some of the coolest vineyards of California. Los Osos Valley works like a funnel and lets sea air and fog flow in. Mostly clay loams, often calcareous. Chardonnay and Pinot Noir.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Edna_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-el_dorado",
+   "note": "Mountain vineyards on the western slope of the Sierra Nevada. No winter fog, evening breezes from the mountains and {33-45 in} of rain a year, more with altitude. The soils formed in place from igneous rock, unlike the sediments of the Central Valley.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/El_Dorado_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-el_pomar_district",
+   "note": "High terraces, alluvial fans and hills east of Templeton, at {740-1600 ft}. Soils are mainly alkaline. Sea air arrives through the Templeton Gap and keeps it in Winkler Region II, with about {15 in} of rain a year.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-elkton_oregon",
+   "note": "The coolest and wettest part of the Umpqua Valley, about {35 mi} from the Pacific along the river. Sea air reaches it and moderates the summer. Terraces and foothills with thin topsoil over gravel. Pinot Noir and Alsace varieties. {96.5 ac} in 12 vineyards when it was approved in 2013.",
+   "url": "https://www.federalregister.gov/documents/2013/02/05/2013-02468/establishment-of-the-elkton-oregon-viticultural-area"
+  },
+  {
+   "id": "us-ava-eola_amity_hills",
+   "note": "A north to south ridge on the west side of the Willamette, right in the path of the cold wind from the Van Duzer Corridor. Shallow, stony basalt soils. Small berries with thick skins give firm Pinot Noir and Chardonnay with high acidity. {1244 ac} of vines when it was approved in 2006.",
+   "url": "https://www.federalregister.gov/documents/2018/12/14/2018-27017/establishment-of-the-van-duzer-corridor-viticultural-area-and-clarification-of-the-eola-amity-hills"
+  },
+  {
+   "id": "us-ava-escondido_valley",
+   "note": "A flat desert valley in the west of Texas, between mesas of up to {3200 ft}. Hot and dry, so vines are irrigated. About {250 ac} of vines when it was approved in 1992.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Escondido_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-fair_play",
+   "note": "The highest corner of the Sierra foothills vineyards in El Dorado County, around the village of Fair Play. Deep sandy loams from weathered granite let roots go down {40-60 in}. {35-40 in} of rain a year and a season of 230 to 250 days.",
+   "url": "https://www.federalregister.gov/documents/2015/01/06/2014-30942/expansion-of-the-fair-play-viticultural-area"
+  },
+  {
+   "id": "us-ava-fennville",
+   "note": "A small area on the eastern shore of Lake Michigan. The lake makes winters about {2 dF} warmer and summers {2 dF} cooler than further inland. Soils from a glacial moraine and outwash plain.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Fennville_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-fiddletown",
+   "note": "Higher and colder than Shenandoah Valley next door, at {1500-2500 ft}. Deep loams from decomposed granite. {310 ac} of vines when it was approved in 1983. Old Zinfandel is the classic wine.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Fiddletown_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-finger_lakes",
+   "note": "The leading fine wine region of New York State, on the slopes of 11 long, deep lakes. The lakes soften winter and summer and allow a season of about 143 days. Vines grow on slopes close to the water, where cold air drains away. Riesling is the star, with Cabernet Franc.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Finger_Lakes_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-fort_ross_seaview",
+   "note": "Ridge tops above the Pacific in the far west of Sonoma, close to the San Andreas Fault. The limit is the {920 ft} line: fog stays below it, so the vines stand in the sun while the coast underneath is too cold. Gravelly loams from sandstone and shale. Pinot Noir and Chardonnay.",
+   "url": "https://www.federalregister.gov/documents/2011/12/14/2011-32016/establishment-of-the-fort-ross-seaview-viticultural-area"
+  },
+  {
+   "id": "us-ava-fountaingrove_district",
+   "note": "Hills and mountain slopes north-east of Santa Rosa, from {400-2200 ft}. Sea air crosses the Santa Rosa Plain and keeps the season at a median of about 64 °F (18 °C), cooler than Knights Valley or the Napa side of the ridge. Volcanic soils from ash and basalt. About {500 ac} of vines when it was approved in 2015.",
+   "url": "https://www.federalregister.gov/documents/2015/02/18/2015-03371/establishment-of-the-fountaingrove-district-viticultural-area"
+  },
+  {
+   "id": "us-ava-fredericksburg_in_the_texas_hill_country",
+   "note": "The land around the town of Fredericksburg, at {1500-1900 ft}. Higher up, spring frost is a much greater risk. Sandy soils of the Pedernales series, from the valley of the river of the same name. About {50 ac} in eight vineyards when it was approved in 1988.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Fredericksburg_in_the_TX_Hill_Country_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-gabilan_mountains",
+   "note": "High ground between the Salinas Valley and San Benito County, above {1520 ft}. In summer it sees less than 2.5 hours of fog and low cloud a day. Coarse soils over granite, with limestone in places. Chalone and Mt. Harlan lie inside it. {436 ac} of vines when it was approved in 2022.",
+   "url": "https://www.federalregister.gov/documents/2022/08/15/2022-17508/establishment-of-the-gabilan-mountains-viticultural-area"
+  },
+  {
+   "id": "us-ava-goose_gap",
+   "note": "A saddle and hills between Red Mountain and Candy Mountain. Most slopes face north and east, unlike its neighbours, so Cabernet Sauvignon ripens a week or more later. Deep Warden silt loam on 65% of the land. More than {1800 ac} of vines when it was approved in 2021.",
+   "url": "https://www.federalregister.gov/documents/2021/07/01/2021-14047/establishment-of-the-goose-gap-viticultural-area"
+  },
+  {
+   "id": "us-ava-grand_river_valley",
+   "note": "The valley of the Grand River in the north-east of Ohio, near Lake Erie. The lake protects against spring frost and gives a season of 170 to 185 days. Known for ice wine and Cabernet Franc.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Grand_River_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-grand_valley",
+   "note": "The main wine region of Colorado, on the Colorado River below the Book Cliffs. Dry and sunny, with only {9 in} of rain a year, summer days of up to {105 dF} and about 190 days without frost. Everything is irrigated. {80-90 ac} of vines when it was approved in 1991.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Grand_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-green_valley_of_russian_river_valley",
+   "note": "A cool corner of the Russian River Valley, Winkler Region I. Cool nights and morning fog make a long season, so grapes ripen late and keep their acidity. Mostly Goldridge fine sandy loam on hills with good drainage. About {800 ac} of vines when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Green_Valley_of_the_RRV_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-guenoc_valley",
+   "note": "A small valley in Lake County, closed in by ridges. Warmer in summer and colder in winter than Middletown next to it, with less rain and less fog. About {45-50 in} of rain a year, against {60 in} in Middletown. Approved in 1981, one of the first areas in the country.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Guenoc_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-hames_valley",
+   "note": "A small side valley in the south of Monterey County, with gentle alluvial fans. A warm Region III climate, close to Paso Robles. Almost all vines grow in Lockwood shaly loam. About {630 ac} of vines when it was approved in 1994.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Hames_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-happy_canyon_of_santa_barbara",
+   "note": "The warm eastern end of the Santa Ynez Valley, where a ridge holds the heat. Suited to Bordeaux varieties: Cabernet Sauvignon and Sauvignon Blanc lead. Soils carry unusually high magnesium. {492 ac} of vines in six vineyards when it was approved in 2009.",
+   "url": "https://www.federalregister.gov/documents/2009/10/08/E9-24329/establishment-of-the-happy-canyon-of-santa-barbara-viticultural-area-2007r-311p"
+  },
+  {
+   "id": "us-ava-haw_river_valley",
+   "note": "The Piedmont of North Carolina between Greensboro and Chapel Hill. Very deep, well-drained soils with a loamy top and a clay subsoil from old volcanic and metamorphic rock. Hybrids, muscadines and some European varieties. {60 ac} of vines when it was approved in 2009.",
+   "url": "https://www.federalregister.gov/documents/2009/03/30/E9-7035/establishment-of-the-haw-river-valley-viticultural-area-2007r-179p"
+  },
+  {
+   "id": "us-ava-hermann",
+   "note": "Hills above the Missouri River, settled by Germans. In 1904 the Hermann area made 97% of the wine of Missouri. Deep Menfro, Crider and Minnith soils that hold water and still drain well. Norton and hybrid grapes such as Vignoles.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Hermann_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-high_valley",
+   "note": "A high east to west valley above the eastern shore of Clear Lake, starting at {1600 ft}. Cooler and with a shorter season than the rest of Lake County. Volcanic soils on the ridges, alluvium on the floor.",
+   "url": "https://www.federalregister.gov/documents/2005/07/01/05-13042/establishment-of-the-high-valley-viticultural-area-2003r-361p"
+  },
+  {
+   "id": "us-ava-horse_heaven_hills",
+   "note": "A long, open, windy slope from the ridge down to the Columbia River in the south of Washington. The strong west wind keeps canopies small and skins thick. Sandy, well-drained soils and about 10% more heat than the north of the valley. The home of many of the best Cabernet Sauvignon vineyards of the state.",
+   "url": "https://www.federalregister.gov/documents/2005/07/01/05-13039/establishment-of-the-horse-heaven-hills-viticultural-area-2002r-103p"
+  },
+  {
+   "id": "us-ava-howell_mountain",
+   "note": "Mountain vineyards above the fog in the north-east of Napa Valley, at {1400-2200 ft}. Often in the sun while the valley floor lies under fog. Slightly cooler on average than St. Helena, with about {40.7 in} of rain a year. Volcanic Aiken and Forward soils that are rare on the valley floor.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Howell_Mountain_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-hudson_river_region",
+   "note": "Hills along the Hudson north of New York City, on glacial soils of shale, slate, schist and limestone. A season of about 153 days. Nearly {1000 ac} of vines when it was approved in 1982. Seyval Blanc and Cabernet Franc.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Hudson_River_Region_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-indiana_uplands",
+   "note": "A plateau of limestone, shale and sandstone in southern Indiana, cut by steep valleys. Cold air falls as much as {350 ft} from the vineyards on the ridges to the valleys below, which limits frost. Traminette, the grape chosen by the state, Chambourcin and Catawba.",
+   "url": "https://www.federalregister.gov/documents/2013/02/05/2013-02454/establishment-of-the-indiana-uplands-viticultural-area-and-modification-of-the-ohio-river-valley"
+  },
+  {
+   "id": "us-ava-inwood_valley",
+   "note": "A remote valley in Shasta County, in the far north of the Sacramento Valley. About {62.5 ac} in five vineyards when it was approved in 2012.",
+   "url": "https://www.federalregister.gov/documents/2012/09/13/2012-22595/establishment-of-the-inwood-valley-viticultural-area"
+  },
+  {
+   "id": "us-ava-isle_st__george",
+   "note": "North Bass Island in Lake Erie, one of the smallest wine areas. Flat land, never more than {14 ft} above the lake. The water warms the island in autumn. About {350 ac} of vines when it was approved in 1982, more than half of the island.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Isle_St._George_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-jahant",
+   "note": "A small part of central Lodi on eroded river terraces and old floodplain. The soils are sandy at the surface and older and cemented below. Cool and breezy, with both red and white grapes.",
+   "url": "https://www.federalregister.gov/documents/2006/07/17/E6-11079/establishment-of-the-alta-mesa-borden-ranch-clements-hills-cosumnes-river-jahant-mokelumne-river-and"
+  },
+  {
+   "id": "us-ava-kanawha_river_valley",
+   "note": "River valleys in the west of West Virginia, with about {1.5 in} less rain in the growing season than the land around them. Vines covered several hundred acres in the 1850s. Only {14 ac} when it was approved in 1986.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Kanawha_River_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-kelsey_bench_lake_county",
+   "note": "A raised, uneven bench south of Big Valley and Clear Lake, on higher and better drained ground than the plain below. The soils include volcanic material. About {900 ac} of vines in 27 vineyards when it was approved in 2013.",
+   "url": "https://www.federalregister.gov/documents/2013/10/02/2013-23939/establishment-of-the-big-valley-district-lake-county-and-kelsey-bench-lake-county-viticultural-areas"
+  },
+  {
+   "id": "us-ava-knights_valley",
+   "note": "An inland valley between Alexander Valley and the north of Napa Valley. The valley floor lies at {360-600 ft}, under peaks above {3500 ft}. Far from the ocean and warm, Winkler Region III, with about {44 in} of rain a year. More than {1000 ac} of vines when it was approved in 1983, and mostly Cabernet Sauvignon today.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Knights_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-lake_chelan",
+   "note": "The lower {12 mi} of a deep glacial lake in the Cascades. The lake cools the summer and softens the winter. Coarse sands with ash and pumice from Glacier Peak, unlike any other AVA of Washington. Chardonnay, Pinot Noir, Syrah and Riesling. {140 ac} of vines at the time of the petition.",
+   "url": "https://www.federalregister.gov/documents/2009/04/29/E9-9847/establishment-of-the-lake-chelan-viticultural-area-2007r-103p"
+  },
+  {
+   "id": "us-ava-lake_erie",
+   "note": "The largest grape belt in the eastern United States, in New York, Pennsylvania and Ohio, about {40000 ac} of vines when it was approved in 1983. The lake gives 170 to 175 days without frost and steady breezes. Most grapes are Concord for juice, with Riesling and hybrids for wine.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Lake_Erie_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-lake_michigan_shore",
+   "note": "The south-west corner of Michigan, with most of the vineyards of the state. Lake Michigan softens winter and summer and holds back the buds until the spring frosts are over. 155 to 175 days without frost. Glacial moraine soils.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Lake_Michigan_Shore_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-lake_wisconsin",
+   "note": "A small area on the Wisconsin River, north of Madison, with vines on slopes that face south and south-west. The river keeps winters a few degrees warmer, and the limestone bluffs guide air through the vines. {23 ac} of vines and a single winery when it was approved in 1994. Cold-hardy hybrid grapes.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Lake_Wisconsin_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-lamorinda",
+   "note": "The hills of Lafayette, Moraga and Orinda east of Oakland. Ridges to the north and west hold back much of the fog, so it is warmer than the bay shore. Clay-rich but thin soils from the Orinda Formation on steep slopes. 46 small vineyards with {139 ac} in total when it was approved in 2016.",
+   "url": "https://www.federalregister.gov/documents/2016/02/24/2016-03860/establishment-of-the-lamorinda-viticultural-area"
+  },
+  {
+   "id": "us-ava-lancaster_valley",
+   "note": "A nearly flat valley in the Amish country of Pennsylvania, at about {400 ft}. Deep, fertile soils from limestone that drain well and hold moisture. About {41.5 ac} of vines when it was approved in 1982.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Lancaster_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-laurelwood_district",
+   "note": "The north-east face of the Chehalem Mountains, defined by one soil: Laurelwood, wind-blown silt over weathered basalt, with no stones. The strong day and night swing of about 24 °F (13 °C) slows ripening and keeps acidity. Soils can be up to {100 ft} deep. Mainly Pinot Noir and Chardonnay.",
+   "url": "https://www.federalregister.gov/documents/2020/06/03/2020-10919/establishment-of-the-tualatin-hills-and-laurelwood-district-viticultural-areas"
+  },
+  {
+   "id": "us-ava-leelanau_peninsula",
+   "note": "A peninsula in the north of Lake Michigan, with inland lakes and high, rolling hills left by glaciers. The lake delays spring and slows the first cold of autumn. Deep snow protects the roots in winter. Riesling and other white wines.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Leelanau_Peninsula_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-lehigh_valley",
+   "note": "Rolling land in eastern Pennsylvania around Allentown and Bethlehem. Shale, limestone, dolomite and sandstone, 430 to 500 million years old. Warmer than the hills to the north. Chambourcin is the signature grape, next to Riesling and Cabernet Franc. {220 ac} in 13 vineyards when it was approved in 2008.",
+   "url": "https://www.federalregister.gov/documents/2008/03/11/E8-4786/establishment-of-the-lehigh-valley-viticultural-area-2005r-415p"
+  },
+  {
+   "id": "us-ava-leona_valley",
+   "note": "A narrow valley at about {3000 ft} on the San Andreas Fault, north of Los Angeles. Dry, with {9-12 in} of rain a year, and warm, about 4,060 degree days. {20 ac} of vines when it was approved in 2008.",
+   "url": "https://www.federalregister.gov/documents/2008/10/29/E8-25747/establishment-of-the-leona-valley-viticultural-area-2007r-281p"
+  },
+  {
+   "id": "us-ava-lewis_clark_valley",
+   "note": "The canyons where the Clearwater meets the Snake River, at Lewiston and Clarkston. Below {1968 ft} it is warm enough to be called the banana belt of the Pacific Northwest, with 2,613 to 3,036 degree days. Grapes were grown here from 1872 until Prohibition. {81 ac} of vines when it was approved in 2016.",
+   "url": "https://www.federalregister.gov/documents/2016/04/20/2016-09264/establishment-of-the-lewis-clark-valley-viticultural-area-and-realignment-of-the-columbia-valley"
+  },
+  {
+   "id": "us-ava-lime_kiln_valley",
+   "note": "A small valley inside Cienega Valley, named after its lime kilns. Sandy and gravelly loam on dolomite and limestone, which is rare in California. About {80 ac} of vines when it was approved in 1982.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Lime_Kiln_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-linganore",
+   "note": "The first wine area of Maryland, in the rolling hills east of Frederick, around Linganore Creek. Gravelly loams rich in mica that drain very well.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Linganore_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-livermore_valley",
+   "note": "One of the oldest wine valleys in California, about {15 mi} long and {10 mi} wide, east of San Francisco Bay. Sea wind and morning fog cool a warm Region III climate. Very gravelly soils in the south and only about {14.5 in} of rain a year. Known for Sauvignon Blanc, Semillon and Cabernet Sauvignon.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Livermore_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-lodi",
+   "note": "The heart of the northern Central Valley, cooled in the afternoon by air from San Francisco Bay and the Delta. An average of 3570 degree days, against 4185 in Sacramento and 4366 in Stockton. About {18.3 in} of rain a year. About {39000 ac} of vines when it was approved in 1986. Famous for old Zinfandel.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Lodi_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-loess_hills_district",
+   "note": "Hills of wind-blown silt along the Missouri River in Iowa and Missouri. The loess is up to {300 ft} deep, the thickest in the country, so roots meet no barrier. Mainly cold-hardy hybrids. {112 ac} in 66 vineyards when it was approved in 2016.",
+   "url": "https://www.federalregister.gov/documents/2016/03/03/2016-04760/establishment-of-the-loess-hills-district-viticultural-area"
+  },
+  {
+   "id": "us-ava-long_island",
+   "note": "All of Nassau and Suffolk counties, with the older AVAs of the North Fork and The Hamptons inside. Water on every side gives the longest and mildest season of the state. Sandy, gravelly soils warm up early and drain well. Merlot and Cabernet Franc lead. Over {2500 ac} of vines when it was approved in 2001.",
+   "url": "https://www.federalregister.gov/documents/2000/11/06/00-28361/long-island-viticultural-area-2000r-170p"
+  },
+  {
+   "id": "us-ava-long_valley-lake_county",
+   "note": "A narrow valley east of Clear Lake with its floor at about {1322 ft} and foothills {200-500 ft} higher. Old lake deposits with volcanic ash, limestone and gravel. {149 ac} of vines when it was approved in 2023.",
+   "url": "https://www.federalregister.gov/documents/2023/07/05/2023-14119/establishment-of-the-long-valley-lake-county-viticultural-area-and-modification-of-the-high-valley"
+  },
+  {
+   "id": "us-ava-loramie_creek",
+   "note": "A tiny area in the west of Ohio, on gentle ridges between two creeks. Clay loam and silty clay loam from glacial till. Approved in 1982 for a single winery.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Loramie_Creek_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-los_carneros",
+   "note": "Low, open hills on the north shore of San Pablo Bay, shared by Napa and Sonoma. Sea breezes cool the vines every afternoon. Growers told the regulator that it was too cool to ripen Cabernet Sauvignon properly, so it became a home of Pinot Noir and Chardonnay. Haire, Coombs and Diablo soils, rarely found in the valleys next to it.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Los_Carneros_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-los_olivos_district",
+   "note": "The even, gently sloping centre of the Santa Ynez Valley around Los Olivos and Solvang, about {30 mi} from the ocean. Fog has mostly gone by the time it gets here. Gravelly loams of one soil association on more than 95% of the land. Bordeaux and Rhône varieties, with a lot of Sauvignon Blanc.",
+   "url": "https://www.federalregister.gov/documents/2016/01/21/2016-01155/establishment-of-the-los-olivos-district-viticultural-area"
+  },
+  {
+   "id": "us-ava-lower_long_tom",
+   "note": "Rolling hills at {550-1000 ft} in the south-west of the Willamette Valley, along the Long Tom River. Thin Bellpine soils on marine sandstone and siltstone, and no loess. Prairie Mountain in the Coast Range blocks the cool sea air, so it is a little warmer. Pinot Noir is picked in the second half of September.",
+   "url": "https://www.federalregister.gov/documents/2021/11/10/2021-23979/establishment-of-the-lower-long-tom-viticultural-area"
+  },
+  {
+   "id": "us-ava-madera",
+   "note": "Flat, warm Central Valley land with 4259 degree days on average. More than {33000 ac} of wine grapes when it was approved in 1985, next to raisins and table grapes. Its best known wines are sweet and fortified.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Madera_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-malibu_coast",
+   "note": "The Santa Monica Mountains west of Los Angeles, rising straight from the Pacific. Winkler Region II to low Region III, against Region V in the valley behind. Well-drained soils with volcanic material. 52 small vineyards with {198 ac} when it was approved in 2014.",
+   "url": "https://www.federalregister.gov/documents/2014/07/18/2014-16921/establishment-of-the-malibu-coast-viticultural-area"
+  },
+  {
+   "id": "us-ava-malibu_newton_canyon",
+   "note": "A bowl-shaped canyon in the Santa Monica Mountains above Malibu, with the floor at about {1400 ft}. The southern rim is low enough to let in evening fog and high enough to keep out the sea mist during the day. About {850 ac} in all.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Malibu_Newton_Canyon_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-manton_valley",
+   "note": "A stream-cut valley on the slopes below Lassen Peak, at {2000-3500 ft}. Soils of volcanic ash and weathered volcanic rock. Warm days and cold nights suit Merlot, Cabernet Sauvignon and Zinfandel. About {200 ac} of vines when it was approved in 2014.",
+   "url": "https://www.federalregister.gov/documents/2014/08/01/2014-18265/establishment-of-the-manton-valley-viticultural-area"
+  },
+  {
+   "id": "us-ava-martha_s_vineyard",
+   "note": "An island off Cape Cod, built by a glacial moraine. Deep sand and sandy loam. The warm sea makes the season last 210 days, against 180 on the coast of New England. About {100 mi2} in all.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Marthas_Vineyard_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-mcdowell_valley",
+   "note": "A small valley near Hopland on a gravelly loam bench below {1000 ft}, ringed by mountains of over {2500 ft}. Warmer in spring and cooler in summer than most places around it. About {540 ac} of vines when it was approved in 1982. Known for old Syrah and Grenache.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/McDowell_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-mcminnville",
+   "note": "Foothills of the Coast Range west of the town of McMinnville, above {200 ft}. Shallow clay loams on uplifted marine rock with basalt, holding little water. Drier than the hills around it. Structured Pinot Noir. {523 ac} of vines when it was approved in 2005.",
+   "url": "https://www.federalregister.gov/documents/2005/01/18/05-912/establishment-of-the-mcminnville-viticultural-area-2002r-217p"
+  },
+  {
+   "id": "us-ava-mendocino",
+   "note": "The southern third of Mendocino County, with most of its vineyards at {250-1100 ft} and some as high as {1600 ft}. The season lasts 268 days on average and rain is about {39 in} a year. About {10596 ac} of vines when it was approved in 1984.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Mendocino_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-mendocino_ridge",
+   "note": "The only American wine area made of separate pieces. Only ridge tops at {1200 ft} or higher count, close to the Pacific and above the coastal fog. The vineyards lie like sunny islands over a sea of fog. The TTB approved the new name Mendocino Coast Ridge in December 2026. It applies from 6 January 2027, and the old name may still be used on labels. About {75 ac} of vines when it was approved in 1997.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Mendocino_Ridge_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-merritt_island",
+   "note": "A river island in the Delta, {6 mi} south of Sacramento. A sea breeze makes it about {10 dF} cooler than the city, and the fog of the islands further south seldom reaches it. About {5000 ac} in all.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Merritt_Island_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-mesilla_valley",
+   "note": "The irrigated valley of the Rio Grande from Las Cruces in New Mexico to El Paso in Texas. Hot days, and nights {5-10 dF} cooler than on the high ground around it. Deep loams left by the river. {40 ac} of vines when it was approved in 1985.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Mesilla_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-middle_rio_grande_valley",
+   "note": "A long, irrigated valley along the Rio Grande around Albuquerque, at {4800-5200 ft}. Days and nights differ by {30-35 dF}. Spanish monks planted vines in this region in the 1600s, long before California.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Middle_Rio_Grande_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-middleburg_virginia",
+   "note": "Horse country west of Washington, between the Potomac and the Rappahannock. Soils from granite and gneiss, low in fertility, hold back the vines. {229 ac} of vines and 12 wineries when it was approved in 2012.",
+   "url": "https://www.federalregister.gov/documents/2012/09/13/2012-22596/establishment-of-the-middleburg-virginia-viticultural-area"
+  },
+  {
+   "id": "us-ava-mimbres_valley",
+   "note": "High desert in the south-west of New Mexico, at {4000-6000 ft}. Deep, almost flat alluvial soils along the Mimbres River. About {1500 ac} of vines when it was approved in 1985.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Mimbres_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-mississippi_delta",
+   "note": "A flat, very fertile plain along the Mississippi, about {6000 mi2}. Steep loess bluffs of about {100 ft} mark its eastern edge. Muscadine is the native grape of the South.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Mississippi_Delta_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-mokelumne_river",
+   "note": "The heart of Lodi: the alluvial fan of the Mokelumne River around the city, with deep, sandy, well-drained soils. Cool and windy for the Central Valley thanks to air from the Delta. Home to many of the old Zinfandel vineyards of the region.",
+   "url": "https://www.federalregister.gov/documents/2006/07/17/E6-11079/establishment-of-the-alta-mesa-borden-ranch-clements-hills-cosumnes-river-jahant-mokelumne-river-and"
+  },
+  {
+   "id": "us-ava-monterey",
+   "note": "The long, windy Salinas Valley and the valleys that join it. Every afternoon the hot interior draws in cold air from Monterey Bay. Only about {10 in} of rain a year, so vines are irrigated. About {35500 ac} of vines when it was approved in 1984. Coolest in the north and warmer to the south.",
+   "url": "https://www.ttb.gov/system/files/2025-01/Monterey_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-monticello",
+   "note": "The hills around Charlottesville, where Thomas Jefferson tried to grow European vines at his house Monticello. About {42 in} of rain a year, so good drainage and air matter. Viognier, Cabernet Franc and Chardonnay.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Monticello_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-moon_mountain_district_sonoma_county",
+   "note": "The west-facing volcanic slopes of the Mayacamas above Sonoma Valley, the other side of the ridge from Mt. Veeder. Vines sit above most of the fog and take the strong afternoon sun. Thin, well-drained volcanic loams. About {1500 ac} of vines in 40 vineyards when it was approved in 2013.",
+   "url": "https://www.federalregister.gov/documents/2013/10/02/2013-23942/establishment-of-the-moon-mountain-district-sonoma-county-viticultural-area"
+  },
+  {
+   "id": "us-ava-mount_pisgah__polk_county__oregon",
+   "note": "A small, single hill west of Salem, up to {835 ft}. Silty clay loams on marine sediment over some of the oldest basalt of the valley. Little wind, 2.3 mph on average against 6.1 in Salem. {531 ac} of vines when it was approved in 2022, about 90% Pinot Noir.",
+   "url": "https://www.federalregister.gov/documents/2022/06/03/2022-11715/establishment-of-the-mount-pisgah-polk-county-oregon-viticultural-area"
+  },
+  {
+   "id": "us-ava-mt__harlan",
+   "note": "High limestone slopes in the Gabilan Range, reaching {3274 ft}. Cooler, with less fog and more rain than the valley floor. Only {44 ac} of vines when it was approved in 1990. Known for Pinot Noir.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Mt_Harlan_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-mt__veeder",
+   "note": "The steep southern end of the Mayacamas Mountains, mostly between {400 ft} and {2200 ft}, with the peak at {2677 ft}. Nights are warmer than on the valley floor because cold air sinks. Much more rain than the valley, about {49 in} a year near the centre. About {850 ac} of vines when it was approved in 1990.",
+   "url": "https://www.ttb.gov/system/files/2025-01/Mt_Veeder_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-naches_heights",
+   "note": "A plateau of andesite north-west of Yakima, formed by one lava flow about a million years ago and never reached by the Ice Age floods. A single, even soil of windblown loess. Small organic and biodynamic farms. {105 ac} of vines when it was approved at the end of 2011.",
+   "url": "https://www.federalregister.gov/documents/2011/12/14/2011-32017/establishment-of-the-naches-heights-viticultural-area"
+  },
+  {
+   "id": "us-ava-napa_valley",
+   "note": "The best known wine region of the United States. A narrow valley between two mountain ranges, open to San Pablo Bay in the south. Bay air and fog cool the south, so the north has much warmer summers, with colder and wetter winters. The law takes in almost the whole watershed of the Napa River and several smaller valleys east of it. Cabernet Sauvignon leads by far.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Napa_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-nashoba_valley",
+   "note": "Hills in Worcester County, Massachusetts, old orchard country. Loams on glacial till and river deposits, with 1,697 degree days in Celsius. Albariño, Cabernet Franc, Chardonnay and Riesling are named as suited to it. {18367 ac}, in force since 23 April 2026.",
+   "url": "https://www.federalregister.gov/documents/2026/03/24/2026-05730/establishment-of-the-nashoba-valley-viticultural-area"
+  },
+  {
+   "id": "us-ava-niagara_escarpment",
+   "note": "A limestone ridge above Lake Ontario, the same one the Niagara Falls drop over. The vineyards lie on its north-facing slope between {400-600 ft}. Warm air rising from the lake keeps the cold from settling. About {400 ac} of vines when it was approved in 2005.",
+   "url": "https://www.federalregister.gov/documents/2005/09/08/05-17759/establishment-of-the-niagara-escarpment-viticultural-area-2004r-589p"
+  },
+  {
+   "id": "us-ava-nine_lakes_of_east_tennessee",
+   "note": "A large AVA of about {4060 mi2} around Knoxville in East Tennessee, named after the lakes of the Tennessee Valley dams. Ridges at {1100-1500 ft} and valleys at {700-1000 ft}, with a season of about 213 days. European, hybrid, native and muscadine grapes. In force since 23 April 2026.",
+   "url": "https://www.federalregister.gov/documents/2026/03/24/2026-05731/establishment-of-the-nine-lakes-of-east-tennessee-viticultural-area"
+  },
+  {
+   "id": "us-ava-north_coast",
+   "note": "The large appellation north of San Francisco: Napa, Sonoma, Mendocino, Lake and parts of Marin and Solano counties. What unites it is cool, damp sea air and fog that come in through the gaps in the hills. Used for wines blended from several of these counties.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/North_Coast_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-north_fork_of_long_island",
+   "note": "A narrow peninsula with water on three sides. The sea makes the season longer and the winters milder. Sandy soils with less silt than on the South Fork. About {1000 ac} of vines when it was approved in 1986. Merlot, Cabernet Franc and Chardonnay.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/North_Fork_Long_Island_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-north_fork_of_roanoke",
+   "note": "A long valley in the mountains of south-west Virginia. Less rain than the mountains to the west, {39.5 in} against {44 in} a year, and an early fog that cools the vines in summer. {49 ac} in five vineyards when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/North_Fork_of_Roanoke_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-north_yuba",
+   "note": "The middle and upper foothills of Yuba County, in the north of the Sierra Foothills. Rain rises with altitude from {25 in} to {50 in} a year. {360 ac} of vines and a single winery when it was approved in 1985.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/North_Yuba_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-northern_neck_george_washington_birthplace",
+   "note": "A low peninsula between the Potomac and Rappahannock rivers, where George Washington was born. Large bodies of water soften the climate. The land rises from the river flats to {190 ft}. {92.5 ac} in 16 vineyards when it was approved in 1987.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Northern_Neck_GW_Birthplace_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-northern_sonoma",
+   "note": "A large area that takes in most of the wine land of northern Sonoma County, with Alexander Valley, Dry Creek Valley and most of the Russian River Valley inside it. Mountain ridges in the north and east separate it from its neighbours.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Northern_Sonoma_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-oak_knoll_district_of_napa_valley",
+   "note": "The valley floor between the city of Napa and Yountville. Morning fog and breezes from San Pablo Bay keep it cool, with {28-30 in} of rain in a normal year. Most of it lies on the large alluvial fan of Dry Creek, so soils are more uniform than in the other Napa districts. Merlot, Chardonnay, Riesling and a restrained style of Cabernet Sauvignon.",
+   "url": "https://www.federalregister.gov/documents/2004/02/25/04-4087/oak-knoll-district-of-napa-valley-viticultural-area-2002r-046p"
+  },
+  {
+   "id": "us-ava-oakville",
+   "note": "The centre of the Napa Valley floor, from the western foothills across the river to the hills in the east. Old alluvial fans, and lifted terraces with Boomer loam on the eastern side. Most of it was already densely planted when it was approved in 1993. Cabernet Sauvignon country.",
+   "url": "https://www.ttb.gov/system/files/2025-01/Oakville_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-ohio_river_valley",
+   "note": "One of the largest wine areas in the country, along the Ohio River through Indiana, Kentucky, Ohio and West Virginia. The river softens heat and cold. American wine made its first commercial success here in the 1800s, with sparkling Catawba from Cincinnati. {570 ac} of vines when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Ohio_River_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-old_mission_peninsula",
+   "note": "A thin finger of land in Grand Traverse Bay, about {30 mi2}. Deep water on both sides protects the vines from frost. {50 ac} of vines when it was approved in 1987. Riesling, Pinot Noir and Chardonnay.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Old_Mission_Peninsula_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-outer_coastal_plain",
+   "note": "The low, sandy south-east of New Jersey. The Atlantic and Delaware Bay soften the climate, and the sands drain fast. Renault, founded in 1864 at Egg Harbor City, is one of the oldest wineries of the country. About {750 ac} of vines when it was approved in 2007.",
+   "url": "https://www.federalregister.gov/documents/2007/02/09/07-575/establishment-of-the-outer-coastal-plain-viticultural-area-2003r-166p"
+  },
+  {
+   "id": "us-ava-ozark_highlands",
+   "note": "A high plateau in the south of Missouri, cut by deep river valleys. Cold air flows down into the valleys, so the plateau has fewer frosts. About {500 ac} of wine grapes when it was approved in 1987.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Ozark_Highlands_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-ozark_mountain",
+   "note": "A huge area across most of the Ozarks in Missouri, Arkansas and Oklahoma, bounded by five large rivers. Hilly to mountainous land with stony soils that drain well.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Ozark_Mountain_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-pacheco_pass",
+   "note": "A narrow valley about {5 mi} long and {1 mi} wide on the road from Gilroy to the Central Valley. About {17 ac} of vines when it was approved in 1984.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Pacheco_Pass_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-paicines",
+   "note": "An open area along the San Benito River at {500-1200 ft}. Warm days, cool evenings and little rain, {12-15 in} a year. Around 2750 degree days on average.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Paicines_NPRM.pdf"
+  },
+  {
+   "id": "us-ava-palos_verdes_peninsula",
+   "note": "A raised block of land in the Pacific at the southern edge of Los Angeles, from the sea to about {1460 ft}. Warm, dry summers and mild winters with {14 in} of rain a year. Calcium-rich clay soils. Only {7 ac} of vines when it was approved in 2021.",
+   "url": "https://www.federalregister.gov/documents/2021/06/17/2021-12770/establishment-of-the-palos-verdes-peninsula-viticultural-area"
+  },
+  {
+   "id": "us-ava-paso_robles",
+   "note": "Hot days and cold nights, with a difference of {40-50 dF}. Winkler Region III, and drier from west to east. About {5000 ac} in 62 vineyards when it was approved in 1983, and many times that today. Cabernet Sauvignon leads, with old Zinfandel and strong Rhône reds. Since 2014 it is divided into 11 districts.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Paso_Robles_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-paso_robles_estrella_district",
+   "note": "Rolling hills along the Estrella River in the north of Paso Robles, at {745-1819 ft}. Only a mild sea influence, {12.5-15.5 in} of rain a year and a moderate Winkler Region III climate.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-paso_robles_geneseo_district",
+   "note": "High hills and terraces east of the city of Paso Robles, at {740-1300 ft}. It stands out for its mostly acidic soils. The climate is warm, between Winkler Regions III and IV, with {13-14 in} of rain a year.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-paso_robles_highlands_district",
+   "note": "The south-east corner of Paso Robles, where the valley floor climbs into mountain slopes, at {1160-2086 ft}. A continental climate with hot days, low Winkler Region IV, and about {12 in} of rain a year.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-paso_robles_willow_creek_district",
+   "note": "Mountain country west of Templeton, at {960-1900 ft}, close enough to the Pacific for a strong sea influence. It is cool for Paso Robles, Winkler Region II, and wet, with {24-30 in} of rain a year. Known for Rhône varieties and Zinfandel.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-paulsell_valley",
+   "note": "Mound and hollow grassland at the foot of the Sierra in Stanislaus County. Hot, 4,200 to 5,200 degree days a year, more than the valley floor to the west. Clay soils of volcanic origin.",
+   "url": "https://www.federalregister.gov/documents/2022/06/03/2022-11716/establishment-of-the-paulsell-valley-viticultural-area"
+  },
+  {
+   "id": "us-ava-petaluma_gap",
+   "note": "A break in the coastal hills, from the ocean at Bodega Bay to San Pablo Bay, that pulls Pacific wind inland. The wind is the reason for the AVA: it slows ripening and gives small berries with thick skins. Pinot Noir, Chardonnay and Syrah. About {4000 ac} of vines when it was approved in December 2017.",
+   "url": "https://www.federalregister.gov/documents/2017/12/07/2017-26410/establishment-of-the-petaluma-gap-viticultural-area-and-modification-of-the-north-coast-viticultural"
+  },
+  {
+   "id": "us-ava-pine_mountain_cloverdale_peak",
+   "note": "Steep mountain land above Cloverdale on the Sonoma and Mendocino line, all above {1600 ft} and over the fog. It gets three to four hours more sun a day than the valley, but spring is about two weeks later. Shallow soils from shale and sandstone. Mainly Cabernet Sauvignon.",
+   "url": "https://www.federalregister.gov/documents/2011/10/27/2011-27813/establishment-of-the-pine-mountain-cloverdale-peak-viticultural-area"
+  },
+  {
+   "id": "us-ava-potter_valley",
+   "note": "A high valley floor at {920-1020 ft} in the east of Mendocino County, closed in by mountains. Winkler Region III, with cold nights. Known for Riesling and Sauvignon Blanc.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Potter_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-puget_sound",
+   "note": "The islands and shores around Seattle, cool and mild. Only 1300 to 2200 degree days, a season of 180 days or more and dry summers. Rain runs from {17 in} in the north to {60 in} in the south. Early grapes such as Madeleine Angevine, Siegerrebe and Müller-Thurgau.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Puget_Sound_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-ramona_valley",
+   "note": "A broad inland valley north-east of San Diego, halfway between the Pacific and the Anza-Borrego Desert, which both shape its weather. Vineyards lie between {650-2640 ft} on deep sandy loams from granite. Small estates only: {45 ac} in 17 vineyards when it was approved in 2006.",
+   "url": "https://www.federalregister.gov/documents/2005/12/07/05-23684/establishment-of-the-ramona-valley-viticultural-area-2003r-375p"
+  },
+  {
+   "id": "us-ava-rattlesnake_hills",
+   "note": "The hills on the north side of the Yakima Valley, from {850-3085 ft}. Higher and safer from frost than the valley floor. Shallow silt loams with {6-12 in} of rain a year. Cabernet Sauvignon, Syrah, Merlot and Malbec.",
+   "url": "https://www.federalregister.gov/documents/2006/02/16/06-1459/establishment-of-the-rattlesnake-hills-viticultural-area-2004r-678p"
+  },
+  {
+   "id": "us-ava-red_hill_douglas_county__oregon",
+   "note": "A single red hill in the Umpqua Valley, at {800-1200 ft}. Deep Jory soils from volcanic basalt, up to {15 ft} deep. About {194 ac} of vines when it was approved in 2005, mostly Pinot Noir.",
+   "url": "https://www.federalregister.gov/documents/2005/10/14/05-20551/establishment-of-the-red-hill-douglas-county-or-viticultural-area-2001r-88p"
+  },
+  {
+   "id": "us-ava-red_hills_lake_county",
+   "note": "Red volcanic soils on the slopes of Mount Konocti, a dormant volcano on the south shore of Clear Lake, with black obsidian in the ground. High and with less fog than the rest of the North Coast. Mainly Cabernet Sauvignon. About {3100 ac} of vines at the time of its enlargement.",
+   "url": "https://www.federalregister.gov/documents/2024/02/05/2024-01877/expansion-of-the-red-hills-lake-county-viticultural-area"
+  },
+  {
+   "id": "us-ava-red_mountain",
+   "note": "Not red and not a mountain, but a steep south-west slope above the Yakima River, from {560-1500 ft}. The warmest spot of the Yakima Valley and one of the driest. Windblown sand and silt over gravel, high in calcium. Powerful Cabernet Sauvignon. About {600 ac} of vines when it was approved in 2001.",
+   "url": "https://www.federalregister.gov/documents/2000/05/19/00-12662/red-mountain-viticultural-area-99r-367p"
+  },
+  {
+   "id": "us-ava-redwood_valley",
+   "note": "A valley at the head of the Russian River in Mendocino County, between the cool coast and the hot inland valleys. Nights are cold and days warm. Old Zinfandel, Petite Sirah and other reds are typical.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24177/establishment-of-the-eagle-peak-mendocino-county-viticultural-area-and-realignments-of-the-mendocino"
+  },
+  {
+   "id": "us-ava-ribbon_ridge",
+   "note": "A ridge only {3.5 mi} long, cut off on all sides by creek valleys, inside the Chehalem Mountains. Fine marine sediments, older and more weathered than the soils around it. Slightly warmer and drier than the valley floor. Pinot Noir. {286 ac} of vines at the time of the petition.",
+   "url": "https://www.federalregister.gov/documents/2005/06/01/05-10881/establishment-of-the-ribbon-ridge-viticultural-area-2002r-215p"
+  },
+  {
+   "id": "us-ava-river_junction",
+   "note": "Flat land inside the levees where the Stanislaus joins the San Joaquin River. Cool air from the Delta settles here, so it is cooler than the ground around it. Only {10-11 in} of rain a year. Mostly Chardonnay.",
+   "url": "https://www.federalregister.gov/documents/2001/05/09/01-11675/river-junction-viticultural-area-98r-192p"
+  },
+  {
+   "id": "us-ava-rockpile",
+   "note": "Ridges above Lake Sonoma in the north-west of the county, all above the {800 ft} line and mostly over the fog. Cool, windy springs delay budbreak. Thin, red, iron-rich soils with a lot of clay. Known for intense Zinfandel. About {160 ac} of vines when it was approved in 2002.",
+   "url": "https://www.federalregister.gov/documents/2002/02/28/02-4768/rockpile-viticultural-area-2000r-436p"
+  },
+  {
+   "id": "us-ava-rocky_knob",
+   "note": "Slopes of the Blue Ridge Mountains in the south of Virginia. The wind lowers the risk of severe frost. Silt loam with gravel gives good drainage. About {10 ac} of vines when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Rocky_Knob_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-rocky_reach",
+   "note": "Benches along the Columbia River north of Wenatchee. Different from the rest of the Columbia Valley because the bedrock is not basalt but old crystalline rock rich in silica. River cobbles, gravel and sand with little silt. Approved in 2022.",
+   "url": "https://www.federalregister.gov/documents/2022/06/03/2022-11709/establishment-of-the-rocky-reach-viticultural-area"
+  },
+  {
+   "id": "us-ava-rogue_valley",
+   "note": "The southernmost and warmest wine region of Oregon, and the highest. Medford reaches 2880 degree days, against 2030 in Salem. About {400 ac} in 49 vineyards when it was approved in 1991. A wide mix of grapes, from Pinot Noir to Syrah.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Rogue_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-royal_slope",
+   "note": "A long, gentle south-facing slope on the Frenchman Hills in central Washington. Warm but rarely too hot, with only nine days a year above 95 °F (35 °C). Glacial flood sediments and loess. Chardonnay, Syrah, Riesling and Bordeaux grapes. {14100 ac} of vines when it was approved in 2020.",
+   "url": "https://www.federalregister.gov/documents/2020/09/02/2020-17423/establishment-of-the-royal-slope-viticultural-area"
+  },
+  {
+   "id": "us-ava-russian_river_valley",
+   "note": "A cool valley. Morning fog comes up the Russian River from the ocean and keeps the climate at Winkler Region I or cooler. That sets it apart from its warmer neighbours, Dry Creek Valley and Alexander Valley. Pinot Noir and Chardonnay lead.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Russian_River_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-rutherford",
+   "note": "The middle of the Napa Valley, home of the Rutherford Bench on the western side. The bench is made of alluvial fans, with deep soils from marine sedimentary rock washed down from the hills. A temperate climate, Winkler Region II. About {6650 ac} in all, most of it densely planted when it was approved in 1993.",
+   "url": "https://www.ttb.gov/system/files/2025-01/Rutherford_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-saddle_rock_malibu",
+   "note": "One estate high in the Santa Monica Mountains, {5 mi} from the sea and above most of the fog, around a saddle-shaped rock at {2000 ft}. Sunnier and warmer than its neighbours. It covers {2090 ac}.",
+   "url": "https://www.federalregister.gov/documents/2006/07/17/E6-11076/establishment-of-the-saddle-rock-malibu-viticultural-area-2003r-110p"
+  },
+  {
+   "id": "us-ava-salado_creek",
+   "note": "The upper part of an alluvial fan on the west side of the San Joaquin Valley, at {125-340 ft}. The Diablo Range shields it from the sea, and a steady north wind cools the summer. {44 ac} of vines in 2002.",
+   "url": "https://www.federalregister.gov/documents/2004/06/29/04-14651/establishment-of-salado-creek-viticultural-area-2003r-025p"
+  },
+  {
+   "id": "us-ava-san_antonio_valley",
+   "note": "A bowl behind the Santa Lucia Range in the south of Monterey County, around Mission San Antonio, at {850-2530 ft}. Sea air reaches it only when the marine layer is deep. Mostly alluvial soils of nearly 40 types. Rhône and Bordeaux varieties.",
+   "url": "https://www.federalregister.gov/documents/2006/06/08/E6-8854/establishment-of-the-san-antonio-valley-viticultural-area-2004r-599p"
+  },
+  {
+   "id": "us-ava-san_benito",
+   "note": "A group of small valleys along the San Benito River, inland from Monterey Bay. About {2500 ac} of vines when it was approved in 1987. It contains Cienega Valley, Lime Kiln Valley and Paicines.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/San_Benito_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-san_bernabe",
+   "note": "Rolling hills in the southern Salinas Valley covered by wind-blown sand, a rarity in California. About {60 mi} from Monterey Bay, with a daily swing of 30 °F (17 °C). One very large vineyard makes up about half of it.",
+   "url": "https://www.federalregister.gov/documents/2004/06/29/04-14652/san-bernabe-and-san-lucas-viticultural-areas-2001r-170p"
+  },
+  {
+   "id": "us-ava-san_francisco_bay",
+   "note": "The land around the bay, from San Francisco to San Jose and Livermore, defined in 1999 by the cooling effect of bay and ocean. By law Santa Cruz Mountains is not part of it. Most of the vines are in Livermore Valley and Contra Costa.",
+   "url": "https://www.federalregister.gov/documents/2024/03/15/2024-05476/establishment-of-the-contra-costa-viticultural-area-and-modification-of-the-san-francisco-bay-and"
+  },
+  {
+   "id": "us-ava-san_juan_creek",
+   "note": "Alluvial plains and terraces at the eastern edge of Paso Robles, at {980-1600 ft}. Strongly continental and very dry, about {10.4 in} of rain a year, with a climate between Winkler Regions III and IV.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-san_lucas",
+   "note": "The warmer, southern end of the Salinas Valley, on alluvial fans, terraces and low hills at {350-800 ft}. Nights can be {40 dF} colder than days. About {5000 ac} of vines when it was approved in 1987.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/San_Lucas_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-san_luis_obispo_coast",
+   "note": "A long strip of land facing the Pacific, on average only a few miles from the water. One of the coolest regions of California, Winkler Region I, with fog on 35 to 55% of the nights of the season. Pinot Noir, Chardonnay, Albariño and cool-climate Syrah. About {3942 ac} of vines when it was approved in 2022. Edna Valley and Arroyo Grande Valley lie inside it.",
+   "url": "https://www.federalregister.gov/documents/2022/03/09/2022-05000/establishment-of-the-san-luis-obispo-coast-slo-coast-viticultural-area"
+  },
+  {
+   "id": "us-ava-san_luis_rey",
+   "note": "Low hills behind Oceanside in San Diego County, on average at {563 ft}, open to cool air from the Pacific. Sandy loams that drain well and hold back growth. {256 ac} in 44 vineyards when it was approved in 2024.",
+   "url": "https://www.federalregister.gov/documents/2024/08/30/2024-19578/establishment-of-the-san-luis-rey-viticultural-area"
+  },
+  {
+   "id": "us-ava-san_miguel_district",
+   "note": "Alluvial fans and terraces around the mission town of San Miguel in the north of Paso Robles, at {580-1600 ft}. Almost no sea influence, Winkler Region III and only {11.4 in} of rain a year.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-san_pasqual_valley",
+   "note": "A small river valley near Escondido, at {300-500 ft}. Warm summers, but seldom above {95 dF}, thanks to ocean breezes. Nights are normally below {65 dF}. One of the first wine areas of the country, approved in 1981.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/San_Pasqual_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-san_ysidro_district",
+   "note": "A small district east of Gilroy. Cool sea air is drawn through the Pajaro Gap towards the hot inland valley, which keeps it at 2085 degree days. {520 ac} in two vineyards when it was approved in 1990.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/San_Ysidro_District_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-santa_clara_valley",
+   "note": "The land of Silicon Valley, and an important wine region before the technology companies came. Deep alluvial soils, summer days that can pass {100 dF} and steady wind. About {1500 ac} of vines and some 40 wineries when it was approved in 1989. Most vineyards today lie in the south.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Santa_Clara_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-santa_cruz_mountains",
+   "note": "Steep mountain vineyards between the Pacific and San Francisco Bay. The ocean cools the western side and the bay softens the eastern side. A long season of over 300 days and much more rain than the land around it. Shallow soils on Franciscan shale. Pinot Noir, Chardonnay and some of the finest Cabernet Sauvignon of California.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Santa_Cruz_Mountains_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-santa_lucia_highlands",
+   "note": "A narrow line of terraces above the Salinas Valley that faces east to the morning sun. Up to {1200 ft} above the valley floor, with less wind and an earlier end to the fog. Gravelly, sandy loams. {1850 ac} of vines when it was approved in 1992. A star region for Pinot Noir and Chardonnay.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Santa_Lucia_Highlands_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-santa_margarita_ranch",
+   "note": "The southernmost district of Paso Robles, a valley floor and hillsides at {900-1400 ft} below the Santa Lucia Range. Moderate sea influence, Winkler Region II and about {29 in} of rain a year.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-santa_maria_valley",
+   "note": "A valley shaped like a funnel that opens to the Pacific. The ocean wind gives cool summers, warm autumns and a very long season. Well-drained sandy loams to clay loams. The land rises from {200 ft} to {3200 ft} at Tepusquet Peak. Pinot Noir and Chardonnay.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Santa_Maria_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-santa_ynez_valley",
+   "note": "A valley between two mountain ranges, open to the ocean in the west. It gets warmer the further inland you go. Solvang in the centre has 2680 degree days, Lompoc near the sea only 1970. {1200 ac} of vines when it was approved in 1983. Pinot Noir in the cool west, Rhône and Bordeaux grapes in the warm east.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Santa_Ynez_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-seiad_valley",
+   "note": "A tiny area on the Klamath River, close to the border with Oregon. A flat valley floor under steep mountains of {2000-2800 ft} and more. Only {2.5 ac} of vines when it was approved in 1994.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Seiad_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-seneca_lake",
+   "note": "The slopes around the deepest of the Finger Lakes. Below {150 ft} the water stays at 39 °F (4 °C) all year, so the lake never freezes over and warms the shore in winter. A season of about 190 days, the longest in the Finger Lakes. Riesling above all, then Cabernet Franc.",
+   "url": "https://www.federalregister.gov/documents/2003/07/03/03-16703/seneca-lake-viticultural-area-99r-260p"
+  },
+  {
+   "id": "us-ava-shawnee_hills",
+   "note": "The unglaciated hills of southern Illinois between the Ohio and the Mississippi, {400-800 ft} above the plains around them. Slopes, sinkholes and cracked rock drain the {38-46 in} of rain. Thin loess over limestone and sandstone. Norton, Chambourcin and Vignoles.",
+   "url": "https://www.federalregister.gov/documents/2006/11/27/E6-20023/establishment-of-the-shawnee-hills-viticultural-area-2002r-345p"
+  },
+  {
+   "id": "us-ava-shenandoah_valley",
+   "note": "A long valley between the Blue Ridge and the Allegheny Mountains, mostly on limestone, with dolomite and shale. Drier than the land east of the Blue Ridge, with {34-38 in} of rain a year. Less than {300 ac} of vines when it was approved in 1982.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Shenandoah_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-sierra_foothills",
+   "note": "A long belt of foothills on the western side of the Sierra Nevada, about {160 mi} from north to south, with vineyards from around {500 ft} to {3500 ft}. Born in the Gold Rush and still home to many old Zinfandel vines. Warm days, cool mountain nights.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Sierra_Foothills_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-sierra_pelona_valley",
+   "note": "A high valley at {2400-3400 ft} in the mountains north of Los Angeles, around Agua Dulce. Dry, with {9-12 in} of rain a year. Old alluvium crossed by granite. Suited to Syrah. {96 ac} of vines when it was approved in 2010.",
+   "url": "https://www.federalregister.gov/documents/2010/07/22/2010-17960/establishment-of-the-sierra-pelona-valley-viticultural-area-2010r-004p"
+  },
+  {
+   "id": "us-ava-sloughhouse",
+   "note": "The north-eastern part of Lodi, on high river terraces and low bedrock hills at the foot of the Sierra. Older soils in a woodland setting, warmer and wetter than the lowlands to the west. Red and white grapes.",
+   "url": "https://www.federalregister.gov/documents/2005/08/15/05-16132/proposed-alta-mesa-borden-ranch-clements-hills-cosumnes-river-jahant-mokelumne-river-and-sloughhouse"
+  },
+  {
+   "id": "us-ava-snake_river_valley",
+   "note": "The bed of the ancient Lake Idaho, in southern Idaho and eastern Oregon. A high desert with {10-12 in} of rain a year, mostly in winter, hot days, cold nights and a short season. Riesling, Syrah and Cabernet Sauvignon. {1107 ac} in 46 vineyards when it was approved in 2007.",
+   "url": "https://www.federalregister.gov/documents/2007/03/09/E7-4230/establishment-of-the-snake-river-valley-viticultural-area-2005r-463p"
+  },
+  {
+   "id": "us-ava-snipes_mountain",
+   "note": "A narrow ridge in the middle of the Yakima Valley. The soils are different: fist-sized river stones left by the ancient Columbia River. The first vines went in between 1914 and 1917, and some Muscat from then still bears fruit. {535 ac} and 25 varieties when it was approved in 2009.",
+   "url": "https://www.federalregister.gov/documents/2009/01/21/E9-990/establishment-of-the-snipes-mountain-viticultural-area-2007r-300p"
+  },
+  {
+   "id": "us-ava-solano_county_green_valley",
+   "note": "A small valley next to Suisun Valley, about {1 mi} wide and {4 mi} long. Cool, moist wind from the ocean and the bay blows almost without a break from May to early autumn. Conejo clay loam. About {400 ac} of vines when it was approved at the end of 1982.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Solano_County_Green_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-sonoita",
+   "note": "A high grassland basin in southern Arizona, with vines at {4500-5000 ft}. Three mountain ranges close it in. Altitude keeps the nights cold. The first wine area of Arizona, with about {40 ac} of vines when it was approved in 1984.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Sonoita_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-sonoma_coast",
+   "note": "The foggy, cool part of Sonoma County, from the ocean to the inland limit of the sea fog. When it was approved in 1987 it already held {11452 ac} of vines, about a third of the county. Pinot Noir and Chardonnay lead.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Sonoma_Coast_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-sonoma_mountain",
+   "note": "The slopes of Sonoma Mountain, in a warm belt above the fog. Cold air and fog drain down to the valley, so days are cooler and nights are warmer than lower down. The belt starts around {400 ft} and ends at the steep ground of {1200-1600 ft}. {633 ac} of vines when it was approved in 1985.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Sonoma_Mountain_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-sonoma_valley",
+   "note": "The Valley of the Moon, where vines were first planted at the Sonoma mission in 1825. Sonoma Mountain keeps out most of the heavy fog from the Petaluma side, and San Pablo Bay softens heat and cold from the south. Less rain than the rest of the county north of Santa Rosa.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Sonoma_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-south_coast",
+   "note": "The land along the Pacific between Los Angeles and the Mexican border. About {3000 ac} of vines when it was approved in 1985. Temecula Valley and San Pasqual Valley lie inside it.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/South_Coast_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-southeastern_new_england",
+   "note": "A coastal strip from Connecticut through Rhode Island to Cape Cod. The sea gives a season of 180 days or more and mild winters for the region, around -1 °C (30 °F) in January. Chardonnay, Riesling and Pinot Noir next to hybrid grapes.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Southeastern_New_England_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-southern_oregon",
+   "note": "The warm and sunny valleys of the Rogue and the Umpqua, joined under one name in 2004. About 2,508 degree days, with {32-35 in} of rain, less than half that of the Coast Range. Old, complex soils from the Klamath Mountains. Merlot, Cabernet Sauvignon, Syrah, Tempranillo and Grenache.",
+   "url": "https://www.federalregister.gov/documents/2004/12/08/04-26865/establishment-of-the-southern-oregon-viticultural-area-2002r-338p"
+  },
+  {
+   "id": "us-ava-spring_mountain_district",
+   "note": "The eastern slopes of the Mayacamas Mountains above St. Helena, at {400-2600 ft}. Days in the growing season are cooler than in the valley, by {2-11 dF}. The soils come from volcanic and sedimentary rock in equal parts. Rain averages {37 in} a year. About {800 ac} of vines when it was approved in 1993.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Spring_Mountain_District_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-squaw_valley_miramonte",
+   "note": "Granite foothills of the Sierra east of Fresno, at {1600-3500 ft}, with slopes of 15 to 40%. Days are cooler than in the San Joaquin Valley below, and the harvest is later.",
+   "url": "https://www.federalregister.gov/documents/2015/08/07/2015-19454/establishment-of-the-squaw-valley-miramonte-viticultural-area"
+  },
+  {
+   "id": "us-ava-st__helena",
+   "note": "A narrow and warm part of the Napa Valley around the town of St. Helena. The west lies on the large alluvial fan of Sulphur Creek, and rocky volcanic soils appear as well. About {9060 ac}, densely planted, with more than 30 wineries when it was approved in 1995. Mostly Cabernet Sauvignon.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/St_Helena_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-sta__rita_hills",
+   "note": "The cool western end of the Santa Ynez Valley, open to wind and fog from the Pacific. During ripening it is {14.7 dF} cooler than the valley further east. A Winkler Region I climate for Pinot Noir and Chardonnay. Approved in 2001 as Santa Rita Hills and shortened in 2006, at the wish of the Chilean producer Santa Rita.",
+   "url": "https://www.federalregister.gov/documents/2005/12/07/05-23682/santa-rita-hills-viticultural-area-name-abbreviation-to-sta-rita-hills-2003r-091p"
+  },
+  {
+   "id": "us-ava-stags_leap_district",
+   "note": "A small pocket below the rocky eastern hills of Napa Valley. The hills form a funnel that opens to the south and draws in cool air and fog from San Pablo Bay. The law names the soils and subsoils as its main feature. About {1350 ac} of vines when it was approved in 1989. Known for fine, supple Cabernet Sauvignon.",
+   "url": "https://www.ttb.gov/system/files/2025-01/Stags_Leap_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-suisun_valley",
+   "note": "A valley just east of Napa, about {3 mi} wide and {8 mi} long, open to the marshes of San Francisco Bay. Cool, moist wind blows inland almost without a break from May to early autumn. Clay loams and sandy loam. About {800 ac} of vines when it was approved in 1982.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Suisun_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-swan_creek",
+   "note": "The foot of the Brushy Mountains in North Carolina. January averages of 20 to 25 °F (-7 to -4 °C) are cold enough to hold back Pierce's disease. Even, well-drained soils from mica schist. {75 ac} of vines when it was approved in 2008.",
+   "url": "https://www.federalregister.gov/documents/2008/04/25/E8-9106/establishment-of-the-swan-creek-viticultural-area-2005r-414p"
+  },
+  {
+   "id": "us-ava-tehachapi_mountains",
+   "note": "High valleys and foot slopes at the Tehachapi Pass, the southern end of the Sierra Nevada, mostly between {3800-4600 ft}. Warm air from the valleys on both sides keeps off the worst of the frost, and the season is about 231 days. Zinfandel, Syrah and Cabernet Sauvignon ripen fully.",
+   "url": "https://www.federalregister.gov/documents/2020/11/19/2020-25301/establishment-of-the-tehachapi-mountains-viticultural-area"
+  },
+  {
+   "id": "us-ava-temecula_valley",
+   "note": "The main wine valley between Los Angeles and San Diego. Sea breezes come in through Rainbow Gap and the Temecula Canyon, about {22 mi} from the ocean. Without them it would be too hot for wine.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Temecula_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-templeton_gap_district",
+   "note": "Broad terraces at {700-1800 ft} where a break in the Santa Lucia Range lets Pacific air into Paso Robles. The sea influence is very strong. Winkler Region II, with about {20 in} of rain a year.",
+   "url": "https://www.federalregister.gov/documents/2014/10/09/2014-24169/establishment-of-the-adelaida-district-creston-district-el-pomar-district-paso-robles-estrella"
+  },
+  {
+   "id": "us-ava-texas_davis_mountains",
+   "note": "A mountain island in the Chihuahuan Desert, created by volcanoes about 35 million years ago. Cool days and brisk nights for Texas. About {50 ac} of vines when it was approved in 1998.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Texas_Davis_Mountains_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-texas_high_plains",
+   "note": "The high plain around Lubbock, at {3000-4000 ft}, where most of the wine grapes of Texas grow. Dry and windy, with cool nights. About {2000 ac} of vines when it was approved in 1993. Tempranillo, Sangiovese, Viognier and other grapes from warm countries.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Texas_High_Plains_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-texas_hill_country",
+   "note": "One of the largest wine areas in the country, west of Austin and San Antonio. Limestone hills on the Edwards Plateau. Cool, dry air flows across the area in the evening and brings down the night temperatures. Many wineries here also use grapes from the Texas High Plains.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Texas_Hill_Country_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-texoma",
+   "note": "Land south of the Red River and Lake Texoma in north Texas. T. V. Munson bred his grapes here and sent the rootstocks that helped save the vineyards of France from phylloxera. Winter nights are cold enough to kill the insect that carries Pierce's disease. {55 ac} of vines when it was approved in 2005.",
+   "url": "https://www.federalregister.gov/documents/2005/12/07/05-23683/establishment-of-the-texoma-viticultural-area-2003r-110p"
+  },
+  {
+   "id": "us-ava-the_burn_of_columbia_valley",
+   "note": "Gently sloping benches above the Columbia River in the south of Washington, between the river and the Horse Heaven Hills. Silt loams that hold water better than the soils around them. About 2,763 degree days. Cabernet Sauvignon and Syrah. {1261 ac} of vines when it was approved in 2021.",
+   "url": "https://www.federalregister.gov/documents/2021/06/17/2021-12771/establishment-of-the-burn-of-columbia-valley-viticultural-area"
+  },
+  {
+   "id": "us-ava-the_hamptons_long_island",
+   "note": "The South Fork of Long Island, open to the Atlantic. Cooler and foggier than the North Fork, with more silt and loam in the soils and some very sandy ground. {55.5 ac} of vines when it was approved in 1985.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/The_Hamptons_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-the_rocks_district_of_milton_freewater",
+   "note": "An old river fan of basalt cobbles, the Oregon part of the Walla Walla Valley. One soil series covers 96% of it and roots can go {30 ft} down. The dark stones heat up in the sun and warm the vines. Savoury, distinctive Syrah. About {250 ac} of vines when it was approved in 2015.",
+   "url": "https://www.federalregister.gov/documents/2015/02/09/2015-02553/establishment-of-the-rocks-district-of-milton-freewater-viticultural-area"
+  },
+  {
+   "id": "us-ava-tip_of_the_mitt",
+   "note": "The northern end of the Lower Peninsula of Michigan, between Lake Michigan and Lake Huron. The lakes warm the autumn and lengthen the season. Coarse glacial till and lake sands. Cold-hardy hybrids such as Frontenac, La Crescent and Marquette.",
+   "url": "https://www.federalregister.gov/documents/2016/07/21/2016-17274/establishment-of-the-tip-of-the-mitt-viticultural-area"
+  },
+  {
+   "id": "us-ava-tracy_hills",
+   "note": "Slopes and fans at the foot of the Diablo Range, at {100-500 ft}, in its rain shadow. Dry, with little fog, dew, frost or hail. About {1005 ac} of vines when it was approved in 2006.",
+   "url": "https://www.federalregister.gov/documents/2006/11/08/E6-18894/establishment-of-the-tracy-hills-viticultural-area-2003r-508p"
+  },
+  {
+   "id": "us-ava-trinity_lakes",
+   "note": "Narrow mountain valleys in the Trinity Alps. Trinity and Lewiston lakes, both built in the early 1960s, soften the climate and made grape growing possible. {30 ac} of vines when it was approved in 2005.",
+   "url": "https://www.federalregister.gov/documents/2005/02/28/05-3714/establishment-of-the-trinity-lakes-viticultural-area-2001r-032p"
+  },
+  {
+   "id": "us-ava-tryon_foothills",
+   "note": "An AVA of about {176 mi2} in Polk County, North Carolina, on the state line with South Carolina, at {712-1656 ft}. It lies in a thermal belt: cold air sinks to the valleys and leaves the slopes with 200 to 210 days of growing season. {78 ac} in five vineyards. In force since 29 October 2025.",
+   "url": "https://www.federalregister.gov/documents/2025/09/29/2025-18879/establishment-of-the-tryon-foothills-viticultural-area"
+  },
+  {
+   "id": "us-ava-tualatin_hills",
+   "note": "The north-west corner of the Willamette Valley, between Portland and the Coast Range, at {200-1000 ft}. Mainly Laurelwood soil, windblown silt over basalt. The Coast Range and the Chehalem Mountains shelter it from wind and rain. Pinot Noir, Chardonnay and Pinot Gris.",
+   "url": "https://www.federalregister.gov/documents/2020/06/03/2020-10919/establishment-of-the-tualatin-hills-and-laurelwood-district-viticultural-areas"
+  },
+  {
+   "id": "us-ava-ulupalakua",
+   "note": "A single estate on the slopes of Haleakalā on Maui, at {1560-1850 ft}. The only AVA of Hawaii. Day and night differ by 20 °F (11 °C) or less, and it receives about {30.7 in} of rain a year. Deep Kula loam from volcanic rock. {16 ac} of vines when it was approved in 2021.",
+   "url": "https://www.federalregister.gov/documents/2021/07/01/2021-14058/establishment-of-the-ulupalakua-viticultural-area"
+  },
+  {
+   "id": "us-ava-umpqua_valley",
+   "note": "A maze of small valleys between the Willamette and the Rogue, mostly below {1000 ft}. Mild winters and moderate summers. {334 ac} of vines when it was approved in 1984. Its modern history starts in 1961, with a hillside vineyard near Roseburg planted with vines from the Napa Valley. Tempranillo does well too.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Umpqua_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-upper_cumberland",
+   "note": "The Cumberland Plateau and the Highland Rim in Tennessee, from {600-1800 ft}. Moderately to very deep loams and clays over limestone, chert and shale. American, hybrid and some European grapes. {71 ac} in 55 vineyards when it was approved in 2024.",
+   "url": "https://www.federalregister.gov/documents/2024/05/15/2024-10626/establishment-of-the-upper-cumberland-viticultural-area"
+  },
+  {
+   "id": "us-ava-upper_hiwassee_highlands",
+   "note": "Mountain valleys on the border of Georgia and North Carolina, mostly Winkler Region III. Most slopes are gentle enough to plant. Hybrids, American grapes such as Norton and Catawba, and European varieties grow side by side. {54 ac} in 26 vineyards when it was approved in 2014.",
+   "url": "https://www.federalregister.gov/documents/2014/07/18/2014-16919/establishment-of-the-upper-hiwassee-highlands-viticultural-area"
+  },
+  {
+   "id": "us-ava-upper_hudson",
+   "note": "The Hudson Valley north of Albany, above the tidal river. Winters are colder than in the Hudson River Region, so the 19 vineyards grow very cold-hardy hybrids such as Marquette, La Crescent and Frontenac. Approved in 2018.",
+   "url": "https://www.federalregister.gov/documents/2018/12/06/2018-26320/establishment-of-the-upper-hudson-viticultural-area"
+  },
+  {
+   "id": "us-ava-upper_lake_valley",
+   "note": "Valleys north of Clear Lake with a median of 202 frost-free days and about 3,160 degree days. Deep loams and clay loams from sandstone and shale. Well suited to Sauvignon Blanc. {300 ac} in 16 vineyards when it was approved in 2022.",
+   "url": "https://www.federalregister.gov/documents/2022/06/03/2022-11717/establishment-of-the-upper-lake-valley-viticultural-area-and-modification-of-the-clear-lake"
+  },
+  {
+   "id": "us-ava-upper_mississippi_river_valley",
+   "note": "One of the largest AVAs of the United States, about {29900 mi2} in four states around the upper Mississippi. Much of it is the Driftless Area, which the last glaciers left untouched: steep valleys in limestone and sandstone. Cold winters call for hybrids such as Marquette, Frontenac and La Crescent.",
+   "url": "https://www.federalregister.gov/documents/2009/06/22/E9-14574/establishment-of-the-upper-mississippi-river-valley-viticultural-area-2007r-055p"
+  },
+  {
+   "id": "us-ava-van_duzer_corridor",
+   "note": "The lowest gap in the Coast Range of Oregon. Nothing stops the sea wind here, which cools the vineyards in the afternoon and thickens the grape skins. Low heat sums. Marine loams and silts with some basalt. Pinot Noir ripens slowly.",
+   "url": "https://www.federalregister.gov/documents/2018/12/14/2018-27017/establishment-of-the-van-duzer-corridor-viticultural-area-and-clarification-of-the-eola-amity-hills"
+  },
+  {
+   "id": "us-ava-verde_valley",
+   "note": "A bowl-shaped basin in central Arizona at {3000-5000 ft}, open to the south where the Verde River leaves it. Hot days and cold nights, very little rain and always irrigated. Loams with silt and limestone. Syrah leads among many varieties. {125 ac} in 24 vineyards when it was approved in 2021.",
+   "url": "https://www.federalregister.gov/documents/2021/11/10/2021-23978/establishment-of-the-verde-valley-viticultural-area"
+  },
+  {
+   "id": "us-ava-virginia_peninsula",
+   "note": "The land between the York and the James rivers, with Jamestown and Williamsburg, where English settlers were told to plant vines in 1619. Flat and mild, below {250 ft}, with warm nights and frequent rain at harvest. Approved in 2021.",
+   "url": "https://www.federalregister.gov/documents/2021/08/25/2021-18209/establishment-of-the-virginia-peninsula-viticultural-area"
+  },
+  {
+   "id": "us-ava-virginia_s_eastern_shore",
+   "note": "The narrow tip of the Delmarva Peninsula, between Chesapeake Bay and the Atlantic. Water on both sides keeps the climate mild. Flat land, mostly at {25-45 ft}, over porous ground that drains well.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Virginias_Eastern_Shore_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-wahluke_slope",
+   "note": "One big alluvial fan on the south side of the Saddle Mountains, sloping to the Columbia River. Among the warmest and driest places in Washington. Deep, even, windblown sand. Merlot, Syrah and Cabernet Sauvignon ripen every year.",
+   "url": "https://www.federalregister.gov/documents/2005/12/07/05-23679/establishment-of-the-wahluke-slope-viticultural-area-2005r-026p"
+  },
+  {
+   "id": "us-ava-walla_walla_valley",
+   "note": "A valley shared by Washington and Oregon, at the foot of the Blue Mountains. Rain rises from {10 in} in the west to {20 in} near the mountains. A long season of 190 to 220 days. Loess soils. Syrah and Cabernet Sauvignon lead.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Walla_Walla_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-warren_hills",
+   "note": "Hills and long, narrow valleys in the north-west of New Jersey. The valleys guide the wind, which cools the vines in summer and dries them. Slopes that face south are warmer. {77 ac} of vines when it was approved in 1988.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Warren_Hills_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-west_elks",
+   "note": "One of the highest wine regions in the United States: orchards and vineyards along the North Fork of the Gunnison in Colorado, at {5200-7000 ft}. Warm days, cool nights and a steady breeze down the valley. Stony, well-drained soils from igneous rock. Riesling, Pinot Gris, Gewurztraminer and Pinot Noir.",
+   "url": "https://www.federalregister.gov/documents/2001/03/06/01-5423/west-elks-viticultural-area-2000r-257p"
+  },
+  {
+   "id": "us-ava-west_sonoma_coast",
+   "note": "The strip of Sonoma closest to the Pacific, steep hills from Annapolis to Freestone and Occidental. Days are cooler and nights milder than inland. Franciscan sandstone and shale. Pinot Noir and Chardonnay with high acidity. About {1028 ac} in 47 vineyards when it was approved in 2022.",
+   "url": "https://www.federalregister.gov/documents/2022/05/23/2022-10590/establishment-of-the-west-sonoma-coast-viticultural-area"
+  },
+  {
+   "id": "us-ava-western_connecticut_highlands",
+   "note": "Rolling hills and low mountains in the west of Connecticut, a continuation of the Green Mountains and the Taconic Range. Colder than the coast, so many growers use cold-hardy hybrid grapes. About {1570 mi2} in all.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Western_Connecticut_Highlands_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-white_bluffs",
+   "note": "Two plateaus above the Columbia River, mostly at {800-1000 ft}, {200 ft} higher than the land around them and safer from frost. Old lake beds of the Ringold Formation under the loess, capped by hard caliche. {1127 ac} in nine vineyards when it was approved in 2021.",
+   "url": "https://www.federalregister.gov/documents/2021/06/17/2021-12769/establishment-of-the-white-bluffs-viticultural-area"
+  },
+  {
+   "id": "us-ava-wild_horse_valley",
+   "note": "A small, high and windy valley between Napa and Solano counties, at {1000-2000 ft}. Rocky soils and a long season. Only {73 ac} of vines when it was approved in 1988.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Wild_Horse_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-willamette_valley",
+   "note": "The home of Oregon Pinot Noir, a broad valley between the Coast Range and the Cascades. Mild, with wet winters, dry summers and about {40 in} of rain a year. Vines grow on the hills, above the flat valley floor. About {2000 ac} and 27 wineries when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Willamette_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-willcox",
+   "note": "A flat, high basin in south-east Arizona, around {4200-4600 ft}, ringed by mountains that take most of the rain. No river leaves it, so rain and snowmelt feed the groundwater that irrigates the vines. Loams of sand, silt and clay in even parts. The largest wine region of the state, with {454 ac} when it was approved in 2016.",
+   "url": "https://www.federalregister.gov/documents/2016/09/12/2016-21849/establishment-of-the-willcox-viticultural-area"
+  },
+  {
+   "id": "us-ava-willow_creek",
+   "note": "River terraces in the mountains of the far north of California, {31 mi} from the ocean. Milder in summer and winter than the land to the east. Gravelly terraces drain well. About {30 ac} in five vineyards when it was approved in 1983.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Willow_Creek_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-winters_highlands",
+   "note": "Gentle slopes above the Sacramento Valley floor around Winters, west of Davis. Clay and loam soils with a lower pH than the valley. Petite Sirah, Tempranillo, Malbec and Chardonnay. {134 ac} of vines when it was approved in 2023.",
+   "url": "https://www.federalregister.gov/documents/2023/08/29/2023-18588/establishment-of-the-winters-highlands-viticultural-area"
+  },
+  {
+   "id": "us-ava-wisconsin_ledge",
+   "note": "The Niagara Escarpment in north-east Wisconsin, from Door County to the south of Green Bay. Lake Michigan and Green Bay soften the cold. Shallow soils over dolomite. Cold-hardy hybrids.",
+   "url": "https://www.federalregister.gov/documents/2012/03/22/2012-6927/establishment-of-the-wisconsin-ledge-viticultural-area"
+  },
+  {
+   "id": "us-ava-yadkin_valley",
+   "note": "The first AVA of North Carolina, between the Blue Ridge and the Piedmont, at {694-3800 ft}. Deep soils from gneiss, schist and granite with a clay subsoil. A mild climate with frost-free months from late April to October. Many growers came from tobacco. Chardonnay, Merlot, Cabernet Franc and Sangiovese.",
+   "url": "https://www.federalregister.gov/documents/2002/02/07/02-2956/yadkin-valley-viticultural-area-2001r-88p"
+  },
+  {
+   "id": "us-ava-yakima_valley",
+   "note": "The first wine area of Washington, approved in 1983. A dry valley with 2641 degree days on average, Winkler Region II. It is warmer than the mountains around it. {23400 ac} of grapes at the time, but only {3500 ac} of them European wine grapes. Chardonnay, Riesling, Merlot, Cabernet Sauvignon and Syrah.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Yakima_Valley_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-yamhill_carlton",
+   "note": "A bowl that faces south, with hills in the shape of a horseshoe around the towns of Yamhill and Carlton. Only land at {200-1000 ft} counts. Old marine sediments, unlike the volcanic soils of the Coast Range. About {650 ac} in 26 vineyards at the time of the request in 2002. Pinot Noir.",
+   "url": "https://www.federalregister.gov/documents/2004/12/09/04-27016/establishment-of-the-yamhill-carlton-district-viticultural-area-2002r-216p"
+  },
+  {
+   "id": "us-ava-york_mountain",
+   "note": "A small, high area in the hills west of Paso Robles, only {7 mi} from the ocean. More fog and more rain, and a cool Region I climate. A winery has stood here since 1882.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/York_Mountain_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-yorkville_highlands",
+   "note": "High, rocky hills between Anderson Valley and Alexander Valley. Almost all vineyards lie above {800 ft}. Sea air shapes the climate more than half of the time, and nights are cooler than in both Anderson Valley and Hopland. The gravelly hill soils drain well. About {70 ac} of vines when it was approved in 1998.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Yorkville_Highlands_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-yountville",
+   "note": "One of the cooler parts of the Napa Valley floor. Cool sea air and fog run up to the Yountville Mounts, the hills that mark its northern edge. Alluvial soils from the western hills. About {3500 ac} of vines when it was approved in 1999.",
+   "url": "https://www.ttb.gov/system/files/images/pdfs/Yountville_final_rule.pdf"
+  },
+  {
+   "id": "us-ava-yucaipa_valley",
+   "note": "High land at the foot of the San Bernardino Mountains, east of Redlands. Hot and dry, suited to grapes such as Cabernet Sauvignon. About 23 small vineyards when it was approved in 2024.",
+   "url": "https://www.federalregister.gov/documents/2024/04/25/2024-08868/establishment-of-the-yucaipa-valley-viticultural-area"
+  }
+ ]
+}

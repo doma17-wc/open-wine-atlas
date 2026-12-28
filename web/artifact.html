@@ -4110,6 +4110,12 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
       d.grape_share.map(([n, pc]) => '<div class="bar"><span class="bl">' + esc(n) + '</span><span class="bt"><i style="width:' + Math.min(100, pc) + '%"></i></span><span class="num">' + fmtN(pc, 1) + "%</span></div>").join("") +
       "</div>" + (d.grape_share_note ? '<p class="note">' + esc(t_(d.grape_share_note)) + "</p>" : "") + "</div>";
   }
+  // grapes named on the labels (United States: the LWIN list, no planted area by AVA exists)
+  if (d.label_grapes?.length) {
+    html += '<div class="sec"><h3>' + t_("Grapes on the labels") + '</h3><div class="bars">' +
+      d.label_grapes.map(([n, pc]) => '<div class="bar"><span class="bl">' + esc(n) + '</span><span class="bt"><i style="width:' + Math.min(100, pc) + '%"></i></span><span class="num">' + fmtN(pc, 0) + "%</span></div>").join("") +
+      '</div><p class="note">' + t_("Share of the {n} wines in the LWIN list that carry this appellation and name a grape. It is not the planted area.", { n: fmt(d.label_grapes_n) }) + "</p></div>";
+  }
 
   // rules and traditional names in plain words (Switzerland: cantonal wine laws)
   if (d.rules?.length) {

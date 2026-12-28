@@ -61,9 +61,13 @@ San Francisco Bay and Central Coast, and an AVA that only overlaps a larger one 
 outlines. The file is listed in `manifest.json` under `more`, because the first versions of the apps draw everything under
 `files` the French way. Close up the satellite map uses the USDA NAIP aerial photographs of The National Map.
 
+`pipeline/us_notes.py` adds the note, its source and the grapes to every AVA. The notes are in `pipeline/lists/us_notes.json`,
+written from the federal rule that set the AVA up, with the figures in the unit of the rule. The grapes are the share of the
+wines in the LWIN list that name them, because no planted area by AVA is published.
+
 ```bash
 git clone --depth 1 https://github.com/UCDavisLibrary/ava raw/ava
-python pipeline/us_precise.py && python pipeline/records.py && python pipeline/study_build.py \
+python pipeline/us_precise.py && python pipeline/us_notes.py && python pipeline/records.py && python pipeline/study_build.py \
   && python web/build_pages.py && python web/build_web.py
 ```
 
