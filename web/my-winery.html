@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Publish your vineyard | Open Wine Atlas</title>
+<meta name="description" content="Your winery is on the wine map. Look after its page yourself: photos, visits, wines and links.">
+<link rel="canonical" href="https://www.openwineatlas.com/my-winery">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/wineries.css">
+<style>
+main { max-width: 980px; margin: 0 auto; padding: 44px 20px 110px; }
+h1 { font-size: clamp(38px, 6vw, 56px); } .lead { font-size: 18px; color: var(--text2); max-width: 60ch; margin: 14px 0 26px; }
+h2 { font: 500 30px/1.15 var(--f-display); margin: 0 0 6px; }
+.block { border-top: 1px solid var(--line); padding: 30px 0; } .block > p { margin: 0 0 16px; color: var(--text2); max-width: 64ch; }
+.plans { width: 100%; border-collapse: collapse; margin-top: 8px; } .plans th, .plans td { text-align: left; padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .plans thead th { font-weight: 600; } .plans td { width: 21%; color: var(--text2); } .plans tbody th { font-weight: 400; }
+label { display: block; font-weight: 500; font-size: 15px; } label input, label textarea, label select { margin-top: 6px; font-weight: 400; } label small { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .wide { grid-column: 1 / -1; }
+.chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; } .chk input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--gold); flex: none; }
+.pickbox { position: relative; } #hits { position: absolute; z-index: 4; inset: calc(100% + 6px) 0 auto; margin: 0; padding: 6px; list-style: none; background: var(--panel); border: 1px solid var(--line2); border-radius: 8px; max-height: 320px; overflow: auto; }
+#hits button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 9px 10px; border-radius: 6px; cursor: pointer; } #hits button:hover { background: #24242a; } #hits button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; } #hits small { display: block; color: var(--muted); font-size: 13.5px; }
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 16px 0 20px; } .nums b { font: 500 38px/1 var(--f-display); display: block; } .nums span { color: var(--muted); font-size: 14px; }
+.days { display: flex; align-items: flex-end; gap: 3px; height: 70px; border-bottom: 1px solid var(--line2); } .days i { flex: 1; background: var(--gold); border-radius: 2px 2px 0 0; min-height: 0; }
+.dayscale { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 5px; }
+.item { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 12px; } .item .grid { gap: 12px; } .text { all: unset; cursor: pointer; color: var(--gold); font-size: 15px; padding: 6px 0; } .text:hover { text-decoration: underline; text-underline-offset: 3px; } .text:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; } .text.del { color: #f0a08c; }
+.pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; } .pics img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; display: block; background: var(--panel); } .pics input { margin-top: 8px; font-size: 14.5px; padding: 9px 11px; } .pics .row { display: flex; justify-content: space-between; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.status { border: 1px solid var(--line2); border-radius: 10px; padding: 16px 18px; margin: 0 0 30px; color: var(--text2); }
+.only { font: 400 14px/1.4 var(--f-body); color: var(--copper); margin-left: 10px; }
+.save { position: fixed; z-index: 6; inset: auto 0 0; background: rgba(11,11,13,.96); border-top: 1px solid var(--line2); padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); display: flex; justify-content: center; align-items: center; gap: 18px; }
+@media (max-width: 720px) { .top nav { display: none; } main { padding-top: 28px; } .grid { grid-template-columns: minmax(0, 1fr); } .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plans { font-size: 14px; } .plans th, .plans td { padding-right: 8px; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="wordmark" href="/">Open Wine Atlas</a><nav aria-label="Main"><a href="/">Map</a><a href="/wineries">Wineries</a><a href="/forum">Forum</a><a href="/?account=1">My account</a></nav></header>
+<main id="app"><p class="muted">Loading…</p></main>
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
+<script>
+(async () => {
+"use strict";
+const $ = (id) => document.getElementById(id), C = window.OWA_CONFIG, esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"), num = (n) => Number(n).toLocaleString("en-US");
+const sb = window.supabase && window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "owa.auth" } });
+const NAMES = (() => { try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) { return null; } })(), cname = (c) => { try { return NAMES ? NAMES.of(c) : c; } catch (e) { return c; } };
+const photo = (p) => C.supabaseUrl + "/storage/v1/object/public/wineries/" + p.split("/").map(encodeURIComponent).join("/");
+const rpc = async (n, a) => { if (!sb) throw new Error("There is no connection."); const { data, error } = await sb.rpc(n, a); if (error) throw error; return data; };
+const app = $("app"), MAIL = "hello@openwineatlas.com";
+const INTRO = '<h1>Publish your vineyard</h1><p class="lead">Your winery may already be on the map with its name and place. Take over its page and tell visitors the rest yourself.</p>';
+const PLANS = '<section class="block"><h2>What visitors see</h2><table class="plans"><thead><tr><th></th><th>Listed</th><th>Confirmed</th><th>Premium</th></tr></thead><tbody>' +
+  [["Name and place on the map", "Yes", "Yes", "Yes"], ["Address, website and phone", "Atlas members", "Everyone", "Everyone"], ["Mark that we checked who you are", "No", "Yes", "Yes"], ["Your text", "No", "Short", "Long"], ["Photos", "No", "1", "Up to 20"], ["Visits and tastings with your booking link", "No", "No", "Yes"], ["Wines and links", "No", "No", "Yes"], ["Position in the list", "Normal", "Near the top", "At the top"]]
+    .map((r) => '<tr><th scope="row">' + r[0] + "</th>" + r.slice(1).map((x) => "<td>" + x + "</td>").join("") + "</tr>").join("") + '</tbody></table><p style="margin-top:16px" class="small">Correcting your address, website or phone, or asking us to take your winery off the list, never needs a plan.</p></section>';
+
+let me; try { me = await rpc("my_wineries"); } catch (e) { app.innerHTML = INTRO + '<p class="msg bad">This page could not load. Check your connection and reload it.</p>'; return; }
+if (!me.signed_in) { app.innerHTML = INTRO + '<p><a class="btn" href="/?account=1">Sign in or join</a></p><p class="small muted">Then come back to this page. Accounts are for people of 18 or over.</p>' + PLANS; return; }
+if (me.open === false && !me.wineries.length) { app.innerHTML = INTRO + "<p>This opens soon. You run a winery and want to be among the first? Write to <a href=\"mailto:" + MAIL + "\">" + MAIL + "</a>.</p>"; return; }
+let at = 0;
+if (me.wineries.length) dash(); else claim();
+
+// ---------- ask for a page
+function claim() {
+  const wait = me.claims.filter((c) => c.status === "new"), no = me.claims.filter((c) => c.status === "declined");
+  app.innerHTML = INTRO + (wait.length ? '<p class="status">We are checking your request for <b>' + wait.map((c) => esc(c.name)).join(", ") + "</b>. We answer by email.</p>" : "") +
+    (no.length ? '<p class="status">We could not confirm your request for <b>' + no.map((c) => esc(c.name)).join(", ") + '</b>. Write to <a href="mailto:' + MAIL + '">' + MAIL + "</a> and we look at it again.</p>" : "") +
+    '<form id="ask" class="block"><h2>Tell us which winery is yours</h2><p>It is quickest when your atlas account uses the email address of the winery. Otherwise we write to the winery to make sure.</p><div class="grid">' +
+    '<div class="wide pickbox"><label>Winery<input id="wq" autocomplete="off" required minlength="2" maxlength="200" placeholder="Start typing its name"></label><ul id="hits" hidden></ul><small class="muted" id="picked"></small></div>' +
+    '<label>Your name<input name="person" required minlength="2" maxlength="120" autocomplete="name"></label><label>Your role<input name="role" maxlength="120" placeholder="Owner, winemaker, marketing"></label>' +
+    '<label class="wide">Anything we should know <textarea name="message" rows="3" maxlength="1500"></textarea></label>' +
+    '<label class="chk wide"><input type="checkbox" name="adult" required><span>I am 18 or over and I may speak for this winery.</span></label></div><p style="margin:18px 0 0"><button class="btn">Send the request</button></p><p class="msg" id="askMsg" role="status"></p></form>' + PLANS;
+  let pick = null, t, turn = 0; const q = $("wq");
+  q.oninput = () => { pick = null; $("picked").textContent = ""; clearTimeout(t); const v = q.value.trim(); if (v.length < 2) { $("hits").hidden = true; return; }
+    t = setTimeout(async () => { const my = ++turn; let d; try { d = await rpc("wineries_browse", { p: { q: v } }); } catch (e) { return; } if (my !== turn) return;
+      $("hits").innerHTML = d.rows.slice(0, 8).map((r) => '<li><button type="button" data-id="' + esc(r.id) + '" data-name="' + esc(r.name) + '">' + esc(r.name) + "<small>" + esc([r.place, cname(r.country)].filter(Boolean).join(", ")) + "</small></button></li>").join("") + '<li><button type="button" data-name="' + esc(v) + '">Not on the list: ' + esc(v) + "<small>We add it when we confirm you</small></button></li>"; $("hits").hidden = false; }, 250); };
+  $("hits").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; turn++; pick = b.dataset.id || null; q.value = b.dataset.name; $("hits").hidden = true; $("picked").textContent = pick ? "Found on the list." : "New on the list. Please write the town and country in the message."; };
+  $("ask").onsubmit = async (e) => { e.preventDefault(); const f = e.target.elements, m = $("askMsg"); m.className = "msg"; m.textContent = "Sending…";
+    try { await rpc("winery_claim", { p: { winery_id: pick, winery_name: q.value, person: f.person.value, role: f.role.value, message: f.message.value, adult: f.adult.checked } }); me = await rpc("my_wineries"); claim(); scrollTo(0, 0); }
+    catch (x) { m.className = "msg bad"; m.textContent = "Not sent. " + x.message; } };
+}
+
+// ---------- the owner's page
+function dash() {
+  const w = me.wineries[at], g = w.page || {}, plan = w.plan, st = { photos: [...(g.photos || [])], tours: [...(g.tours || [])], wines: [...(g.wines || [])], links: [...(g.links || [])] };
+  const sum = (k) => w.counts.filter((c) => c[1] === k).reduce((a, c) => a + c[2], 0), only = (p) => p === "premium" ? (plan === "premium" ? "" : '<span class="only">Visitors see this with Premium</span>') : plan === "basic" ? '<span class="only">Visitors see this with Confirmed</span>' : "";
+  const days = [...Array(30)].map((_, i) => { const d = new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10); return [d, w.counts.filter((c) => c[0] === d && c[1] === "open").reduce((a, c) => a + c[2], 0)]; }), top = Math.max(1, ...days.map((d) => d[1]));
+  const inp = (n, l, v, x) => "<label" + (x === "wide" ? ' class="wide"' : "") + ">" + l + '<input name="' + n + '" value="' + esc(v) + '"></label>';
+  app.innerHTML = '<div class="head"><div><h1>' + esc(w.name) + '</h1><p class="muted" style="margin:8px 0 0">' + esc([w.place, cname(w.country)].filter(Boolean).join(", ")) + "</p></div>" + '<a class="btn ghost" href="/wineries?w=' + encodeURIComponent(w.id) + '">See it as a visitor</a></div>' +
+    (me.wineries.length > 1 ? '<label style="margin-bottom:20px">Winery<select id="which">' + me.wineries.map((x, i) => '<option value="' + i + '"' + (i === at ? " selected" : "") + ">" + esc(x.name) + "</option>").join("") + "</select></label>" : "") +
+    '<p class="status">' + (plan === "basic" ? "Your page is <b>Listed</b>. You can fill in everything now. To show it to visitors, write to <a href=\"mailto:" + MAIL + "?subject=" + encodeURIComponent("Plan for " + w.name + " (" + w.id + ")") + '">' + MAIL + "</a>." : "Your page is <b>" + (plan === "premium" ? "Premium" : "Confirmed") + "</b>" + (w.plan_until ? " until " + new Date(w.plan_until + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "") + ".") + "</p>" +
+    '<section class="block"><h2>The last 30 days</h2><div class="nums"><div><b>' + num(sum("open")) + "</b><span>Page views</span></div><div><b>" + num(sum("website")) + "</b><span>Clicks to your website</span></div><div><b>" + num(sum("phone")) + "</b><span>Taps on your phone number</span></div><div><b>" + num(sum("tour")) + '</b><span>Clicks to book a visit</span></div></div><div class="days" role="img" aria-label="Page views per day, at most ' + top + ' on one day">' + days.map((d) => '<i title="' + d[0] + ": " + d[1] + '" style="height:' + Math.round(100 * d[1] / top) + '%"></i>').join("") + '</div><div class="dayscale"><span>30 days ago</span><span>Today</span></div></section>' +
+    '<form id="page"><section class="block"><h2>Find the winery</h2><div class="grid">' + inp("address", "Street and number", w.address, "wide") + inp("postcode", "Postcode", w.postcode) + inp("city", "Town", w.city) + inp("website", "Website", w.website) + inp("phone", "Phone", w.phone) + inp("social", "Social media link", w.social) + inp("visits", "Visiting hours" + (plan === "basic" ? "<small>Visitors see this with Confirmed</small>" : ""), g.visits) + "</div></section>" +
+    '<section class="block"><h2>About you' + only("confirmed") + '</h2><p>Who you are and what grows where. Confirmed pages show the first 400 characters.</p><label><span class="muted small">Your text</span><textarea name="about" rows="6" maxlength="1500">' + esc(g.about) + "</textarea></label></section>" +
+    '<section class="block"><h2>Photos' + only(plan === "basic" ? "confirmed" : "") + '</h2><p>The first photo is the one in the list. Confirmed pages show one photo, Premium pages up to 20. Only add photos that belong to you.</p><div class="pics" id="pics"></div><input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden><button type="button" class="btn ghost" id="addPic">Add photos</button><p class="msg" id="picMsg" role="status"></p></section>' +
+    '<section class="block"><h2>Visits and tastings' + only("premium") + '</h2><p>Visitors book on your own website.</p><div id="tours"></div><button type="button" class="btn ghost" data-add="tours">Add a visit</button></section>' +
+    '<section class="block"><h2>Wines' + only("premium") + '</h2><div id="wines"></div><button type="button" class="btn ghost" data-add="wines">Add a wine</button></section>' +
+    '<section class="block"><h2>Links' + only("premium") + '</h2><p>Your shop, a film, an article.</p><div id="links"></div><button type="button" class="btn ghost" data-add="links">Add a link</button></section></form>' +
+    '<div class="save"><button class="btn" id="save" type="button">Save</button><span class="msg small" id="saveMsg" role="status"></span></div>';
+  if ($("which")) $("which").onchange = () => { at = +$("which").value; dash(); };
+  const FIELDS = { tours: [["name", "Name"], ["length", "How long"], ["languages", "Languages"], ["price", "Price"], ["url", "Booking link", "wide"], ["about", "What happens", "area"]], wines: [["name", "Wine"], ["about", "In one line"]], links: [["name", "Text"], ["url", "Link"]] };
+  const read = (k) => { [...$(k).children].forEach((el, i) => FIELDS[k].forEach(([n]) => { st[k][i][n] = el.querySelector('[data-f="' + n + '"]').value; })); };
+  const draw = (k) => { $(k).innerHTML = st[k].map((x, i) => '<div class="item"><div class="grid">' + FIELDS[k].map(([n, l, t]) => "<label" + (t ? ' class="wide"' : "") + ">" + l + (t === "area" ? '<textarea rows="2" maxlength="600" data-f="' + n + '">' + esc(x[n]) + "</textarea>" : '<input data-f="' + n + '" value="' + esc(x[n]) + '">') + "</label>").join("") + '</div><button type="button" class="text del" data-del="' + k + "." + i + '">Remove</button></div>').join(""); };
+  const pics = () => { $("pics").innerHTML = st.photos.map((p, i) => '<div><img alt="" src="' + esc(p.src || photo(p.path)) + '"><input data-pic="' + i + '" maxlength="160" placeholder="What it shows" aria-label="What photo ' + (i + 1) + ' shows" value="' + esc(p.text) + '"><div class="row">' + (i ? '<button type="button" class="text" data-first="' + i + '">Put first</button>' : "<span></span>") + '<button type="button" class="text del" data-del="photos.' + i + '">Remove</button></div></div>').join(""); $("pics").hidden = !st.photos.length; };
+  const LISTS = ["tours", "wines", "links"]; LISTS.forEach(draw); pics();
+  const dirty = () => { $("saveMsg").className = "msg small"; $("saveMsg").textContent = "Not saved yet"; };
+  $("page").oninput = (e) => { if (e.target.dataset.pic) st.photos[+e.target.dataset.pic].text = e.target.value; if (e.target.type !== "file") dirty(); };
+  $("page").onsubmit = (e) => { e.preventDefault(); save(); };
+  $("page").onclick = (e) => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.add) { const k = b.dataset.add; read(k); st[k].push({}); draw(k); $(k).lastElementChild.querySelector("input").focus(); dirty(); }
+    else if (b.dataset.del) { const [k, i] = b.dataset.del.split("."); if (k !== "photos") read(k); st[k].splice(+i, 1); k === "photos" ? pics() : draw(k); dirty(); }
+    else if (b.dataset.first) { st.photos.unshift(st.photos.splice(+b.dataset.first, 1)[0]); pics(); dirty(); } };
+  $("addPic").onclick = () => $("file").click();
+  // photos are made smaller here before they are sent; that also drops the place and the camera data inside the file
+  $("file").onchange = async () => { const fs = [...$("file").files].slice(0, 20 - st.photos.length); $("addPic").disabled = true; let bad = 0;
+    for (const f of fs) { $("picMsg").className = "msg"; $("picMsg").textContent = "Adding " + f.name + "…";
+      try { const im = await createImageBitmap(f, { imageOrientation: "from-image" }), k = Math.min(1, 1800 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        let blob = await new Promise((r) => c.toBlob(r, "image/webp", 0.84)); const ext = blob && blob.type === "image/webp" ? "webp" : "jpg"; if (ext === "jpg") blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.86));
+        const path = w.id + "/" + crypto.randomUUID() + "." + ext, { error } = await sb.storage.from("wineries").upload(path, blob, { contentType: blob.type, cacheControl: "31536000" }); if (error) throw error; st.photos.push({ path, text: "", src: URL.createObjectURL(blob) }); pics(); dirty(); }
+      catch (e) { bad++; } }
+    $("picMsg").className = bad ? "msg bad" : "msg"; $("picMsg").textContent = bad ? (bad === 1 ? "One photo could not be added. Try a JPEG." : bad + " photos could not be added. Try JPEG files.") : "Now press Save."; $("addPic").disabled = false; $("file").value = ""; };
+  const save = async () => { LISTS.forEach(read); const f = $("page").elements, p = {}; ["address", "postcode", "city", "website", "phone", "social", "visits", "about"].forEach((n) => { p[n] = f[n].value; });
+    LISTS.forEach((k) => { p[k] = st[k]; }); p.photos = st.photos.map((x) => ({ path: x.path, text: x.text || "" })); const m = $("saveMsg"); m.className = "msg small"; m.textContent = "Saving…"; $("save").disabled = true;
+    try { await rpc("my_winery_save", { p_id: w.id, p }); const old = (g.photos || []).map((x) => x.path).filter((x) => !p.photos.some((y) => y.path === x)); if (old.length) sb.storage.from("wineries").remove(old).catch(() => {}); me = await rpc("my_wineries"); const y = scrollY; dash(); scrollTo(0, y); $("saveMsg").textContent = "Saved"; }
+    catch (x) { m.className = "msg small bad"; m.textContent = "Not saved. " + x.message; $("save").disabled = false; } };
+  $("save").onclick = save;
+}
+})();
+</script>
+</body>
+</html>

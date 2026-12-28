@@ -15,6 +15,7 @@ source, and anyone who reuses it must give the attribution shown here.
 | United States AVAs established since 2025 | Public domain | Alcohol and Tobacco Tax and Trade Bureau (TTB), AVA Map Explorer |
 | Germany Einzellagen and Großlagen | dl-de/by-2-0 | © Landwirtschaftskammer Rheinland-Pfalz |
 | Switzerland cantonal outlines | Open use with attribution | Bundesamt für Statistik (BFS), GEOSTAT / swisstopo |
+| Wineries on /wineries (`web/data/wineries.pmtiles`, layer `wineries`) | CDLA Permissive 2.0, Apache 2.0, CC0 | Overture Maps Foundation (overturemaps.org), places, release 2026-12-16.0. Changed: wineries only, doubles merged, unlikely entries left out |
 | Wineries, Swiss vineyard areas, rivers, lakes | ODbL 1.0 | © OpenStreetMap contributors |
 | Country borders | Public domain | Natural Earth |
 | United States AVAs | CC0 1.0 | UC Davis Library, AVA Digitizing Project |
