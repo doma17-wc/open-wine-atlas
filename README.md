@@ -178,6 +178,9 @@ site again on or after that day** and the other 55 lessons appear.
 `lastmod` in the sitemap is the day the text of a page last changed: `build_pages.py` compares each page with the one it replaces. A
 new menu or footer does not count as a change.
 
+`/share-a-map` (`web/build_share.py`) gives other websites the code for a map, with a plain credit link to its page. Every map on a
+place page links there with its own map in the hash.
+
 ## Reels, short links and selections
 
 Every video posted on the atlas' accounts is listed in `pipeline/lists/reels.json` with the places it shows, by

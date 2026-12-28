@@ -182,6 +182,7 @@ ul.plain{padding:0;margin:0;list-style:none}ul.plain li{padding:9px 0;border-top
 .wq{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin:0 0 14px;min-width:0}.wq legend{float:left;width:100%;font-weight:600;font-size:18px;margin-bottom:10px;padding:0}
 .wq legend .eyebrow{display:block;margin-bottom:4px}.wq legend+*{clear:both}.wq button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--parchment);font:inherit;cursor:pointer}
 .wq button:hover,.wq button:focus-visible{border-color:var(--gold)}.wq button.ok{border-color:#8fbf7f;background:#1a2417}.wq button.no{border-color:#c9705f;background:#2a1714}.wq button:disabled{cursor:default;color:var(--parchment)}
+.pick,.code{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--parchment);font:16px var(--f-body)}.code{font:13px/1.5 var(--f-mono);resize:vertical}.pick:focus-visible,.code:focus-visible{outline:2px solid var(--gold)}button.cta{border:0;cursor:pointer;font-size:inherit;font-family:inherit}
 .score{position:sticky;bottom:12px;display:inline-block;margin:8px 0;padding:10px 18px;border-radius:999px;background:var(--gold);color:var(--night);font-weight:600}
 figure.map figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
 .cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 6px;padding:11px 18px;border-radius:999px;background:var(--parchment);color:var(--night);
@@ -248,7 +249,7 @@ def page(title, desc, path, body, jsonld=None, image=None):
 <header class="top"><a class="brand" href="/">Open Wine Atlas</a><nav><a href="/">Map</a><a href="/places/">All places</a><a href="/learn/">Learn</a><a href="/records/">Records</a></nav></header>
 {body}
 <footer>Open Wine Atlas is built only from open official registers and open data. Outlines, rules and facts come from the sources
-named on each page. <a href="/places/">All wine places</a> · <a href="/">Open the map</a> · <a href="/learn/">Learn</a> · <a href="/wine-quiz">Wine quiz</a> · <a href="/records/">Records</a> · <a href="/certifications">Wine certifications</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms of Use</a> · <a href="/legal">Legal notice</a></footer>
+named on each page. <a href="/places/">All wine places</a> · <a href="/">Open the map</a> · <a href="/learn/">Learn</a> · <a href="/wine-quiz">Wine quiz</a> · <a href="/share-a-map">Use our maps</a> · <a href="/records/">Records</a> · <a href="/certifications">Wine certifications</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms of Use</a> · <a href="/legal">Legal notice</a></footer>
 </div>
 </body>
 </html>
@@ -261,7 +262,7 @@ def page_core(text):
     t = re.search(r"<title>.*?</title>", text, re.S)
     m = re.search(r'<meta name="description"[^>]*>', text)
     b = re.search(r"</header>(.*?)<footer", text, re.S)
-    return hashlib.sha1("".join(x.group(0) for x in (t, m, b) if x).encode()).hexdigest()
+    return hashlib.sha1(re.sub(r' <a class="use".*?</a>', "", "".join(x.group(0) for x in (t, m, b) if x)).encode()).hexdigest()
 
 
 def file_of(path):
@@ -311,6 +312,10 @@ def main():
     def map_src(k, label):
         """The map with names on it (api/story.mjs, format=map; the address is rewritten in vercel.json)."""
         return f"/maps/{quote(k[2:].replace('/', '.') if k.startswith('g:') else k)}/{slugify(label)}-wine-map.png"
+
+    def use_link(k, label, path):
+        """Under every map: the code to show it on another website (web/build_share.py)."""
+        return f' <a class="use" href="/share-a-map#{esc(map_src(k, label))}|{path}|{quote(label)}">Use this map on your website</a>'
 
     def area_image(k, label):
         """Map picture of a whole region or country, drawn by /api/story from every outline inside it."""
@@ -684,7 +689,7 @@ def main():
             map_of[path] = map_src(pid, name)
             b.append(f'<figure class="map wide"><a href="/#{esc(pid)}"><img src="{esc(map_of[path])}" width="1600" height="1200" '
                      f'decoding="async" alt="Map of {esc(name)}: the {esc(kind)} in {esc(cname(cc))} with its neighbours, rivers and towns"></a>'
-                     f'<figcaption>Map of {esc(name)} and what lies around it. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
+                     f'<figcaption>Map of {esc(name)} and what lies around it. Open it on the atlas for relief, slope and soil.{use_link(pid, name, path)}</figcaption></figure>')
 
         if pid in INTROS:
             b.append(intro_html(pid))
@@ -927,7 +932,7 @@ def main():
         # a page that answers "<region> wine map" shows one, with the names a reader looks for
         return (f'<figure class="map wide"><a href="/#{esc(k)}"><img src="{esc(map_src(k, label))}" width="1600" height="1200" decoding="async" '
                 f'alt="Wine map of {esc(label)}{", " + esc(country) if country and country != label else ""}: regions and appellations with their names, rivers and towns"></a>'
-                f'<figcaption>Wine map of {esc(label)}, drawn from the official registers. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
+                f'<figcaption>Wine map of {esc(label)}, drawn from the official registers. Open it on the atlas for relief, slope and soil.{use_link(k, label, url_of[k]) if k in url_of else ""}</figcaption></figure>')
 
     def region_figure(k):
         """The map of a region, a country or one appellation, for the lessons (web/build_learn.py)."""
@@ -989,6 +994,7 @@ def main():
         return "<h2>Read more</h2><ul class=\"plain\">" + "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u, t in ls) + "</ul>" if ls else ""
 
     import build_learn
+    import build_share
     learn_urls, LEARN = build_learn.build(page, write, link, by_id, url_of, region_figure, esc, clip, SITE)
 
     TOP_HEAD = {"grand_cru": "Grand crus", "docg": "DOCG wines", "doca": "DOCa wines", "pago": "Vinos de Pago"}
@@ -1095,6 +1101,12 @@ def main():
             write(path, page(fit_title(f"{cname(cc)} wine map: {count} appellations and wine regions | Open Wine Atlas", f"{cname(cc)} wine map: {count} appellations and wine regions", f"{cname(cc)} wine map: {count} appellations"), node_desc(g, f"{cname(cc)} wine map", f"{count} wine places with official outlines, grapes, terrain and climate."), path, body, [crumbs_ld(g, cname(cc), path)], image=img))
             urls.append((path, "monthly", "0.9"))
             countries.append((root_name, cc, count))
+
+    # ---------- a map for another website
+    regions = [(EN_NAME.get(node_name(k), node_name(k)), k) for k, v in nodes.items() if k.startswith("g:") and k.count("/") == 1 and v[2] and k in url_of and (v[4] if len(v) > 4 else 0) >= 8]
+    urls += build_share.build(page, write, esc, SITE, [
+        ("Countries", sorted((cname(cc), map_src("g:" + cc, cname(cc)), url_of["g:" + cc]) for _, cc, _ in countries if nodes["g:" + cc][2])),
+        ("Wine regions", sorted((f"{n}, {cname(k[2:].split('/')[0])}", map_src(k, n), url_of[k]) for n, k in regions))])
 
     # ---------- all places
     POPULAR = [("g:FR/bourgogne", "Burgundy"), ("g:FR/bordeaux", "Bordeaux"), ("g:FR/champagne", "Champagne"),
@@ -1282,6 +1294,7 @@ def main():
         f"- [From the reels]({SITE}/reels/): every place shown in our videos",
         f"- [Wine lessons]({SITE}/learn/): regions, grapes, labels and winemaking explained",
         f"- [Wine quiz]({SITE}/wine-quiz): questions with answers and explanations",
+        f"- [Use our maps]({SITE}/share-a-map): a wine map for a website or a course page, with the credit line",
         f"- [Wine certifications compared]({SITE}/certifications): WSET, Court of Master Sommeliers, Master of Wine, Wine Scholar Guild, "
         "Society of Wine Educators, ASI and national sommelier programmes, with exam formats from official sources", "",
         "## What each place page contains", "",
