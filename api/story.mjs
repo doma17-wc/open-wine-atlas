@@ -625,7 +625,9 @@ async function renderMap(rec, area, title) {
     if (put(nm, x, y, { ...SANS, size: 18, em: 0.53, fill: "#a8a299", dot: true })) towns++;
   }
 
-  const attr = [area ? "Outlines: official registers" : sourceLabel(id), "Natural Earth", "GeoNames"].filter(Boolean).join(" · ");
+  // the picture travels without the page, so it names the source of its outlines and where the licences are
+  const src = area ? [...new Set([...area.ids].map(sourceLabel).filter(Boolean))].map((s, i) => i ? s.replace("Outline ", "") : s.replace("Outline ", "Outlines ")).slice(0, 3).join(", ") : sourceLabel(id);
+  const attr = ["Natural Earth", "GeoNames", "openwineatlas.com/licences"].filter(Boolean).join(" · ");
   const heading = title || name;
   const sub = area ? fmt(area.count) + (area.count === 1 ? " wine place · " : " wine places · ") + (COUNTRY[cc] && COUNTRY[cc] !== heading ? COUNTRY[cc] : "official outlines") : [COUNTRY[cc] || "", rec[5]].filter(Boolean).join(" · ");
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' +
@@ -636,7 +638,7 @@ async function renderMap(rec, area, title) {
     '<rect y="' + (H - FOOT_H) + '" width="' + W + '" height="' + FOOT_H + '" fill="#0b0b0d" fill-opacity=".88"/>' +
     '<text x="48" y="' + (H - 26) + '" font-family="Cormorant Garamond" font-weight="500" font-size="32" fill="' + C.parchment + '">Open Wine Atlas</text>' +
     '<text x="276" y="' + (H - 27) + '" font-family="IBM Plex Mono" font-size="20" fill="' + C.muted + '">openwineatlas.com</text>' +
-    '<text x="' + (W - 48) + '" y="' + (H - 28) + '" text-anchor="end" font-family="IBM Plex Mono" font-size="16" fill="' + C.muted + '">' + esc(attr) + "</text>" +
+    [src, attr].map((t, i) => '<text x="' + (W - 48) + '" y="' + (H - 45 + i * 23) + '" text-anchor="end" font-family="IBM Plex Mono" font-size="16" fill="' + C.muted + '">' + esc(t) + "</text>").join("") +
     scaleBar(view, cLat, 560, H - 28) + "</svg>";
   if (process.env.OWA_DEBUG_SVG) fs.writeFileSync(process.env.OWA_DEBUG_SVG, svg);
   return { png: toPng(svg, W), named, found };
@@ -650,8 +652,8 @@ const toPng = (svg, width) => new Resvg(svg, {
 
 function sourceLabel(id) {
   const src = id.split("-")[1];
-  return { inao: "Outline INAO", eupdo: "Outline Candiago et al. 2022", ava: "Outline UC Davis AVA", rlp: "Outline LWK Rheinland-Pfalz",
-    ch: "Outline BFS/swisstopo", world: "Outline geoBoundaries", osm: "© OpenStreetMap" }[src] || "";
+  return { inao: "Outline INAO", champ: "Outline IGN", deep: "Outline ISTAT", canton: "Outline BFS/swisstopo", reg: "Outline BFS/swisstopo", eupdo: "Outline Candiago et al. 2022", ava: "Outline UC Davis AVA", rlp: "Outline LWK Rheinland-Pfalz",
+    ch: "Outline BFS/swisstopo", world: id.startsWith("au-") ? "Outline Wine Australia" : "Outline geoBoundaries", osm: "© OpenStreetMap" }[src] || "";
 }
 
 export default async function handler(req, res) {

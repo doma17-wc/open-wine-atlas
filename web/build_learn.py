@@ -134,10 +134,10 @@ def build(page, write, link, by_id, url_of, figure, esc, clip, site, today=None)
         sib = [x for x in p["lessons"] if x is not l and x["id"] in is_open]
         if sib:
             b.append(f'<h2>More lessons: {esc(p["title"])}</h2><ul class="cols">' + "".join(f'<li><a href="{path_of(x["id"])}">{esc(x["title"])}</a></li>' for x in sib) + "</ul>")
-        b.append('<p class="note">Written by Open Wine Atlas (CC BY 4.0) and checked against official specifications and standard references in October 2026. '
+        b.append('<p class="note">Written by Open Wine Atlas and checked against official specifications and standard references in October 2026. '
                  'Rules change. Found something out of date? Write to <a href="mailto:hello@openwineatlas.com">hello@openwineatlas.com</a>.</p>')
         ld = [{"@context": "https://schema.org", "@type": ["Article", "LearningResource"], "headline": title, "description": l["intro"], "url": site + path,
-               "inLanguage": "en", "learningResourceType": "Lesson", "timeRequired": f"PT{l['minutes']}M", "license": "https://creativecommons.org/licenses/by/4.0/",
+               "inLanguage": "en", "learningResourceType": "Lesson", "timeRequired": f"PT{l['minutes']}M",
                "author": {"@id": site + "/#org", "@type": "Organization", "name": "Open Wine Atlas", "url": site + "/"},
                "publisher": {"@id": site + "/#org"}, "isPartOf": {"@id": site + "/#website"}},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
