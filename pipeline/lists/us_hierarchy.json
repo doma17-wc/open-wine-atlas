@@ -1,0 +1,39 @@
+{
+ "_note": "Which AVAs lie inside a larger one and which only overlap it. The UC Davis files list both under 'within'. Checked on 28 December 2026 on the outlines and, where a source is named, in the final rule. The shares shown on the sheets are measured by pipeline/us_precise.py.",
+ "excluded": [
+  {"id": "us-ava-santa_cruz_mountains", "from": "us-ava-san_francisco_bay", "source": "27 CFR 9.157: the Santa Cruz Mountains viticultural area is excluded"},
+  {"id": "us-ava-santa_cruz_mountains", "from": "us-ava-central_coast", "source": "27 CFR 9.75: the Santa Cruz Mountains viticultural area is excluded"}
+ ],
+ "partly": [
+  {"id": "us-ava-bennett_valley", "in": ["us-ava-sonoma_mountain", "us-ava-sonoma_coast"], "source": "68 FR 61745: 13.1% in Sonoma Mountain, 3.4% in Sonoma Coast, the rest in Sonoma Valley"},
+  {"id": "us-ava-petaluma_gap", "in": ["us-ava-sonoma_coast"], "source": "82 FR 57657: partially within Sonoma Coast, entirely within North Coast"},
+  {"id": "us-ava-swan_creek", "in": ["us-ava-yadkin_valley"], "source": "73 FR 22273: a portion falls within Yadkin Valley"},
+  {"id": "us-ava-rockpile", "in": ["us-ava-northern_sonoma", "us-ava-dry_creek_valley"], "source": "67 FR 9191: about 2,500 acres overlap Dry Creek Valley"},
+  {"id": "us-ava-pine_mountain_cloverdale_peak", "in": ["us-ava-northern_sonoma", "us-ava-alexander_valley"], "source": "76 FR 66629: partial overlaps with Alexander Valley and Northern Sonoma"},
+  {"id": "us-ava-mendocino_ridge", "in": ["us-ava-mendocino", "us-ava-anderson_valley"], "source": "outlines"},
+  {"id": "us-ava-sonoma_valley", "in": ["us-ava-sonoma_coast"], "source": "outlines"},
+  {"id": "us-ava-los_carneros", "in": ["us-ava-napa_valley", "us-ava-sonoma_valley", "us-ava-sonoma_coast"], "source": "outlines"},
+  {"id": "us-ava-chalk_hill", "in": ["us-ava-sonoma_coast"], "source": "outlines"},
+  {"id": "us-ava-russian_river_valley", "in": ["us-ava-sonoma_coast"], "source": "outlines"},
+  {"id": "us-ava-wild_horse_valley", "in": ["us-ava-napa_valley", "us-ava-solano_county_green_valley"], "source": "outlines"}
+ ],
+ "inside": [
+  {"id": "us-ava-edna_valley", "in": "us-ava-san_luis_obispo_coast"},
+  {"id": "us-ava-arroyo_grande_valley", "in": "us-ava-san_luis_obispo_coast"},
+  {"id": "us-ava-fort_ross_seaview", "in": "us-ava-west_sonoma_coast"},
+  {"id": "us-ava-green_valley_of_russian_river_valley", "in": "us-ava-northern_sonoma"}
+ ],
+ "parent": [
+  {"id": "us-ava-sonoma_valley", "under": ["us-ava-north_coast"]},
+  {"id": "us-ava-petaluma_gap", "under": ["us-ava-north_coast"]},
+  {"id": "us-ava-rockpile", "under": ["us-ava-north_coast"]},
+  {"id": "us-ava-pine_mountain_cloverdale_peak", "under": ["us-ava-north_coast"]},
+  {"id": "us-ava-mendocino_ridge", "under": ["us-ava-north_coast"]},
+  {"id": "us-ava-bennett_valley", "under": ["us-ava-sonoma_valley"]},
+  {"id": "us-ava-los_carneros", "under": ["us-ava-sonoma_valley", "us-ava-napa_valley"]},
+  {"id": "us-ava-edna_valley", "under": ["us-ava-san_luis_obispo_coast"]},
+  {"id": "us-ava-arroyo_grande_valley", "under": ["us-ava-san_luis_obispo_coast"]},
+  {"id": "us-ava-fort_ross_seaview", "under": ["us-ava-west_sonoma_coast"]}
+ ],
+ "open": "Not changed, to be checked in the final rules: El Dorado in Sierra Foothills (75% on the outlines), High Valley in Clear Lake (76%), Cole Ranch in Mendocino (69%), Red Hill Douglas County in Southern Oregon (68%), Potter Valley in Mendocino (93%), Suisun Valley in North Coast (92%). Candy Mountain shows 89% in Yakima Valley only because the UC Davis outline of Yakima Valley misses the enlargement of 2020 (85 FR 60358)."
+}

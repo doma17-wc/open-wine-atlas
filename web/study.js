@@ -289,7 +289,8 @@ const GEN = {
     if (!ups.length) return null;
     const up = ups.slice().sort((a, b) => (det(a[1]).area_ha || Infinity) - (det(b[1]).area_ha || Infinity))[0];
     if (givesAway(r[0], up[0])) return null;
-    const mine = new Set(d.within.map(plain)), st = new Set(d.states || []);
+    // a larger AVA that holds only a part of the place is neither right nor wrong: never an option
+    const mine = new Set(d.within.concat((d.partly_in || []).map((x) => x[0])).map(plain)), st = new Set(d.states || []);
     const wrong = byNear(r, usAvas().filter((x) => x[1] !== r[1] && avaKids(x).length && !mine.has(plain(x[0])) && !(det(x[1]).within || []).some((w) => plain(w) === plain(r[0])) && (det(x[1]).states || []).some((s) => st.has(s)) && !givesAway(r[0], x[0]) && !(isArea(x) && isArea(r) && overlap(x[6], r[6]) > 0.2))).map((x) => x[0]);
     const q = mc("g:within:" + r[1], t_("The {name} AVA lies within which larger AVA?", { name: r[0] }), up[0], wrong, { place: r[1], near: true });
     if (q) q.explain = t_("{name} lies in {parent}.", { name: r[0], parent: d.within.join(", ") });
@@ -300,7 +301,7 @@ const GEN = {
     const kids = avaKids(r).filter((x) => !givesAway(x[0], r[0]));
     if (!kids.length) return null;
     const kid = pick1(kids), d = det(r[1]), st = new Set(d.states || []), up = new Set((d.within || []).map(plain));
-    const wrong = byNear(kid, usAvas().filter((x) => x[1] !== r[1] && !up.has(plain(x[0])) && !(det(x[1]).within || []).some((w) => plain(w) === plain(r[0])) && !avaKids(x).some((k) => avaKids(r).includes(k)) && (det(x[1]).states || []).some((s) => st.has(s)) && !givesAway(x[0], r[0]) && !(isArea(x) && isArea(r) && overlap(x[6], r[6]) > 0.2))).map((x) => x[0]);
+    const wrong = byNear(kid, usAvas().filter((x) => x[1] !== r[1] && !up.has(plain(x[0])) && !(det(x[1]).partly_in || []).some(([w]) => plain(w) === plain(r[0])) && !(det(x[1]).within || []).some((w) => plain(w) === plain(r[0])) && !avaKids(x).some((k) => avaKids(r).includes(k)) && (det(x[1]).states || []).some((s) => st.has(s)) && !givesAway(x[0], r[0]) && !(isArea(x) && isArea(r) && overlap(x[6], r[6]) > 0.2))).map((x) => x[0]);
     const q = mc("g:sub:" + r[1], t_("Which of these AVAs lies within {name}?", { name: r[0] }), kid[0], wrong, { place: r[1], near: true,
       why: (o) => { const x = avaByName(o); return x ? lies(x) : ""; } });
     if (q) q.explain = t_("{name} lies in {parent}.", { name: kid[0], parent: r[0] });

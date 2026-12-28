@@ -198,5 +198,19 @@
    "maxzoom": 14,
    "bounds": null
   }
+ ],
+ "more": [
+  {
+   "file": "us-ava.pmtiles",
+   "minzoom": 10,
+   "maxzoom": 12,
+   "label": "United States",
+   "bounds": [
+    -156.4038,
+    20.6701,
+    -69.9269,
+    49.0026
+   ]
+  }
  ]
 }
