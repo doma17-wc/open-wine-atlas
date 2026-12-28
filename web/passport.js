@@ -158,6 +158,8 @@ async function placeNotes(p, token, isCurrent) {
   // above the discussions of the place (forum.js) when they are already there
   const src = body.querySelector("#fo-place") || body.querySelector(".source");
   if (src) body.insertBefore(sec, src); else body.appendChild(sec);
+  // and a link to them under the name of the place; twenty is all the database sends
+  if (O.sharedNotes) O.sharedNotes(list.length ? list.length + (list.length === 20 ? "+" : "") : "");
 }
 
 // ---------- reporting

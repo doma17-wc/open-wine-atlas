@@ -663,6 +663,7 @@ body[data-plan="open"]:not([data-plan-paid="1"]) .deep-go i { background: var(--
 .pp-report { color: var(--muted); font-size: 12px; }
 .pp-report:hover { color: var(--parchment); text-decoration: underline; }
 .pp-empty { margin: 0; color: var(--muted); font-size: 13px; }
+.sec#pp-place h3 { scroll-margin-top: 12px; }
 .pp-cta { margin: 10px 0 0; }
 .pp-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .pp-actions .primary { padding: 10px 14px; border-radius: 10px; border: 0; background: var(--gold); color: var(--on-gold); font: 600 14px var(--f-body); cursor: pointer; }
@@ -1391,7 +1392,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "b6b12ba15e";
+const DATA_V = "297dcbf349";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -3910,11 +3911,13 @@ function badgeFor(p, d) {
 }
 
 // OIV grape names end with a colour code: N noir, B blanc, G gris, Rs/Rg rose/rouge
+// a second name growers and labels use: the Valle d'Aosta rules sell the wine of Prié Rouge as "Premetta"
+const GRAPE_ALSO = { "Prié Rouge": "Premetta" };
 const GRAPE_COLOUR = { N: "#7d2a35", B: "#d8c98f", G: "#a99a8c", Rs: "#c98a8a", Rg: "#a8505a" };
 function grape(g) {
   const m = String(g).trim().match(/^(.*?)\s+(N|B|G|Rs|Rg)$/);
   const name = m ? m[1] : String(g).trim(), c = m ? GRAPE_COLOUR[m[2]] : null;
-  return "<span>" + (c ? '<i class="gdot" style="background:' + c + '"></i>' : "") + esc(name) + "</span>";
+  return "<span>" + (c ? '<i class="gdot" style="background:' + c + '"></i>' : "") + esc(name + (GRAPE_ALSO[name] ? " (" + GRAPE_ALSO[name] + ")" : "")) + "</span>";
 }
 const COLOUR_CHIP = { Red: "#8e3040", White: "#d9c88a", "Rosé": "#d39aa0", Rose: "#d39aa0", Other: "#8d877c" };
 const num = (v) => v == null ? null : Number(String(v).replace(",", "."));
@@ -4123,7 +4126,9 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   const wines = d.wines || pd.wines;
   if (wines?.length) {
     html += '<div class="sec"><h3>' + (d.wines ? t_("Wines in the specification · {n}", { n: wines.length }) : t_("Wines of {name} · {n}", { name: esc(p.parent), n: wines.length })) + "</h3>" +
-      (d.wines ? "" : '<p class="note">' + t_("This place follows the rules of its appellation.") + "</p>") + wineTable(wines.slice(0, 30)) + "</div>";
+      (d.wines ? "" : '<p class="note">' + t_("This place follows the rules of its appellation.") + "</p>") + wineTable(wines.slice(0, 30)) +
+      // long specifications (Valle d'Aosta, Alto Adige...): the rest opens here instead of being left out
+      (wines.length > 30 ? '<details class="sec2"><summary>' + t_("and {n} more", { n: wines.length - 30 }) + "</summary>" + wineTable(wines.slice(30)) + "</details>" : "") + "</div>";
   } else if (d.grapes && d.grapes !== "na") { // "na": the register names no grape
     const g = String(d.grapes).split("/").map((s) => s.trim()).filter(Boolean);
     html += '<div class="sec"><h3>' + t_("Authorised grapes · {n}", { n: g.length }) + '</h3><div class="grapes">' + g.slice(0, 40).map(grape).join("") +
@@ -4329,9 +4334,10 @@ function search(q) {
   for (const r of QF.places ? INDEX : []) {
     const key = r._k;
     // German site names are written "Wehlener Sonnenuhr": match "wehlener" against the village "Wehlen"
-    if (!words.every((w) => key.includes(w) || (w.length > 5 && w.endsWith("er") && key.includes(w.slice(0, -2))))) continue;
+    const also = n.length > 3 && r._also && r._also.some((a) => a.startsWith(n));
+    if (!also && !words.every((w) => key.includes(w) || (w.length > 5 && w.endsWith("er") && key.includes(w.slice(0, -2))))) continue;
     const nameKey = norm(r[0]);
-    let s = nameKey.startsWith(n) ? 0 : nameKey.includes(" " + n) ? 1 : 2;
+    let s = also || nameKey.startsWith(n) ? 0 : nameKey.includes(" " + n) ? 1 : 2;
     s += ({ region: 0, appellation: 0.2, subzone: 0.5, vineyard: 0.6 }[r[3]] ?? 1);
     s += key.length / 200;
     out.push([s, r]);
@@ -5703,7 +5709,9 @@ function sheetActs(p) {
   return '<div class="acts"><button class="mini-btn" data-act="save" aria-pressed="' + s + '">' + (s ? "★ " + t_("Saved") : "☆ " + t_("Save")) + "</button>" +
     '<button class="mini-btn" data-act="compare" aria-pressed="' + c + '">' + (c ? "✓ " + t_("In compare") : "+ " + t_("Compare")) + "</button>" +
     '<button class="mini-btn" data-act="taste">' + t_("Log a tasting") + '</button>' +
-    '<button class="mini-btn" data-act="note">' + (notesFor(p.id).length ? t_("Notes") + " · " + notesFor(p.id).length : t_("Add a note")) + '</button></div>';
+    '<button class="mini-btn" data-act="note">' + (notesFor(p.id).length ? t_("Notes") + " · " + notesFor(p.id).length : t_("Add a note")) + '</button>' +
+    // tasting notes members shared about wines from here: a way down to them (passport.js counts them)
+    (CURRENT && CURRENT.p === p && CURRENT.shared ? '<button class="mini-btn" data-act="shared">' + t_("Tasting notes") + " · " + CURRENT.shared + ' <span aria-hidden="true">↓</span></button>' : "") + "</div>";
 }
 function refreshActs() { const box = document.querySelector("#sh-head .acts"); if (box && CURRENT) box.outerHTML = sheetActs(CURRENT.p); }
 let toastTimer = null;
@@ -5717,6 +5725,12 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]");
   if (!b || !CURRENT) return;
   const { p, d, rec } = CURRENT;
+  if (b.dataset.act === "shared") {
+    const sec = $("pp-place"); if (!sec) return;
+    const h = sec.querySelector("h3"); h.tabIndex = -1; h.focus({ preventScroll: true });
+    h.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    return;
+  }
   if (b.dataset.act === "save") {
     if (MY.saved[p.id]) { delete MY.saved[p.id]; toast(t_("Removed from your places.")); }
     else { MY.saved[p.id] = snapshot(p, d, rec); toast(t_("Saved to your places.") + ' <button data-dash="saved">' + t_("Open My atlas") + "</button>"); }
@@ -6721,6 +6735,7 @@ if (WEB) {
     ground: { mercX, latOfY, demTile, DEM_TILE, DEM_MAX, SECTORS, REDUCED, geometryFor, idle: () => nextIdle(), pickLayers: () => [...pickLayers].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none"), fitPad, set3d, setMapOnly, applyLayout, statsOf, deepRegionOf, signedIn: deepSignedIn,
       get current() { return CURRENT; }, get is3d() { return is3d; }, get mapOnly() { return UI.mapOnly; } },
     // for forum.js
+    sharedNotes: (n) => { if (CURRENT) { CURRENT.shared = n; refreshActs(); } }, // for passport.js
     loadPassport, loadForum, openCommunity, openThread, openNotes,
     // for import.js
     norm, openModal, closeModal, modalOpen, openPremium, COUNTRY_EN,
@@ -6761,6 +6776,8 @@ map.on("load", async () => {
       if (!byName.has(r._k) || r[3] === "appellation") byName.set(r._k, r);
       if (r[5]) { const k = norm(r[5]); if (!children.has(k)) children.set(k, []); children.get(k).push(r); }
     });
+    // names people type that are not in the name of the place: Premetta is a wine of the Valle d'Aosta rules
+    const also = byId.get("it-eupdo-PDO-IT-A0296"); if (also) also._also = ["premetta", "prie rouge"];
     children.forEach((list) => list.sort((a, b) => (PRI[b[3]] - PRI[a[3]]) || ((TOP.includes(b[4]) ? 2 : b[4] === "premier_cru" ? 1 : 0) - (TOP.includes(a[4]) ? 2 : a[4] === "premier_cru" ? 1 : 0)) || a[0].localeCompare(b[0])));
     $("count").textContent = fmt(INDEX.length);
     if (tree) { TREE = tree; indexTree(); renderTree(); deepStyleLayers(); applyLegend(); deepView(); map.on("moveend", deepView);
