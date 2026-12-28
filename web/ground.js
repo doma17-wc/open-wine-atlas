@@ -507,7 +507,9 @@ function secClick(ll) {
 // names the highest rank first, then the most precise outline.
 const LEVEL = { vineyard: 0, subzone: 1, appellation: 2, region: 3 };
 function under(q) {
-  const v = (f) => (TOP.includes(f.properties.rank) ? 0 : 10) + (LEVEL[f.properties.level] ?? 5);
+  // places of the same level nest too (Rutherford in Napa Valley): the smaller one names the ground
+  const size = (f) => { const r = byId.get(f.properties.id), b = r && r[6]; return b ? Math.min(0.99, (b[2] - b[0]) * (b[3] - b[1]) / 100) : 0.99; };
+  const v = (f) => (TOP.includes(f.properties.rank) ? 0 : 10) + (LEVEL[f.properties.level] ?? 5) + size(f);
   return map.queryRenderedFeatures(q, { layers: G.pickLayers() }).filter((f) => f.properties.id).reduce((m, f) => !m || v(f) < v(m) ? f : m, null);
 }
 async function secMeasure() {
