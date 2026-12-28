@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wineries | Open Wine Atlas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* The owner's register of wineries. The page is public HTML; the data comes only from admin_wineries_* functions in the database,
+   which answer nothing unless the signed-in email is in public.admins (supabase/migrations/…_wineries.sql). Look and session shared with crm.html. */
+:root {
+  --night: #0b0b0d; --panel: #121215; --panel2: #17171b; --line: #2a2a31; --parchment: #e6dccb; --text: #cfc6b6; --muted: #8d877c;
+  --gold: #e7c06a; --copper: #cf8f5f; --sage: #8fae86; --err: #e08a7a; --blue: #8fb0d6; --focus: #fff8ea;
+  --f-display: "Cormorant Garamond", Georgia, serif; --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --r: 12px; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--parchment); font: 400 15px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--gold); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 16px 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 26px; flex-wrap: wrap; }
+.wordmark { font: 600 26px/1 var(--f-display); color: var(--parchment); text-decoration: none; }
+.wordmark span { font: 500 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-left: 10px; vertical-align: middle; }
+.who { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.who b { color: var(--text); font-weight: 500; }
+button, .btn { font: 500 13px var(--f-body); color: var(--parchment); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; text-decoration: none; }
+button:hover, .btn:hover { border-color: #4a4a52; }
+button.gold { background: var(--gold); color: #17130b; border-color: transparent; font-weight: 600; }
+button.danger { color: var(--err); }
+.gate { max-width: 420px; margin: 8vh auto 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.gate h1 { font: 500 34px/1.1 var(--f-display); margin: 0 0 8px; }
+.gate p { color: var(--text); margin: 0 0 18px; }
+h2 { font: 500 26px/1.15 var(--f-display); margin: 0; }
+h3 { font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 24px; }
+.kpi { text-align: left; border-radius: var(--r); padding: 16px 18px; background: var(--panel); }
+.kpi[aria-pressed="true"] { border-color: var(--gold); }
+.kpi .n { display: block; font: 500 36px/1 var(--f-display); color: var(--parchment); font-variant-numeric: tabular-nums; }
+.kpi .l { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.kpi.due .n { color: var(--copper); }
+.sec-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; flex-wrap: wrap; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tools input, .tools select { padding: 8px 12px; background: var(--night); color: var(--parchment); border: 1px solid #3a3a42; border-radius: 999px; font: inherit; font-size: 13px; outline: none; }
+.tools input { min-width: 240px; }
+.tools input:focus, .tools select:focus { border-color: var(--gold); }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 1080px; }
+th { text-align: left; font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 12px; border-bottom: 1px solid var(--line); white-space: nowrap; cursor: pointer; user-select: none; }
+th[aria-sort] { color: var(--gold); }
+td { padding: 11px 12px; border-bottom: 1px solid #1f1f25; color: var(--text); vertical-align: top; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: #16161a; }
+tr:last-child td { border-bottom: 0; }
+td.mono { font-family: var(--f-mono); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td .em { color: var(--parchment); font-weight: 500; }
+td .sub, .sub { display: block; color: var(--muted); font-size: 12px; }
+td.empty { text-align: center; color: var(--muted); padding: 40px 12px; cursor: default; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 500 11.5px var(--f-mono); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill.s-contacted { color: var(--blue); border-color: #33465c; }
+.pill.s-replied, .pill.s-talking { color: var(--gold); border-color: #5a4b25; }
+.pill.s-trial { color: var(--sage); border-color: #3c5237; }
+.pill.s-customer { color: #17130b; background: var(--gold); border-color: transparent; }
+.pill.s-declined, .pill.s-no_contact { color: var(--err); border-color: #5a3330; }
+.late { color: var(--copper); }
+.tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+.tabs button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.pill.p-founding { color: var(--gold); border-color: #5a4b25; }
+.pill.p-paying { color: #17130b; background: var(--gold); border-color: transparent; }
+.pill.p-unconfirmed { color: var(--err); border-color: #5a3330; }
+.pill.tag { margin-left: 6px; color: var(--sage); border-color: #3c5237; }
+.facts { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.facts li:last-child { border-bottom: 0; }
+.facts li span:first-child { color: var(--muted); white-space: nowrap; }
+.facts li span:last-child { text-align: right; overflow-wrap: anywhere; }
+.k-thread, .k-comment, .k-vote, .k-tasting, .k-feedback { color: var(--gold); border-color: #5a4b25; }
+.k-letter, .k-team_reply { color: var(--blue); border-color: #33465c; }
+.k-founding, .k-confirm, .k-tester, .k-newsletter { color: var(--sage); border-color: #3c5237; }
+.note { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; }
+.msg { min-height: 18px; margin: 10px 0 0; font-size: 13px; color: var(--sage); }
+.msg.err { color: var(--err); }
+
+dialog { width: min(980px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; background: var(--panel); color: var(--parchment); border: 1px solid var(--line); border-radius: 14px; }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.dlg-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.dlg-b { padding: 6px 22px 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
+.dlg-b.one { grid-template-columns: minmax(0, 1fr); }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.fields .wide { grid-column: 1 / -1; }
+label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+label input, label select, label textarea { width: 100%; padding: 8px 10px; background: var(--night); color: var(--parchment); border: 1px solid #3a3a42; border-radius: 8px; font: 14px var(--f-body); outline: none; }
+label textarea { resize: vertical; min-height: 70px; }
+label input:focus, label select:focus, label textarea:focus { border-color: var(--gold); }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.acts .sp { flex: 1; }
+.tl { display: grid; gap: 0; }
+.ev { border-top: 1px solid var(--line); padding: 12px 0; display: grid; gap: 4px; font-size: 14px; }
+.ev:first-child { border-top: 0; }
+.ev-h { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ev-h .x { margin-left: auto; padding: 2px 8px; font-size: 11px; color: var(--muted); }
+.ev b { font-weight: 500; }
+.ev p { margin: 0; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
+.k-email_in { color: var(--gold); border-color: #5a4b25; } .k-email_out { color: var(--blue); border-color: #33465c; }
+.k-signup, .k-trial { color: var(--sage); border-color: #3c5237; }
+.acc { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.acc li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.acc li:last-child { border-bottom: 0; }
+footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+[hidden] { display: none !important; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dlg-b { grid-template-columns: minmax(0, 1fr); } .fields { grid-template-columns: minmax(0, 1fr); } }
+.tabs a { font: 500 13px var(--f-body); color: var(--parchment); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; text-decoration: none; }
+.tabs a:hover { border-color: #4a4a52; } .tabs a[aria-current] { border-color: var(--gold); color: var(--gold); }
+.pill.f-published { color: #17130b; background: var(--gold); border-color: transparent; } .pill.f-started { color: var(--gold); border-color: #5a4b25; }
+.pill.q-check { color: var(--copper); border-color: #5c3f2c; margin-left: 6px; }
+.load { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 0 0 24px; } .load p { margin: 0; color: var(--text); flex: 1 1 320px; } .load .msg { flex: 1 0 100%; margin: 0; }
+progress { width: 220px; accent-color: var(--gold); }
+.pager { display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+button:disabled { opacity: .45; cursor: default; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="wordmark" href="/admin">Open Wine Atlas<span>CRM</span></a>
+    <div class="who" id="who" hidden><b id="whoEmail"></b><a class="btn" href="/admin">Admin</a><button id="refresh" type="button">Refresh</button></div>
+  </header>
+  <section class="gate" id="gate" hidden><h1>Wineries</h1><p id="gateText">Sign in on the admin page first, then come back here.</p><a class="btn" href="/admin">Open the admin page</a></section>
+
+  <main id="app" hidden>
+    <nav class="tabs" aria-label="View"><a href="/admin/crm">Contacts</a><a href="/admin/crm?v=members">Members</a><a href="/admin/wineries" aria-current="page">Wineries</a></nav>
+    <div class="kpis" id="kpis"></div>
+    <section class="card load" id="loadBox" hidden>
+      <p id="loadText">The list is still empty. Choose the file with the wineries to fill it.</p>
+      <button class="gold" id="pick" type="button">Choose the file</button><input id="file" type="file" accept=".gz,.json" hidden>
+      <progress id="bar" max="1" value="0" hidden></progress><p class="msg" id="loadMsg" role="status"></p>
+    </section>
+    <div class="sec-h">
+      <h2>Wineries <span id="count" style="color:var(--muted)"></span></h2>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search name, town, appellation, website, email…" aria-label="Search wineries">
+        <select id="fCountry" aria-label="Country"></select>
+        <select id="fProfile" aria-label="Profile"></select>
+        <select id="fQuality" aria-label="How sure"></select>
+        <select id="fHas" aria-label="What we know"></select>
+        <select id="fOut" aria-label="Contacted"></select>
+        <button id="csv" type="button">Download CSV</button>
+        <button id="again" type="button">Load a new file</button>
+      </div>
+    </div>
+    <div class="table"><table>
+      <thead><tr>
+        <th data-sort="name" aria-sort="ascending">Winery</th><th data-sort="country">Where</th><th data-sort="place_name">Appellation</th><th data-sort="profile">Profile</th>
+        <th data-sort="outreach">Contact</th><th>Website</th><th>Email and phone</th><th data-sort="lwin_wines" title="Wines listed under this producer's name in the LWIN list">Wines</th><th data-sort="updated_at">Updated</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="pager"><span id="pageText"></span><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+    <p class="note">Profile says if the winery added its own page: no profile, started or published. "To check" marks entries that may be a wine bar, a shop or a warehouse. The appellation is the one the address lies in, or the nearest one within 15 km. Sources: Overture Maps Foundation, OpenStreetMap contributors, LWIN by Liv-ex. Emails come from public listings: write one by one and to the point, a mass mailing needs their consent first.</p>
+    <footer>Only the atlas owner sees this page.</footer>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="dlg-h"><h2 id="dTitle">Winery</h2><button id="close" type="button">Close</button></div>
+  <div class="dlg-b">
+    <div><h3>What we know</h3><ul class="facts" id="facts"></ul></div>
+    <form id="form" novalidate>
+      <h3>Your notes</h3>
+      <div class="fields">
+        <label class="wide">Contact<select name="outreach"></select></label>
+        <label class="wide">Is it a winery?<select name="quality"><option value="sure">Yes</option><option value="check">Still to check</option></select></label>
+        <label class="wide">Notes<textarea name="notes" rows="6" maxlength="8000"></textarea></label>
+      </div>
+      <div class="acts"><button class="gold" type="submit">Save</button><button id="toCrm" type="button">Add to Contacts</button><span class="sp"></span><button id="hide" class="danger" type="button">Take off the list</button></div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</dialog>
+
+<script src="/config.js"></script>
+<script>
+(() => {
+"use strict";
+const C = window.OWA_CONFIG || {}, SB_JS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js", PAGE = 100;
+const $ = (id) => document.getElementById(id), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const num = (n) => Number(n || 0).toLocaleString("en-GB"), day = (d) => d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Zurich" }) : "";
+const NAMES = (() => { try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) { return null; } })(), cname = (c) => { try { return NAMES ? NAMES.of(c) : c; } catch (e) { return c; } };
+const PROFILE = { none: "No profile", started: "Started", published: "Published" }, QUALITY = { sure: "Winery", check: "To check" };
+const OUT = { none: "Not contacted", contacted: "Contacted", replied: "Replied", talking: "In talks", declined: "Declined", no_contact: "Do not contact" };
+const HAS = { email: "With email", website: "With website", noweb: "Without website", wines: "With known wines" };
+const opts = (m, first) => (first ? '<option value="">' + esc(first) + "</option>" : "") + Object.entries(m).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("");
+// only web addresses become links: the lists are written by other people
+const link = (u) => { try { const x = new URL(/^https?:/i.test(u) ? u : "https://" + u); return /^https?:$/.test(x.protocol) ? '<a href="' + esc(x.href) + '" target="_blank" rel="noopener noreferrer">' + esc(x.hostname.replace(/^www\./, "")) + "</a>" : ""; } catch (e) { return ""; } };
+let sb, sort = "name", dir = "asc", page = 0, total = 0, stats = null, cur = null, kpi = "", seq = 0, armed = false;
+const show = (id) => ["gate", "app"].forEach((x) => { $(x).hidden = x !== id; });
+const say = (id, t, err) => { $(id).textContent = t; $(id).className = "msg" + (err ? " err" : ""); };
+
+async function start() {
+  try {
+    if (!window.supabase) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = SB_JS; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "owa.auth" } });
+  } catch (e) { show("gate"); $("gateText").textContent = "The page could not load. Check the connection and reload."; return; }
+  const { data } = await sb.auth.getSession(), user = data.session?.user;
+  if (!user) return show("gate");
+  const { data: ok, error } = await sb.rpc("is_admin");
+  if (error || !ok) { show("gate"); $("gateText").textContent = "This page is for the owner of the atlas. You are signed in as " + user.email + "."; return; }
+  $("whoEmail").textContent = user.email; $("who").hidden = false;
+  $("fProfile").innerHTML = opts(PROFILE, "Any profile"); $("fQuality").innerHTML = opts(QUALITY, "All entries"); $("fHas").innerHTML = opts(HAS, "Any details"); $("fOut").innerHTML = opts(OUT, "Any contact");
+  $("form").elements.outreach.innerHTML = opts(OUT);
+  show("app"); await all();
+}
+const all = async () => { await loadStats(); await load(); };
+
+async function loadStats() {
+  const { data, error } = await sb.rpc("admin_wineries_stats");
+  if (error) return;
+  stats = data;
+  const k = [["", "Wineries on the list", stats.total], ["sure", "Very likely a winery", stats.sure], ["email", "With an email", stats.email], ["outreach", "Contacted", stats.outreach], ["started", "Profile started", stats.started], ["published", "Profile published", stats.published]];
+  $("kpis").innerHTML = k.map(([id, l, n]) => '<button type="button" class="kpi" data-k="' + id + '" aria-pressed="' + (kpi === id) + '"><span class="n">' + num(n) + '</span><span class="l">' + esc(l) + "</span></button>").join("");
+  const keep = $("fCountry").value;
+  $("fCountry").innerHTML = '<option value="">All countries</option>' + stats.countries.map(([c, n]) => '<option value="' + esc(c) + '">' + esc(cname(c)) + " (" + num(n) + ")</option>").join("");
+  $("fCountry").value = keep;
+  if (!stats.total && !stats.hidden) $("loadBox").hidden = false;
+}
+$("kpis").onclick = (e) => {
+  const b = e.target.closest("[data-k]"); if (!b) return; kpi = b.dataset.k;
+  $("fProfile").value = ["started", "published"].includes(kpi) ? kpi : ""; $("fQuality").value = kpi === "sure" ? "sure" : ""; $("fHas").value = kpi === "email" ? "email" : ""; $("fOut").value = kpi === "outreach" ? "contacted" : "";
+  $("kpis").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); page = 0; load();
+};
+const filters = () => ({ q: $("q").value.trim(), country: $("fCountry").value, profile: $("fProfile").value, quality: $("fQuality").value, has: $("fHas").value, outreach: $("fOut").value, sort, dir });
+
+async function load() {
+  const mine = ++seq, { data, error } = await sb.rpc("admin_wineries_list", { p: { ...filters(), limit: PAGE, offset: page * PAGE } });
+  if (mine !== seq) return;
+  if (error) { $("rows").innerHTML = '<tr><td class="empty" colspan="9">The wineries could not be loaded: ' + esc(error.message) + "</td></tr>"; return; }
+  total = data.total; $("count").textContent = num(total);
+  $("rows").innerHTML = data.rows.length ? data.rows.map((w) => '<tr data-id="' + esc(w.id) + '" tabindex="0"><td><span class="em">' + esc(w.name) + "</span>" + (w.quality === "check" ? '<span class="pill q-check">To check</span>' : "") + "</td>" +
+    "<td>" + esc(cname(w.country)) + '<span class="sub">' + esc([w.city, w.region].filter(Boolean).join(", ")) + "</span></td>" +
+    "<td>" + esc(w.place_name || "") + (w.place_km > 0 ? '<span class="sub">' + (w.place_km < 1 ? "under 1" : Math.round(w.place_km)) + " km away</span>" : "") + "</td>" +
+    '<td><span class="pill f-' + esc(w.profile) + '">' + esc(PROFILE[w.profile]) + '</span></td><td><span class="pill s-' + esc(w.outreach) + '">' + esc(OUT[w.outreach]) + "</span></td>" +
+    "<td>" + (w.website ? link(w.website) : "") + "</td><td>" + esc(w.email || "") + '<span class="sub">' + esc(w.phone || "") + "</span></td>" +
+    '<td class="mono">' + (w.lwin_wines ? num(w.lwin_wines) : "") + '</td><td class="mono">' + esc(day(w.updated_at)) + "</td></tr>").join("")
+    : '<tr><td class="empty" colspan="9">' + (stats && stats.total ? "No winery matches these filters." : "No wineries yet. Load the file above.") + "</td></tr>";
+  const a = total ? page * PAGE + 1 : 0, b = Math.min(total, (page + 1) * PAGE);
+  $("pageText").textContent = total ? num(a) + " to " + num(b) + " of " + num(total) : ""; $("prev").disabled = !page; $("next").disabled = b >= total;
+  document.querySelectorAll("th[data-sort]").forEach((th) => { if (th.dataset.sort === sort) th.setAttribute("aria-sort", dir === "asc" ? "ascending" : "descending"); else th.removeAttribute("aria-sort"); });
+}
+let wait; $("q").oninput = () => { clearTimeout(wait); wait = setTimeout(() => { page = 0; load(); }, 300); };
+["fCountry", "fProfile", "fQuality", "fHas", "fOut"].forEach((id) => { $(id).onchange = () => { page = 0; load(); }; });
+$("prev").onclick = () => { page--; load(); }; $("next").onclick = () => { page++; load(); }; $("refresh").onclick = all;
+document.querySelector("thead").onclick = (e) => { const th = e.target.closest("th[data-sort]"); if (!th) return; const k = th.dataset.sort; dir = k === sort ? (dir === "asc" ? "desc" : "asc") : ["lwin_wines", "updated_at", "profile", "outreach"].includes(k) ? "desc" : "asc"; sort = k; page = 0; load(); };
+
+// ---------- one winery
+const openRow = (e) => { if (e.target.closest("a")) return; const tr = e.target.closest("tr[data-id]"); if (tr) open(tr.dataset.id); };
+$("rows").onclick = openRow; $("rows").onkeydown = (e) => { if (e.key === "Enter") openRow(e); };
+async function open(id, note) {
+  const { data: w, error } = await sb.rpc("admin_winery_get", { p_id: id }); if (error || !w) return;
+  cur = w; armed = false; $("dTitle").textContent = w.name;
+  const f = [["Profile", PROFILE[w.profile] + (w.profile_at ? ", " + day(w.profile_at) : "")], ["Account", w.owner_email], ["Country", cname(w.country)], ["Region", w.region], ["Town", [w.postcode, w.city].filter(Boolean).join(" ")], ["Address", w.address],
+    ["Appellation", w.place_name && { h: '<a href="/#' + esc(encodeURIComponent(w.place_id)) + '" target="_blank" rel="noopener">' + esc(w.place_name) + "</a>" + (w.place_km > 0 ? " (" + (w.place_km < 1 ? "under 1" : Math.round(w.place_km)) + " km away)" : "") }],
+    ["Website", w.website && { h: link(w.website) }], ["Email", w.email], ["Phone", w.phone], ["Social", w.social && { h: link(w.social) }], ["Name in the LWIN list", w.lwin_name && w.lwin_name + " (" + num(w.lwin_wines) + " wines)"],
+    ["On the map", w.lat != null && { h: '<a href="https://www.openstreetmap.org/?mlat=' + w.lat + "&mlon=" + w.lon + "#map=16/" + w.lat + "/" + w.lon + '" target="_blank" rel="noopener">' + w.lat.toFixed(4) + ", " + w.lon.toFixed(4) + "</a>" }], ["Sources", (w.sources || []).join(", ")]];
+  $("facts").innerHTML = f.filter(([, v]) => v).map(([k, v]) => "<li><span>" + esc(k) + "</span><span>" + (v.h ?? esc(v)) + "</span></li>").join("");
+  const x = $("form").elements; x.outreach.value = w.outreach; x.quality.value = w.quality; x.notes.value = w.notes || "";
+  $("toCrm").textContent = w.contact_id ? "Open in Contacts" : "Add to Contacts"; $("hide").textContent = w.hidden ? "Put back on the list" : "Take off the list"; say("msg", note || "");
+  if (!$("dlg").open) $("dlg").showModal();
+}
+async function save(p, note) { const { error } = await sb.rpc("admin_winery_save", { p_id: cur.id, p }); if (error) { say("msg", "Not saved: " + error.message, true); return false; } await open(cur.id, note); all(); return true; }
+$("form").onsubmit = (e) => { e.preventDefault(); const x = $("form").elements; save({ outreach: x.outreach.value, quality: x.quality.value, notes: x.notes.value }, "Saved."); };
+$("toCrm").onclick = () => { if (cur.contact_id) location.href = "/admin/crm?c=" + encodeURIComponent(cur.contact_id); else save({ contact: true, country_name: cname(cur.country) }, "Added to Contacts."); };
+$("hide").onclick = () => { if (cur.hidden) return save({ hidden: false }, "Back on the list."); if (!armed) { armed = true; $("hide").textContent = "Click again to take it off"; return; } save({ hidden: true }, "Taken off the list. A new file does not bring it back."); };
+$("close").onclick = () => $("dlg").close(); $("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close(); });
+
+// ---------- the file with the list (pipeline/wineries.py), read here and sent in pieces of 1,000
+$("again").onclick = () => { $("loadText").textContent = "A newer file updates what the sources say. Profiles, notes and contacts stay as they are."; $("loadBox").hidden = false; $("pick").focus(); };
+$("pick").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0]; if (!f) return; $("pick").disabled = true;
+  try {
+    say("loadMsg", "Reading the file…");
+    const raw = /\.gz$/i.test(f.name) ? f.stream().pipeThrough(new DecompressionStream("gzip")) : f.stream(), d = JSON.parse(await new Response(raw).text());
+    if (!d || d.format !== "owa-wineries-1" || !Array.isArray(d.rows)) throw new Error("this is not a winery file");
+    $("bar").hidden = false; let done = 0;
+    for (let i = 0; i < d.rows.length; i += 1000) {
+      let err; for (let t = 0; t < 3; t++) { ({ error: err } = await sb.rpc("admin_wineries_import", { p_rows: d.rows.slice(i, i + 1000) })); if (!err) break; await new Promise((r) => setTimeout(r, 1500)); }
+      if (err) throw new Error(err.message + " (after " + num(done) + "). Choose the file again to go on");
+      done = Math.min(d.rows.length, i + 1000); $("bar").value = done / d.rows.length; say("loadMsg", num(done) + " of " + num(d.rows.length) + " wineries loaded. Keep this page open.");
+    }
+    say("loadMsg", "Done: " + num(d.rows.length) + " wineries loaded."); $("loadText").textContent = "The list is up to date."; await all();
+  } catch (e) { say("loadMsg", "Not finished: " + e.message + ".", true); }
+  $("bar").hidden = true; $("pick").disabled = false; $("file").value = "";
+};
+
+$("csv").onclick = async () => {
+  const cols = ["name", "country", "region", "city", "place_name", "profile", "outreach", "quality", "website", "email", "phone", "lwin_wines"], out = [cols.join(",")];
+  $("csv").disabled = true; $("csv").textContent = "Preparing…";
+  for (let o = 0; o < 150000; o += 1000) {
+    const { data, error } = await sb.rpc("admin_wineries_list", { p: { ...filters(), limit: 1000, offset: o } }); if (error) break;
+    // a cell that starts like a formula gets an apostrophe, so a spreadsheet shows it as text
+    data.rows.forEach((w) => out.push(cols.map((c) => { let v = String(w[c] ?? ""); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(",")));
+    if (data.rows.length < 1000) break;
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + out.join("\r\n")], { type: "text/csv" })); a.download = "wineries.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $("csv").disabled = false; $("csv").textContent = "Download CSV";
+};
+start();
+})();
+</script>
+</body>
+</html>
