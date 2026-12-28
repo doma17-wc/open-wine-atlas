@@ -73,6 +73,8 @@ const $ = (id) => document.getElementById(id), REDUCED = matchMedia("(prefers-re
 if (new URLSearchParams(location.search).get("embed") === "1") document.body.classList.add("embed");
 $("plots").innerHTML = PLOTS.map((p, i) => '<button class="plot" type="button" aria-pressed="false" data-i="' + i + '"><span class="no">' + (i + 1) + "</span><span><b>" + p.name + "</b><small>" + p.of + '</small><span class="more"><dl><dt>Climat</dt><dd>' + p.ha + " ha</dd><dt>Height</dt><dd>" + p.e[0] + " to " + p.e[1] + " m</dd><dt>Slope</dt><dd>" + p.s + "°, facing " + p.face + '</dd></dl><span class="wine"><i>' + p.wine + "</i>" + p.note + "</span></span></span></button>").join("");
 if (!window.maplibregl || !window.pmtiles) { $("map").innerHTML = '<p style="padding:24px">The map could not load. Check your connection and reload the page.</p>'; return; }
+const gl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+if (!gl) { $("map").innerHTML = '<p style="padding:24px">The map needs 3D graphics (WebGL), which are switched off in this browser. The vineyards and their figures are in the list.</p>'; return; }
 maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
 const DEM = "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp", ids = PLOTS.map((p) => p.id);
 const dem = { type: "raster-dem", tiles: [DEM], tileSize: 512, maxzoom: 14, encoding: "terrarium", attribution: '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>' };
