@@ -968,7 +968,7 @@ def main():
             n_rules += bool(m)
             g.update(m)
         if n_rules >= 5:
-            f.append(("Main grapes in the rules", esc(", ".join(f"{x} ({n})" for x, n in g.most_common(6))) + ' <span class="note">number of appellations that name the grape</span>'))
+            f.append(("Main grapes in the rules", esc(", ".join(f"{x} ({n})" for x, n in sorted(g.items(), key=lambda x: (-x[1], x[0]))[:6])) + ' <span class="note">number of appellations that name the grape</span>'))
         area = [(r, details.get(r[1], {}).get("area_ha")) for r in rows if r[3] in ("appellation", "subzone")]
         area = [(r, a) for r, a in area if a]
         if len(area) >= 3:

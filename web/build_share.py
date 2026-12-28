@@ -20,6 +20,7 @@ def build(page, write, esc, site, options):
             f'<p><label for="sm-code">Code for your page</label></p><textarea id="sm-code" class="code" readonly rows="7" spellcheck="false">{esc(code)}</textarea>'
             '<p><button type="button" class="cta" id="sm-copy">Copy the code</button> <a class="cta ghost" id="sm-save" download href="' + esc(first[1]) + '">Download the picture</a> <span id="sm-ok" role="status" class="note"></span></p>'
             '<p>Looking for an appellation? Open its page from <a href="/places/">all wine places</a> and choose “Use this map on your website” under the map.</p>'
+            '<h2>A map your visitors can move</h2><p>You want them to zoom, click and turn it in 3D, or to see several places at once? <a href="/map-for-your-website">Make an interactive map</a>.</p>'
             '<h2>What we ask</h2><ul class="key"><li>Keep the picture whole, with the line of sources at the bottom.</li>'
             "<li>Name Open Wine Atlas next to it. On a website, the code already does this with a link.</li>"
             "<li>Use it to inform or to teach, not to suggest that we recommend a wine, a school or a shop.</li></ul>"
@@ -40,7 +41,7 @@ def build(page, write, esc, site, options):
             "if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(ok,no);else no()}})();</script>")
     write("/share-a-map", page(TITLE, DESC, "/share-a-map", body, [{"@context": "https://schema.org", "@type": "WebPage", "name": TITLE, "description": DESC,
                                                                  "url": site + "/share-a-map", "inLanguage": "en", "isPartOf": {"@id": site + "/#website"}}]))
-    return [("/share-a-map", "monthly", "0.6")]
+    return [("/share-a-map", "monthly", "0.6"), ("/map-for-your-website", "monthly", "0.6")]
 
 
 def snippet(site, esc, name, m, p):
