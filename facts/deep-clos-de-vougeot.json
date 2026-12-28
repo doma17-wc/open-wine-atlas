@@ -1,0 +1,255 @@
+{
+ "slug": "deep-clos-de-vougeot",
+ "place": "Clos de Vougeot",
+ "atlas_id": "fr-inao-a162",
+ "made": "2026-12-28",
+ "hook": {
+  "text": "Why do nearly 80 owners share one wall?",
+  "answer": "The Cistercian monks of Cîteaux walled the Clos and remained the only owners until the French Revolution of 1789; 'Près de 80 propriétaires se partagent maintenant les 50 hectares du vignoble' (INAO cahier des charges, lien à l'origine).",
+  "sources": [
+   {
+    "name": "INAO cahier des charges Clos de Vougeot (version in national opposition procedure, CNAOC 10 Sept 2025; homologated by décret 2011-1332)",
+    "url": "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf"
+   }
+  ]
+ },
+ "topical": "No dated event this week; plan 'why' is the Burgundy study path (lesson 'Vougeot and Vosne-Romanée', study quiz on the clos and its wall). Kept, no event hook.",
+ "station": {
+  "name": "Dijon-Longvic",
+  "id": "21473001",
+  "height_m": 219,
+  "lat": 47.26778,
+  "lon": 5.08806,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf",
+  "note": "Values reused from facts/deep-morey-saint-denis.json (same Météo-France fiche)."
+ },
+ "comparison_station": {
+  "name": "Bordeaux-Mérignac",
+  "id": "33281001",
+  "height_m": 47,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_33281001.pdf",
+  "precip_mm": [
+   86.9,
+   66.9,
+   63.3,
+   75.6,
+   71.1,
+   70.4,
+   48.6,
+   56.7,
+   81.2,
+   83.3,
+   114.5,
+   106.4
+  ],
+  "precip_year": 924.9,
+  "sun_year": 2069.8
+ },
+ "monthly": {
+  "precip_mm": [
+   56.8,
+   42.9,
+   48.2,
+   57.5,
+   76.1,
+   65.8,
+   64.9,
+   62,
+   56.4,
+   73.6,
+   77.6,
+   61.6
+  ],
+  "precip_year_printed": 743.4,
+  "sun_h": [
+   60.8,
+   95.1,
+   159.8,
+   193.7,
+   215.5,
+   240.3,
+   256.9,
+   239.7,
+   190.9,
+   118,
+   66.5,
+   52.9
+  ],
+  "sun_year_printed": 1890.0,
+  "tm": [
+   2.7,
+   3.8,
+   7.5,
+   10.7,
+   14.6,
+   18.5,
+   20.8,
+   20.4,
+   16.4,
+   11.8,
+   6.5,
+   3.4
+  ],
+  "tx": [
+   5.6,
+   7.6,
+   12.5,
+   16.2,
+   20,
+   24.2,
+   26.7,
+   26.2,
+   21.7,
+   16.1,
+   9.7,
+   6.1
+  ],
+  "tn": [
+   -0.2,
+   0,
+   2.6,
+   5.2,
+   9.2,
+   12.8,
+   14.9,
+   14.6,
+   11,
+   7.6,
+   3.3,
+   0.7
+  ]
+ },
+ "derived": {
+  "precip_apr_oct_mm": {
+   "value": 456.3,
+   "shown": "456",
+   "how": "sum(precip_mm[3:10]) Dijon-Longvic"
+  },
+  "precip_year": {
+   "value": 743.4,
+   "shown": "743"
+  },
+  "bordeaux_year_shown": {
+   "value": 924.9,
+   "shown": "925"
+  },
+  "height_range_m": {
+   "value": 25,
+   "shown": "25",
+   "how": "265 - 240 (INAO altitude range); atlas terrain 266 - 241 = 25"
+  },
+  "area_shown": {
+   "value": 51.1,
+   "shown": "51",
+   "how": "round(51.1)"
+  },
+  "station_to_clos_km": {
+   "value": 14.43,
+   "how": "haversine, not shown"
+  }
+ },
+ "claims": [
+  {
+   "claim": "Area 51.1 ha (shown 51), one plot inside the wall, in the single commune of Vougeot",
+   "source": "Open Wine Atlas INAO geodata area_ha, plots 1; INAO CDC: aire limitée au territoire de la seule commune de Vougeot; 'les 50 hectares du vignoble'",
+   "url": [
+    "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)",
+    "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf"
+   ]
+  },
+  {
+   "claim": "16 km SSW of Dijon; 4 km north of Nuits-Saint-Georges",
+   "source": "Open Wine Atlas near_city ['Dijon',16,'SSW'], near_town ['Nuits-Saint-Georges',4.0,'N']",
+   "url": "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+  },
+  {
+   "claim": "Cîteaux abbey founded 1098; soon after its monks acquire plots in Vougeot; from the 13th century the greater part is enclosed by a continuous wall, today's Clos de Vougeot",
+   "source": "INAO product sheet (AOP Vougeot): 'Peu après sa création, en 1098, les moines acquièrent des parcelles à Vougeot. A partir du XIIIème siècle, la majeure partie est enclose d'un mur continu'",
+   "url": "https://www.inao.gouv.fr/node/1791/printable/pdf"
+  },
+  {
+   "claim": "The monks remain sole owners until the French Revolution of 1789",
+   "source": "INAO CDC: 'Les moines restent seuls propriétaires jusqu'à la révolution française de 1789.'",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf"
+  },
+  {
+   "claim": "Nearly 80 owners share it today",
+   "source": "INAO CDC: 'Près de 80 propriétaires se partagent maintenant les 50 hectares du vignoble'",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf"
+  },
+  {
+   "claim": "Altitude 240 to 265 m, at the foot of the slope (from the main road to the top of the Clos)",
+   "source": "INAO CDC: 'à une altitude comprise entre 240 mètres et 265 mètres', 'en situation de piémont'; Open Wine Atlas terrain e min 241 max 266; atlas note: from the upper slope down to the road",
+   "url": [
+    "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf",
+    "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+   ]
+  },
+  {
+   "claim": "Faces east (dominant aspect 100 degrees)",
+   "source": "Open Wine Atlas terrain asp 100",
+   "url": "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+  },
+  {
+   "claim": "Lower part on Bresse marls, upper part on a shallow Jurassic limestone slab; thin, well-drained soils on limestone",
+   "source": "INAO CDC: 'La partie basse du versant repose sur un substrat constitué par les « marnes de Bresse », alors que le haut du versant repose sur une dalle de calcaire jurassique peu profonde'; 'sols ... peu épais et bien drainants sur le substrat calcaire'",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf"
+  },
+  {
+   "claim": "Rain 456 mm April to October, 743 mm a year at Dijon-Longvic (219 m); Bordeaux-Mérignac 925 mm",
+   "source": "Météo-France 1991-2020 fiches 21473001 and 33281001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_21473001.pdf"
+  },
+  {
+   "claim": "Red still wine only; Pinot Noir principal; accessory Chardonnay, Pinot Blanc, Pinot Gris, total limited to 15% within each plot; minimum planting density 9,000 vines per ha",
+   "source": "INAO CDC III, V.1, V.2, VI.1; atlas grapes and min_planting_density 9000",
+   "url": [
+    "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf",
+    "web/data/details-fr.json (Open Wine Atlas, INAO geodata, source_date 2026-08-31)"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Who built the wall of the Clos?",
+   "options": [
+    "The Dukes of Burgundy",
+    "The monks of Cîteaux",
+    "Napoleon"
+   ],
+   "answer": "B The monks of Cîteaux",
+   "source": "https://www.inao.gouv.fr/node/1791/printable/pdf"
+  },
+  {
+   "q": "Until when were the monks the only owners?",
+   "options": [
+    "1789",
+    "1889",
+    "1937"
+   ],
+   "answer": "A 1789",
+   "source": "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf"
+  },
+  {
+   "q": "What lies under the lower part of the Clos?",
+   "options": [
+    "Jurassic limestone",
+    "Granite",
+    "Bresse marls"
+   ],
+   "answer": "C Bresse marls",
+   "source": "https://extranet.inao.gouv.fr/fichier/CDC-ClosdeVougeot-ou-ClosVougeot-250910-PNO.pdf"
+  }
+ ],
+ "dropped": [
+  "Yield 42 hl/ha (CDC draft text mixes old and proposed values; not shown)",
+  "Release date 30 June of the following year (draft, not shown)",
+  "1336 wall completion date often quoted (not in INAO texts; dropped)",
+  "Château and Confrérie des Chevaliers du Tastevin since 1944 (sourced in CDC but cut for time)",
+  "Production volume (CDC draft shows two values)"
+ ]
+}

@@ -821,8 +821,9 @@
    "series": "",
    "not_before": "2026-12-28",
    "why": "Burgundy study path: the walled grand cru of the Côte de Nuits, one wall and many owners",
-   "status": "planned",
-   "note": "Added 2026-12-21 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Dijon-Longvic Météo-France normals."
+   "status": "posted",
+   "note": "Added 2026-12-21 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Dijon-Longvic Météo-France normals.",
+   "slot": "2026-12-28T17:50+01:00"
   },
   {
    "slug": "deep-tavel",
@@ -873,6 +874,16 @@
    "why": "Burgundy study path (Beaujolais crus): the cru named after its windmill, Gamay on pink granite with manganese, the most age-worthy Beaujolais",
    "status": "planned",
    "note": "Added 2026-12-27 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Mâcon (see facts/deep-pouilly-fuisse.json) or Lyon-Bron. Soil claims need the INAO cahier or Inter Beaujolais."
+  },
+  {
+   "slug": "deep-asti",
+   "place": "Asti",
+   "atlas_id": "it-eupdo-PDO-IT-A1396",
+   "series": "",
+   "not_before": "2027-01-03",
+   "why": "Piedmont study path: Asti and Moscato d'Asti DOCG, Moscato Bianco, sweet and low in alcohol, sparkling by the tank method or frizzante",
+   "status": "planned",
+   "note": "Added 2026-12-28 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the disciplinare (Consorzio Asti DOCG / MASAF); Aeronautica Militare or ARPA Piemonte 1991-2020 normals (Torino or Cuneo-Levaldigi)."
   }
  ]
 }
