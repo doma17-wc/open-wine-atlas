@@ -1382,7 +1382,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "14a37a95e8";
+const DATA_V = "033522b4bf";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -4118,6 +4118,12 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
     html += '<div class="sec"><h3>' + t_("Grapes planted") + '</h3><div class="bars">' +
       d.grape_share.map(([n, pc]) => '<div class="bar"><span class="bl">' + esc(n) + '</span><span class="bt"><i style="width:' + Math.min(100, pc) + '%"></i></span><span class="num">' + fmtN(pc, 1) + "%</span></div>").join("") +
       "</div>" + (d.grape_share_note ? '<p class="note">' + esc(t_(d.grape_share_note)) + "</p>" : "") + "</div>";
+  }
+  // grapes named on the labels (United States: the LWIN list, no planted area by AVA exists)
+  if (d.label_grapes?.length) {
+    html += '<div class="sec"><h3>' + t_("Grapes on the labels") + '</h3><div class="bars">' +
+      d.label_grapes.map(([n, pc]) => '<div class="bar"><span class="bl">' + esc(n) + '</span><span class="bt"><i style="width:' + Math.min(100, pc) + '%"></i></span><span class="num">' + fmtN(pc, 0) + "%</span></div>").join("") +
+      '</div><p class="note">' + t_("Share of the {n} wines in the LWIN list that carry this appellation and name a grape. It is not the planted area.", { n: fmt(d.label_grapes_n) }) + "</p></div>";
   }
 
   // rules and traditional names in plain words (Switzerland: cantonal wine laws)

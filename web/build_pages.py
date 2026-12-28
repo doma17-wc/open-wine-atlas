@@ -642,6 +642,8 @@ def main():
         add("Premier grand cru", esc(d.get("pgc_rule", "")))
         add("Grapes planted", esc(", ".join(f"{g} {fmt_n(pc, 1)}%" for g, pc in d["grape_share"])) +
             (f' <span class="note">{esc(d["grape_share_note"])}</span>' if d.get("grape_share_note") else "") if d.get("grape_share") else "")
+        add("Grapes on the labels", esc(", ".join(f"{g} {round(pc)}%" for g, pc in d["label_grapes"])) +
+            f' <span class="note">of the {fmt_n(d["label_grapes_n"])} wines in the LWIN list that carry this appellation and name a grape, not the planted area</span>' if d.get("label_grapes") else "")
         add("Premiers crus", esc(", ".join(f"{n} ({fmt_n(ha, 1)} ha)" for n, ha, *_ in d["premiers_crus"])) if d.get("premiers_crus") else "")
         add("Known producers", esc(d.get("producers_note", "")))
         add("Vineyard zone", esc(d.get("zone", "")))
