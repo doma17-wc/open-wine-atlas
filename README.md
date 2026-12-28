@@ -70,6 +70,9 @@ wines in the LWIN list that name them, because no planted area by AVA is publish
 and lists the single vineyards that two producers or more name on their labels (LWIN). In California the map shows these fields and
 not the OpenStreetMap vineyards.
 
+`pipeline/us_notes_i18n.py` merges the translated AVA notes (`pipeline/lists/us_notes_i18n/<lang>.txt`) after checking every figure
+against the English note. Run it again when an English note changes.
+
 ```bash
 git clone --depth 1 https://github.com/UCDavisLibrary/ava raw/ava
 python pipeline/us_precise.py && python pipeline/us_notes.py && python pipeline/us_deep.py && python pipeline/records.py && python pipeline/study_build.py \
