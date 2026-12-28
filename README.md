@@ -65,7 +65,7 @@ outlines. The file is listed in `manifest.json` under `more`, because the first 
 written from the federal rule that set the AVA up, with the figures in the unit of the rule. The grapes are the share of the
 wines in the LWIN list that name them, because no planted area by AVA is published.
 
-`pipeline/us_deep.py` builds the Napa and Sonoma Deep Region and `web/data/ca-vines.pmtiles`, the 67,879 vineyard fields of the
+`pipeline/us_deep.py` builds the American Deep Regions (`REGIONS` there, `US_DEEP` in `web/index.src.html`) and `web/data/ca-vines.pmtiles`, the 67,879 vineyard fields of the
 2023 land use map of the State of California (DWR, Land IQ). It measures the planted vines of every Californian AVA on those fields
 and lists the single vineyards that two producers or more name on their labels (LWIN). In California the map shows these fields and
 not the OpenStreetMap vineyards.
