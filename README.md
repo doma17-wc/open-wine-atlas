@@ -65,7 +65,7 @@ outlines. The file is listed in `manifest.json` under `more`, because the first 
 written from the federal rule that set the AVA up, with the figures in the unit of the rule. The grapes are the share of the
 wines in the LWIN list that name them, because no planted area by AVA is published.
 
-`pipeline/us_deep.py` builds the Napa and Sonoma Deep Region and `web/data/ca-vines.pmtiles`, the 67,879 vineyard fields of the
+`pipeline/us_deep.py` builds the American Deep Regions (`REGIONS` there, `US_DEEP` in `web/index.src.html`) and `web/data/ca-vines.pmtiles`, the 67,879 vineyard fields of the
 2023 land use map of the State of California (DWR, Land IQ). It measures the planted vines of every Californian AVA on those fields
 and lists the single vineyards that two producers or more name on their labels (LWIN). In California the map shows these fields and
 not the OpenStreetMap vineyards.
@@ -163,6 +163,23 @@ SWISSIMAGE © swisstopo), whose licences allow reuse with the credit printed on 
 atlas' own dark land. Sentinel-2 cloudless is not used here because its licence excludes commercial reuse.
 The function reads `web/data` from its own bundle, so previews and production behave the same.
 Fonts: `api/fonts` (SIL OFL 1.1).
+
+## Maps with names, lessons and the sitemap
+
+`/maps/<key>/<name>-wine-map.png` is a map with names on it (1600 × 1200): a region with its districts in colours, the largest
+appellations, rivers and towns, or one appellation with its neighbours. The key is a place id, or a region of the tree with dots
+(`/maps/FR.bourgogne/burgundy-wine-map.png`). `api/story.mjs` draws it (`format=map`); the pages of countries, regions and
+appellations show it, and the sitemap lists it for image search.
+
+`web/build_learn.py` writes the lessons of the Study section as pages of their own (`/learn/`), and `/wine-quiz`. It publishes what
+the app shows without an account: the first lesson of every path, and every lesson from `ALL_FROM` (12 January 2027) on. **Build the
+site again on or after that day** and the other 55 lessons appear.
+
+`lastmod` in the sitemap is the day the text of a page last changed: `build_pages.py` compares each page with the one it replaces. A
+new menu or footer does not count as a change.
+
+`/share-a-map` (`web/build_share.py`) gives other websites the code for a map, with a plain credit link to its page. Every map on a
+place page links there with its own map in the hash.
 
 ## Reels, short links and selections
 
@@ -267,10 +284,13 @@ cadastral parcels (IGN) can be switched on from zoom 14.
   its region (`web/data/vintages.json`, 13 regions, 2005 to 2024).
 * Soil: texture, pH, stones and organic carbon from SoilGrids 2.0 (250 m model).
 * Rock: up to five points inside the outline read from the geological maps gathered by Macrostrat (state surveys at
-  about 1:100,000 in much of the US, BRGM 1:1,000,000 in France) and, in Switzerland, from GeoCover.
+  about 1:100,000 in much of the US), in Switzerland from GeoCover and in the wine areas of France from BRGM's
+  1:50,000 map, stored in `web/data/geol-fr.*` (`python3 pipeline/fr_geology.py`).
 * Reading the ground (`web/ground.js`): sun and shadow for any day and hour, with the shadows the hills cast and the
   hours of direct sun of the place; a cross-section through a place or between two clicks; the geological map (BRGM
-  1:50,000, GeoCover, Macrostrat); a 3D flight over the classified places of a region.
+  1:50,000, GeoCover, Macrostrat) with a key: every colour in view is read from the picture and named by the rock
+  mapped at the same spots, or, by default, drawn anew in fifteen rock types with one colour for the whole world
+  (`web/rocks.js`: the words of each map decide the type); a 3D flight over the classified places of a region.
 * The search reads a whole label ("Domaine Méo-Camuzet Clos de Vougeot Grand Cru 2019") when no single name holds every word.
 * Wikipedia summary when an article clearly matches the place.
 

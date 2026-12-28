@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wine map by Open Wine Atlas</title>
+<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="/maplibre-gl.css">
+<!-- The map that other websites show in a frame (made on /map-for-your-website).
+     It sets no cookie, counts nobody and loads no outside font or script: the host page answers for its visitors.
+     ?places=id,id  1 to 12 places   &theme=light   &view=3d   &wineries=1   &around=0 -->
+<style>
+:root { color-scheme: dark; --bg: #08090b; --panel: rgba(17,17,20,.94); --line: #3a3a42; --ink: #e6dccb; --muted: #a49c8f; --gold: #e7c06a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+[data-theme="light"] { color-scheme: light; --bg: #c9d3d6; --panel: rgba(250,247,240,.96); --line: #cfc5b4; --ink: #33291f; --muted: #675c4e; --gold: #855900; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-rows: 1fr auto; background: var(--bg); color: var(--ink); font: 400 14px/1.4 var(--sans); overflow: hidden; }
+#map { min-height: 0; position: relative; }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 14px; background: var(--panel); border-top: 1px solid var(--line); min-width: 0; }
+#what { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#what b { font: 600 17px/1.2 var(--serif); }
+#what span { color: var(--muted); margin-left: 8px; font-size: 13px; }
+footer a { flex: none; color: var(--gold); text-decoration: none; font-size: 13px; padding: 4px 0; }
+footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.msg { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; margin: 0; color: var(--ink); }
+.maplibregl-popup-content { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; box-shadow: none; font: 400 13px/1.4 var(--sans); }
+.maplibregl-popup-content b { font: 600 17px/1.2 var(--serif); display: block; }
+.maplibregl-popup-content small { color: var(--muted); display: block; font-size: 12.5px; }
+.maplibregl-popup-content a { color: var(--gold); display: inline-block; margin-top: 6px; }
+.maplibregl-popup-tip { display: none; }
+.maplibregl-ctrl-group { background: var(--panel) !important; border: 1px solid var(--line); box-shadow: none !important; }
+.maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
+html:not([data-theme="light"]) .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(.88); }
+.maplibregl-ctrl-attrib { font-size: 10.5px; }
+html:not([data-theme="light"]) .maplibregl-ctrl-attrib { background: rgba(17,17,20,.8); color: #b9b1a4; }
+html:not([data-theme="light"]) .maplibregl-ctrl-attrib a { color: #d8cfbf; }
+html:not([data-theme="light"]) .maplibregl-ctrl-attrib-button { filter: invert(.85); }
+@media (max-width: 420px) { #what span { display: none; } footer { padding: 8px 12px; } }
+</style>
+</head>
+<body>
+<main id="map" aria-label="Wine map"></main>
+<footer><div id="what"></div><a id="credit" href="https://www.openwineatlas.com/" target="_blank" rel="noopener">Open Wine Atlas ↗</a></footer>
+<script src="/vendor/maplibre-gl-5.24.0.js"></script>
+<script src="/vendor/pmtiles-4.5.0.js"></script>
+<script>
+(async () => {
+"use strict";
+const $ = (id) => document.getElementById(id), Q = new URLSearchParams(location.search);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const LIGHT = Q.get("theme") === "light", D3 = Q.get("view") === "3d", WINERIES = Q.get("wineries") === "1", AROUND = Q.get("around") !== "0";
+if (LIGHT) document.documentElement.dataset.theme = "light";
+const say = (t) => { $("map").innerHTML = '<p class="msg">' + esc(t) + "</p>"; };
+const SITE = "https://www.openwineatlas.com/", linkTo = (id) => SITE + "?utm_source=map-embed" + (id ? "#" + encodeURIComponent(id) : "");
+$("credit").href = linkTo("");
+
+// the colours of the atlas (INK in index.src.html)
+const P = LIGHT
+  ? { bg: "#c9d3d6", land: "#f1ebdf", river: "#86a9bf", border: "#b5ab9b", parchment: "#4a3c2e", gold: "#946400", copper: "#a4471f", vine: "#557d3f", halo: "rgba(246,242,234,.92)", winery: "#5b5047", shade: ["rgba(70,50,30,0.38)", "rgba(255,255,255,0.35)"] }
+  : { bg: "#08090b", land: "#151518", river: "#335a78", border: "#34343c", parchment: "#e6dccb", gold: "#e7c06a", copper: "#cf8f5f", vine: "#7f9b6f", halo: "rgba(11,11,13,.9)", winery: "#c9c2b6", shade: ["rgba(0,0,0,0.6)", "rgba(255,244,222,0.10)"] };
+const COUNTRY = { FR: "France", IT: "Italy", ES: "Spain", DE: "Germany", CH: "Switzerland", AT: "Austria", PT: "Portugal", GR: "Greece", HU: "Hungary", RO: "Romania", BG: "Bulgaria", HR: "Croatia", SI: "Slovenia", CZ: "Czechia", SK: "Slovakia", BE: "Belgium", CY: "Cyprus", NL: "Netherlands", GB: "United Kingdom", MT: "Malta", DK: "Denmark", LU: "Luxembourg", US: "United States", AU: "Australia", NZ: "New Zealand", ZA: "South Africa", CL: "Chile", AR: "Argentina", BR: "Brazil", UY: "Uruguay", CA: "Canada", MX: "Mexico", GE: "Georgia", MD: "Moldova", UA: "Ukraine", AM: "Armenia", TR: "Türkiye", IL: "Israel", LB: "Lebanon", RS: "Serbia", MK: "North Macedonia", ME: "Montenegro", BA: "Bosnia and Herzegovina", JP: "Japan", CN: "China", IN: "India" };
+const RANK = { grand_cru: "Grand cru", premier_cru: "Premier cru", docg: "DOCG", doca: "DOCa", pago: "Vino de Pago" };
+const sub = (r) => [RANK[r[4]], r[5], COUNTRY[r[2]]].filter(Boolean).join(" · ");
+
+let index, manifest;
+try { [index, manifest] = await Promise.all(["search", "manifest"].map((f) => fetch("/data/" + f + ".json").then((r) => { if (!r.ok) throw r; return r.json(); }))); }
+catch (e) { return say("The map could not load. Please reload the page."); }
+const byId = new Map(index.map((r) => [r[1], r]));
+const picks = [...new Set((Q.get("places") || "").split(","))].map((id) => byId.get(id.trim())).filter(Boolean).slice(0, 12);
+if (!picks.length) return say("This map has no place yet. Choose one on openwineatlas.com/map-for-your-website");
+const ids = picks.map((r) => r[1]);
+const one = picks.length === 1, names = picks.map((r) => r[0]).join(", ");
+$("what").innerHTML = "<b>" + esc(names) + "</b>" + (one ? "<span>" + esc(sub(picks[0])) + "</span>" : "");
+$("what").title = names;
+$("map").setAttribute("aria-label", "Wine map of " + names);
+document.title = names + " | Open Wine Atlas";
+$("credit").href = linkTo(one ? ids[0] : "");
+
+const gl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+if (!window.maplibregl || !window.pmtiles || !gl) return say(names + ". This browser cannot draw the map. Open it on openwineatlas.com");
+maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
+const file = (f) => "pmtiles://" + location.origin + "/data/" + f;
+
+// which detail files hold the chosen places: the French parcels, the German sites and the precise AVAs
+const hits = (a, b) => a && b && a[0] <= b[2] && a[2] >= b[0] && a[1] <= b[3] && a[3] >= b[1];
+const detail = manifest.files.filter((f) => /^(fr-|de-rlp)/.test(f.file) && picks.some((r) => r[1].startsWith(f.file.startsWith("de") ? "de-rlp" : "fr-inao") && hits(r[6], f.bounds))).map((f) => f.file);
+const US = picks.some((r) => r[2] === "US");
+if (US) detail.push("us-ava.pmtiles");
+const ZD = 10.5; // from here the parcels replace the general outline, as on the atlas
+
+const box = picks.reduce((a, r) => [Math.min(a[0], r[6][0]), Math.min(a[1], r[6][1]), Math.max(a[2], r[6][2]), Math.max(a[3], r[6][3])], [180, 90, -180, -90]);
+const bounds = [[box[0], box[1]], [box[2], box[3]]];
+const IN = ["in", ["get", "id"], ["literal", ids]], POINT = ["==", ["geometry-type"], "Point"];
+const rank = ["match", ["get", "rank"], ["grand_cru", "docg", "doca", "pago"], P.gold, "premier_cru", P.copper, P.parchment];
+const dem = { type: "raster-dem", tiles: ["https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"], tileSize: 512, maxzoom: 12, encoding: "terrarium", attribution: '<a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a>' };
+
+const sources = { base: { type: "vector", url: file("base.pmtiles"), attribution: '<a href="' + SITE + 'licences" target="_blank" rel="noopener">Sources of the outlines</a>' },
+  ov: { type: "vector", url: file("overview.pmtiles") }, dem, ...(D3 ? { dem3d: { ...dem } } : {}),
+  names: { type: "geojson", data: { type: "FeatureCollection", features: picks.map((r) => ({ type: "Feature", properties: { id: r[1], name: r[0], rank: r[4] }, geometry: { type: "Point", coordinates: [(r[6][0] + r[6][2]) / 2, (r[6][1] + r[6][3]) / 2] } })) } } };
+detail.forEach((f) => { sources[f] = { type: "vector", url: file(f) }; });
+if (WINERIES) sources.poi = { type: "vector", url: file("poi.pmtiles"), attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' };
+
+const layers = [{ id: "bg", type: "background", paint: { "background-color": P.bg } },
+  { id: "land", type: "fill", source: "base", "source-layer": "countries", paint: { "fill-color": P.land } },
+  { id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": P.shade[0], "hillshade-highlight-color": P.shade[1] } },
+  { id: "lakes", type: "fill", source: "base", "source-layer": "lakes", paint: { "fill-color": P.bg } },
+  { id: "rivers", type: "line", source: "base", "source-layer": "rivers", minzoom: 5, paint: { "line-color": P.river, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 10, 1.2, 14, 2] } },
+  { id: "borders", type: "line", source: "base", "source-layer": "countries", paint: { "line-color": P.border, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 10, 1.4] } }];
+if (AROUND) layers.push({ id: "around", type: "line", source: "ov", "source-layer": "appellations", filter: ["!", IN], paint: { "line-color": P.parchment, "line-opacity": 0.2, "line-width": 0.7 } });
+// one highlight for every source the place can come from; a wider dark line under the bright one keeps it readable on relief
+const mark = (id, src, layer, zoom) => layers.push(
+  { id: id + "-fill", type: "fill", source: src, "source-layer": layer, ...zoom, filter: IN, paint: { "fill-color": rank, "fill-opacity": 0.24 } },
+  { id: id + "-case", type: "line", source: src, "source-layer": layer, ...zoom, filter: IN, paint: { "line-color": P.halo, "line-width": 4 } },
+  { id: id + "-line", type: "line", source: src, "source-layer": layer, ...zoom, filter: IN, layout: { "line-join": "round" }, paint: { "line-color": rank, "line-width": 2 } });
+mark("ov", "ov", "appellations", {});
+if (US || picks.some((r) => r[2] === "FR")) ["ov-fill", "ov-case", "ov-line"].forEach((id) => { const l = layers.find((x) => x.id === id); l.filter = ["all", IN, ["any", ["all", ["!=", ["get", "src"], "inao"], ["!=", ["get", "country"], "US"]], ["<", ["zoom"], ZD]]]; });
+detail.forEach((f) => { mark(f + "a", f, f.startsWith("de") ? "grosslagen" : "appellations", { minzoom: f.startsWith("de") ? 8 : ZD }); mark(f + "c", f, "crus", { minzoom: f.startsWith("de") ? 8 : f.startsWith("us") ? ZD : 9 }); });
+if (WINERIES) layers.push({ id: "wineries", type: "circle", source: "poi", "source-layer": "wineries", minzoom: 9, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 2, 14, 5], "circle-color": P.winery, "circle-stroke-color": P.halo, "circle-stroke-width": 1 } });
+// a place is a dot as long as it would be under 16 pixels wide, so a map with several of them always shows where they are
+const dotTo = (r) => Math.log2(16 * 360 / (512 * Math.max(r[6][2] - r[6][0], r[6][3] - r[6][1], 1e-4)));
+sources.names.data.features.forEach((f, i) => { f.properties.dot = dotTo(picks[i]); });
+layers.push({ id: "dots", type: "circle", source: "names", paint: { "circle-opacity": ["step", ["zoom"], 1, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].flatMap((z) => [z, ["case", ["<", z, ["get", "dot"]], 1, 0]])], "circle-stroke-opacity": ["step", ["zoom"], 1, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].flatMap((z) => [z, ["case", ["<", z, ["get", "dot"]], 1, 0]])], "circle-radius": 5, "circle-color": rank, "circle-stroke-color": P.halo, "circle-stroke-width": 1.5 } },
+  { id: "pts", type: "circle", source: "ov", "source-layer": "appellations", filter: ["all", IN, POINT], paint: { "circle-radius": 7, "circle-color": rank, "circle-stroke-color": P.halo, "circle-stroke-width": 2 } },
+  { id: "labels", type: "symbol", source: "names", layout: { "text-field": ["get", "name"], "text-font": ["noto-medium"], "text-size": 13.5, "text-variable-anchor": one ? ["center"] : ["top", "bottom", "left", "right"], "text-radial-offset": 0.9, "text-max-width": 9, "text-padding": 2 }, paint: { "text-color": rank, "text-halo-color": P.halo, "text-halo-width": 1.8 } });
+
+const fit = { padding: { top: 44, bottom: 44, left: 36, right: 36 }, maxZoom: 14.5 };
+const map = new maplibregl.Map({ container: "map", style: { version: 8, glyphs: location.origin + "/fonts/{fontstack}/{range}.pbf", sources, layers },
+  bounds, fitBoundsOptions: fit, minZoom: 1, maxZoom: 16, maxPitch: 70, renderWorldCopies: false, attributionControl: false,
+  cooperativeGestures: true }); // the page around the map keeps scrolling: zoom with Ctrl or two fingers
+window.__map = map;
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+map.on("load", () => {
+  document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+  if (D3) { map.setTerrain({ source: "dem3d", exaggeration: 1.4 }); map.easeTo({ pitch: 55, duration: REDUCED ? 0 : 900 }); }
+});
+// the frame can change size (a phone turned round, a tab opened later): frame the places again until the visitor moves the map
+let touched = false;
+["dragstart", "wheel", "touchstart", "mousedown"].forEach((e) => map.on(e, () => { touched = true; }));
+map.on("resize", () => { if (!touched) map.fitBounds(bounds, { ...fit, pitch: map.getPitch(), duration: 0 }); });
+
+const HIT = () => map.getStyle().layers.map((l) => l.id).filter((id) => /-fill$|^pts$|^dots$|^wineries$/.test(id));
+map.on("mousemove", (e) => { map.getCanvas().style.cursor = map.queryRenderedFeatures(e.point, { layers: HIT() }).length ? "pointer" : ""; });
+map.on("click", (e) => {
+  const f = map.queryRenderedFeatures(e.point, { layers: HIT() });
+  const w = f.find((x) => x.layer.id === "wineries");
+  // of places inside one another, the smallest answers
+  const r = f.map((x) => byId.get(x.properties.id)).filter(Boolean).sort((a, b) => (a[6][2] - a[6][0]) * (a[6][3] - a[6][1]) - (b[6][2] - b[6][0]) * (b[6][3] - b[6][1]))[0];
+  if (!w && !r) return;
+  new maplibregl.Popup({ closeButton: false, maxWidth: "260px" }).setLngLat(e.lngLat)
+    .setHTML(w ? "<b>" + esc(w.properties.name) + "</b><small>Winery</small>" : "<b>" + esc(r[0]) + "</b><small>" + esc(sub(r)) + '</small><a href="' + esc(linkTo(r[1])) + '" target="_blank" rel="noopener">Open on the atlas</a>').addTo(map);
+});
+})();
+</script>
+</body>
+</html>

@@ -1,10 +1,10 @@
-"""Napa and Sonoma in depth, the planted vines of California and the single vineyards named on American labels.
+"""The American Deep Regions, the planted vines of California and the single vineyards named on American labels.
 
   - web/data/ca-vines.pmtiles   every vineyard field of California (67,879 fields, 2023), zoom 7 to 13
   - vine_area_ha                planted vines of each Californian AVA, measured on those fields
   - label_vineyards             single vineyards named on the labels by two producers or more, from the LWIN list
-  - rules                       what the names on a Napa or Sonoma label mean, in plain words
-  - tree.json                   the group "Napa and Sonoma" under California, the root of the Deep Region (index.src.html)
+  - rules                       what the names on the label mean, in plain words, for the AVAs of the Deep Regions
+  - tree.json                   one group per Deep Region (REGIONS), its root in index.src.html (US_DEEP there has the same keys)
 
 Runs on top of the published web/data, after us_precise.py and us_notes.py. Safe to rerun.
 
@@ -31,21 +31,54 @@ from us_precise import LIST, load_outlines, metric, polygons
 
 FIELDS = os.path.join(RAW, "us", "ca_dwr_vineyards_2023.geojsonl")
 DATA = os.path.join(ROOT, "web", "data")
-ROOTKEY = "g:US/CA/napa-and-sonoma"
 AC = 0.40468564
 SRC = "California DWR, 2023"
 NOTE = "Measured on the vineyard fields of the state's land use map. Very small vineyards can be missing."
 NOTE_CV = "Measured on the vineyard fields of the state's land use map, which also counts table and raisin grapes. Very small vineyards can be missing."
 VALLEY = {"Fresno", "Madera", "Merced", "Kern", "Tulare", "Kings", "Stanislaus", "San Joaquin"}
-KIDS = ["napa_valley", "northern_sonoma", "sonoma_coast", "sonoma_valley", "petaluma_gap", "rockpile", "pine_mountain_cloverdale_peak", "fountaingrove_district"]
-# the wide and best known AVAs stay open to everyone in the Deep Region; the others count as previews
-OPEN = {"napa_valley", "northern_sonoma", "sonoma_coast", "sonoma_valley", "russian_river_valley", "alexander_valley", "dry_creek_valley", "los_carneros",
-        "oakville", "rutherford", "stags_leap_district", "howell_mountain"}
+# group key, name, the AVAs at its top. An AVA that also lies in a wider one (North Coast, Central Coast) stays listed there
+# too and keeps that path; one that sat directly under California moves into the group.
+REGIONS = [
+    ("g:US/CA/napa-and-sonoma", "Napa and Sonoma", "napa_valley northern_sonoma sonoma_coast sonoma_valley petaluma_gap rockpile pine_mountain_cloverdale_peak fountaingrove_district"),
+    ("g:US/CA/central-coast-and-santa-cruz", "Central Coast and Santa Cruz", """paso_robles monterey santa_maria_valley santa_ynez_valley san_luis_obispo_coast santa_cruz_mountains san_francisco_bay
+        san_benito alisos_canyon carmel_valley gabilan_mountains san_antonio_valley york_mountain"""),
+    ("g:US/CA/mendocino-and-lake", "Mendocino and Lake", """mendocino mendocino_ridge clear_lake guenoc_valley long_valley-lake_county benmore_valley comptche eagle_peak_mendocino_county covelo dos_rios"""),
+    ("g:US/CA/lodi-and-sierra-foothills", "Lodi and the Sierra Foothills", """lodi clarksburg sierra_foothills madera dunnigan_hills tracy_hills river_junction paulsell_valley capay_valley winters_highlands
+        salado_creek diablo_grande squaw_valley_miramonte"""),
+    ("g:US/CA/southern-california", "Southern California", """south_coast malibu_coast cucamonga_valley sierra_pelona_valley leona_valley antelope_valley_of_the_california_high_desert tehachapi_mountains
+        palos_verdes_peninsula yucaipa_valley"""),
+]
+# the wide and best known AVAs stay open to everyone in the Deep Regions; the others count as previews
+OPEN = set("""napa_valley northern_sonoma sonoma_coast sonoma_valley russian_river_valley alexander_valley dry_creek_valley los_carneros oakville rutherford stags_leap_district howell_mountain
+    paso_robles monterey santa_maria_valley santa_ynez_valley san_luis_obispo_coast santa_cruz_mountains san_francisco_bay sta__rita_hills santa_lucia_highlands livermore_valley edna_valley
+    mendocino clear_lake anderson_valley lodi clarksburg sierra_foothills madera south_coast temecula_valley malibu_coast""".split())
 FED = [["The name of an AVA", "At least 85% of the grapes come from inside it (27 CFR 4.25)."],
        ["A grape name", "At least 75% of the wine is that grape (27 CFR 4.23)."],
        ["A vintage", "At least 95% of the grapes are from that year when the label names an AVA (27 CFR 4.27)."]]
-NAPA = ["Napa Valley on the label", "A wine that names a smaller AVA inside Napa County must also say Napa Valley (California Business and Professions Code, section 25240)."]
-SONOMA = ["Sonoma County on the label", "A wine that names an AVA lying entirely inside Sonoma County must also say Sonoma County (California Business and Professions Code, section 25242)."]
+BPC = "(California Business and Professions Code, section %s)."
+NAPA = ["Napa Valley on the label", "A wine that names a smaller AVA inside Napa County must also say Napa Valley " + BPC % 25240]
+SONOMA = ["Sonoma County on the label", "A wine that names an AVA lying entirely inside Sonoma County must also say Sonoma County " + BPC % 25246]
+PASO = ["Paso Robles on the label", "A wine that names a smaller AVA inside Paso Robles must also say Paso Robles " + BPC % 25244]
+LODI = ["Lodi on the label", "A wine that names a smaller AVA inside Lodi must also say Lodi " + BPC % 25245]
+MONTEREY = ["Monterey County on the label", "A wine that names an AVA lying entirely inside Monterey County must also say Monterey County " + BPC % 25247]
+MENDOCINO = ["Mendocino County on the label", "A wine that names an AVA lying entirely inside Mendocino County must also say Mendocino County " + BPC % 25248]
+
+
+def state_rule(k, d, name, inside):
+    """The conjunctive labelling rule of California for one AVA; names that already carry the word are exempt."""
+    if d["counties"] == ["Napa"] and name != "Napa Valley":
+        return [NAPA]
+    if d["counties"] == ["Sonoma"]:
+        return [SONOMA]
+    if "Paso Robles" in inside and "Paso Robles" not in name:
+        return [PASO]
+    if "Lodi" in inside:
+        return [LODI]
+    if d["counties"] == ["Monterey"] and "Monterey" not in name:
+        return [MONTEREY]
+    if d["counties"] == ["Mendocino"] and "Mendocino" not in name:
+        return [MENDOCINO]
+    return []
 
 # ---- single vineyards on the labels
 GR = ("Cabernet Sauvignon|Cabernet Franc|Cabernet|Merlot|Pinot Noir|Pinot Gris|Pinot Meunier|Pinot|Chardonnay|Syrah|Zinfandel|Sauvignon Blanc|Riesling|Viognier|"
@@ -141,33 +174,50 @@ def main():
             d["label_vineyards"] = lv[k]
     print(f"  single vineyards on the labels: {sum(1 for k in det if k in lv)} AVAs, {len({n for k in lv for n, _ in lv[k]})} names")
 
-    # ---- the Deep Region
+    # ---- the Deep Regions
     nodes = tree["nodes"]
-    kids = ["us-ava-" + k for k in KIDS]
-    seen, stack = set(), list(kids)
-    while stack:
-        x = stack.pop()
-        if x not in seen:
-            seen.add(x)
-            stack += [c for c in nodes.get(x, [0, 0, 0, []])[3]]
-    box = shapely.union_all([geo[k].envelope for k in seen]).bounds
-    # both groups list the same places; the path in the header stays California, North Coast, Napa Valley
-    tree.setdefault("main", {})
-    for k in kids:
-        if "g:US/CA" != k:
-            tree["main"][k] = "us-ava-north_coast"
-    nodes[ROOTKEY] = ["Napa and Sonoma", "subregion", [round(v, 4) for v in box], kids, len(seen)]
-    ca = nodes["g:US/CA"][3]
-    if ROOTKEY not in ca:
-        ca.insert(0, ROOTKEY)
-    for k in seen:
-        d = det[k]
-        d["deep_open"] = k[7:] in OPEN
-        if not d["deep_open"]:
-            del d["deep_open"]
-        inn = d["counties"] == ["Napa"]
-        d["rules"] = ([NAPA] if inn and k != "us-ava-napa_valley" else [SONOMA] if d["counties"] == ["Sonoma"] else []) + FED
-    print(f"  Napa and Sonoma: {len(seen)} AVAs")
+    main_ = tree.setdefault("main", {})
+    for d in det.values():
+        d.pop("deep_open", None)
+        d.pop("rules", None)
+    ca, taken = nodes["g:US/CA"][3], {}
+    for key, name, kids in REGIONS:
+        kids = ["us-ava-" + k for k in kids.split()]
+        parent = {}
+        for p, n in nodes.items():
+            if p.startswith("us-ava") and len(n) > 3:
+                for c in n[3]:
+                    parent.setdefault(c, p)
+        seen, stack = {}, [(k, ()) for k in kids]
+        while stack:
+            x, up = stack.pop()
+            if x not in det:
+                raise SystemExit("unknown AVA " + x)
+            if x not in seen:
+                seen[x] = up
+                stack += [(c, up + (have[x][0],)) for c in nodes.get(x, [0, 0, 0, []])[3]]
+        for x in seen:
+            if taken.setdefault(x, key) != key:
+                raise SystemExit(f"{x} sits in two Deep Regions")
+        for k in kids:
+            if k in parent:
+                main_[k] = parent[k]
+            else:
+                main_.pop(k, None)
+                if k in ca:
+                    ca.remove(k)
+        box = shapely.union_all([geo[k].envelope for k in seen]).bounds
+        nodes[key] = [name, "subregion", [round(v, 4) for v in box], kids, len(seen)]
+        for k, up in seen.items():
+            d = det[k]
+            if k[7:] in OPEN:
+                d["deep_open"] = True
+            d["rules"] = state_rule(k, d, have[k][0], up) + FED
+        print(f"  {name}: {len(seen)} AVAs, {sum(1 for k in seen if k[7:] in OPEN)} open")
+    keys = [r[0] for r in REGIONS]
+    nodes["g:US/CA"][3] = keys + [c for c in ca if c not in keys]
+    left = [c for c in nodes["g:US/CA"][3] if c.startswith("us-ava")]
+    print("  still directly under California:", ", ".join(c[7:] for c in left))
 
     more = [f for f in man.get("more", []) if f["file"] != "ca-vines.pmtiles"]
     man["more"] = more + [{"file": "ca-vines.pmtiles", "minzoom": 7, "maxzoom": 13, "bounds": [round(v, 4) for v in b], "label": "California"}]
