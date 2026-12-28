@@ -126,6 +126,8 @@ footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
 progress { width: 220px; accent-color: var(--gold); }
 .pager { display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
 button:disabled { opacity: .45; cursor: default; }
+.ask { border-top: 1px solid var(--line); padding: 14px 0; } .ask p { margin: 6px 0 0; } .ask .acts { margin-top: 10px; } .ask .good { color: #a9c79a; } .ask .warn { color: #dc9d6e; } .ask .new { display: grid; grid-template-columns: repeat(3, minmax(0, 170px)); gap: 10px; margin-top: 10px; }
+#askBox, #stateBox { padding: 18px; margin-bottom: 20px; } #askBox h2, #stateBox h2 { margin: 0 0 8px; } #stateBox { margin-top: 28px; } #stateBox .acts { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; } #stateBox label select { display: block; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -139,6 +141,7 @@ button:disabled { opacity: .45; cursor: default; }
   <main id="app" hidden>
     <nav class="tabs" aria-label="View"><a href="/admin/crm">Contacts</a><a href="/admin/crm?v=members">Members</a><a href="/admin/wineries" aria-current="page">Wineries</a></nav>
     <div class="kpis" id="kpis"></div>
+    <section class="card" id="askBox" hidden><h2>Requests from owners</h2><div id="asks"></div><p class="msg" id="askMsg" role="status"></p></section>
     <section class="card load" id="loadBox" hidden>
       <p id="loadText">The list is still empty. Choose the file with the wineries to fill it.</p>
       <button class="gold" id="pick" type="button">Choose the file</button><input id="file" type="file" accept=".gz,.json" hidden>
@@ -166,6 +169,8 @@ button:disabled { opacity: .45; cursor: default; }
     </table></div>
     <div class="pager"><span id="pageText"></span><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
     <p class="note">Profile says if the winery added its own page: no profile, started or published. "To check" marks entries that may be a wine bar, a shop or a warehouse. The appellation is the one the address lies in, or the nearest one within 15 km. Sources: Overture Maps Foundation, OpenStreetMap contributors, LWIN by Liv-ex. Emails come from public listings: write one by one and to the point, a mass mailing needs their consent first.</p>
+    <section class="card" id="stateBox" hidden><h2>The public page</h2><p class="note" style="margin-top:0">The list for visitors is at <a href="/wineries">/wineries</a>. While it is closed, only you see it.</p>
+      <div class="acts"><label>Visitors<select id="sOpen"><option value="0">Closed</option><option value="1">Open</option></select></label><label>Address, website and phone for<select id="sDetails"><option value="account">everyone with an account</option><option value="premium">Premium members only</option></select></label><button type="button" id="sSave">Save</button></div><p class="msg" id="sMsg" role="status"></p></section>
     <footer>Only the atlas owner sees this page.</footer>
   </main>
 </div>
@@ -179,6 +184,8 @@ button:disabled { opacity: .45; cursor: default; }
       <div class="fields">
         <label class="wide">Contact<select name="outreach"></select></label>
         <label class="wide">Is it a winery?<select name="quality"><option value="sure">Yes</option><option value="check">Still to check</option></select></label>
+        <label>Plan<select name="plan" disabled><option value="basic">Listed</option><option value="confirmed">Confirmed</option><option value="premium">Premium</option></select></label>
+        <label>Last day of the plan<input type="date" name="plan_until" disabled></label>
         <label class="wide">Notes<textarea name="notes" rows="6" maxlength="8000"></textarea></label>
       </div>
       <div class="acts"><button class="gold" type="submit">Save</button><button id="toCrm" type="button">Add to Contacts</button><span class="sp"></span><button id="hide" class="danger" type="button">Take off the list</button></div>
@@ -219,7 +226,23 @@ async function start() {
   $("form").elements.outreach.innerHTML = opts(OUT);
   show("app"); await all();
 }
-const all = async () => { await loadStats(); await load(); };
+const all = async () => { await loadStats(); await load(); await loadAsks(); };
+
+// ---------- requests from owners, and the switch of the public page
+let asks = [];
+async function loadAsks() {
+  const { data, error } = await sb.rpc("admin_winery_claims"); if (error) return;
+  asks = data.rows.filter((r) => r.status === "new"); $("askBox").hidden = !asks.length && !$("askMsg").textContent; $("stateBox").hidden = false; $("sOpen").value = data.state.open ? "1" : "0"; $("sDetails").value = data.state.details;
+  $("asks").innerHTML = asks.map((r, i) => '<div class="ask"><div><b>' + esc(r.winery_name) + "</b>" + (r.winery_id ? "" : ' <span class="tag check">Not on the list yet</span>') + "<div>" + esc([r.person, r.role].filter(Boolean).join(", ")) + " · " + esc(r.account) + "</div><div class=\"" + (r.match ? "good" : "warn") + '">' + (r.match ? "The account uses the winery's own address." : "The account does not use the winery's address. Write to " + esc(r.winery_email || r.website || "the winery") + " before you confirm.") + "</div>" + (r.message ? "<p>" + esc(r.message) + "</p>" : "") + "</div>" +
+    (r.winery_id ? "" : '<div class="new"><label>Country, two letters<input data-n="country" maxlength="2"></label><label>Latitude<input data-n="lat" inputmode="decimal"></label><label>Longitude<input data-n="lon" inputmode="decimal"></label></div>') + '<div class="acts"><button type="button" class="gold" data-ok="' + i + '">Confirm the owner</button><button type="button" data-no="' + i + '">Decline</button></div></div>').join("");
+}
+$("asks").onclick = async (e) => {
+  const b = e.target.closest("[data-ok], [data-no]"); if (!b) return; const ok = b.dataset.ok != null, r = asks[+(ok ? b.dataset.ok : b.dataset.no)], box = b.closest(".ask"), p = {};
+  if (ok && !r.winery_id) { box.querySelectorAll("[data-n]").forEach((x) => { p[x.dataset.n] = x.dataset.n === "country" ? x.value.trim().toUpperCase() : x.value.trim().replace(",", "."); }); if (!/^[A-Z]{2}$/.test(p.country) || !p.lat || !p.lon || isNaN(p.lat) || isNaN(p.lon)) return say("askMsg", "Fill in the country and the position first.", true); }
+  b.disabled = true; const { error } = await sb.rpc("admin_winery_claim_decide", { p_id: r.id, p_ok: ok, p }); if (error) { b.disabled = false; return say("askMsg", "Not done: " + error.message, true); }
+  say("askMsg", ok ? r.winery_name + " now belongs to " + r.account + ". Choose the plan in its entry and tell them by email." : "Declined."); await all();
+};
+$("sSave").onclick = async () => { const { error } = await sb.rpc("admin_winery_state", { p_open: $("sOpen").value === "1", p_details: $("sDetails").value }); say("sMsg", error ? "Not saved: " + error.message : "Saved.", !!error); };
 
 async function loadStats() {
   const { data, error } = await sb.rpc("admin_wineries_stats");
@@ -271,12 +294,12 @@ async function open(id, note) {
     ["Website", w.website && { h: link(w.website) }], ["Email", w.email], ["Phone", w.phone], ["Social", w.social && { h: link(w.social) }], ["Name in the LWIN list", w.lwin_name && w.lwin_name + " (" + num(w.lwin_wines) + " wines)"],
     ["On the map", w.lat != null && { h: '<a href="https://www.openstreetmap.org/?mlat=' + w.lat + "&mlon=" + w.lon + "#map=16/" + w.lat + "/" + w.lon + '" target="_blank" rel="noopener">' + w.lat.toFixed(4) + ", " + w.lon.toFixed(4) + "</a>" }], ["Sources", (w.sources || []).join(", ")]];
   $("facts").innerHTML = f.filter(([, v]) => v).map(([k, v]) => "<li><span>" + esc(k) + "</span><span>" + (v.h ?? esc(v)) + "</span></li>").join("");
-  const x = $("form").elements; x.outreach.value = w.outreach; x.quality.value = w.quality; x.notes.value = w.notes || "";
+  const x = $("form").elements; x.outreach.value = w.outreach; x.quality.value = w.quality; x.notes.value = w.notes || ""; x.plan.value = w.plan || "basic"; x.plan_until.value = w.plan_until || ""; x.plan.disabled = x.plan_until.disabled = !w.owner;
   $("toCrm").textContent = w.contact_id ? "Open in Contacts" : "Add to Contacts"; $("hide").textContent = w.hidden ? "Put back on the list" : "Take off the list"; say("msg", note || "");
   if (!$("dlg").open) $("dlg").showModal();
 }
 async function save(p, note) { const { error } = await sb.rpc("admin_winery_save", { p_id: cur.id, p }); if (error) { say("msg", "Not saved: " + error.message, true); return false; } await open(cur.id, note); all(); return true; }
-$("form").onsubmit = (e) => { e.preventDefault(); const x = $("form").elements; save({ outreach: x.outreach.value, quality: x.quality.value, notes: x.notes.value }, "Saved."); };
+$("form").onsubmit = async (e) => { e.preventDefault(); const x = $("form").elements; if (!x.plan.disabled && (x.plan.value !== cur.plan || (x.plan_until.value || null) !== (cur.plan_until || null))) { const { error } = await sb.rpc("admin_winery_plan", { p_id: cur.id, p_plan: x.plan.value, p_until: x.plan_until.value || null }); if (error) return say("msg", "Not saved: " + error.message, true); } save({ outreach: x.outreach.value, quality: x.quality.value, notes: x.notes.value }, "Saved."); };
 $("toCrm").onclick = () => { if (cur.contact_id) location.href = "/admin/crm?c=" + encodeURIComponent(cur.contact_id); else save({ contact: true, country_name: cname(cur.country) }, "Added to Contacts."); };
 $("hide").onclick = () => { if (cur.hidden) return save({ hidden: false }, "Back on the list."); if (!armed) { armed = true; $("hide").textContent = "Click again to take it off"; return; } save({ hidden: true }, "Taken off the list. A new file does not bring it back."); };
 $("close").onclick = () => $("dlg").close(); $("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close(); });

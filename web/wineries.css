@@ -1,0 +1,22 @@
+/* shared by /wineries and /my-winery */
+:root { --night: #0b0b0d; --panel: #131316; --line: #2a2a31; --line2: #57534a; --parchment: #e6dccb; --text2: #cfc6b6; --muted: #a0998c; --gold: #e7c06a; --on-gold: #17130b; --copper: #dc9d6e;
+  --f-display: "Cormorant Garamond", Georgia, serif; --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--night); color: var(--parchment); font: 400 16px/1.55 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--gold); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.top { display: flex; align-items: center; gap: 22px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.wordmark { font: 600 23px/1 var(--f-display); color: var(--parchment); text-decoration: none; margin-right: auto; white-space: nowrap; }
+.top nav { display: flex; gap: 20px; } .top nav a { color: var(--text2); text-decoration: none; font-size: 14.5px; padding: 8px 0; } .top nav a:hover, .top nav a[aria-current] { color: var(--parchment); }
+.btn { display: inline-block; font: 500 15px/1.2 var(--f-body); color: var(--on-gold); background: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 11px 16px; cursor: pointer; text-decoration: none; text-align: center; }
+.btn:hover { background: #f0cf83; } .btn[disabled] { opacity: .5; cursor: default; }
+.btn.ghost { background: none; color: var(--parchment); border-color: var(--line2); } .btn.ghost:hover { border-color: var(--parchment); }
+input, select, textarea { width: 100%; font: 400 16px/1.35 var(--f-body); color: var(--parchment); background: var(--panel); border: 1px solid var(--line2); border-radius: 8px; padding: 11px 13px; }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+h1, h2.name { font: 500 40px/1.06 var(--f-display); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font: 600 15px/1.35 var(--f-body); margin: 0 0 10px; }
+.muted { color: var(--muted); } .small { font-size: 14px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; color: var(--gold); white-space: nowrap; } .badge.premium { color: var(--copper); }
+.badge svg { width: 15px; height: 15px; flex: none; }
+.msg { color: var(--text2); } .msg.bad { color: #f0a08c; }

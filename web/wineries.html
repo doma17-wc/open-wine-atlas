@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wineries of the world on the map | Open Wine Atlas</title>
+<meta name="description" content="Find wineries by name, town or appellation and see where they lie on the wine map.">
+<link rel="canonical" href="https://www.openwineatlas.com/wineries">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/maplibre-gl.css">
+<link rel="stylesheet" href="/wineries.css">
+<style>
+html, body { height: 100%; }
+body { display: grid; grid-template-rows: auto auto minmax(0, 1fr); overflow: hidden; }
+.note { background: #2a2112; color: var(--parchment); padding: 9px 20px; font-size: 14px; }
+main { grid-row: 3; display: grid; grid-template-columns: 440px minmax(0, 1fr); min-height: 0; }
+#side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+#browse, #one { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.find { padding: 18px 20px 12px; display: grid; gap: 10px; }
+.find h1 { font-size: 34px; }
+.row2 { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.chk { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--text2); cursor: pointer; padding: 0 4px; } .chk input { width: 18px; height: 18px; accent-color: var(--gold); margin: 0; }
+#count { padding: 0 20px 10px; font-size: 14px; color: var(--muted); }
+#list { overflow: auto; flex: 1; margin: 0; padding: 0 12px 20px; list-style: none; scrollbar-color: var(--line2) transparent; }
+#list button.w { all: unset; box-sizing: border-box; width: 100%; display: block; cursor: pointer; padding: 11px 8px; border-top: 1px solid var(--line); }
+#list button.w:hover { background: var(--panel); } #list button.w:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+#list b { font-weight: 500; display: block; overflow-wrap: anywhere; } #list small { color: var(--muted); font-size: 14px; display: block; }
+#list .own { border: 1px solid var(--line2); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+#list .own button.w { border: 0; padding: 0; } #list .own img { width: 100%; height: 170px; object-fit: cover; display: block; background: var(--panel); }
+#list .own .t { padding: 12px 14px 14px; } #list .own b { font: 600 23px/1.15 var(--f-display); margin: 2px 0; } #list .own p { margin: 6px 0 0; font-size: 14.5px; color: var(--text2); }
+#more { margin: 14px 8px; width: calc(100% - 16px); }
+#one { overflow: auto; padding: 14px 20px 40px; display: block; scrollbar-color: var(--line2) transparent; }
+#back { all: unset; cursor: pointer; color: var(--text2); font-size: 14.5px; padding: 8px 0; margin-bottom: 10px; } #back:hover { color: var(--parchment); } #back:focus-visible { outline: 2px solid var(--gold); }
+#one h2:focus { outline: none; }
+#one .where { color: var(--text2); margin: 8px 0 0; }
+#one section { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
+.lead { font-size: 17px; margin: 18px 0 0; white-space: pre-line; }
+.facts { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 9px 14px; margin: 0; } .facts dt { color: var(--muted); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+.lock { border: 1px solid var(--line2); border-radius: 10px; padding: 18px; margin-top: 22px; background: var(--panel); } .lock p { margin: 0 0 14px; color: var(--text2); } .lock .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 18px; } .photos figure { margin: 0; } .photos figure:first-child { grid-column: 1 / -1; }
+.photos img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; display: block; background: var(--panel); } .photos figure:first-child img { height: 240px; } .photos figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.tour { padding: 0 0 16px; } .tour + .tour { border-top: 1px solid var(--line); padding-top: 16px; } .tour b { font-weight: 600; } .tour p { margin: 4px 0 8px; color: var(--text2); }
+.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#mapWrap { position: relative; min-width: 0; } #map { position: absolute; inset: 0; background: #08090b; }
+#noMap { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 30px; color: var(--text2); }
+#flip { display: none; }
+.maplibregl-ctrl-group { background: rgba(17,17,20,.94) !important; border: 1px solid #3a3a42; box-shadow: none !important; } .maplibregl-ctrl-group button + button { border-top: 1px solid #3a3a42 !important; } .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(.88); }
+.maplibregl-ctrl-attrib { background: rgba(17,17,20,.8) !important; color: #b9b1a4; font-size: 10.5px; } .maplibregl-ctrl-attrib a { color: #d8cfbf !important; } .maplibregl-ctrl-attrib-button { filter: invert(.85); }
+.maplibregl-popup-content { background: rgba(17,17,20,.96); color: var(--parchment); border: 1px solid #3a3a42; border-radius: 6px; padding: 6px 10px; box-shadow: none; font: 500 13.5px/1.35 var(--f-body); } .maplibregl-popup-tip { display: none; }
+@media (max-width: 860px) {
+  .top { gap: 14px; padding: 10px 16px; } .top nav { display: none; } .top .btn { padding: 9px 12px; font-size: 14px; } .wordmark { font-size: 21px; }
+  main { grid-template-columns: minmax(0, 1fr); } #side { border: 0; } #mapWrap, #side { grid-area: 1 / 1; } #side { z-index: 2; background: var(--night); } #mapWrap { z-index: 1; } body.onmap #mapWrap { z-index: 3; }
+  .find { padding: 14px 16px 10px; } .find h1 { font-size: 30px; } #count { padding: 0 16px 8px; } #list { padding: 0 8px 90px; } #one { padding: 10px 16px 100px; }
+  #flip { display: block; position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); background: var(--parchment); border-color: var(--parchment); }
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="wordmark" href="/">Open Wine Atlas</a><nav aria-label="Main"><a href="/">Map</a><a href="/wineries" aria-current="page">Wineries</a><a href="/forum">Forum</a><a href="/?account=1">My account</a></nav><a class="btn" href="/my-winery">Publish your vineyard</a></header>
+<div class="note" id="hiddenNote" hidden>Only you see this page. It is not open to visitors yet.</div>
+<main>
+  <div id="side">
+    <div id="browse">
+      <form class="find" id="find" role="search">
+        <h1>Wineries</h1>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, town or appellation" aria-label="Search by name, town or appellation">
+        <div class="row2"><select id="country" aria-label="Country"><option value="">All countries</option></select><label class="chk"><input type="checkbox" id="own">With their own page</label></div>
+      </form>
+      <div id="count" role="status"></div>
+      <ul id="list"></ul>
+    </div>
+    <article id="one" hidden></article>
+  </div>
+  <div id="mapWrap"><div id="map" aria-label="Map of wineries"></div><p id="noMap" hidden>This browser cannot draw the map. The list works without it.</p></div>
+  <button class="btn" id="flip" type="button">Map</button>
+</main>
+<script src="/config.js"></script>
+<script src="/vendor/maplibre-gl-5.24.0.js"></script>
+<script src="/vendor/pmtiles-4.5.0.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
+<script>
+(async () => {
+"use strict";
+const $ = (id) => document.getElementById(id), C = window.OWA_CONFIG, esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"), num = (n) => Number(n).toLocaleString("en-US");
+const sb = window.supabase && window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "owa.auth" } });
+const NAMES = (() => { try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) { return null; } })(), cname = (c) => { try { return NAMES ? NAMES.of(c) : c; } catch (e) { return c; } };
+const photo = (p) => C.supabaseUrl + "/storage/v1/object/public/wineries/" + p.split("/").map(encodeURIComponent).join("/");
+const url = (u) => /^https?:\/\//i.test(u || "") ? u : null, host = (u) => u.replace(/^https?:\/\/(www\.)?/i, "").replace(/[/?#].*$/, "");
+const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="currentColor"/><path d="M4.6 8.3l2.3 2.3 4.5-5" fill="none" stroke="#0b0b0d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const badge = (p) => p === "premium" || p === "confirmed" ? '<span class="badge ' + p + '" title="The atlas checked who runs this winery">' + TICK + (p === "premium" ? "Premium winery" : "Confirmed winery") + "</span>" : "";
+const rpc = async (n, a) => { if (!sb) throw new Error("no connection"); const { data, error } = await sb.rpc(n, a); if (error) throw error; return data; };
+const QS = new URLSearchParams(location.search);
+const PHONE = matchMedia("(max-width: 860px)");
+let map = null, rows = [], total = 0, turn = 0, byMap = false, moving = false, cur = null, tip = null;
+
+// ---------- the list
+const F = () => ({ q: $("q").value.trim(), country: $("country").value, own: $("own").checked });
+async function load(more) {
+  const t = ++turn, f = F(), p = { ...f, offset: more ? rows.length : 0 };
+  if (byMap && map && !f.q) { const b = map.getBounds(); p.box = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]; }
+  let d; try { d = await rpc("wineries_browse", { p }); } catch (e) { if (t === turn) { $("count").textContent = "The list could not load. Check your connection and try again."; } return; }
+  if (t !== turn) return;
+  if (!d.open) { $("count").textContent = "The list of wineries opens soon."; return; }
+  rows = more ? rows.concat(d.rows) : d.rows; total = d.total;
+  $("count").textContent = total ? num(total) + (total === 1 ? " winery" : " wineries") + (p.box ? " in this part of the map" : "") + (rows.some((r) => r.plan) ? ". Wineries with a paid page come first." : "") : "";
+  const card = (r) => {
+    const where = [r.place, cname(r.country)].filter(Boolean).join(", ");
+    return r.plan ? '<li class="own"><button type="button" class="w" data-id="' + esc(r.id) + '">' + (r.photo ? '<img loading="lazy" alt="" src="' + esc(photo(r.photo)) + '">' : "") + '<div class="t">' + badge(r.plan) + "<b>" + esc(r.name) + "</b><small>" + esc(where) + "</small>" + (r.line ? "<p>" + esc(r.line) + (r.line.length >= 160 ? "…" : "") + "</p>" : "") + "</div></button></li>"
+      : '<li><button type="button" class="w" data-id="' + esc(r.id) + '"><b>' + esc(r.name) + "</b><small>" + esc(where) + "</small></button></li>";
+  };
+  $("list").innerHTML = rows.length ? rows.map(card).join("") + (rows.length < total ? '<li><button type="button" class="btn ghost" id="more">Show more</button></li>' : "")
+    : '<li style="padding:10px 8px" class="muted">' + (f.q || f.own ? "No winery fits. Try the town, the appellation or another country." : "No wineries in this part of the map. Zoom out or move the map.") + "</li>";
+  if (!more) $("list").scrollTop = 0;
+  paintOwn();
+  // the name that was typed wins over the frame around everything found
+  const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), hit = f.q && rows[0] && plain(rows[0].name) === plain(f.q) ? rows[0] : null;
+  if (!more && hit) fit([hit.lon - 0.12, hit.lat - 0.08, hit.lon + 0.12, hit.lat + 0.08]);
+  else if (!more && !p.box && (f.q || f.country) && d.box) fit(d.box);
+}
+let wait; const soon = () => { clearTimeout(wait); wait = setTimeout(() => load(), 250); };
+$("find").onsubmit = (e) => { e.preventDefault(); load(); }; $("q").oninput = () => { if (!$("q").value.trim()) byMap = !!map && !$("country").value; soon(); };
+$("country").onchange = () => { byMap = false; load(); }; $("own").onchange = () => load();
+$("list").onclick = (e) => { if (e.target.id === "more") return load(true); const b = e.target.closest("[data-id]"); if (b) open(b.dataset.id); };
+
+// wineries with a page of their own stand out on the map, also the ones that joined after the dots were made
+const paintOwn = () => { if (map) map.getSource("own")?.setData({ type: "FeatureCollection", features: rows.filter((r) => r.plan).map((r) => ({ type: "Feature", properties: { id: r.id, name: r.name }, geometry: { type: "Point", coordinates: [r.lon, r.lat] } })) }); };
+const paintCur = () => { if (map) map.getSource("cur")?.setData(cur ? { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [cur.lon, cur.lat] } } : { type: "FeatureCollection", features: [] }); };
+
+// ---------- one winery
+async function open(id, quiet) {
+  let w; try { w = await rpc("winery_open", { p_id: id }); } catch (e) { w = undefined; }
+  if (w === undefined || w === null || !w.open) { $("count").textContent = w === null ? "This winery is no longer on the list." : "This winery could not load. Try again."; return; }
+  cur = w; const g = w.page || {}, own = w.plan !== "basic";
+  const link = (u, t, what) => url(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener nofollow" data-count="' + what + '">' + esc(t || host(u)) + "</a>" : "";
+  let h = '<button type="button" id="back">← All wineries</button>' + (own ? "<div>" + badge(w.plan) + "</div>" : "") + '<h2 class="name" tabindex="-1">' + esc(w.name) + '</h2><p class="where">' +
+    (w.place ? (w.place_km > 0 ? "Near " : "") + '<a href="/#' + encodeURIComponent(w.place_id) + '">' + esc(w.place) + "</a>, " : "") + esc(cname(w.country)) + "</p>";
+  if ((g.photos || []).length) h += '<div class="photos">' + g.photos.map((p) => '<figure><img loading="lazy" src="' + esc(photo(p.path)) + '" alt="' + esc(p.text) + '">' + (p.text ? "<figcaption>" + esc(p.text) + "</figcaption>" : "") + "</figure>").join("") + "</div>";
+  if (g.about) h += '<p class="lead">' + esc(g.about) + "</p>";
+  if ((g.tours || []).length) h += "<section><h3>Visits and tastings</h3>" + g.tours.map((t) => '<div class="tour"><b>' + esc(t.name) + "</b>" + '<div class="small muted">' + esc([t.length, t.languages, t.price].filter(Boolean).join(" · ")) + "</div>" + (t.about ? "<p>" + esc(t.about) + "</p>" : "") + (url(t.url) ? '<a class="btn" href="' + esc(t.url) + '" target="_blank" rel="noopener nofollow" data-count="tour">Book at the winery</a>' : "") + "</div>").join("") + "</section>";
+  if (w.locked) {
+    const has = [w.has.address && "address", w.has.website && "website", w.has.phone && "phone number", w.has.social && "social media"].filter(Boolean), what = has.length ? has.join(", ").replace(/, ([^,]*)$/, " and $1") : "";
+    h += '<div class="lock">' + (w.locked === "limit" ? "<h3>That is a lot of wineries for one day</h3><p>You can open more details tomorrow.</p>"
+      : what ? "<h3>" + esc(what[0].toUpperCase() + what.slice(1)) + "</h3><p>" + (w.locked === "account" ? "Members of the atlas see how to reach this winery." : "Atlas Premium shows how to reach this winery.") + '</p><div class="btns">' + (w.locked === "account" ? '<a class="btn" href="/?account=1">Sign in or join</a>' : '<a class="btn" href="/premium?from=wineries">See Premium</a>') + "</div>"
+      : "<p style='margin:0'>We only know where this winery is.</p>") + "</div>";
+  } else {
+    const f = [["Address", esc([w.address, [w.postcode, w.city].filter(Boolean).join(" ")].filter(Boolean).join(", "))], ["Website", link(w.website, "", "website")], ["Phone", w.phone && '<a href="tel:' + esc(w.phone.replace(/[^+\d]/g, "")) + '" data-count="phone">' + esc(w.phone) + "</a>"], ["Social", link(w.social, "", "link")], ["Visits", g.visits && esc(g.visits)]].filter((x) => x[1]);
+    if (f.length) h += '<section><h3>Find the winery</h3><dl class="facts">' + f.map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>").join("") + "</dl></section>";
+  }
+  if ((g.wines || []).length) h += '<section><h3>Wines</h3><ul class="plain">' + g.wines.map((x) => "<li>" + esc(x.name) + (x.about ? '<div class="small muted">' + esc(x.about) + "</div>" : "") + "</li>").join("") + "</ul></section>";
+  if ((g.links || []).length) h += '<section><h3>Links</h3><ul class="plain">' + g.links.map((x) => "<li>" + link(x.url, x.name, "link") + "</li>").join("") + "</ul></section>";
+  h += '<section class="small muted">' + (w.kept ? "Kept by the winery itself." : "From " + esc((w.sources || []).map((s) => s === "Overture" ? "Overture Maps" : s).join(", ")) + ". Not checked by the winery.") +
+    ' <a href="mailto:hello@openwineatlas.com?subject=' + encodeURIComponent("Winery " + w.name + " (" + w.id + ")") + '">Tell us if something is wrong</a></section>';
+  $("one").innerHTML = h; $("browse").hidden = true; $("one").hidden = false; $("one").scrollTop = 0; document.body.classList.remove("onmap"); $("flip").textContent = "Map";
+  document.title = w.name + " | Open Wine Atlas";
+  if (!quiet) history.pushState({ w: id }, "", "/wineries?w=" + encodeURIComponent(id));
+  $("one").querySelector("h2").focus({ preventScroll: true });
+  if (map) { paintCur(); moving = true; const near = map.getBounds().contains([w.lon, w.lat]) && map.getZoom() > 8.5; map.easeTo({ center: [w.lon, w.lat], zoom: near ? map.getZoom() : 11.5, duration: CALM ? 0 : 900 }); }
+}
+function closeOne(push) { cur = null; $("one").hidden = true; $("browse").hidden = false; document.title = "Wineries of the world on the map | Open Wine Atlas"; paintCur(); if (push) history.pushState({}, "", "/wineries"); if (!rows.length) load(); }
+$("one").onclick = (e) => { if (e.target.id === "back") return closeOne(true); const a = e.target.closest("[data-count]"); if (a && cur) rpc("winery_count", { p_id: cur.id, p_what: a.dataset.count }).catch(() => {}); };
+addEventListener("popstate", () => { const id = new URLSearchParams(location.search).get("w"); if (id) open(id, true); else closeOne(false); });
+
+// ---------- the map
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fit(b) { if (!map) return; moving = true; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 50, maxZoom: 12, duration: CALM ? 0 : 900 }); }
+function drawMap() {
+  const gl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+  if (!window.maplibregl || !window.pmtiles || !gl) { $("noMap").hidden = false; return; }
+  maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
+  const file = (f) => "pmtiles://" + location.origin + "/data/" + f, P = { bg: "#08090b", land: "#151518", river: "#335a78", border: "#3c3c45", parchment: "#e6dccb", gold: "#e7c06a", halo: "rgba(11,11,13,.9)" };
+  map = new maplibregl.Map({ container: "map", center: [12, 42], zoom: PHONE.matches ? 2.6 : 3.4, minZoom: 1, maxZoom: 16, renderWorldCopies: false, attributionControl: false, dragRotate: false, pitchWithRotate: false,
+    style: { version: 8, glyphs: location.origin + "/fonts/{fontstack}/{range}.pbf",
+      sources: { base: { type: "vector", url: file("base.pmtiles") }, ov: { type: "vector", url: file("overview.pmtiles"), attribution: '<a href="/licences">Sources of the outlines</a>' },
+        dem: { type: "raster-dem", tiles: ["https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"], tileSize: 512, maxzoom: 12, encoding: "terrarium", attribution: '<a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a>' },
+        win: { type: "vector", url: file("wineries.pmtiles"), attribution: '© <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>' },
+        own: { type: "geojson", data: { type: "FeatureCollection", features: [] } }, cur: { type: "geojson", data: { type: "FeatureCollection", features: [] } } },
+      layers: [{ id: "bg", type: "background", paint: { "background-color": P.bg } }, { id: "land", type: "fill", source: "base", "source-layer": "countries", paint: { "fill-color": P.land } },
+        { id: "relief", type: "hillshade", source: "dem", minzoom: 5, paint: { "hillshade-exaggeration": 0.4, "hillshade-shadow-color": "rgba(0,0,0,.6)", "hillshade-highlight-color": "rgba(255,244,222,.1)" } },
+        { id: "lakes", type: "fill", source: "base", "source-layer": "lakes", paint: { "fill-color": P.bg } }, { id: "rivers", type: "line", source: "base", "source-layer": "rivers", minzoom: 5, paint: { "line-color": P.river, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 14, 2] } },
+        { id: "borders", type: "line", source: "base", "source-layer": "countries", paint: { "line-color": P.border, "line-width": 0.8 } },
+        { id: "apps", type: "line", source: "ov", "source-layer": "appellations", minzoom: 6, paint: { "line-color": P.parchment, "line-opacity": 0.28, "line-width": 0.8 } },
+        ...["wineries", "osm"].map((l) => ({ id: "dots-" + l, type: "circle", source: "win", "source-layer": l, paint: { "circle-color": P.gold, "circle-opacity": ["interpolate", ["linear"], ["zoom"], 2, 0.7, 9, 0.9], "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, 1.1, 6, 1.7, 9, 3, 14, 6], "circle-stroke-color": P.halo, "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 8, 0, 10, 1] } })),
+        ...["wineries", "osm"].map((l) => ({ id: "names-" + l, type: "symbol", source: "win", "source-layer": l, minzoom: 11, layout: { "text-field": ["get", "name"], "text-font": ["noto-regular"], "text-size": 12, "text-variable-anchor": ["top", "bottom", "left", "right"], "text-radial-offset": 0.7, "text-max-width": 9, "text-padding": 3 }, paint: { "text-color": P.parchment, "text-halo-color": P.halo, "text-halo-width": 1.5 } })),
+        { id: "own", type: "circle", source: "own", paint: { "circle-radius": 7, "circle-color": "#dc9d6e", "circle-stroke-color": P.halo, "circle-stroke-width": 2 } },
+        { id: "cur", type: "circle", source: "cur", paint: { "circle-radius": 9, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": P.parchment, "circle-stroke-width": 2.5 } }] } });
+  map.on("load", () => { paintOwn(); paintCur(); });
+  window.__map = map; window.addEventListener("resize", () => map.resize());
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right"); map.addControl(new maplibregl.AttributionControl({ compact: PHONE.matches }), "bottom-right"); if (PHONE.matches) map.on("load", () => document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show")); map.touchZoomRotate.disableRotation();
+  const at = (p) => map.queryRenderedFeatures([[p.x - 7, p.y - 7], [p.x + 7, p.y + 7]], { layers: ["own", "dots-wineries", "dots-osm"] }).map((f) => { const q = map.project(f.geometry.coordinates); return { f, d: (q.x - p.x) ** 2 + (q.y - p.y) ** 2 }; }).sort((a, b) => a.d - b.d)[0]?.f;
+  tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10, maxWidth: "260px" });
+  map.on("mousemove", (e) => { const f = map.getZoom() > 6 && at(e.point); map.getCanvas().style.cursor = f ? "pointer" : ""; if (f) tip.setLngLat(f.geometry.coordinates).setText(f.properties.name).addTo(map); else tip.remove(); });
+  map.on("click", (e) => { const f = at(e.point); if (!f) return; if (map.getZoom() < 7) { map.easeTo({ center: e.lngLat, zoom: 8.5 }); return; } tip.remove(); open(f.properties.id); });
+  // moving the map by hand shows what lies in it; a search or a chosen country keeps its own list
+  map.on("moveend", () => { if (moving) { moving = false; return; } if (cur || F().q) return; byMap = true; soon(); });
+}
+$("flip").onclick = () => { const m = document.body.classList.toggle("onmap"); $("flip").textContent = m ? "List" : "Map"; if (m && map) map.resize(); };
+
+let st; try { st = await rpc("wineries_start"); } catch (e) { drawMap(); $("count").textContent = "The list could not load. Check your connection and reload the page."; return; }
+if (!st.open) { $("count").textContent = "The list of wineries opens soon."; $("find").querySelectorAll("input, select").forEach((x) => { x.disabled = true; }); $("flip").hidden = true; return; }
+drawMap();
+$("hiddenNote").hidden = !st.hidden;
+$("country").innerHTML += st.countries.map(([c, n]) => [c, n, cname(c)]).sort((a, b) => a[2].localeCompare(b[2])).map(([c, n, l]) => '<option value="' + esc(c) + '">' + esc(l) + " (" + num(n) + ")</option>").join("");
+if (QS.get("country")) $("country").value = QS.get("country"); if (QS.get("q")) $("q").value = QS.get("q");
+if (QS.get("w")) open(QS.get("w"), true); else load();
+})();
+</script>
+</body>
+</html>

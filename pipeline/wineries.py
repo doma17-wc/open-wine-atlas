@@ -6,13 +6,14 @@ Sources, all open:
   LWIN by Liv-ex (CC BY 4.0), to recognise producers by name                        web/data/producers.json
 The atlas place of a winery is worked out from the outlines on the map (web/data/overview.pmtiles).
 
-Output: build/wineries.json.gz. It holds emails and phone numbers of small businesses, so it is NOT published and not
+Output: web/data/wineries.pmtiles, the dots of the public page: id, name and position of the very likely wineries.
+Output: build/wineries.json.gz, everything. It holds emails and phone numbers of small businesses, so it is NOT published and not
 committed: the owner loads it on the admin page.
 
 raw/overture is made from the monthly release, s3://overturemaps-us-west-2/release/<date>/theme=places/type=place/, keeping
 the rows whose taxonomy names a winery.
 """
-import collections, glob, gzip, json, math, os, re, sys, unicodedata
+import collections, glob, gzip, json, math, os, re, subprocess, sys, tempfile, unicodedata
 from urllib.parse import urlsplit
 
 import mapbox_vector_tile
@@ -26,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "web", "data")
 RAW = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "raw", "overture")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "build", "wineries.json.gz")
+TILES = os.path.join(DATA, "wineries.pmtiles")
 KM = 15          # an atlas place further away than this is not named
 
 WINE = re.compile(r"\bwin(e|es|ery|eries|egrowers?|emakers?)\b|vineyard|winery|winer[iy]|\bcellars?\b|\bvi[nñ](o|os|a|as|i|ho|hos|edo|edos|hedo|hedos|icola|icolas|iteri|yards?)?\b|viticult|vitivinic|vinicol|vigne|vigno|\bvitic"
@@ -153,7 +155,7 @@ def main():
             drop["closed"] += 1
             continue
         w = [x for x in r["websites"] or [] if re.match(r"https?://", x)]
-        rows.append(dict(id="ov:" + r["id"], name=name, cc=cc, region=clean(a.get("region"), 120), city=clean(a.get("locality"), 160), address=clean(a.get("freeform"), 300), postcode=clean(a.get("postcode"), 40),
+        rows.append(dict(id="w" + r["id"].replace("-", "")[:12], name=name, cc=cc, region=clean(a.get("region"), 120), city=clean(a.get("locality"), 160), address=clean(a.get("freeform"), 300), postcode=clean(a.get("postcode"), 40),
                          lat=round(r["bbox"]["ymin"], 6), lon=round(r["bbox"]["xmin"], 6), web=next((x for x in w if domain(x)), None), email=clean((r["emails"] or [None])[0], 254), phone=clean((r["phones"] or [None])[0], 60),
                          social=(r["socials"] or [None])[0] or next((x for x in w if not domain(x)), None), conf=r["confidence"] or 0, src={"Overture"}))
     n_ov = len(rows)
@@ -162,7 +164,7 @@ def main():
         if p["id"] in seen or g["type"] != "Point":
             continue
         seen.add(p["id"])
-        rows.append(dict(id="osm:" + p["id"].split("-osm-")[-1], name=title(p["name"]), cc=p["country"], region=None, city=None, address=None, postcode=None, lat=round(g["coordinates"][1], 6), lon=round(g["coordinates"][0], 6),
+        rows.append(dict(id=p["id"].split("-osm-")[-1], name=title(p["name"]), cc=p["country"], region=None, city=None, address=None, postcode=None, lat=round(g["coordinates"][1], 6), lon=round(g["coordinates"][0], 6),
                          web=clean(p.get("web"), 300) if domain(p.get("web")) else None, email=None, phone=None, social=None, conf=1, src={"OpenStreetMap"}))
     print("Overture", n_ov, "OpenStreetMap", len(seen), dict(drop))
 
@@ -173,16 +175,18 @@ def main():
     for r in rows:
         r["key"], r["dom"] = key(r["name"]), domain(r["web"])
         hit = None
-        for k, far in ((("n", r["cc"], r["key"]), 4), (("d", r["cc"], r["dom"]), 4)):
+        # a name of two words or more ("Markus Molitor") is the same house up to 15 km away, and up to 60 km with the same website
+        for k, far in ((("n", r["cc"], r["key"]), 15 if " " in r["key"] else 4), (("d", r["cc"], r["dom"]), 4)):
             if not k[2]:
                 continue
-            hit = next((o for o in by[k] if km((o["lon"], o["lat"]), (r["lon"], r["lat"])) <= far), None)
+            hit = next((o for o in by[k] if km((o["lon"], o["lat"]), (r["lon"], r["lat"])) <= (60 if r["dom"] and r["dom"] == o["dom"] and r["key"] == o["key"] else far)), None)
             if hit:
                 break
         if hit:
             hit["src"] |= r["src"]
-            for k in ("web", "email", "phone", "address", "postcode", "city", "region", "social"):
-                hit[k] = hit[k] or r[k]
+            if r["src"] == {"Overture"}:   # OpenStreetMap (ODbL) stays a layer of its own: a match is noted, its content is not mixed in
+                for k in ("web", "email", "phone", "address", "postcode", "city", "region", "social"):
+                    hit[k] = hit[k] or r[k]
             continue
         kept.append(r)
         by[("n", r["cc"], r["key"])].append(r)
@@ -198,7 +202,11 @@ def main():
         if len(r["key"]) < 4 or (d is None and not wine and not bodega):
             l = (0, None)
         osm = "OpenStreetMap" in r["src"]
-        sure = osm or (bool(l[1]) and not other) or (not other and r["conf"] >= 0.6 and ((wine and (d is not None or r["conf"] >= 0.77)) or (bodega and d is not None)))
+        # measured on 28 Dec 2026 against the share also known to OpenStreetMap or LWIN: with a wine word in the name the share is
+        # the same from 0.45 to 0.9 (15 to 18%); without one it only gets as good (35%) above 0.9
+        near = d is not None
+        sure = osm or (bool(l[1]) and not other) or (not other and ((wine and r["conf"] >= (0.45 if near else 0.77)) or (bodega and near and r["conf"] >= 0.6)
+                                                                    or (near and r["conf"] >= 0.9)))
         # "bodega" is also a warehouse or a corner shop, and the category is given by people: with nothing that speaks for wine, leave it out
         if not sure and ((not wine and d is None) or r["conf"] < 0.35 or (other and not wine)):
             gone += 1
@@ -216,6 +224,20 @@ def main():
     with gzip.open(OUT, "wt", encoding="utf-8", compresslevel=9) as f:
         json.dump({"format": "owa-wineries-1", "rows": out}, f, ensure_ascii=False, separators=(",", ":"))
     print(OUT, round(os.path.getsize(OUT) / 1e6, 1), "MB")
+    # the dots of the public page (/wineries): name and position only, never a contact
+    # Two layers, because OpenStreetMap is under ODbL: "wineries" from Overture, "osm" what only OpenStreetMap knows.
+    with tempfile.TemporaryDirectory() as tmp:
+        lay = []
+        for name, own in (("wineries", False), ("osm", True)):
+            path = os.path.join(tmp, name + ".geojsonl")
+            with open(path, "w", encoding="utf-8") as f:
+                for r in out:
+                    if r[19] == "sure" and (not r[0].startswith("w") or "Overture" not in r[18]) == own:
+                        f.write(json.dumps({"type": "Feature", "properties": {"id": r[0], "name": r[1]}, "geometry": {"type": "Point", "coordinates": [round(r[8], 5), round(r[7], 5)]}}, ensure_ascii=False) + "\n")
+            lay += ["-L", name + ":" + path]
+        subprocess.run([os.environ.get("TIPPECANOE", "tippecanoe"), "-q", "-f", "-o", TILES, "-Z0", "-z10", "-B6", "-r1.6", "--no-tile-size-limit", "--no-feature-limit", "-n", "Wineries",
+                        "-A", "Overture Maps Foundation, OpenStreetMap contributors", *lay], check=True)
+    print(TILES, round(os.path.getsize(TILES) / 1e6, 1), "MB")
 
 
 if __name__ == "__main__":
