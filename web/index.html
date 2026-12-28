@@ -567,6 +567,8 @@ body[data-plan="open"]:not([data-plan-paid="1"]) .deep-go i { background: var(--
 .xsub { display: grid; padding: 0 0 6px; }
 .xsub[hidden] { display: none; }
 .xitem { padding: 7px 14px 7px 24px; font-size: 13.5px; color: var(--text2); }
+.xsub2 { padding: 0; }
+.xsub2 .xitem { padding-left: 36px; }
 .more-btn { display: inline-flex; align-items: center; gap: 8px; }
 .more-list { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
 .more-list[hidden] { display: none; }
@@ -1152,7 +1154,8 @@ button.inline { all: unset; cursor: pointer; text-decoration: underline; text-de
           <button class="xitem" id="deepCardBX" type="button" hidden title="Every appellation with its hectares, and the estates of the 1855, Graves and Saint-Émilion classifications." data-i18n-title="Every appellation with its hectares, and the estates of the 1855, Graves and Saint-Émilion classifications."><span data-i18n>Bordeaux</span><i aria-hidden="true">→</i></button>
           <button class="xitem" id="deepCardPIE" type="button" hidden title="Every DOCG and DOC with its hectares, and the communes of Barolo, Barbaresco and Roero with their MGA." data-i18n-title="Every DOCG and DOC with its hectares, and the communes of Barolo, Barbaresco and Roero with their MGA."><span data-i18n>Piedmont</span><i aria-hidden="true">→</i></button>
           <button class="xitem" id="deepCardTOS" type="button" hidden title="Every DOCG and DOC with its hectares, the Chianti sub-zones, the Chianti Classico UGA and the Pievi of Montepulciano." data-i18n-title="Every DOCG and DOC with its hectares, the Chianti sub-zones, the Chianti Classico UGA and the Pievi of Montepulciano."><span data-i18n>Tuscany</span><i aria-hidden="true">→</i></button>
-          <button class="xitem" id="deepCardNAPA" type="button" hidden title="Every AVA of Napa and Sonoma with its planted hectares, the single vineyards on the labels and every vineyard field." data-i18n-title="Every AVA of Napa and Sonoma with its planted hectares, the single vineyards on the labels and every vineyard field."><span data-i18n>Napa and Sonoma</span><i aria-hidden="true">→</i></button>
+          <button class="xitem xmore" id="deepUS" type="button" hidden aria-expanded="false" aria-controls="deepUSList"><span data-i18n>United States</span><i class="chev" aria-hidden="true"></i></button>
+          <div class="xsub xsub2" id="deepUSList" hidden></div>
         </div>
       </div>
       <button class="xrow web-only" id="openStudy" type="button" hidden><span data-i18n>Study and quiz</span><i aria-hidden="true">→</i></button>
@@ -1315,7 +1318,7 @@ const SOURCES = {
   geonames: { name: "GeoNames, towns of 5,000 people or more", license: "CC BY 4.0", url: "https://www.geonames.org" },
   ofm: { name: "OpenFreeMap vector tiles (OpenMapTiles schema, data © OpenStreetMap contributors)", license: "ODbL 1.0 (data), CC BY 4.0 (OpenMapTiles)", url: "https://openfreemap.org" },
   macro: { name: "Macrostrat, the geological maps of the world in one place (each map named on the sheet)", license: "CC BY 4.0", url: "https://macrostrat.org" },
-  brgm: { name: "BRGM, carte géologique de la France 1/50 000", license: "Licence Ouverte 2.0", url: "https://infoterre.brgm.fr" },
+  brgm: { name: "BRGM, carte géologique de la France 1/50 000 (BD Charm-50, 2019)", license: "Licence Ouverte 2.0", url: "https://www.brgm.fr" },
   geocov: { name: "swisstopo, GeoCover (geological vector map of Switzerland)", license: "Open use, attribution", url: "https://www.geologieportal.ch" },
   dem: { name: "Mapterhorn terrain tiles: IGN RGE ALTI, DGM1 (German Länder), swissALTI3D, IGN MDT, Copernicus GLO-30 and others", license: "Open licences, see attribution", url: "https://mapterhorn.com/attribution" },
 };
@@ -1399,7 +1402,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "fc53a1af85";
+const DATA_V = "b07ab38cf7";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -2241,6 +2244,17 @@ const DEEP_REGIONS = [
     levels: [["usava", N_("AVA")], ["usnest", N_("AVA inside an AVA")], ["usfield", N_("Vineyard fields")], ["usumb", N_("Umbrella AVA")]],
     fit: ["g:US/CA/napa-and-sonoma"], box: [-122.98, 38.14, -122.2, 38.72], fitZ: 10, inView: 8 },
 ];
+// the other American regions work like Napa and Sonoma (pipeline/us_deep.py, REGIONS): key, tree group, link, name, box, zooms
+const US_DEEP = [
+  ["uscentral", "g:US/CA/central-coast-and-santa-cruz", "central-coast", N_("Central Coast and Santa Cruz"), [-122.15, 34.45, -119.9, 37.2], 8.6, 6.8],
+  ["usmendo", "g:US/CA/mendocino-and-lake", "mendocino", N_("Mendocino and Lake"), [-123.75, 38.75, -122.4, 39.4], 9.4, 7.8],
+  ["uslodi", "g:US/CA/lodi-and-sierra-foothills", "lodi", N_("Lodi and the Sierra Foothills"), [-121.75, 37.95, -120.45, 38.85], 9.2, 7.6],
+  ["ussocal", "g:US/CA/southern-california", "southern-california", N_("Southern California"), [-118.95, 32.95, -116.75, 34.3], 8.8, 6.9],
+];
+US_DEEP.forEach(([key, root, hash, label, box, fitZ, inView]) => DEEP_REGIONS.push({ key, root, hash, label, box, fitZ, inView, cc: "US", haField: "vine_area_ha",
+  name: label, levels: DEEP_REGIONS.find((r) => r.key === "napasonoma").levels, fit: [root] }));
+const deepGoTxt = (R) => R.go ? t_(R.go) : t_("{region} in depth", { region: t_(R.label) });
+const deepKeyTxt = (R) => R.keyHead ? t_(R.keyHead) : t_("{region} · 4 levels", { region: t_(R.label) });
 // Italy: the umbrella DOCs sit in the region's "Regional appellations" group
 const IT_DEEP = ["g:IT/piemonte", "g:IT/toscana"];
 const deepReg = (key) => DEEP_REGIONS.find((r) => r.key === key);
@@ -2253,6 +2267,7 @@ const DS = { cls: null, ha: null, haLoading: {}, view: null, force: null, vineOr
 const BX_SUBREG = new Set(["Médoc", "Haut-Médoc", "Graves", "Graves supérieures", "Entre-deux-Mers", "Côtes de Bordeaux",
   "Côtes de Bordeaux-Saint-Macaire", "Premières Côtes de Bordeaux", "Blaye", "Côtes de Blaye"]);
 const DS_UMBRELLA = new Set(["Côte de Nuits-Villages", "Côte de Beaune-Villages", "Mâcon"]);
+const US_UMBRELLA = new Set(["us-ava-northern_sonoma", "us-ava-san_francisco_bay", "us-ava-south_coast"]);
 const DS_SL = new Set(["appellations", "crus", "labels"]);
 // id -> level, for every place under Bourgogne and Switzerland in the region tree
 // (Bourgogne: grand, premier, village, regional; Switzerland: grand, area, commune, canton)
@@ -2294,19 +2309,20 @@ function deepClasses() {
     walkIT(c, inReg);
   });
   IT_DEEP.forEach((g) => walkIT(g, false));
-  // Napa and Sonoma: Northern Sonoma only gathers other AVAs; Los Carneros counts as an AVA of its own
-  const usTop = new Set(["g:US/CA/napa-and-sonoma", "us-ava-northern_sonoma"]);
-  const walkUS = (k) => kidsOf(k).forEach((c) => {
-    if (!m.has(c)) m.set(c, c === "us-ava-northern_sonoma" ? "usumb" : usTop.has(k) || c === "us-ava-los_carneros" ? "usava" : "usnest");
-    walkUS(c);
+  // the American regions: an umbrella AVA only gathers other AVAs; Los Carneros counts as an AVA of its own
+  DS.us = new Map();
+  const walkUS = (k, key, top) => kidsOf(k).forEach((c) => {
+    const umb = US_UMBRELLA.has(c);
+    if (!m.has(c)) { m.set(c, umb ? "usumb" : top || c === "us-ava-los_carneros" ? "usava" : "usnest"); DS.us.set(c, key); }
+    walkUS(c, key, umb);
   });
-  walkUS("g:US/CA/napa-and-sonoma");
+  DEEP_REGIONS.forEach((R) => { if (R.cc === "US") walkUS(R.root, R.key, true); });
   DS.cls = m;
   return m;
 }
 const deepIds = (cl) => { const m = deepClasses(); return m ? [...m].filter(([, c]) => c === cl).map(([k]) => k) : []; };
 // the Deep Region a place or group belongs to, or null
-const deepIn = (R, id) => id === R.root || (R.cc === "US" ? /^us/.test((deepClasses() || new Map()).get(id) || "") : TPARENT.has(id) && pathOf(id).includes(R.root));
+const deepIn = (R, id) => id === R.root || (R.cc === "US" ? !!deepClasses() && DS.us.get(id) === R.key : TPARENT.has(id) && pathOf(id).includes(R.root));
 const deepRegionOf = (id) => !TREE ? null : DEEP_REGIONS.find((R) => deepIn(R, id)) || null;
 // the filter that keeps hidden levels off the map (null: nothing hidden)
 function deepFilter() {
@@ -2410,8 +2426,8 @@ function deepView() {
 const DEEP_LEVELS = DEEP_REGIONS[0].levels;
 function renderDeepKey() {
   const R = deepReg(DS.view) || DEEP_REGIONS[0], el = $("deepKey");
-  el.setAttribute("aria-label", t_(R.keyHead));
-  el.innerHTML = '<span class="dk-h">' + t_(R.keyHead) + "</span>" + R.levels.map(([k, l]) =>
+  el.setAttribute("aria-label", deepKeyTxt(R));
+  el.innerHTML = '<span class="dk-h">' + deepKeyTxt(R) + "</span>" + R.levels.map(([k, l]) =>
     '<button type="button" class="dk-' + k + '" data-deep-level="' + k + '" aria-pressed="' + DS.show[k] + '"><i></i>' + esc(t_(l)) + "</button>").join("");
 }
 document.addEventListener("click", (e) => {
@@ -2430,6 +2446,7 @@ const DEEP_GO_TITLE = {
   toscana: N_("Every Tuscan DOCG and DOC with its hectares, the sub-zones of Chianti and the UGA of Chianti Classico"),
   napasonoma: N_("Every AVA of Napa and Sonoma with its planted hectares, and every vineyard field"),
 };
+const US_DEEP_TITLE = N_("Every AVA with its planted hectares, the single vineyards on the labels and every vineyard field.");
 function deepGoLabel() {
   const btn = $("deepGo");
   if (!btn || btn.hidden) return;
@@ -2437,8 +2454,8 @@ function deepGoLabel() {
   const R = near || deepReg("bourgogne");
   if (btn.dataset.region === R.key) return;
   btn.dataset.region = R.key;
-  btn.querySelector("span").textContent = t_(R.go);
-  btn.title = t_(DEEP_GO_TITLE[R.key]);
+  btn.querySelector("span").textContent = deepGoTxt(R);
+  btn.title = DEEP_GO_TITLE[R.key] ? t_(DEEP_GO_TITLE[R.key]) : t_(US_DEEP_TITLE);
 }
 // the way into a Deep Region: its sheet, and the map on its heart (the Côte d'Or for Burgundy, the whole country for Switzerland,
 // the Marne and the Aube for Champagne, the Médoc, Graves and Libournais for Bordeaux)
@@ -2459,7 +2476,6 @@ const openDeepChampagne = () => openDeep("champagne");
 const openDeepBordeaux = () => openDeep("bordeaux");
 const openDeepPiedmont = () => openDeep("piemonte");
 const openDeepTuscany = () => openDeep("toscana");
-const openDeepNapa = () => openDeep("napasonoma");
 const DEEP_HASH = Object.fromEntries(DEEP_REGIONS.map((R) => [R.hash, R.key]));
 // a hidden level comes back for the place being looked at
 function deepForce(id) {
@@ -3703,7 +3719,7 @@ function shortName(name, parent) {
 // Champagne: the zones and the grand cru villages stay open. Bordeaux: the regional and sub-regional appellations and
 // the first growths stay open (deep_open in the place details), the communal appellations and the other estates count.
 // Piemonte and Toscana: the DOCG and the umbrella DOCs stay open; the other DOCs, cru communes and sub-zones count.
-// Napa and Sonoma: the wide AVAs and the best known ones stay open (deep_open), the others count.
+// The American regions: the wide AVAs and the best known ones stay open (deep_open), the others count.
 const DEEP = { free: 3, gated: null };
 const deepOn = () => WEB && !QUIZ_ON && !(window.OWA_CONFIG && window.OWA_CONFIG.accountsOpen === false);
 const DEEP_TXT = {
@@ -3722,6 +3738,8 @@ const DEEP_TXT = {
   napasonoma: { free: N_("Preview: Napa and Sonoma place {n} of {free}. An account opens all {total}."), title: N_("Napa and Sonoma in full depth"),
     wall: N_("You have explored {n} places of Napa and Sonoma. An account opens all {total}: every AVA with its planted hectares, single vineyards, label rules, terrain, soils and producers.") },
 };
+const deepWallTxt = (R) => DEEP_TXT[R.key] || { region: t_(R.label), free: N_("Preview: {region}, place {n} of {free}. An account opens all {total}."), title: N_("{region} in full depth"),
+  wall: N_("{region}: you have explored {n} places. An account opens all {total}, every AVA with its planted hectares, single vineyards, label rules, terrain, soils and producers.") };
 function deepSignedIn() {
   if (window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn()) return true;
   try { return !!localStorage.getItem("owa.auth"); } catch (e) { return false; }
@@ -3785,10 +3803,10 @@ function deepGate(p, d) {
   DEEP.gated = null;
   const st = deepState(p, d), body = $("sh-body");
   if (!st || !body) return;
-  const R = st.R, T = DEEP_TXT[R.key], total = countOf(R.root) || 0;
+  const R = st.R, T = deepWallTxt(R), total = countOf(R.root) || 0;
   const lede = body.querySelector("p.lede");
   if (!st.wall) {
-    const note = '<p class="deep-note">' + t_(T.free, { n: "<b>" + st.n + "</b>", free: DEEP.free, total: fmt(total) }) +
+    const note = '<p class="deep-note">' + t_(T.free, { region: esc(T.region || ""), n: "<b>" + st.n + "</b>", free: DEEP.free, total: fmt(total) }) +
       ' <button type="button" data-deep-join>' + t_("Create my account") + "</button></p>";
     if (lede) lede.insertAdjacentHTML("afterend", note); else body.insertAdjacentHTML("afterbegin", note);
     return;
@@ -3800,12 +3818,12 @@ function deepGate(p, d) {
   [...body.children].filter((c) => c !== lede).forEach((c) => lock.appendChild(c));
   const wall = document.createElement("div");
   wall.className = "deep-wall";
-  wall.innerHTML = '<span class="ey">' + t_("Deep Region") + " · " + esc(R.name) + "</span><h3>" + t_(T.title) + "</h3><p>" +
-    t_(T.wall, { n: DEEP.free, total: fmt(total) }) + "</p>" +
+  wall.innerHTML = '<span class="ey">' + t_("Deep Region") + " · " + esc(R.label ? t_(R.label) : R.name) + "</span><h3>" + t_(T.title, { region: esc(T.region || "") }) + "</h3><p>" +
+    t_(T.wall, { region: esc(T.region || ""), n: DEEP.free, total: fmt(total) }) + "</p>" +
     // sign up right here: email and the Terms in one step, then the code, then this place opens by itself
     (WEB ? '<form class="deep-form" data-deep-form novalidate>' + deepFormStep(R) + "</form>"
       : '<div class="acts"><button type="button" class="primary" data-deep-join>' + t_("Create my account") + "</button></div>") +
-    '<p class="fine">' + t_("No password: we email you a code. Grand crus are open to everyone.") +
+    '<p class="fine">' + (R.cc === "US" ? t_("No password: we email you a code. The best known AVAs are open to everyone.") : t_("No password: we email you a code. Grand crus are open to everyone.")) +
     ' <button type="button" class="deep-have" data-deep-join>' + t_("I already have an account") + "</button></p>";
   body.appendChild(wall);
   body.appendChild(lock);
@@ -3816,7 +3834,7 @@ function deepGate(p, d) {
 const DEEP_FORM = { step: "email", email: "", msg: "" };
 // the short English name of each Deep Region, for the buttons of the wall
 const DEEP_SHORT = { bourgogne: N_("Burgundy"), suisse: N_("Switzerland"), champagne: N_("Champagne"), bordeaux: N_("Bordeaux"), piemonte: N_("Piedmont"), toscana: N_("Tuscany"), napasonoma: N_("Napa and Sonoma") };
-const deepShort = (R) => R ? (DEEP_SHORT[R.key] ? t_(DEEP_SHORT[R.key]) : R.name) : "";
+const deepShort = (R) => R ? (DEEP_SHORT[R.key] ? t_(DEEP_SHORT[R.key]) : R.label ? t_(R.label) : R.name) : "";
 function deepFormStep(R) {
   const msg = '<p class="deep-msg" role="status">' + esc(DEEP_FORM.msg) + "</p>";
   if (DEEP_FORM.step === "code") return '<label class="deep-lab"><span>' + t_("We sent a 6-digit code to {email}. Enter it here.", { email: "<b>" + esc(DEEP_FORM.email) + "</b>" }) + "</span>" +
@@ -4923,12 +4941,12 @@ const TREE_SOURCE = {
   AU: N_("Zones, regions and subregions as registered by Wine Australia, grouped by state."),
 };
 LOCALIZE.push(TREE_SOURCE);
-// Napa and Sonoma: the AVAs by planted vines
-function fillUsVines(token) {
+// the AVAs of an American Deep Region by planted vines
+function fillUsVines(key, token) {
   getDetails("US").then((all) => {
     const el = $("usvine-sec");
     if (token !== sheetToken || !el) return;
-    const L = [...deepClasses()].filter(([id, c]) => /^us/.test(c) && all[id] && all[id].vine_area_ha).map(([id]) => [id, all[id].vine_area_ha]).sort((a, b) => b[1] - a[1]);
+    const L = [...(deepClasses() ? DS.us : [])].filter(([id, r]) => r === key && all[id] && all[id].vine_area_ha).map(([id]) => [id, all[id].vine_area_ha]).sort((a, b) => b[1] - a[1]);
     if (!L.length) return;
     el.innerHTML = "<h3>" + t_("Planted vines by AVA") + '</h3><div class="gkids">' + L.map(([id, ha]) =>
       '<button data-goto="' + esc(id) + '"><span class="n">' + esc(byId.get(id)[0]) + '</span><span class="c">' + haTxt(ha) + '</span><span class="bar"><i style="width:' + Math.max(1, Math.round(ha / L[0][1] * 100)) + '%"></i></span></button>').join("") +
@@ -4947,7 +4965,7 @@ function renderGroupSheet(k) {
     (path.length > 1 ? '<div class="crumbs">' + trail(path.slice(0, -1), null) + "</div>" : "");
   let html = "";
   const tiles = [[st.all, t_("places in the atlas"), ""]];
-  if (st.app && st.app !== st.all) tiles.push([st.app, cc === "US" ? "AVAs" : (cc === "DE" ? t_("regions") : t_("appellations")), ""]);
+  if (st.app && st.app !== st.all && !DEEP_REGIONS.some((R) => R.cc === "US" && R.root === k)) tiles.push([st.app, cc === "US" ? "AVAs" : (cc === "DE" ? t_("regions") : t_("appellations")), ""]);
   if (st.top) tiles.push([st.top, TOP_WORD[cc] || t_("top classified"), "top"]);
   if (st.pc) tiles.push([st.pc, t_("premiers crus"), "pc"]);
   if (st.vin && cc !== "FR") tiles.push([st.vin, cc === "DE" ? "Einzellagen" : t_("vineyard sites"), ""]);
@@ -4976,7 +4994,8 @@ function renderGroupSheet(k) {
       tops.slice(0, 80).map((r) => '<button data-goto="' + esc(r[1]) + '">' + esc(r[0].replace(/^Alsace grand cru /, "")) + "</button>").join("") + "</div>" +
       (tops.length > 80 ? '<p class="note">' + t_("and {n} more", { n: tops.length - 80 }) + "</p>" : "") + "</div>";
   }
-  if (k === "g:US/CA/napa-and-sonoma") html += '<div class="sec" id="usvine-sec" hidden></div>';
+  const usR = DEEP_REGIONS.find((R) => R.cc === "US" && R.root === k);
+  if (usR) html += '<div class="sec" id="usvine-sec" hidden></div>';
   if (n[1] !== "country") html += '<div class="sec" id="prod-sec" hidden></div>';
   html += '<div id="ctx-sec"></div>';
   if (WEB && n[1] !== "country" && !/appellations|^Other|^Großlagenfrei/.test(n[0])) html += '<div class="sec" id="wiki-sec"></div>';
@@ -4987,7 +5006,7 @@ function renderGroupSheet(k) {
   $("sh-body").scrollTop = 0;
   $("sheet").classList.add("open");
   if (n[1] !== "country") fillProducers(k, sheetToken);
-  if (k === "g:US/CA/napa-and-sonoma") fillUsVines(sheetToken);
+  if (usR) fillUsVines(usR.key, sheetToken);
   if (WEB && n[1] !== "country") fillFlight(k, cc, sheetToken);
   fillContext(k, sheetToken);
   if (WEB && n[1] !== "country") fillWiki({ name: n[0].replace(/^Bereich /, ""), parent: "", country: cc }, sheetToken);
@@ -6699,6 +6718,10 @@ function loadPassport() {
 function openPassport(h) { loadPassport().then(() => window.OWA_PASSPORT && window.OWA_PASSPORT.open(h)); }
 // reading the ground (sun and shadow, geological map, cross-section, flight) lives in /ground.js, loaded with the first place
 let grLoading = null;
+let rkLoading = null; // the colours of the rocks (rocks.js), needed by ground.js
+const loadRocks = () => window.OWA_ROCKS ? Promise.resolve() : rkLoading || (rkLoading = new Promise((ok, no) => {
+  const sc = document.createElement("script"); sc.src = jsUrl("/rocks.js"); sc.async = true; sc.onload = ok; sc.onerror = () => { rkLoading = null; no(new Error("rocks.js")); }; document.head.appendChild(sc);
+}));
 function loadGround() {
   if (!WEB || window.OWA_GROUND) return Promise.resolve();
   return grLoading || (grLoading = new Promise((ok) => {
@@ -6747,6 +6770,7 @@ function disclose(btn, box, key) {
   btn.onclick = () => { const on = box.hidden; set(on); store.set(key, on ? "1" : "0"); };
 }
 disclose($("deepToggle"), $("deepList"), "menu.deep");
+disclose($("deepUS"), $("deepUSList"), "menu.deepus");
 disclose($("moreBtn"), $("moreList"), "menu.more");
 document.addEventListener("click", (e) => {
   const b = !window.OWA_PASSPORT && e.target.closest("[data-passport]");
@@ -6804,7 +6828,7 @@ if (WEB) {
     RANK_LABEL, LEVEL_LABEL, TOP, fmtN, get map() { return map; }, loadStudy, openPassport,
     get preview() { return PREVIEW; }, setPreview, get studyOpen() { return STUDY; }, get plan() { return PLAN; }, get invited() { return ACCESS && !PLAN.sim; }, setPlan, planDay, NATIVE, APP_FREE, studyProgress, get previewUnread() { return PREVIEW_UNREAD; }, setPreviewUnread,
     // for ground.js
-    ground: { mercX, latOfY, demTile, DEM_TILE, DEM_MAX, SECTORS, REDUCED, geometryFor, idle: () => nextIdle(), pickLayers: () => [...pickLayers].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none"), fitPad, set3d, setMapOnly, applyLayout, statsOf, deepRegionOf, signedIn: deepSignedIn,
+    ground: { rocks: loadRocks, archive: (file) => loadArchive(file).then(() => protocol.tiles.get(dv(base + "data/" + file))), dataUrl: (file) => dv(base + "data/" + file), mercX, latOfY, demTile, DEM_TILE, DEM_MAX, SECTORS, REDUCED, geometryFor, idle: () => nextIdle(), pickLayers: () => [...pickLayers].filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none"), fitPad, set3d, setMapOnly, applyLayout, statsOf, deepRegionOf, signedIn: deepSignedIn,
       get current() { return CURRENT; }, get is3d() { return is3d; }, get mapOnly() { return UI.mapOnly; } },
     // for forum.js
     sharedNotes: (n) => { if (CURRENT) { CURRENT.shared = n; refreshActs(); } }, // for passport.js
@@ -6860,7 +6884,12 @@ map.on("load", async () => {
       if (deepIds("estate").length && $("deepCardBX")) { $("deepCardBX").hidden = false; $("deepCardBX").onclick = openDeepBordeaux; }
       if (deepIds("itcru").length && $("deepCardPIE")) { $("deepCardPIE").hidden = false; $("deepCardPIE").onclick = openDeepPiedmont; }
       if (deepIds("itsub").length && $("deepCardTOS")) { $("deepCardTOS").hidden = false; $("deepCardTOS").onclick = openDeepTuscany; }
-      if (tnode("g:US/CA/napa-and-sonoma") && $("deepCardNAPA")) { $("deepCardNAPA").hidden = false; $("deepCardNAPA").onclick = openDeepNapa; } }
+      const us = DEEP_REGIONS.filter((R) => R.cc === "US" && tnode(R.root));
+      if (us.length && $("deepUS")) {
+        $("deepUS").hidden = false;
+        $("deepUSList").innerHTML = us.map((R) => '<button class="xitem" type="button" data-deep-open="' + R.key + '" title="' + esc(t_(US_DEEP_TITLE)) + '"><span>' + esc(deepShort(R)) + '</span><i aria-hidden="true">→</i></button>').join("");
+        $("deepUSList").onclick = (e) => { const b = e.target.closest("[data-deep-open]"); if (b) openDeep(b.dataset.deepOpen); };
+      } }
     else $("tree").innerHTML = '<p class="note ex-wait">' + t_("The region list could not load. Search still works.") + '</p>';
     setTab(store.get("tab") || "explore");
     if (PHONE()) $("rail").classList.remove("open");
