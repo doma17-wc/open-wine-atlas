@@ -164,6 +164,23 @@ atlas' own dark land. Sentinel-2 cloudless is not used here because its licence 
 The function reads `web/data` from its own bundle, so previews and production behave the same.
 Fonts: `api/fonts` (SIL OFL 1.1).
 
+## Maps with names, lessons and the sitemap
+
+`/maps/<key>/<name>-wine-map.png` is a map with names on it (1600 × 1200): a region with its districts in colours, the largest
+appellations, rivers and towns, or one appellation with its neighbours. The key is a place id, or a region of the tree with dots
+(`/maps/FR.bourgogne/burgundy-wine-map.png`). `api/story.mjs` draws it (`format=map`); the pages of countries, regions and
+appellations show it, and the sitemap lists it for image search.
+
+`web/build_learn.py` writes the lessons of the Study section as pages of their own (`/learn/`), and `/wine-quiz`. It publishes what
+the app shows without an account: the first lesson of every path, and every lesson from `ALL_FROM` (12 January 2027) on. **Build the
+site again on or after that day** and the other 55 lessons appear.
+
+`lastmod` in the sitemap is the day the text of a page last changed: `build_pages.py` compares each page with the one it replaces. A
+new menu or footer does not count as a change.
+
+`/share-a-map` (`web/build_share.py`) gives other websites the code for a map, with a plain credit link to its page. Every map on a
+place page links there with its own map in the hash.
+
 ## Reels, short links and selections
 
 Every video posted on the atlas' accounts is listed in `pipeline/lists/reels.json` with the places it shows, by

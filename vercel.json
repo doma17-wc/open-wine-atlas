@@ -134,6 +134,10 @@
   },
   "rewrites": [
     {
+      "source": "/maps/:key/:file",
+      "destination": "/api/story?format=map&map=:key"
+    },
+    {
       "source": "/story/:id",
       "destination": "/api/story?id=:id"
     }

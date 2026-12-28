@@ -21,7 +21,7 @@ Rules: place ids from the atlas only; four distinct options with one right answe
 checkable facts (geography, grapes, classifications, legal rules); plain short sentences and no long dashes.
 Every path was drafted and then fact-checked separately against official specifications and standard references
 in October 2026. Rules change: when an appellation's specification changes, update the lesson and its questions.
-Lesson texts are CC BY 4.0, Open Wine Atlas contributors.
+Lesson texts are © Open Wine Atlas, all rights reserved (DATA_LICENSE.md).
 
 The first lesson of each path is free (its reading, quiz and cards); the others, more than 10 answers a day and the
 full mock exam (30 questions) are for members. Everyone can take a sample exam of 10 questions per path (web/study.js).

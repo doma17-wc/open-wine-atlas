@@ -6,7 +6,7 @@ body{margin:0;background:var(--night);color:var(--parchment);font:16px/1.6 var(-
 a{color:var(--parchment);text-decoration-color:#57534a;text-underline-offset:3px}a:hover{text-decoration-color:var(--gold)}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.top .brand{font:600 22px/1.1 var(--f-display);text-decoration:none}
+.top .brand{font:600 22px/1.1 var(--f-display);text-decoration:none;white-space:nowrap}.top nav a{white-space:nowrap}
 .top nav{display:flex;gap:14px;font-size:14px}
 .crumbs{margin:22px 0 6px;font-size:13px;color:var(--muted)}.crumbs a{color:var(--muted)}
 .eyebrow{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -17,6 +17,13 @@ h2{font:600 26px/1.2 var(--f-display);margin:36px 0 10px}
 .badge{display:inline-block;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font:500 12px var(--f-mono);margin-right:6px}
 .badge.top{border-color:var(--gold);color:var(--gold)}.badge.pc{border-color:var(--copper);color:var(--copper)}
 figure.map{margin:22px 0 4px;max-width:440px}figure.map img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figure.map.wide{max-width:none}.key li{margin:4px 0}details.q{border-top:1px solid var(--line);padding:10px 0;margin:0}details.q summary{color:var(--parchment)}
+ul.plain{padding:0;margin:0;list-style:none}ul.plain li{padding:9px 0;border-top:1px solid var(--line)}ul.plain li .k{color:var(--muted);font-size:13px;margin-left:6px}ul.plain li span.n{display:block;color:#cfc6b6;font-size:15px}
+.wq{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin:0 0 14px;min-width:0}.wq legend{float:left;width:100%;font-weight:600;font-size:18px;margin-bottom:10px;padding:0}
+.wq legend .eyebrow{display:block;margin-bottom:4px}.wq legend+*{clear:both}.wq button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--parchment);font:inherit;cursor:pointer}
+.wq button:hover,.wq button:focus-visible{border-color:var(--gold)}.wq button.ok{border-color:#8fbf7f;background:#1a2417}.wq button.no{border-color:#c9705f;background:#2a1714}.wq button:disabled{cursor:default;color:var(--parchment)}
+.pick,.code{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--parchment);font:16px var(--f-body)}.code{font:13px/1.5 var(--f-mono);resize:vertical}.pick:focus-visible,.code:focus-visible{outline:2px solid var(--gold)}button.cta{border:0;cursor:pointer;font-size:inherit;font-family:inherit}
+.score{position:sticky;bottom:12px;display:inline-block;margin:8px 0;padding:10px 18px;border-radius:999px;background:var(--gold);color:var(--night);font-weight:600}
 figure.map figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
 .cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 6px;padding:11px 18px;border-radius:999px;background:var(--parchment);color:var(--night);
 font-weight:600;text-decoration:none}.cta:hover{background:#fff8ea}
@@ -43,4 +50,5 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
 .reel ul{margin:0;padding:0;list-style:none;font-size:14px;columns:2 110px;column-gap:14px}.reel li{break-inside:avoid}.reel li .k{color:var(--muted);font:500 12px var(--f-mono)}
 .reel .go{color:var(--gold);font-size:14px;font-weight:600}
 .reel.vs b::after{content:"";display:block;width:34px;height:2px;margin-top:8px;background:var(--gold)}
-@media (max-width:600px){dl.facts{grid-template-columns:1fr;gap:2px}dl.facts dd{margin-bottom:10px}.vgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.top nav{gap:10px;font-size:13px}}
+@media (max-width:600px){dl.facts{grid-template-columns:1fr;gap:2px}dl.facts dd{margin-bottom:10px}.vgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.top nav{gap:10px;font-size:13px}.top .brand{font-size:20px}}
+@media (max-width:420px){.top nav a:last-child{display:none}}
