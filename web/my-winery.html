@@ -57,8 +57,8 @@ const PLANS = '<section class="block"><h2>What visitors see</h2><table class="pl
     .map((r) => '<tr><th scope="row">' + r[0] + "</th>" + r.slice(1).map((x) => "<td>" + x + "</td>").join("") + "</tr>").join("") + '</tbody></table><p style="margin-top:16px" class="small">Correcting your address, website or phone, or asking us to take your winery off the list, never needs a plan.</p></section>';
 
 let me; try { me = await rpc("my_wineries"); } catch (e) { app.innerHTML = INTRO + '<p class="msg bad">This page could not load. Check your connection and reload it.</p>'; return; }
+if (me.open === false && !(me.wineries || []).length) { app.innerHTML = INTRO + "<p>This opens soon. You run a winery and want to be among the first? Write to <a href=\"mailto:" + MAIL + "\">" + MAIL + "</a>.</p>"; return; }
 if (!me.signed_in) { app.innerHTML = INTRO + '<p><a class="btn" href="/?account=1">Sign in or join</a></p><p class="small muted">Then come back to this page. Accounts are for people of 18 or over.</p>' + PLANS; return; }
-if (me.open === false && !me.wineries.length) { app.innerHTML = INTRO + "<p>This opens soon. You run a winery and want to be among the first? Write to <a href=\"mailto:" + MAIL + "\">" + MAIL + "</a>.</p>"; return; }
 let at = 0;
 if (me.wineries.length) dash(); else claim();
 
