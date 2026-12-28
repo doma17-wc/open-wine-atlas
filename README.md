@@ -272,7 +272,8 @@ cadastral parcels (IGN) can be switched on from zoom 14.
 * Reading the ground (`web/ground.js`): sun and shadow for any day and hour, with the shadows the hills cast and the
   hours of direct sun of the place; a cross-section through a place or between two clicks; the geological map (BRGM
   1:50,000, GeoCover, Macrostrat) with a key: every colour in view is read from the picture and named by the rock
-  mapped at the same spots; a 3D flight over the classified places of a region.
+  mapped at the same spots, or, by default, drawn anew in fifteen rock types with one colour for the whole world
+  (`web/rocks.js`: the words of each map decide the type); a 3D flight over the classified places of a region.
 * The search reads a whole label ("Domaine Méo-Camuzet Clos de Vougeot Grand Cru 2019") when no single name holds every word.
 * Wikipedia summary when an article clearly matches the place.
 

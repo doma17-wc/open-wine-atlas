@@ -57,6 +57,11 @@ css.textContent = `
 .rk-key i { position: relative; overflow: hidden; width: 16px; height: 16px; background: var(--bg1); }
 .rk-key i::before { content: ""; position: absolute; inset: 0; background: var(--c); opacity: var(--op, 1); }
 .rk-key > div { grid-template-columns: 16px 1fr; }
+.rk-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px 12px; font-size: 12.5px; line-height: 1.25; }
+.rk-types > div { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: center; padding: 2px 4px; margin: 0 -4px; border-radius: 6px; }
+.rk-types i { position: relative; overflow: hidden; width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0,0,0,.35); background: var(--bg1); }
+.rk-types i::before { content: ""; position: absolute; inset: 0; background: var(--c); opacity: var(--op, 1); }
+.rk-types .off { opacity: .38; } .rk-types .on { opacity: 1; background: var(--gold-bg); outline: 1px solid var(--gold); outline-offset: -1px; }
 .gr details { font-size: 11.5px; color: var(--muted); } .gr summary { cursor: pointer; } .gr details p { margin-top: 5px; }
 .gr h4 { margin: 2px 0 0; font: 600 13px var(--f-body); }
 .gr-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--text2); } .gr-key span { display: inline-flex; align-items: center; gap: 6px; } .gr-key i { width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--line2); }
@@ -67,7 +72,7 @@ css.textContent = `
   body.gr-on .sheet, body.gr-on .rail, body.gr-on .viewbar, body.gr-on .deep-key, body.gr-on .mcrumbs { display: none !important; }
   .gr { background: var(--bg1, #121215); }
   .gr-row { grid-template-columns: 52px 1fr 78px; }
-  .rk-key { grid-template-columns: 1fr; max-height: 26vh; }
+  .rk-key { grid-template-columns: 1fr; max-height: 26vh; } .rk-types { grid-template-columns: 1fr 1fr; max-height: 30vh; overflow: auto; }
   .gr-x { min-width: 40px; height: 40px; } .gr-b { height: 40px; }
 }`;
 document.head.appendChild(css);
@@ -352,25 +357,91 @@ const ROCK_LAYERS = [
   ["gr-rock-fr", { tiles: [wms("https://geoservices.brgm.fr/geologie", "SCAN_H_GEOL50")], bounds: [-5.2, 41.3, 9.6, 51.1], minzoom: 11, maxzoom: 16, attribution: "Carte géologique 1/50 000 © BRGM (Licence Ouverte 2.0)" }, 11],
   ["gr-rock-ch", { tiles: ["https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.geologie-geocover/default/current/3857/{z}/{x}/{y}.png"], bounds: [5.95, 45.8, 10.5, 47.82], minzoom: 10, maxzoom: 17, attribution: "GeoCover © swisstopo" }, 10],
 ];
+// Two views. "types": our own picture, one colour per rock type in the whole world (web/rocks.js). "maps": the pictures of
+// the geological surveys in their own colours, with a key read from what is on the screen.
+const VIEW = { now: "types", op: 62, types: new Map(), protocol: false, seq: 0, on: null };
+try { if (localStorage.getItem("owa.rocks") === "maps") VIEW.now = "maps"; } catch (e) { /* private window */ }
+const KEEP = 120;
 function rockOpen() {
   if (tool === "rock") return stop();
+  const tab = (v, l) => '<button class="gr-b" data-gr="view" data-v="' + v + '">' + l + "</button>";
+  show("rock", '<div class="gr-h"><h3>' + t_("Geological map") + "</h3>" + X + '</div><div class="gr-f" role="group" aria-label="' + esc(t_("Colours")) + '">' + tab("types", t_("Rock types, same colours everywhere")) + tab("maps", t_("Original maps")) + "</div>" +
+    '<div id="grRock"><p>' + t_("Click the map to read the rock at that point.") + "</p></div>" + '<div id="grKey" role="region" tabindex="0" aria-label="' + esc(t_("What the colours mean")) + '"></div>' +
+    '<label class="gr-row"><span>' + t_("Strength") + '</span><input type="range" id="grOp" min="10" max="100" value="' + VIEW.op + '"><output id="grOpO">' + VIEW.op + " %</output></label>" +
+    "<details><summary>" + t_("About these colours") + '</summary><p class="note" id="grAbout"></p><p class="note" id="grRefs"></p></details>');
+  el.style.setProperty("--op", VIEW.op / 100);
+  $("grOp").oninput = (e) => { VIEW.op = +e.target.value; $("grOpO").textContent = VIEW.op + " %"; el.style.setProperty("--op", VIEW.op / 100); ["gr-types", ...ROCK_LAYERS.map((l) => l[0])].forEach((id) => map.getLayer(id) && map.setPaintProperty(id, "raster-opacity", VIEW.op / 100)); };
+  rockView(VIEW.now);
+}
+function rockView(v) {
+  rockOff(); VIEW.now = v;
+  try { localStorage.setItem("owa.rocks", v); } catch (e) { /* private window */ }
+  el.querySelectorAll('[data-gr="view"]').forEach((b) => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", String(b.dataset.v === v)); });
+  $("grKey").innerHTML = ""; $("grKey").style.opacity = 1; $("grRefs").innerHTML = "";
+  if (v === "types") return typesOn();
+  $("grAbout").textContent = t_("Each colour is read where it lies: the name is the rock the map gives at that spot. The same colour can mean another rock elsewhere.") + " " +
+    t_("Colours follow the maps they come from, mostly the age of the rock: BRGM 1:50,000 in France from zoom 11, GeoCover in Switzerland from zoom 10, Macrostrat elsewhere.");
   ROCK_LAYERS.forEach(([id, src, minzoom]) => {
     if (!map.getSource(id)) map.addSource(id, { type: "raster", tileSize: 256, ...src });
-    if (!map.getLayer(id)) map.addLayer({ id, type: "raster", source: id, minzoom, paint: { "raster-opacity": 0.62 } }, topLayer());
+    if (!map.getLayer(id)) map.addLayer({ id, type: "raster", source: id, minzoom, paint: { "raster-opacity": VIEW.op / 100 } }, topLayer());
   });
-  show("rock", '<div class="gr-h"><h3>' + t_("Geological map") + "</h3>" + X + '</div><div id="grRock"><p>' + t_("Click the map to read the rock at that point.") + "</p></div>" +
-    "<h4>" + t_("Colours on the map now") + '</h4><div id="grKey" role="region" tabindex="0" aria-label="' + esc(t_("Colours on the map now")) + '"></div>' +
-    '<label class="gr-row"><span>' + t_("Strength") + '</span><input type="range" id="grOp" min="10" max="100" value="62"><output id="grOpO">62 %</output></label>' +
-    '<details><summary>' + t_("About these colours") + '</summary><p class="note">' + t_("Each colour is read where it lies: the name is the rock the map gives at that spot. The same colour can mean another rock elsewhere.") + " " +
-    t_("Colours follow the maps they come from, mostly the age of the rock: BRGM 1:50,000 in France from zoom 11, GeoCover in Switzerland from zoom 10, Macrostrat elsewhere.") + '</p><p class="note" id="grRefs"></p></details>');
-  el.style.setProperty("--op", 0.62);
-  $("grOp").oninput = (e) => { $("grOpO").textContent = e.target.value + " %"; el.style.setProperty("--op", e.target.value / 100); ROCK_LAYERS.forEach(([id]) => map.getLayer(id) && map.setPaintProperty(id, "raster-opacity", e.target.value / 100)); };
   map.on("moveend", keySoon); map.on("mousemove", keyPoint);
   keyDraw();
 }
 function rockOff() {
+  VIEW.seq++; VIEW.on = null;
+  map.off("idle", typesKey); map.off("mousemove", typesPoint);
+  if (map.getLayer("gr-types")) map.removeLayer("gr-types");
+  if (map.getSource("gr-types")) map.removeSource("gr-types");
   map.off("moveend", keySoon); map.off("mousemove", keyPoint); clearTimeout(KEY.soon); KEY.seq++; KEY.pic = null;
   ROCK_LAYERS.forEach(([id]) => { if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id); });
+}
+
+// ---------- one set of colours for the whole world
+async function typesOn() {
+  const mine = VIEW.seq;
+  try { await G.rocks(); } catch (e) { /* said below */ }
+  if (mine !== VIEW.seq || tool !== "rock") return;
+  const K = window.OWA_ROCKS;
+  if (!K) { $("grKey").innerHTML = "<p>" + t_("This tool could not be loaded. Check your connection.") + "</p>"; return; }
+  if (!VIEW.protocol) {
+    VIEW.protocol = true;
+    maplibregl.addProtocol("rock", async (q) => {
+      const [z, x, y] = q.url.replace("rock://", "").split("/").map(Number), got = await K.tile(z, x, y, frTypes);
+      VIEW.types.delete(z + "/" + x + "/" + y); VIEW.types.set(z + "/" + x + "/" + y, got.types);
+      if (VIEW.types.size > KEEP) VIEW.types.delete(VIEW.types.keys().next().value);
+      return { data: got.bitmap };
+    });
+  }
+  $("grKey").innerHTML = '<div class="rk-types">' + K.TYPES.map((t, i) => '<div data-type="' + (i + 1) + '"><i style="--c:' + t[1] + '"></i><span>' + esc(t_(t[2])) + "</span></div>").join("") + '</div><p id="grSay" role="status"></p>';
+  $("grAbout").textContent = t_("Fifteen rock types with the same colour everywhere in the world. Each area is sorted by the words of its own geological map, so the detail varies: 1:50,000 in the wine areas of France, coarser in many other countries. Types that are not in view are dimmed.");
+  $("grRefs").innerHTML = MACRO + "; " + t_("Geological map 1:50,000") + ", BRGM, BD Charm-50 (2019)";
+  map.addSource("gr-types", { type: "raster", tiles: ["rock://{z}/{x}/{y}"], tileSize: 512, maxzoom: 15, attribution: "Geology: " + MACRO + "; BRGM (Licence Ouverte 2.0)" });
+  map.addLayer({ id: "gr-types", type: "raster", source: "gr-types", paint: { "raster-opacity": VIEW.op / 100, "raster-fade-duration": 0, "raster-resampling": "nearest" } }, topLayer());
+  map.on("idle", typesKey); map.on("mousemove", typesPoint);
+}
+// the type under a point, from the finest tile that is there
+function typeAt(lon, lat) {
+  const x = mercX(lon), y = mercY(lat);
+  for (let z = clamp(Math.ceil(map.getZoom()), 0, 15); z >= 0; z--) {
+    const n = 2 ** z, X = (x % 1 + 1) % 1 * n, Y = y * n, t = VIEW.types.get(z + "/" + Math.floor(X) + "/" + Math.floor(Y));
+    if (t) return t[Math.floor(Y % 1 * 512) * 512 + Math.floor(X % 1 * 512)];
+  }
+  return 0;
+}
+function typesKey() {
+  const box = $("grKey"), K = window.OWA_ROCKS; if (tool !== "rock" || !box || !K) return;
+  const cv = map.getCanvas(), W = cv.clientWidth, H = cv.clientHeight, n = new Uint32Array(16);
+  for (let j = 0; j < 44; j++) for (let i = 0; i < 70; i++) { const p = map.unproject([(i + 0.5) / 70 * W, (j + 0.5) / 44 * H]); if (Math.abs(p.lat) < 85) n[typeAt(p.lng, p.lat)]++; }
+  const any = n.slice(1).some(Boolean);
+  box.querySelectorAll("[data-type]").forEach((d) => d.classList.toggle("off", any && !n[+d.dataset.type]));
+  const say = $("grSay"); if (say) say.textContent = !any && K.state.asked && K.state.failed >= K.state.asked ? t_("The world map of the rocks did not answer. Try again in a moment, or choose the original maps.") : "";
+}
+function typesPoint(e) {
+  const t = typeAt(e.lngLat.lng, e.lngLat.lat); if (t === VIEW.on) return;
+  VIEW.on = t;
+  const box = $("grKey"); if (!box) return;
+  box.querySelectorAll("[data-type]").forEach((d) => d.classList.toggle("on", +d.dataset.type === t));
 }
 
 // ---------- the key: what the colours on the screen mean
@@ -512,20 +583,30 @@ function keyPoint(e) {
 
 // ---------- France at 1:50,000: which formation is mapped at a point (web/data/geol-fr.*, pipeline/fr_geology.py)
 const FR = { tiles: new Map(), units: null };
-async function frAt(lon, lat) {
-  if (!G.archive || lon < -5.2 || lon > 9.6 || lat < 41.3 || lat > 51.1) return null;
-  const X = mercX(lon) * 4096, Y = mercY(lat) * 4096, x = Math.floor(X), y = Math.floor(Y), key = x + "/" + y;
+const frUnits = () => FR.units || (FR.units = getJson(G.dataUrl("geol-fr.json")).then((j) => j.units).catch((e) => { FR.units = null; throw e; }));
+// the numbers of the formations on a zoom-12 tile, or null where there is none
+function frTile(x, y) {
+  const key = x + "/" + y;
+  if (!G.archive || x < 1988 || x > 2158 || y < 1370 || y > 1532) return Promise.resolve(null);
   if (!FR.tiles.has(key)) FR.tiles.set(key, (async () => {
     const t = await (await G.archive("geol-fr.pmtiles")).getZxy(12, x, y); if (!t) return null;
     const im = await bitmap(new Blob([t.data], { type: "image/png" })), d = await pixels((c) => c.drawImage(im, 0, 0), 256, 256);
     return Uint16Array.from({ length: 65536 }, (_, i) => d[i * 4] << 8 | d[i * 4 + 1]);
   })().catch((e) => { FR.tiles.delete(key); throw e; }));
-  const t = await FR.tiles.get(key), id = t ? t[((Y - y) * 256 | 0) * 256 + ((X - x) * 256 | 0)] : 0;
+  return FR.tiles.get(key);
+}
+async function frTypes(x, y) {
+  const t = await frTile(x, y); if (!t) return null;
+  const u = await frUnits(), of = FR.types || (FR.types = Uint8Array.from([0, ...u.map((k) => window.OWA_ROCKS.typeFr(k[0], k[1]))]));
+  return Uint8Array.from(t, (id) => of[id]);
+}
+async function frAt(lon, lat) {
+  const X = mercX(lon) * 4096, Y = mercY(lat) * 4096, x = Math.floor(X), y = Math.floor(Y);
+  const t = await frTile(x, y), id = t ? t[((Y - y) * 256 | 0) * 256 + ((X - x) * 256 | 0)] : 0;
   if (!id) return null;
-  if (!FR.units) FR.units = getJson(G.dataUrl("geol-fr.json")).then((j) => j.units).catch((e) => { FR.units = null; throw e; });
-  const u = (await FR.units)[id - 1]; if (!u) return null;
+  const u = (await frUnits())[id - 1]; if (!u) return null;
   const words = rockWords(u[1]);
-  return { name: words || u[1], text: words ? u[1] : "", b_age: null, color: "", src: "fr" };
+  return { name: words || u[1], text: words ? u[1] : "", b_age: null, kind: kindOf((K) => K.typeFr(u[0], u[1])), src: "fr" };
 }
 // the French words for rocks in a description, in the reader's language. Only what the text names, in its order.
 const ROCK_WORDS = [
@@ -565,6 +646,7 @@ function ageText(u) {
 // only: one of the maps ("fr", "ch", "world"); without it the most detailed one that covers the point
 // detail: the scale Macrostrat draws at a zoom (0 large from zoom 9, 1 medium, 2 small, 3 tiny up to zoom 2)
 async function rockAt(lon, lat, only = "", detail = 0) {
+  if (G.rocks) await G.rocks().catch(() => {});
   const key = lon.toFixed(4) + "," + lat.toFixed(4) + only + detail;
   if (!ROCKS.has(key)) ROCKS.set(key, (async () => {
     if (inSwiss(lon, lat) && (!only || only === "ch")) {
@@ -574,7 +656,7 @@ async function rockAt(lon, lat, only = "", detail = 0) {
       // the layer holds points and lines too: the rock is the entry that names a lithology or a formation
       const a = j && (j.results || []).map((r) => r.attributes || {}).find((x) => x.litho_de || x.litho_fr || x.description_de || x.description_fr);
       const q = (k) => a[k + (fr ? "_fr" : "_de")] || a[k + "_de"] || a[k + "_fr"] || "";
-      if (a) return { name: q("description"), text: q("litho"), age: q("chrono"), b_age: null, color: "", src: "ch" };
+      if (a) return { name: q("description"), text: q("litho"), age: q("chrono"), b_age: null, kind: kindOf((K) => K.typeFr("", [a.litho_fr, a.description_fr].filter(Boolean).join(". "))), src: "ch" };
     }
     if (only === "ch") return null;
     const f = only === "world" ? null : await frAt(lon, lat).catch((e) => { console.warn("geol-fr", e); return null; });
@@ -586,7 +668,7 @@ async function rockAt(lon, lat, only = "", detail = 0) {
     if (!u) return null;
     const lith = lithText(u.lith), name = String(u.name || "").replace(/\s+\d{3,}$/, "").trim();
     return { name: cap(name || lith), text: [name && lith && !name.toLowerCase().includes(lith.toLowerCase()) ? cap(lith) : "", u.descrip].filter(Boolean).join(". ").replace(/[;\s.]+$/, ""),
-      b_int: u.b_int_name, t_int: u.t_int_name, b_age: u.b_age, t_age: u.t_age, color: /^#[0-9a-f]{6}$/i.test(u.color) ? u.color : "", src: u.source_id };
+      b_int: u.b_int_name, t_int: u.t_int_name, b_age: u.b_age, t_age: u.t_age, kind: kindOf((K) => K.typeWorld(u)), src: u.source_id };
   })().catch((e) => { ROCKS.delete(key); throw e; }));
   return ROCKS.get(key);
 }
@@ -601,7 +683,10 @@ async function rockRef(id) {
   }).catch(() => MACRO));
   return REFS.get(id);
 }
-const rockRow = (u, right) => '<div><i style="background:' + (u.color || "var(--bg4)") + '"></i><span><b>' + esc(u.name || t_("Not named")) + "</b>" + (right ? ' <span class="num">' + right + "</span>" : "") +
+// the swatch has the colour of the rock type, the same as on the map
+const kindOf = (f) => { const K = window.OWA_ROCKS, k = K ? f(K) : 0; return k && k < K.WATER ? k : 0; };
+const kindColour = (u) => u.kind && window.OWA_ROCKS ? window.OWA_ROCKS.TYPES[u.kind - 1][1] : "var(--bg4)";
+const rockRow = (u, right) => '<div><i style="background:' + kindColour(u) + '"></i><span><b>' + esc(u.name || t_("Not named")) + "</b>" + (right ? ' <span class="num">' + right + "</span>" : "") +
   (u.text ? '<span class="note">' + esc(u.text.length > 230 ? u.text.slice(0, 228).replace(/\s+\S*$/, "") + "…" : u.text) + "</span>" : "") + (ageText(u) ? '<span class="note">' + esc(ageText(u)) + "</span>" : "") + "</span></div>";
 async function rockClick(ll) {
   const box = $("grRock"), mine = (rockClick.n = (rockClick.n || 0) + 1);
@@ -848,6 +933,7 @@ el.addEventListener("click", (e) => {
   if (!b) return;
   const k = b.dataset.gr;
   if (k === "close") stop();
+  else if (k === "view") { if (VIEW.now !== b.dataset.v) rockView(b.dataset.v); }
   else if (k === "play") play();
   else if (k === "again") secAgain();
   else if (k === "prev") hop(-1);
@@ -871,5 +957,5 @@ function click(e) {
 }
 // another place opened while the sun is up: its hours take over
 function placeOpened() { if (tool === "sun") sunFacts(); }
-window.OWA_GROUND = { open, stop, click, rockSection, placeOpened, flightList, get tool() { return tool; }, _test: { sunAt, light, sunDay, horizon, lithText, patch, SUN, SEC, FLY, KEY, frAt, rockWords, coloursOf } };
+window.OWA_GROUND = { open, stop, click, rockSection, placeOpened, flightList, get tool() { return tool; }, _test: { sunAt, light, sunDay, horizon, lithText, patch, SUN, SEC, FLY, KEY, VIEW, frAt, rockWords, coloursOf, typeAt } };
 })();
