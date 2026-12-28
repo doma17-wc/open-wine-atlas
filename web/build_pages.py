@@ -340,7 +340,7 @@ def main():
         area = d.get("area_ha")
         towns = [cap(x) for x in d.get("gemarkungen") or d.get("communes") or []]
         t = f"{name} is {what}{' of ' + parent if parent else ''} in {cname_run(cc)}"
-        if area:
+        if area and not d.get("vine_fields"):
             t += f", covering {fmt_n(area, 1)} ha"
         if towns:
             t += f" in {fmt_list(towns)}" if len(towns) <= 3 else f" across {len(towns)} communes"
@@ -642,6 +642,8 @@ def main():
         add("Premier grand cru", esc(d.get("pgc_rule", "")))
         add("Grapes planted", esc(", ".join(f"{g} {fmt_n(pc, 1)}%" for g, pc in d["grape_share"])) +
             (f' <span class="note">{esc(d["grape_share_note"])}</span>' if d.get("grape_share_note") else "") if d.get("grape_share") else "")
+        add("Single vineyards on the labels", esc(", ".join(f"{n} ({c})" for n, c in d["label_vineyards"])) +
+            ' <span class="note">with the number of producers who name them, from the LWIN list</span>' if d.get("label_vineyards") else "")
         add("Grapes on the labels", esc(", ".join(f"{g} {round(pc)}%" for g, pc in d["label_grapes"])) +
             f' <span class="note">of the {fmt_n(d["label_grapes_n"])} wines in the LWIN list that carry this appellation and name a grape, not the planted area</span>' if d.get("label_grapes") else "")
         add("Premiers crus", esc(", ".join(f"{n} ({fmt_n(ha, 1)} ha)" for n, ha, *_ in d["premiers_crus"])) if d.get("premiers_crus") else "")
