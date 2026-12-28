@@ -5,8 +5,23 @@ Since 20 Nov 2026 (asked by Stefano) there is a second style, an original harpsi
 (own chords and melody, not a copy of any song). It is now the main style: every seed that is not a multiple of 3 gives the
 waltz, in a key chosen by the preset; seeds that are multiples of 3 give the older ambient score. Preset "harpsi" is always
 the waltz. Set OWA_MUSIC=ambient or OWA_MUSIC=harpsi to force one style. Atlas videos only: runs started by wc.py stay ambient.
-Everything is synthesised here (no samples), so the music is original and free to publish."""
-import os, sys
+Everything is synthesised here (no samples), so the music is original and free to publish.
+
+SINCE 28 DEC 2026 Stefano wants the three newer styles of music3.py in every video, organic house the most. This file now
+hands over to music3.py by itself, nothing changes in the call: the seed picks the style (seed % 4):
+  atlas map reels   house, lofi, house, pulse
+  deep dives        pulse, house, pulse, house   (started by deep_make.py)
+  Winecore          house, lofi, house, house    (started by wc.py)
+Preset "house", "lofi" or "pulse" asks for one style. The waltz and the ambient score stay available only with OWA_MUSIC=harpsi
+or OWA_MUSIC=ambient."""
+import os, sys, subprocess
+if os.environ.get("OWA_MUSIC", "") not in ("harpsi", "ambient"):
+    try: parent = open(f"/proc/{os.getppid()}/cmdline", "rb").read().decode("utf-8", "ignore")
+    except OSError: parent = ""
+    order = (["pulse", "house"] * 2 if "deep_make.py" in parent else ["house", "lofi", "house", "house"] if "wc.py" in parent else ["house", "lofi", "house", "pulse"])
+    sd = int(sys.argv[4]) if len(sys.argv) > 4 else 7
+    st = sys.argv[1] if sys.argv[1] in ("house", "lofi", "pulse") else order[sd % 4]
+    sys.exit(subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "music3.py"), st, sys.argv[2], sys.argv[3], str(sd)]).returncode)
 import numpy as np
 from scipy.signal import fftconvolve, butter, sosfilt
 from scipy.io import wavfile
