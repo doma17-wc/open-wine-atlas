@@ -16,8 +16,9 @@ sos = butter(2, 80, "highpass", fs=SR, output="sos"); voice = sosfilt(sos, voice
 # smooth envelope 0.25 s
 w = int(0.25 * SR); ker = np.ones(w) / w
 env = np.convolve(mask, ker, mode="same"); env = np.clip(env * 1.0, 0, 1)
-gain = 10 ** (-6 * env / 20)  # duck about 6 dB
-m = mus * gain[:, None] * 0.55
+gain = 10 ** (-7 * env / 20)  # duck about 7 dB
+mus = mus * 0.102 / (np.sqrt((mus ** 2).mean()) + 1e-9)  # same music level in every video, as in the samples Stefano approved on 28 Dec 2026
+m = mus * gain[:, None]
 v = voice / (np.abs(voice).max() + 1e-9) * 0.9
 mix = m + v[:, None]
 mix = mix / (np.abs(mix).max() + 1e-9) * 0.95

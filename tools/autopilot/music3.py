@@ -1,4 +1,4 @@
-"""Three newer original scores for reels (28 Dec 2026, Stefano asked for something trendier). All synthesised here, free to publish.
+"""Three newer original scores for reels (28 Dec 2026, chosen by Stefano, house is his favourite; music2.py picks one by itself). All synthesised here, free to publish.
 usage: music3.py lofi|house|pulse out.wav seconds [seed]
   lofi   warm lo-fi jazz, electric piano, soft drums, tape wobble, about 80 bpm
   house  organic house, soft kick, shaker, wooden plucks, about 116 bpm
@@ -69,8 +69,9 @@ elif style == "house":
     riff = [(s * .5 + (0 if rng.random() < .7 else .25), int(rng.integers(0, 7))) for s in range(8) if rng.random() < .8]; b = 0
     while T0 + b * bar < DUR:
         t = T0 + b * bar; root, ch = prog[(b // 2) % 4]
+        if b and b % 8 == 0: riff = [(s * .5 + (0 if rng.random() < .7 else .25), int(rng.integers(0, 7))) for s in range(8) if rng.random() < .8]   # a new figure every 8 bars
         if b % 2 == 0: pad([n + key for n in ch], t, 2 * bar, .05, 1100)
-        for e in range(4): add("drum", t + e * bt, kick(.8 if b >= 1 else .5, 120, 47, .3))
+        for e in range(4 if b % 16 != 15 else 0): add("drum", t + e * bt, kick(.8 if b >= 1 else .5, 120, 47, .3))
         for e in range(4): add("bass", t + (e + .5) * bt, low(root + key + (12 if e == 3 else 0), .3, .6, .4))
         for e in range(16): add("top", t + e * bt / 4 + (.012 if e % 2 else 0), noise(.05, .018, 5000, 11000, [.05, .03, .1, .035][e % 4]), .4 + .2 * (e % 2))
         for e in (1, 3): add("drum", t + e * bt, noise(.16, .045, 1100, 5200, .2), .5)
