@@ -10,6 +10,7 @@ Everything comes from web/data (search.json, tree.json, details-*.json, vintages
 reads, so the pages always match the map. Each page links to the map with the place selected (/#<id>).
 Run by build_web.py; can also run alone: python3 web/build_pages.py
 """
+import hashlib
 import html
 import json
 import math
@@ -165,7 +166,7 @@ body{margin:0;background:var(--night);color:var(--parchment);font:16px/1.6 var(-
 a{color:var(--parchment);text-decoration-color:#57534a;text-underline-offset:3px}a:hover{text-decoration-color:var(--gold)}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.top .brand{font:600 22px/1.1 var(--f-display);text-decoration:none}
+.top .brand{font:600 22px/1.1 var(--f-display);text-decoration:none;white-space:nowrap}.top nav a{white-space:nowrap}
 .top nav{display:flex;gap:14px;font-size:14px}
 .crumbs{margin:22px 0 6px;font-size:13px;color:var(--muted)}.crumbs a{color:var(--muted)}
 .eyebrow{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -176,6 +177,12 @@ h2{font:600 26px/1.2 var(--f-display);margin:36px 0 10px}
 .badge{display:inline-block;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font:500 12px var(--f-mono);margin-right:6px}
 .badge.top{border-color:var(--gold);color:var(--gold)}.badge.pc{border-color:var(--copper);color:var(--copper)}
 figure.map{margin:22px 0 4px;max-width:440px}figure.map img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figure.map.wide{max-width:none}.key li{margin:4px 0}details.q{border-top:1px solid var(--line);padding:10px 0;margin:0}details.q summary{color:var(--parchment)}
+ul.plain{padding:0;margin:0;list-style:none}ul.plain li{padding:9px 0;border-top:1px solid var(--line)}ul.plain li .k{color:var(--muted);font-size:13px;margin-left:6px}ul.plain li span.n{display:block;color:#cfc6b6;font-size:15px}
+.wq{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin:0 0 14px;min-width:0}.wq legend{float:left;width:100%;font-weight:600;font-size:18px;margin-bottom:10px;padding:0}
+.wq legend .eyebrow{display:block;margin-bottom:4px}.wq legend+*{clear:both}.wq button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--parchment);font:inherit;cursor:pointer}
+.wq button:hover,.wq button:focus-visible{border-color:var(--gold)}.wq button.ok{border-color:#8fbf7f;background:#1a2417}.wq button.no{border-color:#c9705f;background:#2a1714}.wq button:disabled{cursor:default;color:var(--parchment)}
+.score{position:sticky;bottom:12px;display:inline-block;margin:8px 0;padding:10px 18px;border-radius:999px;background:var(--gold);color:var(--night);font-weight:600}
 figure.map figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
 .cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 6px;padding:11px 18px;border-radius:999px;background:var(--parchment);color:var(--night);
 font-weight:600;text-decoration:none}.cta:hover{background:#fff8ea}
@@ -202,7 +209,8 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-si
 .reel ul{margin:0;padding:0;list-style:none;font-size:14px;columns:2 110px;column-gap:14px}.reel li{break-inside:avoid}.reel li .k{color:var(--muted);font:500 12px var(--f-mono)}
 .reel .go{color:var(--gold);font-size:14px;font-weight:600}
 .reel.vs b::after{content:"";display:block;width:34px;height:2px;margin-top:8px;background:var(--gold)}
-@media (max-width:600px){dl.facts{grid-template-columns:1fr;gap:2px}dl.facts dd{margin-bottom:10px}.vgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.top nav{gap:10px;font-size:13px}}
+@media (max-width:600px){dl.facts{grid-template-columns:1fr;gap:2px}dl.facts dd{margin-bottom:10px}.vgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.top nav{gap:10px;font-size:13px}.top .brand{font-size:20px}}
+@media (max-width:420px){.top nav a:last-child{display:none}}
 """
 
 
@@ -237,17 +245,46 @@ def page(title, desc, path, body, jsonld=None, image=None):
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Open Wine Atlas</a><nav><a href="/">Map</a><a href="/places/">All places</a><a href="/records/">Records</a></nav></header>
+<header class="top"><a class="brand" href="/">Open Wine Atlas</a><nav><a href="/">Map</a><a href="/places/">All places</a><a href="/learn/">Learn</a><a href="/records/">Records</a></nav></header>
 {body}
 <footer>Open Wine Atlas is built only from open official registers and open data. Outlines, rules and facts come from the sources
-named on each page. <a href="/places/">All wine places</a> · <a href="/">Open the map</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms of Use</a> · <a href="/legal">Legal notice</a></footer>
+named on each page. <a href="/places/">All wine places</a> · <a href="/">Open the map</a> · <a href="/learn/">Learn</a> · <a href="/wine-quiz">Wine quiz</a> · <a href="/records/">Records</a> · <a href="/certifications">Wine certifications</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms of Use</a> · <a href="/legal">Legal notice</a></footer>
 </div>
 </body>
 </html>
 """
 
 
+def page_core(text):
+    """What a reader finds on a page: title, description and the part between header and footer. A new menu or script on every page
+    is not a change of the page, so it does not move its date in the sitemap."""
+    t = re.search(r"<title>.*?</title>", text, re.S)
+    m = re.search(r'<meta name="description"[^>]*>', text)
+    b = re.search(r"</header>(.*?)<footer", text, re.S)
+    return hashlib.sha1("".join(x.group(0) for x in (t, m, b) if x).encode()).hexdigest()
+
+
+def file_of(path):
+    fp = os.path.join(HERE, path.lstrip("/"))
+    return os.path.join(fp, "index.html") if path.endswith("/") else fp + ".html"
+
+
+def dates_before():
+    """address -> (date in the last sitemap, hash of the page then), read before anything is written."""
+    try:
+        sm = open(os.path.join(HERE, "sitemap.xml"), encoding="utf-8").read()
+    except FileNotFoundError:
+        return {}
+    out = {}
+    for u, d in re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc><lastmod>([\d-]+)</lastmod>", sm):
+        u = html.unescape(u)
+        if u != "/" and os.path.exists(file_of(u)):
+            out[u] = (d, page_core(open(file_of(u), encoding="utf-8").read()))
+    return out
+
+
 def main():
+    before = dates_before()
     idx = json.load(open(os.path.join(DATA, "search.json"), encoding="utf-8"))
     tree = json.load(open(os.path.join(DATA, "tree.json"), encoding="utf-8"))
     vint = json.load(open(os.path.join(DATA, "vintages.json"), encoding="utf-8"))
@@ -268,6 +305,12 @@ def main():
 
     def intro_html(k):
         return "".join(f"<h2>{esc(h)}</h2><p>{esc(p)}</p>" for h, p in (INTROS.get(k) or {}).get("sections", []))
+
+    map_of = {}  # page address -> address of its map picture, for the image entries of the sitemap
+
+    def map_src(k, label):
+        """The map with names on it (api/story.mjs, format=map; the address is rewritten in vercel.json)."""
+        return f"/maps/{quote(k[2:].replace('/', '.') if k.startswith('g:') else k)}/{slugify(label)}-wine-map.png"
 
     def area_image(k, label):
         """Map picture of a whole region or country, drawn by /api/story from every outline inside it."""
@@ -514,6 +557,7 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
+    shutil.rmtree(os.path.join(HERE, "learn"), ignore_errors=True)
     # one shared stylesheet and icon, cached by the browser across pages
     open(os.path.join(OUT, "style.css"), "w", encoding="utf-8").write(CSS.strip() + "\n")
     open(os.path.join(OUT, "icon.svg"), "w", encoding="utf-8").write(
@@ -637,9 +681,10 @@ def main():
         has_map = level in ("appellation", "region", "subzone")
         if has_map:
             kind = "AVA" if cc == "US" else (LEVEL.get(level, "place")).lower()
-            b.append(f'<figure class="map"><a href="/#{esc(pid)}"><img src="/api/story?id={esc(pid)}&amp;format=square" width="1080" height="1080" '
-                     f'loading="lazy" decoding="async" alt="Map of {esc(name)}: outline of the {esc(kind)} in {esc(cname(cc))}"></a>'
-                     f'<figcaption>Map of {esc(name)}. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
+            map_of[path] = map_src(pid, name)
+            b.append(f'<figure class="map wide"><a href="/#{esc(pid)}"><img src="{esc(map_of[path])}" width="1600" height="1200" '
+                     f'decoding="async" alt="Map of {esc(name)}: the {esc(kind)} in {esc(cname(cc))} with its neighbours, rivers and towns"></a>'
+                     f'<figcaption>Map of {esc(name)} and what lies around it. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
 
         if pid in INTROS:
             b.append(intro_html(pid))
@@ -855,7 +900,7 @@ def main():
         if d.get("lat") is not None:
             ld[0]["geo"] = {"@type": "GeoCoordinates", "latitude": d["lat"], "longitude": d["lon"]}
         if has_map:
-            ld[0]["image"] = f"{SITE}/api/story?id={pid}&format=square"
+            ld[0]["image"] = SITE + map_of[path]
         if d.get("official_name") and d["official_name"] != name:
             ld[0]["alternateName"] = d["official_name"]
         if prec and prec[1] in url_of:
@@ -878,11 +923,73 @@ def main():
                 out.append(by_id[c])
         return out
 
-    def area_figure(k, label, country, img):
-        # a page that answers "<region> wine map" should show one; the same picture is the og:image
-        return (f'<figure class="map"><a href="/#{esc(k)}"><img src="{esc(img)}" width="1080" height="1080" loading="lazy" decoding="async" '
-                f'alt="Wine map of {esc(label)}, {esc(country)}: the official outlines of its appellations"></a>'
-                f'<figcaption>Wine map of {esc(label)} from the official registers. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
+    def area_figure(k, label, country):
+        # a page that answers "<region> wine map" shows one, with the names a reader looks for
+        return (f'<figure class="map wide"><a href="/#{esc(k)}"><img src="{esc(map_src(k, label))}" width="1600" height="1200" decoding="async" '
+                f'alt="Wine map of {esc(label)}{", " + esc(country) if country and country != label else ""}: regions and appellations with their names, rivers and towns"></a>'
+                f'<figcaption>Wine map of {esc(label)}, drawn from the official registers. Open it on the atlas for relief, slope and soil.</figcaption></figure>')
+
+    def region_figure(k):
+        """The map of a region, a country or one appellation, for the lessons (web/build_learn.py)."""
+        if k in by_id:
+            return area_figure(k, by_id[k][0], cname(by_id[k][2]))
+        return area_figure(k, cname(k[2:]) if "/" not in k else EN_NAME.get(node_name(k), node_name(k)), cname(k[2:].split("/")[0]))
+
+    def places_in(k):
+        """Every place under a node, the villages as well as the climats inside them."""
+        return [by_id[c] for c in dict.fromkeys(places_under(k))]
+
+    def at_a_glance(k):
+        """Figures the atlas can count itself, the same on every region and country page."""
+        rows = places_in(k)
+        cc = k[2:].split("/")[0]
+        f = []
+        n_app = sum(1 for r in rows if r[3] == "appellation" or (cc == "US" and r[3] != "vineyard"))
+        n_site = sum(1 for r in rows if r[3] == "vineyard")
+        if n_app:
+            f.append(("AVAs" if cc == "US" else "Appellations", fmt_n(n_app)))
+        if n_site:
+            f.append(("Named vineyard sites", fmt_n(n_site)))
+        rk = Counter(r[4] for r in rows if r[4] in ("docg", "doca", "pago"))
+        for key_, n in rk.most_common():
+            f.append((RANK[key_], fmt_n(n)))
+        # grapes by the number of appellations whose rules name them as a main grape
+        g = Counter()
+        n_rules = 0
+        for r in rows:
+            if r[3] != "appellation":
+                continue
+            m = {grape_shown(x) for w in details.get(r[1], {}).get("wines") or [] for x in w.get("main") or []}
+            n_rules += bool(m)
+            g.update(m)
+        if n_rules >= 5:
+            f.append(("Main grapes in the rules", esc(", ".join(f"{x} ({n})" for x, n in g.most_common(6))) + ' <span class="note">number of appellations that name the grape</span>'))
+        area = [(r, details.get(r[1], {}).get("area_ha")) for r in rows if r[3] in ("appellation", "subzone")]
+        area = [(r, a) for r, a in area if a]
+        if len(area) >= 3:
+            r, a = max(area, key=lambda x: x[1])
+            f.append(("Largest outline", f"{link(r[1])} <span class=\"note\">{fmt_n(a)} ha</span>"))
+        drawn = [(r, details.get(r[1], {}).get("terrain") or {}) for r in rows if pid_drawn(r[1])]
+        el = [(r, t["e"][1]) for r, t in drawn if t.get("e")]
+        if len(el) >= 3:
+            hi, lo = max(el, key=lambda x: x[1]), min(el, key=lambda x: x[1])
+            f.append(("Highest", f"{link(hi[0][1])} <span class=\"note\">mean elevation {fmt_n(hi[1])} m</span>"))
+            f.append(("Lowest", f"{link(lo[0][1])} <span class=\"note\">mean elevation {fmt_n(lo[1])} m</span>"))
+        elif len(el) == 1:
+            t = details[el[0][0][1]]["terrain"]["e"]
+            f.append(("Elevation", f"{fmt_n(t[0])} to {fmt_n(t[2])} m"))
+        sl = [(r, t["s"][0]) for r, t in drawn if isinstance(t.get("s"), list)]
+        if len(sl) >= 3:
+            r, v = max(sl, key=lambda x: x[1])
+            f.append(("Steepest", f"{link(r[1])} <span class=\"note\">mean slope {v}°</span>"))
+        return '<h2>At a glance</h2><dl class="facts">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in f) + "</dl>" if f else ""
+
+    def lessons_html(k):
+        ls = LEARN.get(k) or []
+        return "<h2>Read more</h2><ul class=\"plain\">" + "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u, t in ls) + "</ul>" if ls else ""
+
+    import build_learn
+    learn_urls, LEARN = build_learn.build(page, write, link, by_id, url_of, region_figure, esc, clip, SITE)
 
     TOP_HEAD = {"grand_cru": "Grand crus", "docg": "DOCG wines", "doca": "DOCa wines", "pago": "Vinos de Pago"}
 
@@ -906,13 +1013,21 @@ def main():
                 "".join(f"<li>{link(r[1])}<span class=\"k\">{esc(RANK.get(r[4], ''))}</span></li>" for r in rows) + "</ul>")
 
     def list_node_children(k):
+        kids = [by_id[c] for c in nodes[k][3] or [] if c in by_id]
+        noted = [r for r in kids if details.get(r[1], {}).get("atlas_note")]
+        if len(nodes[k][3] or []) <= 14 and len(noted) >= max(1, len(kids) // 2) and len(kids) == len(nodes[k][3] or []):
+            # a short list has room to say what each place is
+            return "<ul class=\"plain\">" + "".join(
+                f"<li>{link(r[1])}<span class=\"k\">{esc(RANK.get(r[4]) or level_label(r))}</span>"
+                + (f'<span class="n">{esc(details[r[1]]["atlas_note"])}</span>' if details.get(r[1], {}).get("atlas_note") else "") + "</li>" for r in kids) + "</ul>"
         out = []
         for c in nodes[k][3] or []:
             if c in by_id:
                 r = by_id[c]
                 out.append(f"<li>{link(c)}<span class=\"k\">{esc(RANK.get(r[4]) or level_label(r))}</span></li>")
             elif c in nodes:
-                out.append(f"<li>{link(c)}<span class=\"k\">{nodes[c][4] if len(nodes[c]) > 4 else ''} places</span></li>")
+                n = nodes[c][4] if len(nodes[c]) > 4 else ""
+                out.append(f"<li>{link(c, EN_NAME.get(node_name(c), node_name(c)))}<span class=\"k\">{n} place{'' if n == 1 else 's'}</span></li>")
         return "<ul class=\"cols\">" + "".join(out) + "</ul>"
 
     def node_desc(k, head, tail):
@@ -938,12 +1053,23 @@ def main():
         name, path, count = v[0], url_of[k], v[4] if len(v) > 4 else len(v[3] or [])
         en = EN_NAME.get(name, name)  # people search "burgundy wine map", the registers say Bourgogne
         both = f"{en} ({name})" if en != name else name
-        lead = f"{both} is a wine region of {cname_run(cc)} with {count} wine places in the atlas: appellations, sub-zones, crus and vineyard sites from the official registers."
+        if v[1] == "state" and cc == "US":
+            lead = (f"{name} has one American Viticultural Area (AVA) in the atlas, with its legal boundary, terrain and climate. "
+                    "An AVA that crosses a state line is listed in every state it touches.") if count == 1 else (f"{name} has {count} American Viticultural Areas (AVAs) in the atlas, "
+                    "with the legal boundary, terrain and climate of each. An AVA that crosses a state line is listed in every state it touches.")
+        elif count == 1:
+            lead = f"{both} is a wine region of {cname_run(cc)} with one wine place in the atlas, drawn from the official register."
+        else:
+            lead = f"{both} is a wine region of {cname_run(cc)} with {count} wine places in the atlas: appellations, sub-zones, crus and vineyard sites from the official registers."
+        others = [c for c in nodes[parent_of[k]][3] or [] if c != k and c in nodes and c in url_of] if parent_of.get(k) in nodes else []
+        more = (f"<h2>Other wine regions of {link(parent_of[k], EN_NAME.get(node_name(parent_of[k]), cname(cc) if '/' not in parent_of[k] else node_name(parent_of[k])))}</h2><ul class=\"cols\">"
+                + "".join(f"<li>{link(c, EN_NAME.get(node_name(c), node_name(c)))}</li>" for c in others) + "</ul>") if others else ""
         img = area_image(k, en)
         body = (crumbs_html(k) + f'<div class="eyebrow">{esc(cname(cc))} · Wine region</div><h1>{esc(en)} wine map</h1><p class="lead">{esc(lead)}</p>'
-                + area_figure(k, en, cname(cc), img) +
-                f'<a class="cta" href="/#{esc(k)}">Explore {esc(en)} on the map →</a>' + intro_html(k) + top_ranked(k, en)
-                + f'<h2>Places in {esc(en)}</h2>' + list_node_children(k))
+                + area_figure(k, en, cname(cc)) +
+                f'<a class="cta" href="/#{esc(k)}">Explore {esc(en)} on the map →</a>' + intro_html(k) + at_a_glance(k) + top_ranked(k, en)
+                + f'<h2>Places in {esc(en)}</h2>' + list_node_children(k) + lessons_html(k) + more)
+        map_of[path] = map_src(k, en)
         write(path, page(fit_title(f"{en} wine map: appellations and vineyards | Open Wine Atlas", f"{en} wine map: appellations and vineyards", f"{en} wine map: appellations", f"{en} wine map"), node_desc(k, f"{both} wine map", f"{count} wine places of {cname_run(cc)} with official outlines, grape rules and terrain."), path, body, [crumbs_ld(k, name, path)], image=img))
         urls.append((path, "monthly", "0.8"))
 
@@ -961,8 +1087,11 @@ def main():
                     f"from the official registers, with outlines, rules, grapes, terrain and climate on the map.")
             img = area_image(g, cname(cc)) if nodes[g][2] else None
             body = (crumbs_html(g) + f'<div class="eyebrow">{esc(root_name)}</div><h1>Wine map of {esc(cname(cc))}</h1><p class="lead">{esc(lead)}</p>'
-                    + (area_figure(g, cname(cc), root_name, img) if img else "") +
-                    f'<a class="cta" href="/#{esc(g)}">Open {esc(cname(cc))} on the map →</a>' + intro_html(g) + f'<h2>Regions and places</h2>' + list_node_children(g))
+                    + (area_figure(g, cname(cc), "") if img else "") +
+                    f'<a class="cta" href="/#{esc(g)}">Open {esc(cname(cc))} on the map →</a>' + intro_html(g) + at_a_glance(g)
+                    + f'<h2>Regions and places</h2>' + list_node_children(g) + lessons_html(g))
+            if img:
+                map_of[path] = map_src(g, cname(cc))
             write(path, page(fit_title(f"{cname(cc)} wine map: {count} appellations and wine regions | Open Wine Atlas", f"{cname(cc)} wine map: {count} appellations and wine regions", f"{cname(cc)} wine map: {count} appellations"), node_desc(g, f"{cname(cc)} wine map", f"{count} wine places with official outlines, grapes, terrain and climate."), path, body, [crumbs_ld(g, cname(cc), path)], image=img))
             urls.append((path, "monthly", "0.9"))
             countries.append((root_name, cc, count))
@@ -985,6 +1114,7 @@ def main():
     body = ('<h1>All wine places</h1><p class="lead">' + f"{len(idx):,}" + " appellations, protected origins, crus and vineyard sites in "
             f"{len(countries)} countries, built from official open registers. Pick a country.</p>"
             '<a class="cta" href="/">Open the map →</a>' + popular_maps() +
+            '<h2>Learn</h2><ul class="cols"><li><a href="/learn/">Wine lessons</a></li><li><a href="/wine-quiz">Wine quiz</a></li><li><a href="/certifications">Wine certifications compared</a></li></ul>' +
             "".join(f"<h2>{esc(g)}</h2><ul class=\"cols\">" + "".join(f"<li>{link('g:' + cc, cname(cc))}<span class=\"k\">{c}</span></li>" for cc, c in sorted(v, key=lambda x: cname(x[0])))
                     + "</ul>" for g, v in groups.items()))
     write("/places/", page("All wine places: appellations of the world by country | Open Wine Atlas",
@@ -1112,14 +1242,26 @@ def main():
     urls.append((build_certifications.build(), "monthly", "0.8"))
     urls.append((licences_page(), "monthly", "0.3"))
     urls.append(("/about", "monthly", "0.6"))
+    urls += learn_urls
 
     # ---------- sitemap, robots
     # Countries and regions first: they carry the links to every place, and a crawler with a page budget reads the
     # sitemap from the top. At the end of the file they were the pages most likely to be left out.
     urls.sort(key=lambda x: -float(x[2]))
+    # lastmod is the day the text of a page last changed. With today's date on every address in every build, as before,
+    # a search engine learns to ignore the dates.
     today = date.today().isoformat()
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"<url><loc>{SITE}{esc(u)}</loc><lastmod>{today}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>" for u, f, p in urls]
+
+    def lastmod(u):
+        old = before.get(u)
+        return old[0] if old and old[1] == page_core(open(file_of(u), encoding="utf-8").read()) else today
+
+    def image(u):
+        return f"<image:image><image:loc>{SITE}{esc(map_of[u])}</image:loc></image:image>" if u in map_of else ""
+
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    sm += [f"<url><loc>{SITE}{esc(u)}</loc><lastmod>{lastmod(u) if u != '/' else today}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority>{image(u)}</url>" for u, f, p in urls]
     sm.append("</urlset>")
     open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
     open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: {SITE}/sitemap.xml\n")
@@ -1138,6 +1280,8 @@ def main():
     ] + [f"- [{n}]({SITE}/places/{s}/): wine map of {n}" for s, n in top if os.path.isdir(os.path.join(OUT, s))] + [
         f"- [Wine records]({SITE}/records/): the highest, steepest, largest and northernmost wine places",
         f"- [From the reels]({SITE}/reels/): every place shown in our videos",
+        f"- [Wine lessons]({SITE}/learn/): regions, grapes, labels and winemaking explained",
+        f"- [Wine quiz]({SITE}/wine-quiz): questions with answers and explanations",
         f"- [Wine certifications compared]({SITE}/certifications): WSET, Court of Master Sommeliers, Master of Wine, Wine Scholar Guild, "
         "Society of Wine Educators, ASI and national sommelier programmes, with exam formats from official sources", "",
         "## What each place page contains", "",

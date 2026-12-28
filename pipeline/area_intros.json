@@ -1,5 +1,5 @@
 {
-  "_about": "Short editorial introductions shown on the region and place pages for the wine regions people search most (build_pages.py). Keyed by tree node or place id. Plain facts that hold for the region as a whole; numbers that the atlas counts itself are added by the page builder, not written here.",
+  "_about": "Short editorial introductions shown on the region and place pages for the wine regions people search most (build_pages.py). Keyed by tree node or place id. Plain facts that hold for the region as a whole; numbers that the atlas counts itself are added by the page builder, not written here. The entries added on 28 December 2026 are drawn from the lessons in pipeline/study, which were checked against the official specifications.",
   "g:FR/bourgogne": {
     "sections": [
       ["Where Burgundy is", "Burgundy runs for about 230 km through eastern France, from Chablis and the Auxerrois in the north to the Mâconnais in the south. Its heart is the Côte d'Or, a narrow east-facing escarpment between Dijon and Santenay, split into the Côte de Nuits in the north and the Côte de Beaune in the south. The Côte Chalonnaise and the Mâconnais continue the slope towards Mâcon."],
@@ -44,6 +44,139 @@
     "sections": [
       ["About Napa Valley", "Napa Valley is an American Viticultural Area in California, about 80 km north of San Francisco. It was approved in 1981 as the first AVA in California. The valley runs about 50 km from the cool south near San Pablo Bay, where fog and wind come in, to the warmer north around Calistoga, between the Mayacamas Mountains in the west and the Vaca Range in the east."],
       ["Grapes and districts", "Cabernet Sauvignon is the flagship grape, from valley-floor AVAs such as Oakville, Rutherford and St. Helena and from mountain AVAs such as Howell Mountain, Spring Mountain District and Mt. Veeder. The cooler south, including Los Carneros, which Napa shares with Sonoma, is known for Chardonnay and Pinot Noir. Napa Valley holds 17 smaller AVAs, counting Los Carneros and Wild Horse Valley, which lie only partly inside it. All are mapped in the atlas."]
+    ]
+  },
+  "g:FR": {
+    "sections": [
+      ["The wine regions of France", "Champagne, Alsace and Burgundy lie in the cooler north and east, the Loire Valley follows its river from near the Atlantic at Nantes to the centre of the country, and Bordeaux and the South-West lie towards the Atlantic. The Rhône Valley runs south from Vienne to the plain around Avignon, where the climate turns Mediterranean, as in Provence, Languedoc, Roussillon and Corsica."],
+      ["How French appellations work", "An Appellation d'Origine Contrôlée (AOC) protects a place and its rules: which grapes may be planted, how much each hectare may yield and how the wine is made. AOC, now also written AOP, is the French form of the EU's Protected Designation of Origin and is overseen by the INAO. Indication Géographique Protégée (IGP) covers larger areas with looser rules. This map shows the AOCs and the named sites inside them."],
+      ["Crus and climats", "Some regions rank their land. In Burgundy the best climats are premier cru or grand cru, Alsace has 51 grands crus, and Champagne rates its villages. Bordeaux ranks estates instead: the 1855 Classification lists châteaux, not plots of land."]
+    ]
+  },
+  "g:IT": {
+    "sections": [
+      ["The wine regions of Italy", "Italy grows wine from the Alps to Sicily. The Alps shelter the far north, where Alto Adige and Trentino have warm days and cool nights. The Apennines run down the peninsula and offer hill sites at many altitudes. The centre, the south and the islands have a warm Mediterranean climate with dry summers, where altitude and sea breezes cool the vines."],
+      ["DOC and DOCG", "Denominazione di Origine Controllata (DOC) began with a law of 1963. Denominazione di Origine Controllata e Garantita (DOCG) is the higher category. The first DOCGs, approved in 1980, were Brunello di Montalcino, Vino Nobile di Montepulciano, Barolo and Barbaresco. Both are Protected Designations of Origin under EU law. IGT covers broad areas with looser rules."],
+      ["Classico, Superiore, Riserva", "Classico marks the historic heart of an appellation, as in Chianti Classico or Soave Classico. Superiore usually means a higher minimum alcohol. Riserva means a longer minimum ageing. Each appellation sets its own figures."]
+    ]
+  },
+  "g:ES": {
+    "sections": [
+      ["How Spanish wine regions are ranked", "Denominación de Origen (DO) is the main category. Denominación de Origen Calificada (DOCa) is the top regional tier, and only Rioja, since 1991, and Priorat hold it. A Vino de Pago is a single estate with its own protected origin. Each DO is run by a Consejo Regulador that sets and enforces its rules."],
+      ["Crianza, Reserva, Gran Reserva", "Spanish law sets the ageing terms. A red Crianza needs at least 24 months, with 6 in oak. A red Reserva needs 36 months, with 12 in oak. A red Gran Reserva needs 60 months, with 18 in oak. A region can ask for more: Rioja and Ribera del Duero both require 12 months in oak for a red Crianza."]
+    ]
+  },
+  "g:PT": {
+    "sections": [
+      ["The wine regions of Portugal", "The Douro, one of the first demarcated wine regions in the world (1756), grows vines on steep slopes of schist and makes both Port and unfortified wines. Vinho Verde lies in the rainy north-west. Dão sits on a granite plateau ringed by mountains, and Alentejo, in the south, is hot, dry and mostly flat."],
+      ["Grapes", "Touriga Nacional, Touriga Franca and Tinta Roriz (Tempranillo) lead in the Douro. Alvarinho, Loureiro and Arinto are key grapes of Vinho Verde, Encruzado is the leading white of Dão, and Aragonez, Trincadeira and Alicante Bouschet are important in Alentejo."]
+    ]
+  },
+  "g:AR": {
+    "sections": [
+      ["Altitude and the desert", "Most Argentine vineyards lie east of the Andes, in their rain shadow. The climate is continental and very dry, so the vines depend on water from Andean snowmelt. Higher vineyards are cooler, with intense sunlight and a wide difference between day and night."],
+      ["Mendoza, Salta and Patagonia", "Mendoza is by far the largest wine province. Its traditional heart lies just south of the city in Luján de Cuyo and Maipú, and the higher Valle de Uco lies to the south-west. In the far north, Salta grows vines in the Calchaquí Valleys, some of them above 3,000 m. Patagonia, in the south, is cooled by latitude, not altitude."],
+      ["Malbec and Torrontés", "Malbec came from south-west France in the nineteenth century and is the country's best-known red grape. Torrontés Riojano, a crossing of Muscat of Alexandria and Criolla Chica, gives aromatic white wines, with Cafayate as the best-known source."]
+    ]
+  },
+  "g:US": {
+    "sections": [
+      ["What the map shows", "An American Viticultural Area (AVA) is a grape-growing region with a legal boundary, approved by the federal Alcohol and Tobacco Tax and Trade Bureau (TTB). The first was Augusta, Missouri, in 1980. Napa Valley followed in 1981 as the first in California."],
+      ["Places, not rules", "An AVA defines geography only. It sets no rules on grapes, yields or style, and it is not a ranking of quality. AVAs can lie inside one another: Oakville is part of Napa Valley, which is part of the North Coast. They can also cross state lines, like Columbia Valley in Washington and Oregon."],
+      ["On the label", "If a label names an AVA, at least 85% of the grapes come from it. A grape name needs at least 75% of that variety under federal law, and Oregon asks for 90% for most varieties."]
+    ]
+  },
+  "g:FR/vallee-du-rhone": {
+    "sections": [
+      ["Two valleys in one", "The Northern Rhône runs from Vienne to just below Valence, on steep granite slopes with a moderately continental climate. South of Montélimar the valley opens into a wide plain with a Mediterranean climate, dried by the mistral. The two parts share a river and little else."],
+      ["Grapes", "In the north Syrah is the only red variety, with Viognier, Marsanne and Roussanne for the whites. In the south Grenache leads, blended with Syrah, Mourvèdre, Cinsault and Carignan."],
+      ["How the appellations work", "Côtes du Rhône is the regional appellation for the whole valley. Côtes du Rhône Villages has stricter rules, and some villages may add their name. At the top are the crus, such as Hermitage, Côte Rôtie, Châteauneuf-du-Pape and Gigondas, which have their own appellations."]
+    ]
+  },
+  "g:FR/vallee-du-rhone/northern-rhone": {
+    "sections": [
+      ["A narrow valley of steep slopes", "The Northern Rhône runs south from Vienne to just below Valence. The vineyards sit on steep slopes above the river, many of them terraced and worked by hand, on granite and related rocks such as gneiss and schist."],
+      ["The crus from north to south", "Côte Rôtie, on the west bank around Ampuis, makes red wine from Syrah with up to 20% Viognier. Condrieu and Château-Grillet are white, from Viognier only. Saint-Joseph follows the west bank for most of the valley. Hermitage is a south-facing hill on the east bank above Tain-l'Hermitage, with Crozes-Hermitage around it. Cornas is red only, 100% Syrah, and Saint-Péray is white only, still and sparkling."],
+      ["Grapes", "Syrah is the only red variety. Viognier, Marsanne and Roussanne make the whites, and several red appellations allow a small share of them in the blend."]
+    ]
+  },
+  "g:FR/vallee-du-rhone/southern-rhone": {
+    "sections": [
+      ["Sun, drought and the mistral", "The Southern Rhône has a Mediterranean climate: hot, dry summers, mild winters and autumn rain. The mistral, a cold and dry wind from the north, dries the vines after rain. Many vines grow as low bush vines, which stand up well to it."],
+      ["The crus", "Châteauneuf-du-Pape lies on the east bank between Orange and Avignon. Gigondas and Vacqueyras lie below the Dentelles de Montmirail. On the west bank Tavel makes only rosé, and Lirac makes all three colours. Rasteau, Vinsobres and Cairanne were promoted from Côtes du Rhône Villages."],
+      ["Grapes", "Grenache is the main red grape, usually blended with Syrah and Mourvèdre. White blends use Grenache Blanc, Clairette, Bourboulenc, Roussanne, Marsanne and Viognier."]
+    ]
+  },
+  "g:FR/vallee-de-la-loire": {
+    "sections": [
+      ["From the Atlantic to the centre of France", "The Loire is France's longest river. Its vineyards run inland from Nantes, where the climate is mild and maritime, through Anjou, Saumur and Touraine to Sancerre and Pouilly, where it is continental."],
+      ["Grapes", "Melon makes Muscadet around Nantes. Chenin Blanc makes dry, sweet and sparkling wine in Anjou, Saumur and Vouvray. Cabernet Franc is the main red grape of Chinon, Bourgueil and Saumur-Champigny. Sauvignon Blanc leads in Sancerre and Pouilly-Fumé."]
+    ]
+  },
+  "g:FR/alsace": {
+    "sections": [
+      ["The Vosges rain shadow", "Alsace is a long, narrow strip between the Vosges mountains and the Rhine. The mountains hold back the rain, so the region is one of the driest in France. The vineyards lie on the lower slopes, mostly facing east and south-east."],
+      ["Grapes", "Most wines are labelled by grape. Riesling, Gewurztraminer, Pinot Gris and Muscat are called the noble grapes. Pinot Noir is the only red."],
+      ["The grands crus", "The Alsace AOC was created in 1962 and Alsace Grand Cru in 1975. There are 51 grand cru sites, each with its own appellation, on soils that range from granite and limestone to volcanic rock."]
+    ]
+  },
+  "g:FR/bourgogne/maconnais": {
+    "sections": [
+      ["Where the Mâconnais is", "The Mâconnais lies in the south of Burgundy, around the town of Mâcon on the Saône. It is warmer and sunnier than the Côte d'Or. Most of the wine is white, from Chardonnay. Reds are made mostly from Gamay."],
+      ["The appellations", "The base appellation is Mâcon. Mâcon with a village name, such as Mâcon Chardonnay, is a step up, and Mâcon-Villages is for white wine only. Viré-Clessé, Saint-Véran, Pouilly-Fuissé, Pouilly-Loché and Pouilly-Vinzelles are village appellations for white wine. Pouilly-Fuissé has had 22 premiers crus since the 2020 vintage, the first in the Mâconnais."]
+    ]
+  },
+  "g:FR/bourgogne/cote-chalonnaise": {
+    "sections": [
+      ["Where the Côte Chalonnaise is", "The Côte Chalonnaise lies south of the Côte de Beaune and takes its name from the town of Chalon-sur-Saône. Unlike the Côte d'Or it is not one continuous slope: the vineyards sit on scattered hillsides."],
+      ["Five villages from north to south", "Bouzeron is for Aligoté only. Rully makes more white than red. Mercurey, the largest, and Givry are mainly red, from Pinot Noir. Montagny is for white wine from Chardonnay only. There are no grands crus."]
+    ]
+  },
+  "g:FR/bordeaux/medoc": {
+    "sections": [
+      ["Where the Médoc is", "The Médoc is the peninsula north-west of the city of Bordeaux, between the Gironde estuary and the Atlantic pine forest. It is the heart of what is called the Left Bank. The vineyards run in a narrow strip along the estuary."],
+      ["The communes from north to south", "Saint-Estèphe is the most northerly, followed by Pauillac, Saint-Julien and Margaux. Listrac-Médoc and Moulis lie inland. These six communal appellations sit inside Haut-Médoc, where 'haut' means upstream, not higher ground."],
+      ["Gravel and Cabernet Sauvignon", "The best soils are deep gravel left by the rivers. Gravel drains freely and warms up in the sun, which helps late-ripening Cabernet Sauvignon. Where there is more clay, growers plant more Merlot."]
+    ]
+  },
+  "fr-inao-a48": {
+    "sections": [
+      ["Madiran and Tannat", "Madiran lies in Gascony, in the south-west of France. It makes red wine based on Tannat, a grape with very high tannin and deep colour, often blended with Cabernet Franc, Cabernet Sauvignon or Fer. The technique of micro-oxygenation was developed here in the 1990s to soften those tannins."],
+      ["Madiran and Pacherenc du Vic-Bilh", "The white wines of the same area have their own appellation, Pacherenc du Vic-Bilh, dry or sweet, from Gros Manseng, Petit Manseng, Petit Courbu and Arrufiac. Saint-Mont, next door, also uses Tannat."]
+    ]
+  },
+  "fr-inao-a52": {
+    "sections": [
+      ["Margaux in the Médoc", "Margaux is the southernmost of the four great communes on the Gironde estuary, after Saint-Estèphe, Pauillac and Saint-Julien. Its thinner gravel is often linked with fragrant, elegant wines. The appellation is for red wine, led by Cabernet Sauvignon."],
+      ["The classified growths", "Margaux has more estates in the 1855 Classification than any other commune. The classification ranks châteaux, not plots of land."]
+    ]
+  },
+  "fr-inao-a207": {
+    "sections": [
+      ["Between Puligny and Chassagne", "Montrachet straddles the villages of Puligny-Montrachet and Chassagne-Montrachet in the Côte de Beaune. Chevalier-Montrachet lies above it on thinner, stonier soil, and Bâtard-Montrachet below it on deeper soil. Bienvenues-Bâtard-Montrachet lies wholly in Puligny and Criots-Bâtard-Montrachet wholly in Chassagne. All five are grands crus for white wine from Chardonnay."]
+    ]
+  },
+  "fr-inao-a267": {
+    "sections": [
+      ["Where Châteauneuf-du-Pape is", "The appellation lies on the east bank of the Rhône between Orange and Avignon. Its name recalls the popes who lived at Avignon in the 14th century. The appellation was created in 1936."],
+      ["Thirteen grapes", "Thirteen grape varieties are permitted, or eighteen if colour variants such as Grenache Blanc and Grenache Gris are counted separately. Reds are usually led by Grenache. White wine is made too, but no rosé."],
+      ["The stones", "Parts of the area are covered in galets roulés, large rounded stones that store heat by day and release it at night. Other sectors have sand or limestone."]
+    ]
+  },
+  "fr-inao-a101": {
+    "sections": [
+      ["Pouilly-Fumé and Sancerre", "Pouilly-Fumé lies on the right bank of the Loire around the town of Pouilly-sur-Loire, opposite Sancerre. It makes white wine only, from Sauvignon Blanc, known locally as Blanc Fumé. The separate appellation Pouilly-sur-Loire is for whites from Chasselas."]
+    ]
+  },
+  "fr-inao-a275": {
+    "sections": [
+      ["What Côtes du Rhône means", "Côtes du Rhône is the regional appellation for the whole Rhône valley, north and south, though most of it is made in the south. Above it, Côtes du Rhône Villages has stricter rules, such as lower yields, and some villages may add their name to the label. At the top are the crus, which have their own appellations."],
+      ["Grapes", "Grenache leads most reds, with Syrah, Mourvèdre, Cinsault and Carignan. White blends use Grenache Blanc, Clairette, Bourboulenc, Roussanne, Marsanne and Viognier."]
+    ]
+  },
+  "fr-inao-a272": {
+    "sections": [
+      ["The slopes of Ampuis", "Côte Rôtie lies on the west bank of the Rhône around Ampuis and is the northernmost appellation of the Northern Rhône. It makes red wine only, from Syrah with up to 20% Viognier, which is traditionally co-fermented with the Syrah."]
     ]
   }
 }

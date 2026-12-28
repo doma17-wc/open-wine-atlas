@@ -207,7 +207,7 @@
           "h": "Médoc and Haut-Médoc",
           "p": [
             "The Médoc is the peninsula north-west of the city, between the Gironde estuary and the Atlantic pine forest. The vineyards run in a narrow strip along the estuary. The Médoc appellation is used mainly for the northern, lower-lying part, with more clay. Haut-Médoc covers the southern part, nearer the city; 'haut' means upstream, not higher ground.",
-            "Inside the Haut-Médoc lie six communal appellations: Saint-Estèphe, Pauillac, Saint-Julien and Margaux along the estuary, and Listrac-Médoc and Moulis inland. Haut-Médoc and the six communes are for red wine only. White wines made by Médoc estates are sold as Bordeaux AOC."
+            "Inside the Haut-Médoc lie six communal appellations: Saint-Estèphe, Pauillac, Saint-Julien and Margaux along the estuary, and Listrac-Médoc and Moulis inland. Haut-Médoc and the six communes are for red wine only. The Médoc appellation has also covered dry white wine since the 2025 vintage; before that, white wine from the Médoc was sold as Bordeaux AOC."
           ],
           "places": ["fr-inao-a53", "fr-inao-a39"]
         },
@@ -378,7 +378,7 @@
         {"f": "Médoc", "b": "Peninsula north-west of the city, between the Gironde estuary and the Atlantic pine forest. Vines run in a strip along the estuary.", "place": "fr-inao-a53"},
         {"f": "How do the Médoc and Haut-Médoc appellations differ?", "b": "Médoc covers the northern, lower part, with more clay. Haut-Médoc is the southern part; 'haut' means upstream.", "place": "fr-inao-a39"},
         {"f": "Name the six communal appellations of the Haut-Médoc.", "b": "Saint-Estèphe, Pauillac, Saint-Julien and Margaux on the estuary, Listrac-Médoc and Moulis inland."},
-        {"f": "What colour are Haut-Médoc and its communal appellations?", "b": "Red only. White wines from Médoc estates are sold as Bordeaux AOC.", "place": "fr-inao-a39"},
+        {"f": "What colour are Haut-Médoc and its communal appellations?", "b": "Red only. White wine from the Médoc has been sold as Médoc AOC since the 2025 vintage, and as Bordeaux AOC before that.", "place": "fr-inao-a39"},
         {"f": "Croupes", "b": "Low mounds of deep river gravel in the Médoc. They drain freely and warm up, which suits Cabernet Sauvignon."},
         {"f": "Why do Médoc growers plant more Merlot where there is more clay?", "b": "Merlot copes better with cooler, wetter soils, as in parts of Saint-Estèphe and the northern Médoc."},
         {"f": "List the four great Médoc communes from north to south.", "b": "Saint-Estèphe, Pauillac, Saint-Julien, Margaux."},
