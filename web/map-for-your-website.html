@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Put a wine map on your website | Open Wine Atlas</title>
+<meta name="description" content="Choose a vineyard, an appellation or a whole set of them, and copy an interactive wine map into your own page.">
+<link rel="canonical" href="https://www.openwineatlas.com/map-for-your-website">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --night: #0b0b0d; --panel: #131316; --line: #2a2a31; --line2: #57534a; --parchment: #e6dccb; --text2: #cfc6b6; --muted: #9a9387; --gold: #e7c06a; --on-gold: #17130b;
+  --f-display: "Cormorant Garamond", Georgia, serif; --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--parchment); font: 400 16px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+a { color: var(--gold); text-underline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 72px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0 36px; }
+.wordmark { font: 600 24px/1 var(--f-display); color: var(--parchment); text-decoration: none; }
+.back { color: var(--muted); font-size: 14px; text-decoration: none; }
+h1 { font: 500 clamp(38px, 5.4vw, 58px)/1.05 var(--f-display); margin: 0 0 12px; text-wrap: balance; }
+.lead { color: var(--text2); max-width: 58ch; margin: 0 0 36px; }
+.tool { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; align-items: start; }
+h2 { font: 600 16px/1.35 var(--f-body); margin: 0 0 10px; }
+.col { display: grid; gap: 28px; }
+.find { position: relative; }
+input[type="search"] { width: 100%; font: 400 16px/1.3 var(--f-body); color: var(--parchment); background: var(--panel); border: 1px solid var(--line2); border-radius: 8px; padding: 12px 14px; }
+input::placeholder { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#list { position: absolute; z-index: 5; inset: calc(100% + 6px) 0 auto; margin: 0; padding: 6px; list-style: none; background: var(--panel); border: 1px solid var(--line2); border-radius: 8px; max-height: 320px; overflow: auto; }
+#list[hidden] { display: none; }
+#list li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+#list li[aria-selected="true"], #list li:hover { background: #24242a; }
+#list small, .pick small { color: var(--muted); display: block; font-size: 13px; line-height: 1.35; }
+#list .none { cursor: default; color: var(--muted); background: none; }
+#picks { display: grid; margin-top: 8px; }
+.pick { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pick button { all: unset; cursor: pointer; color: var(--muted); font-size: 14px; padding: 8px 4px; } .pick button:hover { color: var(--parchment); } .pick button:focus-visible { outline: 2px solid var(--gold); }
+.note { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { font: 600 16px/1.35 var(--f-body); padding: 0; margin: 0 0 10px; }
+.seg { display: flex; border: 1px solid var(--line2); border-radius: 8px; overflow: hidden; }
+.seg label { flex: 1; position: relative; text-align: center; cursor: pointer; }
+.seg label + label { border-left: 1px solid var(--line2); }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 10px 6px; font-size: 14.5px; color: var(--text2); }
+.seg input:checked + span { background: var(--parchment); color: var(--night); font-weight: 500; }
+.seg input:focus-visible + span { box-shadow: inset 0 0 0 2px var(--gold); }
+.opts { display: grid; gap: 14px; }
+.check { display: flex; gap: 10px; align-items: center; cursor: pointer; color: var(--text2); min-height: 32px; } .check input { width: 18px; height: 18px; accent-color: var(--gold); }
+#frame { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.under { font-size: 13px; color: var(--muted); margin: 8px 0 28px; }
+textarea { width: 100%; height: 150px; resize: vertical; font: 400 13px/1.55 var(--f-mono); color: var(--parchment); background: var(--panel); border: 1px solid var(--line2); border-radius: 8px; padding: 14px; }
+.row { display: flex; gap: 16px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.btn { font: 500 15px/1 var(--f-body); color: var(--on-gold); background: var(--gold); border: 0; border-radius: 8px; padding: 14px 20px; cursor: pointer; } .btn:hover { background: #f0cf83; }
+.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.how p { color: var(--text2); margin: 0; max-width: 56ch; }
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; } footer a { color: var(--muted); }
+@media (max-width: 860px) { .tool { grid-template-columns: minmax(0, 1fr); } .how { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="wordmark" href="/">Open Wine Atlas</a><a class="back" href="/">Back to the map</a></header>
+<h1>Put a wine map on your website</h1>
+<p class="lead">Choose a vineyard, an appellation or a set of them. Your visitors get a map they can move and click, with the official outlines. Copy the code into your page and it is there.</p>
+<div class="tool">
+  <div class="col">
+    <section>
+      <h2 id="lf">Places on your map</h2>
+      <div class="find"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search, for example Barolo" role="combobox" aria-labelledby="lf" aria-expanded="false" aria-controls="list" aria-autocomplete="list"><ul id="list" role="listbox" aria-labelledby="lf" hidden></ul></div>
+      <div id="picks"></div>
+      <p class="note" id="limit">Up to 12 places on one map.</p>
+    </section>
+    <fieldset><legend>Colours</legend><div class="seg"><label><input type="radio" name="theme" value="dark" checked><span>Dark</span></label><label><input type="radio" name="theme" value="light"><span>Light</span></label></div></fieldset>
+    <fieldset><legend>View</legend><div class="seg"><label><input type="radio" name="view" value="flat" checked><span>From above</span></label><label><input type="radio" name="view" value="3d"><span>3D relief</span></label></div></fieldset>
+    <fieldset><legend>Height</legend><div class="seg"><label><input type="radio" name="h" value="320"><span>Small</span></label><label><input type="radio" name="h" value="440" checked><span>Medium</span></label><label><input type="radio" name="h" value="600"><span>Large</span></label></div></fieldset>
+    <div class="opts"><label class="check"><input type="checkbox" id="around" checked>Show the neighbouring appellations</label><label class="check"><input type="checkbox" id="wineries">Show wineries when zoomed in</label></div>
+  </div>
+  <div>
+    <iframe id="frame" title="Preview of your map" height="440"></iframe>
+    <p class="under">Preview. On your page the map takes the full width of its column.</p>
+    <h2><label for="code">Code for your page</label></h2>
+    <textarea id="code" readonly spellcheck="false"></textarea>
+    <div class="row"><button class="btn" id="copy" type="button">Copy the code</button><span id="done" role="status"></span></div>
+  </div>
+</div>
+<section class="how">
+  <div><h2>How to add it</h2><p>In WordPress, Squarespace, Wix or Webflow, add a block called HTML, Code or Embed and paste the code there.</p></div>
+  <div><h2>What we ask</h2><p>Keep the credit to Open Wine Atlas visible under the map. That is how people find the place in full, with its rules, soil and climate.</p></div>
+  <div><h2>Your visitors</h2><p>The map sets no cookies and has no visitor tracking. The relief comes from Mapterhorn, a public elevation service.</p></div>
+  <div><h2>Something of your own</h2><p>You need your parcels, your producers or your colours on the map? Write to <a href="mailto:hello@openwineatlas.com?subject=A%20map%20for%20our%20website">hello@openwineatlas.com</a>.</p></div>
+</section>
+<footer><a href="/about">About</a><a href="/licences">Data licences</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/legal">Legal notice</a></footer>
+</div>
+<script>
+(async () => {
+"use strict";
+const $ = (id) => document.getElementById(id), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+const LIVE = "https://www.openwineatlas.com", MAX = 12;
+const COUNTRY = { FR: "France", IT: "Italy", ES: "Spain", DE: "Germany", CH: "Switzerland", AT: "Austria", PT: "Portugal", GR: "Greece", HU: "Hungary", RO: "Romania", BG: "Bulgaria", HR: "Croatia", SI: "Slovenia", CZ: "Czechia", SK: "Slovakia", BE: "Belgium", CY: "Cyprus", NL: "Netherlands", GB: "United Kingdom", MT: "Malta", DK: "Denmark", LU: "Luxembourg", US: "United States", AU: "Australia", NZ: "New Zealand", ZA: "South Africa", CL: "Chile", AR: "Argentina", BR: "Brazil", UY: "Uruguay", CA: "Canada", MX: "Mexico", GE: "Georgia", MD: "Moldova", UA: "Ukraine", AM: "Armenia", TR: "Türkiye", IL: "Israel", LB: "Lebanon", RS: "Serbia", MK: "North Macedonia", ME: "Montenegro", BA: "Bosnia and Herzegovina", JP: "Japan", CN: "China", IN: "India" };
+const RANK = { grand_cru: "Grand cru", premier_cru: "Premier cru", docg: "DOCG", doca: "DOCa", pago: "Vino de Pago" };
+const sub = (r) => [RANK[r[4]], r[5], COUNTRY[r[2]]].filter(Boolean).join(" · ");
+const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+let index = [];
+try { index = await fetch("/data/search.json").then((r) => { if (!r.ok) throw r; return r.json(); }); }
+catch (e) { $("limit").textContent = "The list of places could not load. Please reload the page."; return; }
+const rows = index.map((r) => ({ r, n: norm(r[0]), all: norm(r[0] + " " + r[7] + " " + r[5]) })), byId = new Map(index.map((r) => [r[1], r]));
+const start = new URLSearchParams(location.search).get("places");
+let picks = (start ? start.split(",") : ["it-eupdo-PDO-IT-A1389"]).map((id) => byId.get(id)).filter(Boolean).slice(0, MAX), hits = [], at = -1;
+
+const val = (n) => document.querySelector('input[name="' + n + '"]:checked').value;
+function query() {
+  const q = ["places=" + picks.map((r) => encodeURIComponent(r[1])).join(",")];
+  if (val("theme") === "light") q.push("theme=light");
+  if (val("view") === "3d") q.push("view=3d");
+  if ($("wineries").checked) q.push("wineries=1");
+  if (!$("around").checked) q.push("around=0");
+  return q.join("&");
+}
+let last = "";
+function draw() {
+  const h = val("h"), names = picks.map((r) => r[0]).join(", "), q = query();
+  $("picks").innerHTML = picks.map((r, i) => '<div class="pick"><div>' + esc(r[0]) + "<small>" + esc(sub(r)) + '</small></div><button type="button" data-i="' + i + '" aria-label="Remove ' + esc(r[0]) + '">Remove</button></div>').join("");
+  $("limit").textContent = picks.length >= MAX ? "That is the limit: 12 places on one map." : "Up to 12 places on one map.";
+  $("q").disabled = picks.length >= MAX;
+  $("frame").height = h;
+  if (!picks.length) { $("code").value = ""; $("copy").disabled = true; $("frame").removeAttribute("src"); last = ""; return; }
+  $("copy").disabled = false;
+  if (q !== last) { $("frame").src = "/embed?" + q; last = q; }
+  // the credit is an ordinary link in the page, seen by every reader
+  $("code").value = '<iframe src="' + LIVE + "/embed?" + q.replace(/&/g, "&amp;") + '"\n  title="Wine map of ' + esc(names) + '" width="100%" height="' + h + '" style="border:0" loading="lazy" allowfullscreen></iframe>\n<p>Map: <a href="' + LIVE + (picks.length === 1 ? "/#" + picks[0][1] : "/") + '">Open Wine Atlas</a></p>';
+}
+function close() { $("list").hidden = true; $("q").setAttribute("aria-expanded", "false"); $("q").removeAttribute("aria-activedescendant"); at = -1; }
+function search() {
+  const s = norm($("q").value);
+  if (!s) return close();
+  const w = s.split(" ");
+  hits = rows.filter((x) => w.every((t) => x.all.includes(t)) && !picks.includes(x.r))
+    .map((x) => ({ x, k: x.n === s ? 0 : x.n.startsWith(s) ? 1 : (" " + x.n).includes(" " + s) ? 2 : 3 }))
+    .sort((a, b) => a.k - b.k || ["region", "appellation", "subzone", "vineyard"].indexOf(a.x.r[3]) - ["region", "appellation", "subzone", "vineyard"].indexOf(b.x.r[3]) || a.x.n.localeCompare(b.x.n)).slice(0, 12).map((h) => h.x.r);
+  at = hits.length ? 0 : -1;
+  $("list").innerHTML = hits.length ? hits.map((r, i) => '<li role="option" id="o' + i + '" data-i="' + i + '" aria-selected="' + (i === at) + '">' + esc(r[0]) + "<small>" + esc(sub(r)) + "</small></li>").join("") : '<li class="none">No place with this name. Try the appellation or the village.</li>';
+  $("list").hidden = false; $("q").setAttribute("aria-expanded", "true"); if (at === 0) $("q").setAttribute("aria-activedescendant", "o0");
+}
+function choose(i) { if (!hits[i] || picks.length >= MAX) return; picks.push(hits[i]); $("q").value = ""; close(); draw(); }
+$("q").addEventListener("input", search);
+$("q").addEventListener("keydown", (e) => {
+  if ($("list").hidden) return;
+  if (e.key === "Escape") return close();
+  if (e.key === "Enter") { e.preventDefault(); return choose(at); }
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp" || !hits.length) return;
+  e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+  [...$("list").children].forEach((li, i) => li.setAttribute("aria-selected", String(i === at)));
+  $("q").setAttribute("aria-activedescendant", "o" + at); $("o" + at).scrollIntoView({ block: "nearest" });
+});
+$("q").addEventListener("blur", () => setTimeout(close, 150));
+$("list").addEventListener("mousedown", (e) => { const li = e.target.closest("li[data-i]"); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
+$("picks").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { picks.splice(+b.dataset.i, 1); draw(); $("q").focus(); } });
+document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach((i) => i.addEventListener("change", draw));
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("code").value); $("done").textContent = "Copied. Paste it into your page."; }
+  catch (e) { $("code").focus(); $("code").select(); $("done").textContent = "The code is selected. Copy it with Ctrl or Cmd and C."; }
+  setTimeout(() => { $("done").textContent = ""; }, 5000);
+};
+draw();
+})();
+</script>
+</body>
+</html>
