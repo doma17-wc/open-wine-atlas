@@ -129,6 +129,15 @@ SCORE_FG = {1: "#e6dccb", 2: "#f3ead9", 3: "#0b0b0d", 4: "#0b0b0d", 5: "#0b0b0d"
 GRAPE_RE = re.compile(r"^(.*?)\s+(N|B|G|Rs|Rg)$")
 
 
+# a second name growers and labels use, shown beside the register's name; the same list is in index.src.html (GRAPE_ALSO)
+GRAPE_ALSO = {"Prié Rouge": "Premetta"}
+
+
+def grape_shown(g):
+    n = grape_name(g)
+    return f"{n} ({GRAPE_ALSO[n]})" if n in GRAPE_ALSO else n
+
+
 def grape_name(g):
     m = GRAPE_RE.match(str(g).strip())
     return m.group(1) if m else str(g).strip()
@@ -661,8 +670,8 @@ def main():
         add("Großlage", esc(d.get("grosslage", "")))
         add("State", esc(d.get("state", "")) or (esc(", ".join(d["states"])) if d.get("states") else ""))
         add("Wine region", esc(d.get("wine_region", "")))
-        add("Grapes", esc(", ".join(grape_name(g) for g in re.split(r"\s*[,/]\s*", d["grapes"]))) if d.get("grapes") and d["grapes"] != "na" else "")
-        add("Other grapes", esc(", ".join(grape_name(g) for g in re.split(r"\s*[,/]\s*", d["grapes_other"]))) if d.get("grapes_other") and d["grapes_other"] != "na" else "")
+        add("Grapes", esc(", ".join(grape_shown(g) for g in re.split(r"\s*[,/]\s*", d["grapes"]))) if d.get("grapes") and d["grapes"] != "na" else "")
+        add("Other grapes", esc(", ".join(grape_shown(g) for g in re.split(r"\s*[,/]\s*", d["grapes_other"]))) if d.get("grapes_other") and d["grapes_other"] != "na" else "")
         add("Max yield", f"{esc(d['max_yield_hl_ha'])} hl/ha" if d.get("max_yield_hl_ha") not in (None, "na") else "")
         add("Min planting density", f"{fmt_n(d['min_planting_density'])} vines/ha" if d.get("min_planting_density") not in (None, "na") else "")
         add("Irrigation", esc(d.get("irrigation", "")))
@@ -713,7 +722,7 @@ def main():
         if wines:
             rows = []
             for w in wines:
-                mains = "".join(f"<span>{esc(grape_name(g))}</span>" for g in w.get("main") or [])
+                mains = "".join(f"<span>{esc(grape_shown(g))}</span>" for g in w.get("main") or [])
                 nn = " · ".join(x for x in [f"max {fmt_n(w['yield_hl'], 1)} hl/ha" if w.get("yield_hl") not in (None, "na", "") else "",
                                             f"min {fmt_n(w['density'])} vines/ha" if w.get("density") not in (None, "na", "") else ""] if x)
                 kind = " · ".join(x for x in [w.get("colour", ""), w.get("category", "") if w.get("category") not in ("Wine", None) else ""] if x)
