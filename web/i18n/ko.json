@@ -2021,5 +2021,6 @@
  "Open this place": "이 장소 열기",
  "an American Viticultural Area (AVA)": "미국 포도 재배 지역(AVA)",
  " within {parent}": " {parent} 내",
- "About": "소개"
+ "About": "소개",
+ " partly within {parent}": " 일부가 {parent} 내에 있는"
 }

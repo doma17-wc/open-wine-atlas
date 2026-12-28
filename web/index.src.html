@@ -3932,7 +3932,7 @@ function summary(p, d, pd) {
   if (towns?.length === 1 && norm(towns[0]) === norm(p.name)) towns = null;
   let t = t_("{name} is {what}{of} in {country}{area}{towns}.", {
     name: esc(p.name), what,
-    of: p.parent ? t_(p.country === "US" && !wt ? " within {parent}" : " of {parent}", { parent: esc(p.parent) }) : "",
+    of: p.parent ? t_(p.country === "US" && !wt ? (d.partly_in?.some(([w]) => w === p.parent) ? N_(" partly within {parent}") : N_(" within {parent}")) : N_(" of {parent}"), { parent: esc(p.parent) }) : "",
     country: esc(cnameRun(p.country)),
     area: area ? t_(", covering {ha} ha", { ha: fmtN(area, 1) }) : "",
     towns: towns?.length && towns.length <= 3 ? t_(" in {list}", { list: esc(fmtList(towns)) }) : towns?.length ? t_(" across {n} communes", { n: towns.length }) : "",

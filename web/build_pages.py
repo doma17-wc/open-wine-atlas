@@ -125,6 +125,11 @@ def level_label(r):
     return "AVA" if r[2] == "US" else LEVEL.get(r[3], "")
 
 
+def us_in(d, parent):
+    """Three AVAs only overlap the AVA they are listed under (Los Carneros and Sonoma Valley): not "within" it."""
+    return " partly within " if any(x == parent for x, _ in d.get("partly_in") or []) else " within "
+
+
 # The name English speakers search for, where it differs from the local name the registers use.
 EN_NAME = {"Bourgogne": "Burgundy", "Vallée de la Loire": "Loire Valley", "Vallée du Rhône": "Rhône Valley", "Sud-Ouest": "South West France",
            "Corse": "Corsica", "Piemonte": "Piedmont", "Toscana": "Tuscany", "Lombardia": "Lombardy", "Sicilia": "Sicily", "Sardegna": "Sardinia",
@@ -359,7 +364,7 @@ def main():
             what = "an American Viticultural Area (AVA)"
         area = d.get("area_ha")
         towns = [cap(x) for x in d.get("gemarkungen") or d.get("communes") or []]
-        t = f"{name} is {what}{(' within ' if us else ' of ') + parent if parent else ''} in {cname_run(cc)}"
+        t = f"{name} is {what}{(us_in(d, parent) if us else ' of ') + parent if parent else ''} in {cname_run(cc)}"
         if area:
             t += f", covering {fmt_n(area, 1)} ha"
         if towns:
@@ -445,7 +450,7 @@ def main():
         if style:
             t = f"{tn}: {style}" + (f" {frm} {fmt_list(mains)}" if mains else "") + ", " + ", ".join(x for x in (near, parent, cname(cc)) if x) + "."
         else:
-            t = f"{tn}: {what}{(' within ' if cc == 'US' and not wt else ' of ') + parent if parent else ''} in {cname_run(cc)}{', ' + near if near else ''}."
+            t = f"{tn}: {what}{(us_in(d, parent) if cc == 'US' and not wt else ' of ') + parent if parent else ''} in {cname_run(cc)}{', ' + near if near else ''}."
         tr, area = d.get("terrain") or {}, d.get("area_ha")
         slope = tr.get("s", [0])[0] if isinstance(tr.get("s"), list) else 0
         rules = "grape rules, " if wines else ""

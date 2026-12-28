@@ -2051,5 +2051,6 @@
  "Open this place": "Apri questo luogo",
  "an American Viticultural Area (AVA)": "American Viticultural Area (AVA)",
  " within {parent}": " all'interno di {parent}",
- "About": "Chi siamo"
+ "About": "Chi siamo",
+ " partly within {parent}": " in parte all'interno di {parent}"
 }

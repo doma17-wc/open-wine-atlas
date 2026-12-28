@@ -2,6 +2,7 @@
  " across {n} communes": "interface",
  " in {list}": "interface",
  " of {parent}": "interface",
+ " partly within {parent}": "interface",
  " within {parent}": "interface",
  ", almost flat": "interface",
  ", covering {ha} ha": "interface",
