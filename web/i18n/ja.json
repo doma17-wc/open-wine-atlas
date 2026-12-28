@@ -1968,5 +1968,7 @@
  "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "本文が入った状態でメールソフトが開きます。そこから送信してください。開かない場合は hello@openwineatlas.com までご連絡ください。",
  "Partly in": "一部が含まれる産地",
  "Share of this place, measured on the outlines.": "輪郭から測ったこの場所の割合。",
- "Excluded by law": "法令により除外"
+ "Excluded by law": "法令により除外",
+ "Grapes on the labels": "ラベルに記載されるブドウ品種",
+ "Share of the {n} wines in the LWIN list that carry this appellation and name a grape. It is not the planted area.": "この原産地名を持ち、品種名を記載するLWINリストのワイン{n}本に占める割合。栽培面積ではありません。"
 }
