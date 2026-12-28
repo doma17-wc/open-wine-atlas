@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A winery page on the map (example) | Open Wine Atlas</title>
+<meta name="description" content="Example of a winery page on the Open Wine Atlas. The estate and its wines are invented.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/maplibre-gl.css">
+<style>
+:root { color-scheme: dark; --night: #0b0b0d; --panel: rgba(17,17,20,.94); --line: #2a2a31; --line2: #4a463f; --parchment: #e6dccb; --text2: #cfc6b6; --muted: #9a9387; --dim: #57534a;
+  --gold: #e7c06a; --copper: #cf8f5f; --on-gold: #17130b; --bg1: #121215; --bg2: #17171b; --bg4: #24242a; --focus: #fff8ea; --r: 10px; --railR: 392px; --botR: 0px; --sab: env(safe-area-inset-bottom, 0px);
+  --f-display: "Cormorant Garamond", "Palatino Linotype", Georgia, serif; --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--night); color: var(--parchment); font: 400 15px/1.5 var(--f-body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#map { position: absolute; inset: 0 0 0 376px; }
+aside { position: absolute; inset: 0 auto 0 0; width: 376px; overflow: auto; border-right: 1px solid var(--line); background: #101013; padding: 26px 24px 24px; display: grid; gap: 20px; align-content: start; }
+.ex { font: 500 12px/1.45 var(--f-body); color: var(--on-gold); background: var(--gold); border-radius: 6px; padding: 8px 10px; margin: 0; }
+h1 { font: 600 38px/1 var(--f-display); margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+.intro { margin: 0; color: var(--text2); }
+.plots { display: grid; }
+.plot { all: unset; cursor: pointer; display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.plot:focus-visible, .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.no { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; font: 500 13px var(--f-mono); }
+.plot[aria-pressed="true"] .no { background: var(--gold); color: var(--on-gold); }
+.plot b { font: 600 21px/1.1 var(--f-display); display: block; }
+.plot small { color: var(--muted); font-size: 12.5px; display: block; }
+.plot .more { display: none; margin-top: 10px; gap: 10px; }
+.plot[aria-pressed="true"] .more { display: grid; }
+dl { display: grid; grid-template-columns: 84px 1fr; gap: 3px 12px; margin: 0; font-size: 13.5px; } dt { color: var(--muted); } dd { margin: 0; }
+.wine { background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; color: var(--text2); } .wine i { font: 500 17px/1.2 var(--f-display); font-style: italic; color: var(--parchment); display: block; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { all: unset; cursor: pointer; border: 1px solid var(--line2); border-radius: 999px; padding: 8px 14px; font-size: 13px; color: var(--parchment); } .btn:hover { border-color: var(--parchment); } .btn[aria-pressed="true"] { background: var(--parchment); color: var(--night); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.5; border-top: 1px solid var(--line); padding-top: 14px; } footer a { color: var(--parchment); }
+.pin { all: unset; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; background: #0b0b0d; border: 2px solid var(--gold); color: var(--gold); display: grid; place-items: center; font: 500 13px var(--f-mono); } .pin[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.maplibregl-ctrl-group { background: var(--panel); border: 1px solid var(--line); } .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(.88); } .maplibregl-ctrl-attrib { font-size: 10.5px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body.embed .ex { font-size: 11px; } body.embed .intro { display: none; }
+@media (max-width: 760px) { #map { inset: 0 0 46% 0; } aside { inset: 54% 0 0 0; width: auto; border-right: 0; border-top: 1px solid var(--line); padding: 18px 18px 28px; } h1 { font-size: 31px; } .btn { padding: 11px 15px; } body.gr-on aside { display: none; } body.gr-on #map { inset: 0; } }
+</style>
+</head>
+<body>
+<aside>
+  <p class="ex">Example page. This estate and its wines are invented. The vineyards and all the measurements are real; the outlines show the climat, not who owns it.</p>
+  <div><h1>Domaine des Quatre Versants</h1><p class="sub">Côte de Beaune, Burgundy</p></div>
+  <p class="intro">Four premiers crus on four different slopes, from Savigny to Volnay. Choose one to see how it lies.</p>
+  <div class="btns"><button class="btn" id="all" type="button">All four</button><button class="btn" id="d3" type="button" aria-pressed="true">3D</button><button class="btn" id="sun" type="button" data-ground="sun" aria-pressed="false">Sun and shadow</button></div>
+  <div class="plots" id="plots"></div>
+  <footer>Vineyards: INAO (Licence Ouverte 2.0). Elevation: Mapterhorn, IGN RGE ALTI. Map by <a href="https://www.openwineatlas.com/" target="_blank" rel="noopener">Open Wine Atlas</a>.</footer>
+</aside>
+<main id="map" aria-label="Map of the four vineyards"></main>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js"></script>
+<script>
+(() => {
+"use strict";
+// figures from web/data/details-fr.json: area, elevation (lowest to highest), mean slope, the way the ground faces
+const PLOTS = [
+  { id: "fr-inao-d1187", name: "Les Lavières", of: "Savigny-lès-Beaune premier cru", ha: 17.9, c: [4.83748, 47.06292], b: [4.8341, 47.0602, 4.8434, 47.0645], e: [252, 278], s: 3.3, asp: 179, face: "south", wine: "Les Lavières 2023", note: "Pinot Noir. Red cherry and spice, fine tannin." },
+  { id: "fr-inao-d348", name: "Sur les Grèves", of: "Beaune premier cru", ha: 3.8, c: [4.81966, 47.03276], b: [4.8184, 47.031, 4.8212, 47.0343], e: [255, 307], s: 13.1, asp: 114, face: "east-south-east", wine: "Sur les Grèves 2022", note: "Chardonnay. White peach and hazelnut, a long mineral line." },
+  { id: "fr-inao-d1051", name: "Les Rugiens Bas", of: "Pommard premier cru", ha: 5.8, c: [4.78929, 47.00755], b: [4.7868, 47.0054, 4.7918, 47.0098], e: [254, 280], s: 5.6, asp: 101, face: "east", wine: "Les Rugiens Bas 2022", note: "Pinot Noir. Black fruit and earth, firm and deep." },
+  { id: "fr-inao-d1236", name: "Clos des Chênes", of: "Volnay premier cru", ha: 15.4, c: [4.77613, 46.99561], b: [4.7735, 46.9929, 4.7809, 46.9978], e: [281, 323], s: 5.4, asp: 138, face: "south-east", wine: "Clos des Chênes 2021", note: "Pinot Noir. Raspberry and violet, silk texture." },
+];
+const $ = (id) => document.getElementById(id), REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (new URLSearchParams(location.search).get("embed") === "1") document.body.classList.add("embed");
+$("plots").innerHTML = PLOTS.map((p, i) => '<button class="plot" type="button" aria-pressed="false" data-i="' + i + '"><span class="no">' + (i + 1) + "</span><span><b>" + p.name + "</b><small>" + p.of + '</small><span class="more"><dl><dt>Climat</dt><dd>' + p.ha + " ha</dd><dt>Height</dt><dd>" + p.e[0] + " to " + p.e[1] + " m</dd><dt>Slope</dt><dd>" + p.s + "°, facing " + p.face + '</dd></dl><span class="wine"><i>' + p.wine + "</i>" + p.note + "</span></span></span></button>").join("");
+if (!window.maplibregl || !window.pmtiles) { $("map").innerHTML = '<p style="padding:24px">The map could not load. Check your connection and reload the page.</p>'; return; }
+const gl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
+if (!gl) { $("map").innerHTML = '<p style="padding:24px">The map needs 3D graphics (WebGL), which are switched off in this browser. The vineyards and their figures are in the list.</p>'; return; }
+maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
+const DEM = "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp", ids = PLOTS.map((p) => p.id);
+const dem = { type: "raster-dem", tiles: [DEM], tileSize: 512, maxzoom: 14, encoding: "terrarium", attribution: '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>' };
+const rank = ["match", ["get", "rank"], "grand_cru", "#e7c06a", "premier_cru", "#cf8f5f", "#e6dccb"];
+const map = new maplibregl.Map({ container: "map", center: [4.806, 47.027], zoom: 11.6, pitch: 55, bearing: -75, minZoom: 9, maxZoom: 16.5, maxPitch: 72, cooperativeGestures: document.body.classList.contains("embed"),
+  attributionControl: { compact: true, customAttribution: "Vineyards © INAO · Orthophotos © IGN France" },
+  style: { version: 8, sources: { dem, dem3d: { ...dem },
+    dijon: { type: "vector", url: "pmtiles://" + location.origin + "/data/fr-dijon.pmtiles", promoteId: "id" },
+    ortho: { type: "raster", tileSize: 256, minzoom: 9, maxzoom: 19, tiles: ["https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}"] } },
+    layers: [{ id: "bg", type: "background", paint: { "background-color": "#1c2618" } }, { id: "ortho", type: "raster", source: "ortho", paint: { "raster-saturation": -0.2, "raster-brightness-max": 0.82 } },
+      { id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.3, "hillshade-shadow-color": "rgba(0,0,0,.5)", "hillshade-highlight-color": "rgba(255,244,222,.12)" } },
+      { id: "crus", type: "line", source: "dijon", "source-layer": "crus", filter: ["==", ["get", "level"], "vineyard"], paint: { "line-color": rank, "line-opacity": 0.5, "line-width": 0.8 } },
+      { id: "ours", type: "fill", source: "dijon", "source-layer": "crus", filter: ["in", ["get", "id"], ["literal", ids]], paint: { "fill-color": "#e7c06a", "fill-opacity": ["case", ["boolean", ["feature-state", "on"], false], 0.5, 0.28] } },
+      { id: "ours-line", type: "line", source: "dijon", "source-layer": "crus", filter: ["in", ["get", "id"], ["literal", ids]], paint: { "line-color": "#f0cf83", "line-width": 2.2 } }] } });
+window.__map = map;
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+let cur = null, is3d = true;
+const pins = PLOTS.map((p, i) => { const b = document.createElement("button"); b.className = "pin"; b.type = "button"; b.textContent = i + 1; b.setAttribute("aria-label", p.name); b.onclick = () => pick(i); const m = new maplibregl.Marker({ element: b }).setLngLat(p.c).addTo(map);
+  map.on("idle", () => m.setLngLat(p.c)); return b; });   // once the relief is in, the pins stand on it
+map.on("load", () => { map.setTerrain({ source: "dem3d", exaggeration: 1.4 }); if (cur == null) all(true); });
+// over real relief the camera lands a little beside its goal: once it stands still, bring the place back to the middle
+let nudged = false;
+map.on("moveend", () => {
+  if (nudged) { nudged = false; return; }
+  if (!is3d || document.body.classList.contains("held")) return;
+  const goal = cur == null ? [4.8065, 47.029] : PLOTS[cur].c, q = map.project(goal), w = map.getCanvas().clientWidth / 2, h = map.getCanvas().clientHeight / 2;
+  if (Math.hypot(q.x - w, q.y - h) > 50) { nudged = true; map.panBy([q.x - w, q.y - h], { duration: REDUCED ? 0 : 500 }); }
+});
+map.on("dragstart", () => document.body.classList.add("held"));
+const fly = (o) => { document.body.classList.remove("held"); nudged = false; map.easeTo({ ...o, duration: REDUCED ? 0 : 1500 }); };
+function mark() {
+  document.querySelectorAll(".plot").forEach((b, i) => b.setAttribute("aria-pressed", String(i === cur)));
+  pins.forEach((b, i) => b.setAttribute("aria-pressed", String(i === cur)));
+  PLOTS.forEach((p, i) => { try { map.setFeatureState({ source: "dijon", sourceLayer: "crus", id: p.id }, { on: i === cur }); } catch (e) {} });
+}
+function all(first) {
+  cur = null; mark();
+  const cam = map.cameraForBounds([[4.768, 46.99], [4.845, 47.067]], { padding: 50, bearing: is3d ? -75 : 0 });
+  if (cam) (first ? (o) => map.jumpTo(o) : fly)({ center: cam.center, zoom: cam.zoom, pitch: is3d ? 52 : 0, bearing: is3d ? -75 : 0 });
+}
+function pick(i) {
+  if (cur === i) return all();
+  cur = i; mark();
+  const p = PLOTS[i];
+  document.querySelectorAll(".plot")[i].scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  fly({ center: p.c, zoom: 14.6, pitch: is3d ? 60 : 0, bearing: is3d ? (p.asp + 180) % 360 : 0 });
+  if (window.OWA_GROUND) window.OWA_GROUND.placeOpened();
+}
+$("plots").onclick = (e) => { const b = e.target.closest(".plot"); if (b) pick(+b.dataset.i); };
+map.on("click", "ours", (e) => { const i = ids.indexOf(e.features[0].properties.id); if (i >= 0 && i !== cur) pick(i); });
+$("all").onclick = () => all();
+$("d3").onclick = () => { is3d = !is3d; $("d3").setAttribute("aria-pressed", String(is3d)); map.setTerrain(is3d ? { source: "dem3d", exaggeration: 1.4 } : null); fly({ pitch: is3d ? 58 : 0, bearing: is3d ? (cur == null ? -75 : (PLOTS[cur].asp + 180) % 360) : 0 }); };
+
+// the sun and the shadows of the atlas (ground.js), given what it needs of the atlas
+const cache = new Map();
+const demTile = (z, x, y) => { const k = z + "/" + x + "/" + y; if (!cache.has(k)) cache.set(k, fetch(DEM.replace("{z}", z).replace("{x}", x).replace("{y}", y)).then((r) => r.ok ? r.blob() : null).then((b) => b && createImageBitmap(b)).then((im) => {
+  if (!im) return null;
+  const cv = Object.assign(document.createElement("canvas"), { width: 512, height: 512 }), g = cv.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, 512, 512);
+  const d = g.getImageData(0, 0, 512, 512).data, e = new Float32Array(512 * 512); for (let i = 0, q = 0; i < e.length; i++, q += 4) e[i] = d[q] * 256 + d[q + 1] + d[q + 2] / 256 - 32768; return e; }).catch(() => null)); return cache.get(k); };
+window.OWA = { map, esc: (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"), t_: (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m) : s, LOCALE: "en-GB",
+  fmtN: (v, d = 0) => Number(v).toLocaleString("en-GB", { maximumFractionDigits: d }), byId: new Map(), RANK_LABEL: {}, TOP: [],
+  ground: { mercX: (l) => (l + 180) / 360, latOfY: (y) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI, demTile, DEM_TILE: 512, DEM_MAX: 14, SECTORS: [], REDUCED,
+    get current() { const p = PLOTS[cur ?? 0]; return cur == null ? null : { p: { name: p.name }, rec: [0, 0, 0, 0, 0, 0, p.b], d: { lon: p.c[0], lat: p.c[1] } }; } } };
+$("sun").onclick = () => { const go = () => window.OWA_GROUND && window.OWA_GROUND.open("sun"); if (window.OWA_GROUND) return go(); const s = document.createElement("script"); s.src = "/ground.js"; s.onload = go; document.head.appendChild(s); };
+})();
+</script>
+</body>
+</html>

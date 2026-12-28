@@ -23,6 +23,7 @@ source, and anyone who reuses it must give the attribution shown here.
 | Editorial vintage chart (`web/data/vintages.json`) and editorial notes (`pipeline/notes/`) | © Open Wine Atlas, all rights reserved | Open Wine Atlas |
 | Climate (read live, not stored) | CC BY 4.0 | Open-Meteo, ERA5 / ERA5-Land (Copernicus Climate Change Service) |
 | Soil (read live, not stored) | CC BY 4.0 | ISRIC SoilGrids 2.0 |
+| Geology (read live, not stored) | CC BY 4.0; Licence Ouverte 2.0; open use with attribution | Macrostrat and the maps it names on each place; BRGM, carte géologique 1/50 000 (France); swisstopo GeoCover (Switzerland) |
 | Satellite base map (read live) | CC BY-NC-SA 4.0 | Sentinel-2 cloudless by EOX IT Services; IGN France, swisstopo, IGN España orthophotos |
 | Topographic base map (read live) | CC BY-SA | OpenTopoMap, © OpenStreetMap contributors |
 | Relief and terrain figures (computed in the browser, not stored) | Open licences of each elevation model | © Mapterhorn and its sources, see https://mapterhorn.com/attribution (IGN, German Länder survey offices, swisstopo, IGN España, Copernicus) |
