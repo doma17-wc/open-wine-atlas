@@ -112,7 +112,7 @@ def main():
     idx, ids, geo, tree = places()
 
     def place_of(cc, lon, lat):
-        """the smallest place around the point, else the nearest one within KM"""
+        """the smallest place around the point, else the nearest one within KM; and the names of all places around it"""
         pt = Point(lon, lat)
         inside, near = [], []
         r = KM / 111.0 / max(0.2, math.cos(math.radians(lat)))
@@ -130,12 +130,12 @@ def main():
                     if d <= KM:
                         near.append((round(d, 1), geo[i].area, ids[i]))
         if inside:
-            i = min(inside)[1]
-            return i, idx[i][0], 0
+            ins = [i for _, i in sorted(inside)]
+            return ins[0], idx[ins[0]][0], 0, "; ".join(dict.fromkeys(idx[i][0] for i in ins))[:400]
         if near:
             d, _, i = min(near)
-            return i, idx[i][0], max(d, 0.1)
-        return None, None, None
+            return i, idx[i][0], max(d, 0.1), None
+        return None, None, None, None
 
     lw = collections.defaultdict(list)
     for n, cc, _, wines in json.load(open(os.path.join(DATA, "producers.json"), encoding="utf-8"))["p"]:
@@ -195,7 +195,7 @@ def main():
 
     out, gone = [], 0
     for r in kept:
-        pid, pname, d = place_of(r["cc"], r["lon"], r["lat"])
+        pid, pname, d, around = place_of(r["cc"], r["lon"], r["lat"])
         text = plain(r["name"]) + " " + re.sub(r"[.\-]", " ", r["dom"])
         wine, bodega, other = bool(WINE.search(text)), bool(BODEGA.search(text)), bool(OTHER.search(plain(r["name"])))
         l = max(lw.get((r["cc"], r["key"]), [(0, None)]), key=lambda x: x[0])
@@ -214,7 +214,7 @@ def main():
         if l[1]:
             r["src"].add("LWIN")
         out.append([r["id"], r["name"], r["cc"], r["region"], r["city"], r["address"], r["postcode"], r["lat"], r["lon"], clean(r["web"], 300), r["email"] if r["email"] and re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]{2,}", r["email"]) else None,
-                    r["phone"], clean(r["social"], 300), pid, pname, d, l[1], l[0] or None, ",".join(sorted(r["src"])), "sure" if sure else "check"])
+                    r["phone"], clean(r["social"], 300), pid, pname, d, l[1], l[0] or None, ",".join(sorted(r["src"])), "sure" if sure else "check", around])
     out.sort(key=lambda r: (r[2], plain(r[1]), r[0]))
     print("left out: nothing speaks for a winery", gone)
     q = collections.Counter(r[19] for r in out)
