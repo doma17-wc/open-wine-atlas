@@ -757,6 +757,9 @@ def main():
             if d.get(key):
                 items = [by_name.get(norm(x)) for x in d[key]]
                 b.append(f"<h2>{label}</h2><ul class=\"cols\">" + "".join(f"<li>{link(it[1]) if it else esc(x)}</li>" for x, it in zip(d[key], items)) + "</ul>")
+        if d.get("partly_in"):  # an AVA that only overlaps a larger one (pipeline/us_precise.py)
+            b.append("<h2>Partly in</h2><ul class=\"cols\">" + "".join(
+                f"<li>{link(by_name[norm(x)][1]) if by_name.get(norm(x)) else esc(x)}<span class=\"k\">{pc}% of this place</span></li>" for x, pc in d["partly_in"]) + "</ul>")
         nb = [n for n in d.get("neighbours", []) if n in by_id]
         if nb:
             b.append("<h2>Neighbours</h2><ul class=\"cols\">" + "".join(f"<li>{link(n)}</li>" for n in nb) + "</ul>")

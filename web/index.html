@@ -1293,7 +1293,7 @@ const SOURCES = {
   ava: { name: "UC Davis Library, AVA Digitizing Project (from 27 CFR part 9)", license: "CC0 1.0", url: "https://github.com/UCDavisLibrary/ava" },
   meteo: { name: "Open-Meteo historical weather API (ERA5 and ERA5-Land, Copernicus Climate Change Service)", license: "CC BY 4.0", url: "https://open-meteo.com/en/docs/historical-weather-api" },
   soil: { name: "SoilGrids 2.0, ISRIC World Soil Information (250 m model)", license: "CC BY 4.0", url: "https://soilgrids.org" },
-  eox: { name: "Sentinel-2 cloudless 2025 by EOX IT Services (contains modified Copernicus Sentinel data); IGN France, swisstopo and IGN España orthophotos up close", license: "CC BY-NC-SA 4.0 (EOX); open licences (national orthophotos)", url: "https://s2maps.eu" },
+  eox: { name: "Sentinel-2 cloudless 2025 by EOX IT Services (contains modified Copernicus Sentinel data); IGN France, swisstopo, IGN España and USGS (NAIP) orthophotos up close", license: "CC BY-NC-SA 4.0 (EOX); open licences (national orthophotos); public domain (USGS)", url: "https://s2maps.eu" },
   otm: { name: "OpenTopoMap (data © OpenStreetMap contributors, SRTM)", license: "CC BY-SA 3.0", url: "https://opentopomap.org" },
   geob: { name: "geoBoundaries gbOpen (Runfola et al. 2020): the administrative units named in each country's wine law", license: "Per country: CC BY, ODbL, OGL or public domain (shown on each place)", url: "https://www.geoboundaries.org" },
   wao: { name: "Wine Australia, Wine Geographical Indications Australia (official GI layer)", license: "CC BY 4.0", url: "https://wineaustralia-opendata-wineaustralia.hub.arcgis.com/datasets/2dd4c385f0ed4d109c2e18ae99e819e2" },
@@ -1382,7 +1382,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "94990db2b3";
+const DATA_V = "14a37a95e8";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -1742,6 +1742,31 @@ function addDetail(file) {
   addTreeHl(id, isDE ? ["crus", "grosslagen"] : ["appellations", "crus"], { minzoom: isDE ? 8 : 10.5 }, "ov-labels");
   bindHover(isDE ? [id + "-cru-fill"] : [id + "-cru-fill", id + "-app-fill", id + "-sub-fill"]);
   if (!isDE) deepStyleLayers();
+  applyLegend();
+  if (WEB) applyTheme();
+  if (SET) markSet();
+}
+
+// The AVAs at full precision (pipeline/us_precise.py). They look exactly like the overview outlines they replace from
+// zoom 10.5; the overview keeps drawing them until this file has arrived, so nothing disappears if it cannot load.
+function addUsAva(file) {
+  const id = file.replace(".pmtiles", ""), Z = 10.5;
+  map.addSource(id, { type: "vector", url: pmUrl(file), promoteId: "id" });
+  ["appellations", "crus"].forEach((sl) => {
+    const k = id + (sl === "crus" ? "-crus" : "");
+    add({ id: k + "-fill", type: "fill", source: id, "source-layer": sl, minzoom: Z,
+      paint: { "fill-color": rankColor, "fill-opacity": fillOpacityByLevel(0.025) } }, "app");
+    add({ id: k + "-line", type: "line", source: id, "source-layer": sl, minzoom: Z,
+      layout: { "line-join": "round" },
+      paint: { "line-color": rankColor, "line-opacity": zstate([[8, 0.55]], 1, 0.95), "line-width": zstate([[8, 0.8], [12, 1.4]], 2.2) } }, "app");
+    map.moveLayer(k + "-fill", "ov-labels"); map.moveLayer(k + "-line", "ov-labels");
+  });
+  addTreeHl(id, ["appellations", "crus"], { minzoom: Z }, "ov-labels");
+  const usHide = ["any", ["!=", ["get", "country"], "US"], ["<", ["zoom"], Z]];
+  ["ov-fill", "ov-line"].forEach((l) => { BASEF[l] = ["all", BASEF[l], usHide]; });
+  map.getStyle().layers.filter((l) => l.id.startsWith("ov-thl-")).forEach((l) => map.setFilter(l.id, ["all", l.filter || true, usHide]));
+  bindHover([id + "-fill", id + "-crus-fill"]);
+  if (selected && selected.length) markSelected(selected[0].id);
   applyLegend();
   if (WEB) applyTheme();
   if (SET) markSet();
@@ -2406,6 +2431,9 @@ function addRasters() {
     { bounds: FR_BOUNDS, minzoom: 12, maxzoom: 19, attribution: "Orthophotos © IGN France" }, { minzoom: 12 });
   add("sat-ch", ["https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg"],
     { bounds: [5.95, 45.8, 10.5, 47.82], minzoom: 12, maxzoom: 19, attribution: "SWISSIMAGE © swisstopo" }, { minzoom: 12 });
+  // USGS The National Map: NAIP aerial photographs, public domain, cached to zoom 16 (about 2 m a pixel)
+  add("sat-us", ["https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}"],
+    { bounds: [-125, 24.4, -66.9, 49.4], minzoom: 12, maxzoom: 16, attribution: "Aerial photographs: USDA NAIP, USGS The National Map" }, { minzoom: 12 });
   add("topo", ["a", "b", "c"].map((s) => "https://" + s + ".tile.opentopomap.org/{z}/{x}/{y}.png"),
     { maxzoom: 17, attribution: 'Map © <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA), data © OpenStreetMap contributors, SRTM' });
   // altitude tint, slope and exposure all read the same elevation tiles
@@ -2436,7 +2464,7 @@ function applyTheme() {
   setP("country-labels", "text-color", P.ctry); setP("country-labels", "text-halo-color", raster ? P.halo : P.land);
   const rc = rankColorP(P);
   map.getStyle().layers.forEach(({ id }) => {
-    if (!/^(ov|fr-|de-)/.test(id)) return;
+    if (!/^(ov|fr-|de-|us-)/.test(id)) return;
     if (/-sub-line$/.test(id)) setP(id, "line-color", ["case", ["==", ["get", "rank"], "premier_cru"], P.copper, P.parchment]);
     else if (/-sub-fill$/.test(id)) setP(id, "fill-color", P.parchment);
     else if (/-gl-line$/.test(id)) setP(id, "line-color", P.slate);
@@ -2454,7 +2482,7 @@ function applyTheme() {
   deepStyleLayers();
   if (SET) markSet();
   setP("relief", "hillshade-shadow-color", P.shade[0]); setP("relief", "hillshade-highlight-color", P.shade[1]); setP("relief", "hillshade-accent-color", P.shade[2]);
-  ["sat-eox", "sat-es", "sat-fr", "sat-ch"].forEach((id) => setVis(id, baseMap === "satellite"));
+  ["sat-eox", "sat-es", "sat-fr", "sat-ch", "sat-us"].forEach((id) => setVis(id, baseMap === "satellite"));
   setVis("topo", baseMap === "topo");
   // the cadastre is drawn in dark ink: invert it on the dark map
   setP("cadastre", "raster-brightness-min", baseMap === "dark" ? 1 : 0); setP("cadastre", "raster-brightness-max", baseMap === "dark" ? 0 : 1);
@@ -3454,10 +3482,11 @@ function inView(b) {
 }
 function ensureDetail() {
   const z = map.getZoom();
-  manifest.files.filter((f) => f.bounds && z >= f.minzoom - 1 && inView(f.bounds)).forEach((f) => {
+  // "more": files that the first versions of the apps cannot draw, so they are not listed under "files"
+  manifest.files.concat(manifest.more || []).filter((f) => f.bounds && z >= f.minzoom - 1 && inView(f.bounds)).forEach((f) => {
     if (loaded.has(f.file)) return;
     showLoading(t_("Loading {name}…", { name: f.label || f.file }));
-    loadArchive(f.file).then(() => { addDetail(f.file); hideLoading(); }).catch((e) => { console.error(e); hideLoading(); });
+    loadArchive(f.file).then(() => { (f.file === "us-ava.pmtiles" ? addUsAva : addDetail)(f.file); hideLoading(); }).catch((e) => { console.error(e); hideLoading(); });
   });
 }
 let loadingCount = 0;
@@ -4057,6 +4086,9 @@ function renderSheet(p, d, rec, pd = {}, parentRec = null) {
   if (d.outline_source) rows.push([N_("Outline data"), esc(d.outline_source.name) + ' <span class="note">· ' + esc(d.outline_source.licence) + "</span>"]);
   if (d.counties?.length) rows.push([N_("County"), esc(d.counties.slice(0, 12).join(", ") + (d.counties.length > 12 ? " " + t_("and {n} more", { n: d.counties.length - 12 }) : ""))]);
   if (d.within?.length) rows.push([N_("Within"), d.within.map((w) => { const r = byName.get(norm(w)); return r ? '<button class="inline" data-goto="' + esc(r[1]) + '">' + esc(w) + "</button>" : esc(w); }).join(", ")]);
+  if (d.partly_in?.length) rows.push([N_("Partly in"), d.partly_in.map(([w, pc]) => { const r = byName.get(norm(w)); return (r ? '<button class="inline" data-goto="' + esc(r[1]) + '">' + esc(w) + "</button>" : esc(w)) + ' <span class="num">' + fmt(pc) + "%</span>"; }).join(", ") +
+    '<div class="note">' + t_("Share of this place, measured on the outlines.") + "</div>"]);
+  if (d.excluded?.length) rows.push([N_("Excluded by law"), d.excluded.map((w) => { const r = byName.get(norm(w)); return r ? '<button class="inline" data-goto="' + esc(r[1]) + '">' + esc(w) + "</button>" : esc(w); }).join(", ")]);
   if (d.petitioner) rows.push([N_("Petitioned by"), esc(d.petitioner)]);
   if (d.cfr) rows.push([N_("Legal text"), d.cfr_url ? '<a href="' + esc(d.cfr_url) + '" target="_blank" rel="noopener">' + esc(d.cfr) + "</a>" : esc(d.cfr)]);
   if (rows.length) html += '<div class="sec"><h3>' + t_("Key facts") + '</h3><dl class="facts">' + rows.map(([k, v]) => "<dt>" + t_(k) + "</dt><dd>" + v + "</dd>").join("") + "</dl></div>";
@@ -4603,7 +4635,7 @@ function featureRefs(ids) {
   const out = [], style = map.getStyle();
   if (!style) return out;
   const srcs = Object.entries(style.sources).filter(([s, v]) => v.type === "vector" && s !== "base" && s !== "poi" && s !== "ovlo").map(([s]) => s);
-  const fileBox = new Map(manifest.files.map((f) => [f.file.replace(".pmtiles", ""), f.bounds]));
+  const fileBox = new Map(manifest.files.concat(manifest.more || []).map((f) => [f.file.replace(".pmtiles", ""), f.bounds]));
   ids.forEach((id) => {
     const r = byId.get(id);
     if (!r) return;

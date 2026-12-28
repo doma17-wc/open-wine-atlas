@@ -1965,5 +1965,8 @@
  "The map is taking longer than usual. If nothing appears, reload the page.": "지도를 불러오는 데 평소보다 오래 걸리고 있습니다. 아무것도 나타나지 않으면 페이지를 새로고침하세요.",
  "Read about all the places without the map": "지도 없이 모든 장소 정보 읽기",
  "Suggestions reach the atlas team by email. We check every one against its source.": "제안은 이메일로 아틀라스 팀에 전달됩니다. 모든 제안을 출처와 대조해 확인합니다.",
- "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "본문이 입력된 상태로 이메일 프로그램이 열립니다. 거기서 보내세요. 열리지 않으면 hello@openwineatlas.com으로 보내 주세요."
+ "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "본문이 입력된 상태로 이메일 프로그램이 열립니다. 거기서 보내세요. 열리지 않으면 hello@openwineatlas.com으로 보내 주세요.",
+ "Partly in": "일부가 속한 지역",
+ "Share of this place, measured on the outlines.": "윤곽에서 측정한 이 장소의 비율.",
+ "Excluded by law": "법으로 제외됨"
 }

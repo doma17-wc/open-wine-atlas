@@ -17,7 +17,7 @@ Live: https://www.openwineatlas.com
 | Spain | All 106 DO/DOCa/Vino de Pago (by commune), 27 of them Pagos, checked against the MAPA list of 2 July 2026 | Candiago et al. 2022; newer ones from their specifications and IGN boundaries (pipeline/lists/register_updates.json) | CC BY 4.0 |
 | Germany | 13 Anbaugebiete and 6 single-site PDOs; 1,586 Einzellagen and 84 Großlagen for Mosel, Rheinhessen, Pfalz, Nahe, Mittelrhein and Ahr | Candiago et al. 2022; Landwirtschaftskammer Rheinland-Pfalz | CC BY 4.0; dl-de/by-2-0 |
 | 17 more EU countries | 337 PDO outlines: Austria, Portugal, Greece, Hungary, Romania, Bulgaria, Croatia, Slovenia, Czechia, Slovakia, Belgium, Cyprus, the Netherlands, UK, Malta, Denmark, Luxembourg | Candiago et al. 2022 | CC BY 4.0 |
-| United States | All 281 AVAs with hierarchy, states and counties, checked against the TTB layer of 16 December 2026 | UC Davis Library AVA project (27 CFR part 9); the five newest from the TTB AVA Map Explorer | CC0 1.0; public domain |
+| United States | All 281 AVAs at full precision (within about 3 m of the digitised legal boundary, zoom 10.5 and more), with states, counties and what lies wholly or partly inside what; checked against the TTB layer of 16 December 2026 | UC Davis Library AVA project (27 CFR part 9); the five newest from the TTB AVA Map Explorer | CC0 1.0; public domain |
 | Switzerland | All 26 cantons: the 13 cantonal AOC outlines of the first build plus 13 more cantons with vines (Bern, Fribourg, Schwyz, Zug, Basel-Stadt, Solothurn, Jura and the small ones); below them 248 regional AOCs, wine areas, districts, lieux de production, commune designations and grands crus (Dézaley, Calamin, the Valais grands crus), drawn by commune, with planted area, grape mix, label rules and legal basis; the 23 Geneva premiers crus listed | BFS GEOSTAT / swisstopo; OpenStreetMap; cantonal wine laws and vineyard statistics, BLW Das Weinjahr 2025 (pipeline/lists/ch_regions.json) | Open use with attribution; ODbL; CC BY 4.0 |
 | Australia | 100 GIs: zones, regions, subregions; the 14 subregions from the official Wine Australia layer, the rest via adynak/WineRegions; Tasmania from the state outline | Wine Australia; geoBoundaries | CC BY 4.0 (Wine Australia) |
 | Chile | 117 DOs: 6 regions, 18 subregions, 8 zones, areas, by comuna | Decreto 464/1994 (consolidated 2026) + geoBoundaries CHL ADM3 | CC BY 3.0 IGO |
@@ -51,6 +51,20 @@ To check for news: the Masaf list (PDO file numbers), the MAPA list and the TTB 
 python pipeline/register_updates.py && python pipeline/context.py --missing \
   && python pipeline/terrain_stats.py --ids-from pipeline/lists/register_updates.json && python pipeline/records.py \
   && python pipeline/study_build.py && python web/build_web.py
+```
+
+## United States in depth
+
+`pipeline/us_precise.py` builds `web/data/us-ava.pmtiles` (zoom 10 to 12) from the full AVA boundaries and corrects what lies
+inside what (`pipeline/lists/us_hierarchy.json`, with the final rule behind each entry): Santa Cruz Mountains is cut out of
+San Francisco Bay and Central Coast, and an AVA that only overlaps a larger one says so, with the share measured on the
+outlines. The file is listed in `manifest.json` under `more`, because the first versions of the apps draw everything under
+`files` the French way. Close up the satellite map uses the USDA NAIP aerial photographs of The National Map.
+
+```bash
+git clone --depth 1 https://github.com/UCDavisLibrary/ava raw/ava
+python pipeline/us_precise.py && python pipeline/records.py && python pipeline/study_build.py \
+  && python web/build_pages.py && python web/build_web.py
 ```
 
 ## Where it is, terrain and records

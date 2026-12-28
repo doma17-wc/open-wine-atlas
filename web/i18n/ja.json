@@ -1965,5 +1965,8 @@
  "The map is taking longer than usual. If nothing appears, reload the page.": "地図の読み込みに時間がかかっています。何も表示されない場合は、ページを再読み込みしてください。",
  "Read about all the places without the map": "地図なしですべての場所の情報を読む",
  "Suggestions reach the atlas team by email. We check every one against its source.": "ご提案はメールでアトラスのチームに届きます。すべて出典と照合して確認します。",
- "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "本文が入った状態でメールソフトが開きます。そこから送信してください。開かない場合は hello@openwineatlas.com までご連絡ください。"
+ "Your email program opens with the text. Send it from there. If nothing opens, write to hello@openwineatlas.com.": "本文が入った状態でメールソフトが開きます。そこから送信してください。開かない場合は hello@openwineatlas.com までご連絡ください。",
+ "Partly in": "一部が含まれる産地",
+ "Share of this place, measured on the outlines.": "輪郭から測ったこの場所の割合。",
+ "Excluded by law": "法令により除外"
 }
