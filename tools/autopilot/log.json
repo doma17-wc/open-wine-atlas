@@ -12394,5 +12394,200 @@
   "experiment": "",
   "metricool uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "terracotta page, faded terracotta map of reel A, gold kicker, text on top, runs/2026-12-28/stories.py",
+  "title": "Chalonnaise reel teaser: Four Burgundy villages. Only one makes no red. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Rully",
+   "Mercurey",
+   "Givry",
+   "Montagny"
+  ],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "3411302210399325845",
+  "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Meursault, answers map Chablis",
+  "title": "Burgundy quiz: Chablis, Irancy, Blagny. Get all 4?",
+  "hook": "Chablis, Irancy, Blagny. Get all 4?",
+  "places": [
+   "Meursault",
+   "Chablis"
+  ],
+  "question keys": [
+   "bourgogne-overview#q8",
+   "bourgogne-chablis#q13",
+   "bourgogne-chablis#q15",
+   "bourgogne-cote-de-beaune#q11"
+  ],
+  "experiment": "",
+  "metricool uuid": "1709413809960733505",
+  "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: terracotta recoloured dark map in the lower two thirds, flat gold villages, Montagny coral, text top left under a gold OPEN WINE ATLAS line and a short coral rule, gold chips with leader lines, close-up still of Montagny on card 5; runs/2026-12-28/reel_a.py; hook 4.17, Rully 3.57, Mercurey 6.47, Givry 3.35, Montagny 4.18, member 3.39 s; preset south seed 130, music: waltz, 25.5 s",
+  "title": "Four Burgundy villages. Only one makes no red. (Rully 457.6 ha, Mercurey 790.5 ha, Givry 367.9 ha red and white wines; Montagny 428.7 ha white only, Chardonnay: details-fr.json; Rully more white, Mercurey and Givry mainly red, Montagny white only: study.json bourgogne-chalonnaise-maconnais)",
+  "hook": "Four Burgundy villages. Only one makes no red.",
+  "places": [
+   "Rully",
+   "Mercurey",
+   "Givry",
+   "Montagny"
+  ],
+  "question keys": [],
+  "experiment": "EXPERIMENT: first Côte Chalonnaise reel, less famous villages sold under the Burgundy name in the hook",
+  "metricool uuid": "8415721364014254132",
+  "voice": "am_michael"
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW LAYOUT: deep teal recoloured dark map in the top 60%, outlined brand pill top centre, text centred at the bottom over a teal gradient, Médoc gold with Haut-Médoc rose painted on top, chips with leader lines, Gironde in italic blue, '↑ to the sea'; runs/2026-12-28/reel_b.py; hook 3.76, Médoc 4.34, Gironde 4.62, upstream 6.19, six communes 5.51, member 3.3 s; preset japan seed 129, music: ambient, 28.0 s",
+  "title": "Haut-Médoc is the south of the Médoc. Why Haut? (Médoc 28,004.5 ha, Haut-Médoc 17,514.3 ha delimited areas, Médoc communes include all Haut-Médoc communes: details-fr.json; haut means upstream, nearer the city, six communal appellations: study.json bordeaux-left-bank)",
+  "hook": "Haut-Médoc is the south of the Médoc. Why “Haut”?",
+  "places": [
+   "Médoc",
+   "Haut-Médoc",
+   "Saint-Estèphe",
+   "Pauillac",
+   "Saint-Julien",
+   "Margaux",
+   "Listrac-Médoc",
+   "Moulis"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-2416543706328380049",
+  "voice": "af_bella"
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "4560367060886962674",
+  "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Rheinhessen, answers map Rheingau",
+  "title": "Rheingau quiz: Why is it called hock? Get all 4?",
+  "hook": "Why is it called hock? Get all 4?",
+  "places": [
+   "Rheinhessen",
+   "Rheingau"
+  ],
+  "question keys": [
+   "germany-austria-rhine#q9",
+   "germany-austria-rhine#q12",
+   "germany-austria-rhine#q11",
+   "germany-austria-rhine#q15"
+  ],
+  "experiment": "",
+  "metricool uuid": "-1765028731525182847",
+  "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: method for almost all Prosecco (answer C, tank method, given on the 20:20 story), with yesterday's Saumur-Champigny answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "italy-veneto#q14"
+  ],
+  "experiment": "",
+  "metricool uuid": "8652138061429296247",
+  "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, gold rounded frame, shots.py margaux-sea (crop y 640 to 1640), ties to reel B",
+  "title": "Inside the Atlas story: 'How far is Margaux from the sea?' (place sheet, 43 km)",
+  "hook": "",
+  "places": [
+   "Margaux"
+  ],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "1413374828182457493",
+  "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: where Bourg and Blaye are (answer A, facing the Médoc across the Gironde, still to show), with the Prosecco answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "bordeaux-right-bank#q10"
+  ],
+  "experiment": "",
+  "metricool uuid": "-3709245275658632047",
+  "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 471 confirmed (469 on 27 Dec, +2; 452 on 20 Dec). Followers 8,952 on 2026-12-27 (8,892 on 26 Dec, +60; 8,479 on 20 Dec, about 68 a day this week; target 120).",
+  "hook": "",
+  "places": [],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-28",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Bourg and Blaye answer (A) still to show. Week 21 to 27 Dec (reels): median 2,676 views (target 3,000; week before 3,071), skip 59.1% (59.4%). Slot A median 2,709, slot B median 4,295, deep dives 2,417. Best: Sancerre red why 8,857 (50.2%, 131 shares), Three Nebbiolo only one 5,358 (47.8%, best skip ever), Montepulciano why 5,204, Corton deep dive 4,808, Vouvray vs Montlouis why 4,472, Saint-Emilion vs Pomerol 4,295. Weak: Inside languages 585 (71.8%), Graves classification 1,057, Morey deep dive 996. Account views 16,070 a day (15,707 the week before, target 17,000). Quizzes 869 to 2,727 (best Alsace Tokay 2,727 and Noble grapes 2,604); What's new 778. Burgundy this week: Mon (A). Voices today: am_michael (10:05) then af_bella (12:10). Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Size games this week: none. Weekly report sent. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question keys": null,
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
  }
 ]
