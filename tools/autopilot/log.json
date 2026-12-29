@@ -12589,5 +12589,191 @@
   "experiment": "",
   "metricool uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "plum page, faded plum map of reel A, gold kicker, runs/2026-12-29/stories.py",
+  "title": "Rhône reel teaser: Four Rhône names. Only one is sweet. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Gigondas",
+   "Vacqueyras",
+   "Châteauneuf-du-Pape",
+   "Muscat de Beaumes-de-Venise"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "8457806933841363742",
+  "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Muscadet Sèvre et Maine, answers map Anjou",
+  "title": "Loire quiz: Anjou and Muscadet. Get all 4?",
+  "hook": "",
+  "places": [
+   "Muscadet Sèvre et Maine",
+   "Anjou"
+  ],
+  "question keys": [
+   "north-france-loire-west#q10",
+   "north-france-loire-west#q11",
+   "north-france-loire-west#q14",
+   "north-france-loire-west#q3"
+  ],
+  "experiment": "",
+  "metricool uuid": "-4570965833174003938",
+  "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: plum recoloured dark map in the lower part, flat gold appellations, Muscat rose, centred text at the top under OPEN WINE ATLAS and a small rose ring, gold chips with leader lines, one still per place (only that place gold) on cards 2 to 4; runs/2026-12-29/reel_a.py; hook 3.69, Châteauneuf 4.95, Gigondas 7.02, Vacqueyras 5.99, Muscat 5.59, member 3.36 s; preset house seed 132, music: house, 30.9 s",
+  "title": "Four Rhône names. Only one is sweet. (Châteauneuf-du-Pape 3,737.3 ha red and white, Gigondas 1,736 ha, Vacqueyras 2,073.1 ha red rosé white, Muscat de Beaumes-de-Venise 1,263 ha: details-fr.json; Muscat de BdV a vin doux naturel from Muscat à Petits Grains, Gigondas Grenache-led reds below the Dentelles: study.json rhone-south-southern-rhone q7 q8, sherry-vdn q13)",
+  "hook": "Four Rhône names. Only one is sweet.",
+  "places": [
+   "Châteauneuf-du-Pape",
+   "Gigondas",
+   "Vacqueyras",
+   "Muscat de Beaumes-de-Venise"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-6231497723687779144",
+  "voice": "enceladus"
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW COLOUR: bottle green recoloured dark map in the top 60%, Pommard gold and Volnay coral, outlined brand pill top right, text bottom left over a green gradient, chips with leader lines; runs/2026-12-29/reel_b.py; hook 5.53, both 7.38, clay 7.29, limestone 5.83, answer 5.21, member 3.72 s; preset lofi seed 133, music: lofi, 35.0 s",
+  "title": "Same grape. Next door. Why is Pommard sturdier? (Pommard 336.1 ha, Volnay 241.6 ha delimited areas, both red only: details-fr.json; Pommard more clay, sturdier reds, Volnay more limestone, lighter perfumed reds: study.json bourgogne-cote-de-beaune q5 q14)",
+  "hook": "Same grape. Next door. Why is Pommard sturdier?",
+  "places": [
+   "Pommard",
+   "Volnay"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "5551124011148267246",
+  "voice": "enceladus"
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-3405043965122556961",
+  "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Porto",
+  "title": "Port quiz: LBV, Colheita, Crusted. Get all 4?",
+  "hook": "",
+  "places": [
+   "Porto"
+  ],
+  "question keys": [
+   "sparkling-sweet-fortified-port-madeira#q1",
+   "sparkling-sweet-fortified-port-madeira#q4",
+   "sparkling-sweet-fortified-port-madeira#q3",
+   "sparkling-sweet-fortified-port-madeira#q2"
+  ],
+  "experiment": "EXPERIMENT: first quiz from the Port and Madeira lesson",
+  "metricool uuid": "-4871574367981844152",
+  "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: Marsanne and Roussanne in red Saint-Joseph (answer B, 10%, shown on the 20:20 story), with the Bourg and Blaye answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "rhone-south-northern-rhone#q10"
+  ],
+  "experiment": "",
+  "metricool uuid": "4459794858035793835",
+  "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, gold rounded frame, shots.py game-blitz (crop y 688 to 1688)",
+  "title": "Inside the Atlas story: 'True or false? Beat the clock.' (study game true or false)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-749569201793972683",
+  "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: colour of Viré-Clessé (answer B, white only, still to show)",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "bourgogne-chalonnaise-maconnais#q14"
+  ],
+  "experiment": "",
+  "metricool uuid": "9006924907567664357",
+  "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 474 confirmed (471 on 28 Dec, +3). Followers 9,013 on 2026-12-28 (8,952 on 27 Dec, +61; target 120).",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-29",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Viré-Clessé answer (B, white only) still to show. First day of the Enceladus voice on both reels (voice_tts.py via Supabase): watch skip rate and watch time from today. Data 22 to 28 Dec (reels): Sancerre red why 9,104 (skip 50.1%), Three Nebbiolo only one 6,063 (46.5%), Saint-Joseph deep dive 4,953, Vouvray vs Montlouis why 4,613, Saint-Emilion vs Pomerol 4,391, Haut-Médoc why 3,320 after one day, Chalonnaise only one 2,642 (56.7%), Clos de Vougeot deep dive 1,641 after a few hours (71.4%). Napa AVAs did not paint in stills.py (us-ava source, no gold): Napa idea dropped for today, fix stills.py before a Napa reel. New names in pronounce.json: Muscat, Grains (fr). Burgundy this week: Mon (A), Tue (B). Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Size games this week: none. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
  }
 ]
