@@ -1,0 +1,242 @@
+{
+ "slug": "deep-tavel",
+ "place": "Tavel",
+ "atlas_id": "fr-inao-a287",
+ "made": "2026-12-29",
+ "hook": {
+  "text": "Why is Tavel darker than most rosés?",
+  "basis": "Tavel is rosé only and, by short maceration, deeper in colour and fuller than most rosés (Open Wine Atlas Study); the cahier says its cuvaison is longer than a white wine's and shorter than a red's (X.3).",
+  "source": "Open Wine Atlas study.json (rhone-south lesson, rosé winemaking lesson); INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017)",
+  "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+ },
+ "station": {
+  "name": "Orange",
+  "id": "84087001",
+  "height_m": 57,
+  "lat": 44.144444444444446,
+  "lon": 4.860833333333333,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf",
+  "note": "Météo-France fiche climatologique Orange 84087001, 1991-2020, values reused from facts/deep-chateauneuf.json (read 2026-11-01). 19.9 km NE of the Tavel outline centre. No sunshine at this station, so no Sun layer. Avignon 84007005 is closer but its periods are 1993/1994-2020, not 1991-2020."
+ },
+ "comparison_station": {
+  "name": "Paris-Montsouris",
+  "id": "75114001",
+  "height_m": 75,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf",
+  "note": "Monthly precipitation reused from facts/deep-chablis.json (same fiche)."
+ },
+ "monthly": {
+  "orange_precip_mm": [
+   54.8,
+   36.6,
+   44.5,
+   63,
+   60.1,
+   37.4,
+   38.4,
+   40.2,
+   105.3,
+   94.5,
+   96.6,
+   48.2
+  ],
+  "orange_precip_year": 719.6,
+  "orange_gust16_days_year": 125.7,
+  "paris_precip_mm": [
+   47.6,
+   41.8,
+   45.2,
+   45.8,
+   69,
+   51.3,
+   59.4,
+   58,
+   44.7,
+   55.2,
+   54.3,
+   62
+  ],
+  "paris_precip_year": 634.3
+ },
+ "derived": {
+  "rain_year": 719.6,
+  "son_rain": 296.4,
+  "son_share_pct": 41.2,
+  "paris_year": 634.3,
+  "aproct_rain": 438.9,
+  "km_orange_to_tavel_centre": 19.9,
+  "relief_m": 178
+ },
+ "derived_code": "work/deep-tavel/derive.py: sum of Orange monthly precipitation, Sep-Nov sum and share, Paris sum, haversine Orange station to atlas centre (44.00759, 4.69996), relief 230-52",
+ "facts": [
+  {
+   "claim": "Delimited area 1,158 ha",
+   "value": 1158.1,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-fr.json fr-inao-a287 area_ha (INAO data 2026-08-31)"
+  },
+  {
+   "claim": "Two communes of the Gard: Tavel and Roquemaure",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) IV.1; Open Wine Atlas details-fr.json communes",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "On the west bank of the Rhône, in the Gard",
+   "source": "Open Wine Atlas Study, lesson Southern Rhône (q15)"
+  },
+  {
+   "claim": "11 km north-west of Avignon",
+   "value": 11,
+   "unit": "km",
+   "source": "Open Wine Atlas details-fr.json near_city [Avignon, 11, NW]"
+  },
+  {
+   "claim": "Reserved for still rosé wines only",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) III: 'réservée aux vins tranquilles rosés'",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "First recognised by the decree of 15 May 1936",
+   "value": "1936-05-15",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) I and X.1.b",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "Cuvaison (skin contact) longer than for a white wine, shorter than for a red",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) X.3",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "Deeper in colour and fuller in body than most rosés; made by short maceration",
+   "source": "Open Wine Atlas study.json, Southern Rhône lesson and 'Making rosé' lesson"
+  },
+  {
+   "claim": "Oenological charcoal and pieces of wood are banned",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) IX.1.c",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "Grenache Noir must be in every blend",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) IX.1.a",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "Terrain inside the outline min 52 m, mean 115 m, max 230 m",
+   "value": [
+    52,
+    115,
+    230,
+    68,
+    169
+   ],
+   "unit": "m",
+   "source": "Open Wine Atlas details-fr.json terrain e fr-inao-a287"
+  },
+  {
+   "claim": "Four soils: limestone combe with white lauzes, high terrace of large galets (plateau de Vallongue, about 120 m), Pliocene sands, terres blanches",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) X.1",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "Mistral: cold, dry north wind, sometimes very violent",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) X.1",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "Orange (57 m) 1991-2020: 720 mm a year (719.6), 296 mm (41%) from September to November",
+   "value": [
+    719.6,
+    296.4,
+    41.2
+   ],
+   "unit": "mm, mm, %",
+   "source": "Météo-France fiche climatologique 84087001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf"
+  },
+  {
+   "claim": "Paris-Montsouris 1991-2020: 634 mm a year",
+   "value": 634.3,
+   "unit": "mm",
+   "source": "Météo-France fiche 75114001",
+   "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf"
+  },
+  {
+   "claim": "Orange is about 20 km north-east of Tavel",
+   "value": 19.9,
+   "unit": "km",
+   "source": "derived (haversine)"
+  },
+  {
+   "claim": "Grenache Noir, Blanc and Gris together over 30% and under 60% of each estate's vines; each principal variety at most 60%; accessory varieties at most 10% each",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) V.2.a",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "12 principal varieties",
+   "value": 12,
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) V.1; Open Wine Atlas details-fr.json wines.main",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "Maximum yield 46 hl/ha (butoir 50)",
+   "value": [
+    46,
+    50
+   ],
+   "unit": "hl/ha",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) VIII",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "claim": "Minimum natural alcohol 11.5%",
+   "value": 11.5,
+   "unit": "% vol",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) VII.2.b",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which colour may Tavel be?",
+   "options": [
+    "Red",
+    "Rosé",
+    "White"
+   ],
+   "answer": "B. Rosé only",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) III",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  },
+  {
+   "q": "On which bank of the Rhône is Tavel?",
+   "options": [
+    "West",
+    "East",
+    "On an island"
+   ],
+   "answer": "A. West bank, in the Gard",
+   "source": "Open Wine Atlas Study, Southern Rhône lesson"
+  },
+  {
+   "q": "How much of each estate's vines must be Grenache (Noir, Blanc, Gris)?",
+   "options": [
+    "Under 30%",
+    "Over 30%, under 60%",
+    "Over 80%"
+   ],
+   "answer": "B. Over 30% and under 60%",
+   "source": "INAO cahier des charges AOC Tavel (décret n°2011-1571 of 16 Nov 2011, modified by arrêté of 24 Apr 2017, BO-AGRI 4 May 2017) V.2.a",
+   "url": "https://info.agriculture.gouv.fr/boagri/document_administratif-5a918415-ec75-4cda-b836-2a76125f18cd/telechargement"
+  }
+ ],
+ "dropped": [
+  "Release date to consumers (not in the cahier)",
+  "Producer names (atlas rule)",
+  "Sunshine (no data at Orange)",
+  "'1st rosé of France' slogan from the INAO product page (a slogan, not a verifiable fact)"
+ ]
+}
