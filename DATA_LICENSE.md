@@ -12,6 +12,8 @@ source, and anyone who reuses it must give the attribution shown here.
 | Italian denominations registered or redrawn since 2022 | CC BY 4.0 | ISTAT municipal boundaries, via openpolis/geojson-italy |
 | Spanish denominations registered since 2022 | CC BY 4.0 | © Instituto Geográfico Nacional de España, municipal boundaries via geoBoundaries (Runfola et al. 2020) |
 | Vineyard fields of California | Open data of the State of California, no licence text given | California Department of Water Resources (2023). Statewide Crop Mapping, California Natural Resources Agency Open Data, https://data.cnra.ca.gov/dataset/statewide-crop-mapping (mapped by Land IQ). Changed for the atlas: vineyards only, simplified. Field edges are not legal parcel boundaries |
+| Wine grape fields of Washington | Open data of the State of Washington, provided as is, without warranty | Washington State Department of Agriculture, Natural Resources Assessment Section, 2025 WSDA Crop Distribution, https://agr.wa.gov/departments/land-and-water/natural-resources/agricultural-land-use (read on 29 December 2026). Changed for the atlas: wine grapes only, simplified |
+| Vineyards of Oregon | ODbL 1.0 | © OpenStreetMap contributors (Overpass API, 29 December 2026), `or-vines.pmtiles` |
 | United States AVAs established since 2025 | Public domain | Alcohol and Tobacco Tax and Trade Bureau (TTB), AVA Map Explorer |
 | Germany Einzellagen and Großlagen | dl-de/by-2-0 | © Landwirtschaftskammer Rheinland-Pfalz |
 | Switzerland cantonal outlines | Open use with attribution | Bundesamt für Statistik (BFS), GEOSTAT / swisstopo |

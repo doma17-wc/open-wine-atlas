@@ -224,5 +224,31 @@
    ],
    "label": "California"
   }
+ ],
+ "fields": [
+  {
+   "file": "wa-vines.pmtiles",
+   "minzoom": 7,
+   "maxzoom": 13,
+   "bounds": [
+    -124.8,
+    41.99,
+    -116.5,
+    49.0
+   ],
+   "label": "Washington"
+  },
+  {
+   "file": "or-vines.pmtiles",
+   "minzoom": 7,
+   "maxzoom": 13,
+   "bounds": [
+    -124.8,
+    41.99,
+    -116.5,
+    49.0
+   ],
+   "label": "Oregon"
+  }
  ]
 }

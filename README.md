@@ -70,6 +70,12 @@ wines in the LWIN list that name them, because no planted area by AVA is publish
 and lists the single vineyards that two producers or more name on their labels (LWIN). In California the map shows these fields and
 not the OpenStreetMap vineyards.
 
+The same script builds `wa-vines.pmtiles` (4,182 wine grape fields of the 2025 land use map of the State of Washington, WSDA) and
+`or-vines.pmtiles` (1,169 vineyards of Oregon in OpenStreetMap). Washington AVAs get a planted area; Oregon AVAs do not, because
+OpenStreetMap holds about 56% of the hectares planted there. Both files sit under `fields` in `manifest.json`, which the apps
+of 2026 ignore. New York, Texas, Virginia, Michigan and Idaho have no open vineyard map that is complete enough: the national crop map
+(USDA Crop Sequence Boundaries) finds 12% of the vines of Oregon and hardly any in Virginia or the Texas Hill Country.
+
 `pipeline/us_notes_i18n.py` merges the translated AVA notes (`pipeline/lists/us_notes_i18n/<lang>.txt`) after checking every figure
 against the English note. Run it again when an English note changes.
 

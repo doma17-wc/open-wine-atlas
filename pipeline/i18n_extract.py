@@ -121,6 +121,12 @@ def from_data():
                 for x in re.split(r", |/", d["category"]):
                     if x.strip():
                         keys.setdefault(x.strip(), "wine categories")
+            us = f.endswith("details-us.json")  # the law rows of the other countries stay as they are
+            if us and d.get("vine_area_note"):
+                keys.setdefault(d["vine_area_note"], "legal basis")
+            for r in (d.get("rules") or []) if us else []:
+                for x in r:
+                    keys.setdefault(x, "legal basis")
             for b in d.get("bedrock") or []:
                 keys.setdefault(b[0], "bedrock")
                 keys.setdefault(re.sub(r" \(.*\)", "", b[0]), "bedrock")
