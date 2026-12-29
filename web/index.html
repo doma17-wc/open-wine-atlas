@@ -1402,7 +1402,7 @@ const MODE = "web"; // set by build_web.py
 const WEB = MODE === "web";
 // data version, set by build_web.py from the content of web/data: every release gets new data addresses,
 // so no browser keeps tiles or place files of an older release (they are cached for hours, the tiles for a day)
-const DATA_V = "1cdbdfc761";
+const DATA_V = "eead1722e3";
 const dv = (path) => WEB ? path + "?v=" + DATA_V : path;
 window.OWA_DATA_V = DATA_V;
 // scripts loaded on demand carry the release in their address (build_web.py hashes them into DATA_V)
@@ -1792,23 +1792,29 @@ function addUsAva(file) {
   if (SET) markSet();
 }
 
-// the vineyard fields of California (state land use map, 67,879 fields): they replace the OpenStreetMap vineyards there
-function addCaVines(file) {
-  map.addSource("ca-vines", { type: "vector", url: pmUrl(file), attribution: "California vineyards: DWR, Land IQ" });
+// the vineyard fields of the American west coast (pipeline/us_deep.py): California and Washington from the states' land use
+// maps, Oregon from OpenStreetMap. There they replace the vineyards of the OpenStreetMap tiles.
+const FIELD_FILES = { "ca-vines.pmtiles": ["ca", "California vineyards: DWR, Land IQ"], "wa-vines.pmtiles": ["wa", "Washington vineyards: WSDA"],
+  "or-vines.pmtiles": ["or", "Oregon vineyards: © OpenStreetMap contributors"] };
+const FIELD_LAYERS = ["ca", "wa", "or"].flatMap((k) => [k + "-vine-fill", k + "-vine-line"]);
+function addFields(file) {
+  const [st, attribution] = FIELD_FILES[file], src = st + "-vines", fill = st + "-vine-fill", line = st + "-vine-line";
+  map.addSource(src, { type: "vector", url: pmUrl(file), attribution });
   const before = map.getLayer("ov-fill") ? "ov-fill" : undefined;
-  add({ id: "ca-vine-fill", type: "fill", source: "ca-vines", "source-layer": "vineyards", minzoom: 7,
+  add({ id: fill, type: "fill", source: src, "source-layer": "vineyards", minzoom: 7,
     paint: { "fill-color": C.vine, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.5, 11, 0.42, 14, 0.3] } }, "vine");
-  add({ id: "ca-vine-line", type: "line", source: "ca-vines", "source-layer": "vineyards", minzoom: 12,
+  add({ id: line, type: "line", source: src, "source-layer": "vineyards", minzoom: 12,
     paint: { "line-color": C.vine, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.6, 16, 1.4], "line-opacity": 0.8 } }, "vine");
-  if (before) ["ca-vine-fill", "ca-vine-line"].forEach((l) => map.moveLayer(l, before));
+  if (before) [fill, line].forEach((l) => map.moveLayer(l, before));
   if (WEB) applyTheme();
-  applyLegend(); caVineSwitch(); map.on("moveend", caVineSwitch);
+  applyLegend(); vineSwitch(); map.off("moveend", vineSwitch); map.on("moveend", vineSwitch);
 }
 const inCalifornia = (c) => c.lat > 32.5 && c.lat < 42 && c.lng > -124.6 && c.lng < (c.lat > 39 ? -120 : -120 + (39 - c.lat) * 1.35);
-function caVineSwitch() {
-  const on = !!map.getLayer("ca-vine-fill") && inCalifornia(map.getCenter());
-  if (caVineSwitch.on === on || !map.getLayer("osm-vine-fill")) return;
-  caVineSwitch.on = on;
+const inNorthwest = (c) => c.lat >= 41.99 && c.lat < 49 && c.lng > -124.8 && c.lng < -117;
+function vineSwitch() {
+  const c = map.getCenter(), on = (!!map.getLayer("ca-vine-fill") && inCalifornia(c)) || (!!map.getLayer("wa-vine-fill") && !!map.getLayer("or-vine-fill") && inNorthwest(c));
+  if (vineSwitch.on === on || !map.getLayer("osm-vine-fill")) return;
+  vineSwitch.on = on;
   map.setLayerZoomRange("osm-vine-fill", on ? 24 : 9, 24); map.setLayerZoomRange("osm-vine-line", on ? 24 : 12, 24);
 }
 
@@ -2250,7 +2256,10 @@ const US_DEEP = [
   ["usmendo", "g:US/CA/mendocino-and-lake", "mendocino", N_("Mendocino and Lake"), [-123.75, 38.75, -122.4, 39.4], 9.4, 7.8],
   ["uslodi", "g:US/CA/lodi-and-sierra-foothills", "lodi", N_("Lodi and the Sierra Foothills"), [-121.75, 37.95, -120.45, 38.85], 9.2, 7.6],
   ["ussocal", "g:US/CA/southern-california", "southern-california", N_("Southern California"), [-118.95, 32.95, -116.75, 34.3], 8.8, 6.9],
+  ["usoregon", "g:US/OR/willamette-and-southern-oregon", "willamette", N_("Willamette and Southern Oregon"), [-123.55, 44.85, -122.75, 45.6], 9.6, 7],
+  ["uswash", "g:US/WA", "washington", N_("Washington"), [-120.75, 45.7, -118.0, 47.3], 8.6, 6.8],
 ];
+const US_NO_HA = new Set(["usoregon"]); // no complete field map, so no planted areas
 US_DEEP.forEach(([key, root, hash, label, box, fitZ, inView]) => DEEP_REGIONS.push({ key, root, hash, label, box, fitZ, inView, cc: "US", haField: "vine_area_ha",
   name: label, levels: DEEP_REGIONS.find((r) => r.key === "napasonoma").levels, fit: [root] }));
 const deepGoTxt = (R) => R.go ? t_(R.go) : t_("{region} in depth", { region: t_(R.label) });
@@ -2267,7 +2276,7 @@ const DS = { cls: null, ha: null, haLoading: {}, view: null, force: null, vineOr
 const BX_SUBREG = new Set(["Médoc", "Haut-Médoc", "Graves", "Graves supérieures", "Entre-deux-Mers", "Côtes de Bordeaux",
   "Côtes de Bordeaux-Saint-Macaire", "Premières Côtes de Bordeaux", "Blaye", "Côtes de Blaye"]);
 const DS_UMBRELLA = new Set(["Côte de Nuits-Villages", "Côte de Beaune-Villages", "Mâcon"]);
-const US_UMBRELLA = new Set(["us-ava-northern_sonoma", "us-ava-san_francisco_bay", "us-ava-south_coast"]);
+const US_UMBRELLA = new Set(["us-ava-northern_sonoma", "us-ava-san_francisco_bay", "us-ava-south_coast", "us-ava-columbia_valley", "us-ava-southern_oregon"]);
 const DS_SL = new Set(["appellations", "crus", "labels"]);
 // id -> level, for every place under Bourgogne and Switzerland in the region tree
 // (Bourgogne: grand, premier, village, regional; Switzerland: grand, area, commune, canton)
@@ -2447,6 +2456,7 @@ const DEEP_GO_TITLE = {
   napasonoma: N_("Every AVA of Napa and Sonoma with its planted hectares, and every vineyard field"),
 };
 const US_DEEP_TITLE = N_("Every AVA with its planted hectares, the single vineyards on the labels and every vineyard field.");
+const usDeepTitle = (R) => US_NO_HA.has(R.key) ? N_("Every AVA, the single vineyards on the labels and the mapped vineyards.") : US_DEEP_TITLE;
 function deepGoLabel() {
   const btn = $("deepGo");
   if (!btn || btn.hidden) return;
@@ -2455,7 +2465,7 @@ function deepGoLabel() {
   if (btn.dataset.region === R.key) return;
   btn.dataset.region = R.key;
   btn.querySelector("span").textContent = deepGoTxt(R);
-  btn.title = DEEP_GO_TITLE[R.key] ? t_(DEEP_GO_TITLE[R.key]) : t_(US_DEEP_TITLE);
+  btn.title = DEEP_GO_TITLE[R.key] ? t_(DEEP_GO_TITLE[R.key]) : t_(usDeepTitle(R));
 }
 // the way into a Deep Region: its sheet, and the map on its heart (the Côte d'Or for Burgundy, the whole country for Switzerland,
 // the Marne and the Aube for Champagne, the Médoc, Graves and Libournais for Bordeaux)
@@ -2465,7 +2475,9 @@ function openDeep(key, fly = true) {
   openGroup(R.root, false, R.hash);
   const bb = R.fit.map((k) => tnode(k) && tnode(k)[2]).filter(Boolean);
   const b = R.box ? R.box : bb.length ? [Math.min(...bb.map((x) => x[0])), Math.min(...bb.map((x) => x[1])), Math.max(...bb.map((x) => x[2])), Math.max(...bb.map((x) => x[3]))] : tnode(R.root)[2];
-  if (fly) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPad(), maxZoom: R.fitZ, pitch: Math.min(map.getPitch(), pitchCap(10)), duration: REDUCED ? 0 : 2600, essential: true });
+  const cam = R.cc === "US" && map.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPad(), maxZoom: R.fitZ });
+  if (fly && cam && cam.zoom < R.inView + 0.2) map.flyTo({ center: cam.center, zoom: Math.max(7.1, R.inView + 0.2), pitch: Math.min(map.getPitch(), pitchCap(10)), duration: REDUCED ? 0 : 2600, essential: true });
+  else if (fly) map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: fitPad(), maxZoom: R.fitZ, pitch: Math.min(map.getPitch(), pitchCap(10)), duration: REDUCED ? 0 : 2600, essential: true });
   ensureDeepHa(key);
   try { window.va && window.va("event", { name: "deep_open", data: { region: key } }); } catch (e) {}
   if (PHONE()) $("rail").classList.remove("open");
@@ -2550,7 +2562,7 @@ function applyTheme() {
   });
   setP("vine-fill", "fill-color", P.vine); setP("vine-line", "line-color", P.vine);
   setP("osm-vine-fill", "fill-color", P.vine); setP("osm-vine-line", "line-color", P.vine);
-  setP("ca-vine-fill", "fill-color", P.vine); setP("ca-vine-line", "line-color", P.vine);
+  FIELD_LAYERS.forEach((l) => setP(l, l.endsWith("fill") ? "fill-color" : "line-color", P.vine));
   setP("wineries", "circle-color", P.winery); setP("wineries", "circle-stroke-color", P.night);
   setP("winery-labels", "text-color", P.wlabel); setP("winery-labels", "text-halo-color", P.night);
   deepStyleLayers();
@@ -3558,10 +3570,10 @@ function inView(b) {
 function ensureDetail() {
   const z = map.getZoom();
   // "more": files that the first versions of the apps cannot draw, so they are not listed under "files"
-  manifest.files.concat(manifest.more || []).filter((f) => f.bounds && z >= f.minzoom - 1 && inView(f.bounds)).forEach((f) => {
+  manifest.files.concat(manifest.more || [], manifest.fields || []).filter((f) => f.bounds && z >= f.minzoom - 1 && inView(f.bounds)).forEach((f) => {
     if (loaded.has(f.file)) return;
     showLoading(t_("Loading {name}…", { name: f.label || f.file }));
-    loadArchive(f.file).then(() => { (f.file === "us-ava.pmtiles" ? addUsAva : f.file === "ca-vines.pmtiles" ? addCaVines : addDetail)(f.file); hideLoading(); }).catch((e) => { console.error(e); hideLoading(); });
+    loadArchive(f.file).then(() => { (f.file === "us-ava.pmtiles" ? addUsAva : FIELD_FILES[f.file] ? addFields : addDetail)(f.file); hideLoading(); }).catch((e) => { console.error(e); hideLoading(); });
   });
 }
 let loadingCount = 0;
@@ -3739,7 +3751,8 @@ const DEEP_TXT = {
     wall: N_("You have explored {n} places of Napa and Sonoma. An account opens all {total}: every AVA with its planted hectares, single vineyards, label rules, terrain, soils and producers.") },
 };
 const deepWallTxt = (R) => DEEP_TXT[R.key] || { region: t_(R.label), free: N_("Preview: {region}, place {n} of {free}. An account opens all {total}."), title: N_("{region} in full depth"),
-  wall: N_("{region}: you have explored {n} places. An account opens all {total}, every AVA with its planted hectares, single vineyards, label rules, terrain, soils and producers.") };
+  wall: US_NO_HA.has(R.key) ? N_("{region}: you have explored {n} places. An account opens all {total}, every AVA with its single vineyards, label rules, terrain, soils and producers.")
+    : N_("{region}: you have explored {n} places. An account opens all {total}, every AVA with its planted hectares, single vineyards, label rules, terrain, soils and producers.") };
 function deepSignedIn() {
   if (window.OWA_ACCOUNT && window.OWA_ACCOUNT.signedIn()) return true;
   try { return !!localStorage.getItem("owa.auth"); } catch (e) { return false; }
@@ -4005,7 +4018,8 @@ const NAMED_HEAD = { MGA: N_("MGA · {n}"), Pieve: N_("Pievi · {n}") };
 const NAMED_NOTE = { MGA: N_("Menzioni geografiche aggiuntive: the named vineyard areas of the specification, which may appear on the label. Listed, not drawn on the map."),
   Pieve: N_("The twelve Pievi of the specification (2025), named on the label of Vino Nobile di Montepulciano Pieve. Those with a known village are markers on the map.") };
 // the sheet shows the planted area, measured live, instead of the area of the outline
-const liveVines = (d) => WEB && !d.vine_area_ha && d.outline_quality !== "point";
+// not in Oregon and the AVAs it shares: OpenStreetMap has about 56% of the vines planted there, so a measured figure would mislead
+const liveVines = (d) => WEB && !d.vine_area_ha && d.outline_quality !== "point" && !(d.states || []).some((x) => x === "OR" || x === "WA");
 function summary(p, d, pd) {
   const wt = worldType(p, d);
   const lvlKey = p.level === "vineyard" && p.country === "DE" ? "vineyard_DE" : p.level;
@@ -4771,7 +4785,7 @@ function featureRefs(ids) {
   const out = [], style = map.getStyle();
   if (!style) return out;
   const srcs = Object.entries(style.sources).filter(([s, v]) => v.type === "vector" && s !== "base" && s !== "poi" && s !== "ovlo").map(([s]) => s);
-  const fileBox = new Map(manifest.files.concat(manifest.more || []).map((f) => [f.file.replace(".pmtiles", ""), f.bounds]));
+  const fileBox = new Map(manifest.files.concat(manifest.more || [], manifest.fields || []).map((f) => [f.file.replace(".pmtiles", ""), f.bounds]));
   ids.forEach((id) => {
     const r = byId.get(id);
     if (!r) return;
@@ -4943,6 +4957,12 @@ const TREE_SOURCE = {
 LOCALIZE.push(TREE_SOURCE);
 // the AVAs of an American Deep Region by planted vines
 function fillUsVines(key, token) {
+  if (US_NO_HA.has(key)) {
+    const el = $("usvine-sec");
+    el.innerHTML = "<h3>" + t_("Vineyard fields") + '</h3><p class="note">' + t_("The vineyards on the map come from OpenStreetMap. They cover about 10,200 of the 18,100 hectares planted in Oregon (Oregon Vineyard and Winery Report, 2025), so this region gives no planted area by AVA.") + "</p>";
+    el.hidden = false;
+    return;
+  }
   getDetails("US").then((all) => {
     const el = $("usvine-sec");
     if (token !== sheetToken || !el) return;
@@ -4950,7 +4970,8 @@ function fillUsVines(key, token) {
     if (!L.length) return;
     el.innerHTML = "<h3>" + t_("Planted vines by AVA") + '</h3><div class="gkids">' + L.map(([id, ha]) =>
       '<button data-goto="' + esc(id) + '"><span class="n">' + esc(byId.get(id)[0]) + '</span><span class="c">' + haTxt(ha) + '</span><span class="bar"><i style="width:' + Math.max(1, Math.round(ha / L[0][1] * 100)) + '%"></i></span></button>').join("") +
-      '</div><p class="note">' + t_("Measured on the vineyard fields of the state's land use map, 2023. AVAs overlap, so the figures do not add up.") + "</p>";
+      '</div><p class="note">' + (key === "uswash" ? t_("Measured on the wine grape fields of the state's land use map, 2025. AVAs overlap, so the figures do not add up. AVAs shared with a neighbouring state are left out, except Columbia Valley, where only the part in Washington is measured.")
+        : t_("Measured on the vineyard fields of the state's land use map, 2023. AVAs overlap, so the figures do not add up.")) + "</p>";
     el.hidden = false;
   }).catch(() => {});
 }
@@ -5466,7 +5487,7 @@ function applyLegend() {
     const parts = [BASEF[id], g === "app" ? rankFilter : null, DS_SL.has(l.sourceLayer) ? deepF : null].filter(Boolean);
     map.setFilter(id, parts.length ? (parts.length === 1 ? parts[0] : ["all", ...parts]) : null);
   });
-  if (!DS.show.usfield) ["ca-vine-fill", "ca-vine-line"].forEach((l) => map.getLayer(l) && map.setLayoutProperty(l, "visibility", "none"));
+  if (!DS.show.usfield) FIELD_LAYERS.forEach((l) => map.getLayer(l) && map.setLayoutProperty(l, "visibility", "none"));
   geoVis();
   if (QUIZ_ON) quizHide();
 }
@@ -6887,7 +6908,7 @@ map.on("load", async () => {
       const us = DEEP_REGIONS.filter((R) => R.cc === "US" && tnode(R.root));
       if (us.length && $("deepUS")) {
         $("deepUS").hidden = false;
-        $("deepUSList").innerHTML = us.map((R) => '<button class="xitem" type="button" data-deep-open="' + R.key + '" title="' + esc(t_(US_DEEP_TITLE)) + '"><span>' + esc(deepShort(R)) + '</span><i aria-hidden="true">→</i></button>').join("");
+        $("deepUSList").innerHTML = us.map((R) => '<button class="xitem" type="button" data-deep-open="' + R.key + '" title="' + esc(t_(usDeepTitle(R))) + '"><span>' + esc(deepShort(R)) + '</span><i aria-hidden="true">→</i></button>').join("");
         $("deepUSList").onclick = (e) => { const b = e.target.closest("[data-deep-open]"); if (b) openDeep(b.dataset.deepOpen); };
       } }
     else $("tree").innerHTML = '<p class="note ex-wait">' + t_("The region list could not load. Search still works.") + '</p>';

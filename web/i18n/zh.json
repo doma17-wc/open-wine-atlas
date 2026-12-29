@@ -2158,5 +2158,17 @@
  "Schist, slate and gneiss": "片岩、板岩和片麻岩",
  "Volcanic rocks": "火山岩",
  "Gypsum and salt": "石膏和盐",
- "Mixed or unnamed sediments": "混合或未注明的沉积物"
+ "Mixed or unnamed sediments": "混合或未注明的沉积物",
+ "Willamette and Southern Oregon": "威拉米特与俄勒冈南部",
+ "Every AVA, the single vineyards on the labels and the mapped vineyards.": "每个AVA、酒标上的单一葡萄园以及地图上的葡萄园。",
+ "Measured on the wine grape fields of the state's land use map, 2025. AVAs overlap, so the figures do not add up. AVAs shared with a neighbouring state are left out, except Columbia Valley, where only the part in Washington is measured.": "按该州2025年土地利用图的酿酒葡萄地块测得。各AVA相互重叠，数字不能相加。与邻州共有的AVA未列入，仅哥伦比亚谷例外，且只测量其位于华盛顿州的部分。",
+ "The vineyards on the map come from OpenStreetMap. They cover about 10,200 of the 18,100 hectares planted in Oregon (Oregon Vineyard and Winery Report, 2025), so this region gives no planted area by AVA.": "地图上的葡萄园来自OpenStreetMap，约覆盖俄勒冈州18,100公顷种植面积中的10,200公顷（Oregon Vineyard and Winery Report，2025年），因此本产区不提供各AVA的种植面积。",
+ "{region}: you have explored {n} places. An account opens all {total}, every AVA with its single vineyards, label rules, terrain, soils and producers.": "{region}：您已浏览{n}处。注册账户即可查看全部{total}处，包括每个AVA的单一葡萄园、酒标规则、地形、土壤和生产者。",
+ "Washington on the label": "酒标上的Washington",
+ "At least 95% of the grapes come from Washington (Revised Code of Washington, 66.28.110).": "至少95%的葡萄来自华盛顿州（华盛顿州修订法典66.28.110）。",
+ "Next to the name of an AVA that Washington shares with another state, at least 95% of the grapes come from that AVA or from Washington (Revised Code of Washington, 66.28.110).": "与华盛顿州和他州共有的AVA名称并列时，至少95%的葡萄来自该AVA或华盛顿州（华盛顿州修订法典66.28.110）。",
+ "In Oregon at least 95% of the grapes come from inside it, and all of them from Oregon (Oregon Administrative Rules, 845-010-0920). Federal law asks for 85%.": "在俄勒冈州，至少95%的葡萄来自该AVA，且全部来自俄勒冈州（俄勒冈州行政规则845-010-0920）。联邦法律要求为85%。",
+ "In Oregon at least 90% of the wine is that grape. For 18 grapes, such as Cabernet Sauvignon, Syrah and Tempranillo, 75% is enough (Oregon Administrative Rules, 845-010-0915).": "在俄勒冈州，至少90%的酒液来自该品种。赤霞珠、西拉、丹魄等18个品种只需75%（俄勒冈州行政规则845-010-0915）。",
+ "Measured on the wine grape fields of the state's land use map. Juice grapes are not counted. The state checks each area every two to four years, so vines pulled out since then can still be counted.": "按该州土地利用图的酿酒葡萄地块测得。不含果汁用葡萄。该州每两到四年核查一次各地区，因此其后拔除的葡萄藤可能仍被计入。",
+ "Only the part in Washington is measured, on the wine grape fields of the state's land use map. Juice grapes are not counted. The state checks each area every two to four years, so vines pulled out since then can still be counted.": "仅测量位于华盛顿州的部分，依据该州土地利用图的酿酒葡萄地块。不含果汁用葡萄。该州每两到四年核查一次各地区，因此其后拔除的葡萄藤可能仍被计入。"
 }

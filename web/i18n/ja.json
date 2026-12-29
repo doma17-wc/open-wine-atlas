@@ -2158,5 +2158,17 @@
  "Schist, slate and gneiss": "片岩・粘板岩・片麻岩",
  "Volcanic rocks": "火山岩",
  "Gypsum and salt": "石膏・岩塩",
- "Mixed or unnamed sediments": "混合・未区分の堆積物"
+ "Mixed or unnamed sediments": "混合・未区分の堆積物",
+ "Willamette and Southern Oregon": "ウィラメットと南オレゴン",
+ "Every AVA, the single vineyards on the labels and the mapped vineyards.": "すべてのAVA、ラベルに載る単一畑、地図上のブドウ畑。",
+ "Measured on the wine grape fields of the state's land use map, 2025. AVAs overlap, so the figures do not add up. AVAs shared with a neighbouring state are left out, except Columbia Valley, where only the part in Washington is measured.": "州の土地利用図（2025年）のワイン用ブドウ畑区画から測定。AVAは重なり合うため、数字は合計できません。隣の州にまたがるAVAは除き、コロンビア・ヴァレーのみワシントン州内の部分を測定しています。",
+ "The vineyards on the map come from OpenStreetMap. They cover about 10,200 of the 18,100 hectares planted in Oregon (Oregon Vineyard and Winery Report, 2025), so this region gives no planted area by AVA.": "地図上のブドウ畑はOpenStreetMapによるものです。オレゴン州の栽培面積18,100ヘクタールのうち約10,200ヘクタール分のため（Oregon Vineyard and Winery Report、2025年）、この地域ではAVA別の栽培面積を示していません。",
+ "{region}: you have explored {n} places. An account opens all {total}, every AVA with its single vineyards, label rules, terrain, soils and producers.": "{region}：{n}か所を見ました。アカウントで全{total}か所が開きます。各AVAの単一畑、ラベル規則、地形、土壌、生産者をご覧いただけます。",
+ "Washington on the label": "ラベルのWashington表記",
+ "At least 95% of the grapes come from Washington (Revised Code of Washington, 66.28.110).": "ブドウの95％以上がワシントン州産（ワシントン州改正法典66.28.110）。",
+ "Next to the name of an AVA that Washington shares with another state, at least 95% of the grapes come from that AVA or from Washington (Revised Code of Washington, 66.28.110).": "ワシントン州が他州と共有するAVAの名と併記する場合、ブドウの95％以上がそのAVAまたはワシントン州産（ワシントン州改正法典66.28.110）。",
+ "In Oregon at least 95% of the grapes come from inside it, and all of them from Oregon (Oregon Administrative Rules, 845-010-0920). Federal law asks for 85%.": "オレゴン州では95％以上がそのAVA産で、すべてがオレゴン州産のブドウ（オレゴン州行政規則845-010-0920）。連邦法の基準は85％。",
+ "In Oregon at least 90% of the wine is that grape. For 18 grapes, such as Cabernet Sauvignon, Syrah and Tempranillo, 75% is enough (Oregon Administrative Rules, 845-010-0915).": "オレゴン州ではワインの90％以上がその品種。カベルネ・ソーヴィニヨン、シラー、テンプラニーリョなど18品種は75％でよい（オレゴン州行政規則845-010-0915）。",
+ "Measured on the wine grape fields of the state's land use map. Juice grapes are not counted. The state checks each area every two to four years, so vines pulled out since then can still be counted.": "州の土地利用図のワイン用ブドウ畑区画から測定。ジュース用ブドウは含まない。州は各地域を2～4年ごとに確認するため、その後に抜かれた畑が含まれている場合があります。",
+ "Only the part in Washington is measured, on the wine grape fields of the state's land use map. Juice grapes are not counted. The state checks each area every two to four years, so vines pulled out since then can still be counted.": "ワシントン州内の部分のみを、州の土地利用図のワイン用ブドウ畑区画から測定。ジュース用ブドウは含まない。州は各地域を2～4年ごとに確認するため、その後に抜かれた畑が含まれている場合があります。"
 }

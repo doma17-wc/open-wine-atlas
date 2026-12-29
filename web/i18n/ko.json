@@ -2158,5 +2158,17 @@
  "Schist, slate and gneiss": "편암, 점판암, 편마암",
  "Volcanic rocks": "화산암",
  "Gypsum and salt": "석고와 소금",
- "Mixed or unnamed sediments": "혼합 또는 미분류 퇴적물"
+ "Mixed or unnamed sediments": "혼합 또는 미분류 퇴적물",
+ "Willamette and Southern Oregon": "윌래밋과 남부 오리건",
+ "Every AVA, the single vineyards on the labels and the mapped vineyards.": "모든 AVA, 라벨에 적힌 단일 포도밭, 지도에 표시된 포도밭.",
+ "Measured on the wine grape fields of the state's land use map, 2025. AVAs overlap, so the figures do not add up. AVAs shared with a neighbouring state are left out, except Columbia Valley, where only the part in Washington is measured.": "주 토지 이용 지도(2025)의 와인용 포도밭 구획에서 측정. AVA는 서로 겹치므로 수치를 더할 수 없습니다. 이웃 주와 걸쳐 있는 AVA는 제외했으며, 컬럼비아 밸리만 워싱턴주에 있는 부분을 측정했습니다.",
+ "The vineyards on the map come from OpenStreetMap. They cover about 10,200 of the 18,100 hectares planted in Oregon (Oregon Vineyard and Winery Report, 2025), so this region gives no planted area by AVA.": "지도의 포도밭은 OpenStreetMap 자료입니다. 오리건주 재배 면적 18,100헥타르 가운데 약 10,200헥타르만 담고 있어(Oregon Vineyard and Winery Report, 2025) 이 지역에서는 AVA별 재배 면적을 제시하지 않습니다.",
+ "{region}: you have explored {n} places. An account opens all {total}, every AVA with its single vineyards, label rules, terrain, soils and producers.": "{region}: {n}곳을 둘러보셨습니다. 계정을 만들면 {total}곳이 모두 열립니다. 각 AVA의 단일 포도밭, 라벨 규정, 지형, 토양, 생산자를 볼 수 있습니다.",
+ "Washington on the label": "라벨의 Washington 표기",
+ "At least 95% of the grapes come from Washington (Revised Code of Washington, 66.28.110).": "포도의 95% 이상이 워싱턴주산입니다(워싱턴주 개정법 66.28.110).",
+ "Next to the name of an AVA that Washington shares with another state, at least 95% of the grapes come from that AVA or from Washington (Revised Code of Washington, 66.28.110).": "워싱턴주가 다른 주와 공유하는 AVA 이름과 함께 적을 때는 포도의 95% 이상이 그 AVA 또는 워싱턴주산입니다(워싱턴주 개정법 66.28.110).",
+ "In Oregon at least 95% of the grapes come from inside it, and all of them from Oregon (Oregon Administrative Rules, 845-010-0920). Federal law asks for 85%.": "오리건주에서는 포도의 95% 이상이 그 AVA에서, 전부가 오리건주에서 나옵니다(오리건주 행정규칙 845-010-0920). 연방법 기준은 85%입니다.",
+ "In Oregon at least 90% of the wine is that grape. For 18 grapes, such as Cabernet Sauvignon, Syrah and Tempranillo, 75% is enough (Oregon Administrative Rules, 845-010-0915).": "오리건주에서는 와인의 90% 이상이 그 품종입니다. 카베르네 소비뇽, 시라, 템프라니요 등 18개 품종은 75%면 됩니다(오리건주 행정규칙 845-010-0915).",
+ "Measured on the wine grape fields of the state's land use map. Juice grapes are not counted. The state checks each area every two to four years, so vines pulled out since then can still be counted.": "주 토지 이용 지도의 와인용 포도밭 구획에서 측정. 주스용 포도는 포함하지 않습니다. 주는 각 지역을 2~4년마다 확인하므로 그 뒤에 뽑힌 포도나무가 아직 포함되어 있을 수 있습니다.",
+ "Only the part in Washington is measured, on the wine grape fields of the state's land use map. Juice grapes are not counted. The state checks each area every two to four years, so vines pulled out since then can still be counted.": "워싱턴주에 있는 부분만 주 토지 이용 지도의 와인용 포도밭 구획에서 측정. 주스용 포도는 포함하지 않습니다. 주는 각 지역을 2~4년마다 확인하므로 그 뒤에 뽑힌 포도나무가 아직 포함되어 있을 수 있습니다."
 }

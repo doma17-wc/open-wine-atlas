@@ -12,6 +12,12 @@ Raw: raw/us/ca_dwr_vineyards_2023.geojsonl, one field per line {id, acres}: the 
      i15_Crop_Mapping_2023 (California Department of Water Resources and Land IQ, final edition), read from the public
      map service of the state, ArcGIS item d94e891e00364e49a2ed9e9e2e27837d, 2,000 a page.
      It counts every vineyard, so the San Joaquin Valley includes table and raisin grapes.
+raw/us/wa_wsda_wine_grapes_2025.geojsonl, the features 'Grape, Wine' (4,152) and 'Grape, Unknown' (30) of the layer
+gis.agr.wa.gov/server/rest/services/Hosted/WSDACrop_2025ViewDropDowns/FeatureServer/0 (54,826 acres of wine grapes on the shapes,
+54,819 in the State's own table). raw/us/or_osm_vineyards.geojsonl, landuse=vineyard of Oregon in OpenStreetMap (Overpass,
+29 December 2026): 10,178 ha of the 18,099 ha of the Oregon Vineyard and Winery Report 2025, so the map shows them and no
+planted area is given for Oregon. The USDA Crop Sequence Boundaries were tested and left out: 5,681 acres in all of Oregon,
+almost nothing in the Texas Hill Country or in Virginia's wine country.
 Needs tippecanoe on PATH.
 """
 import collections
@@ -30,6 +36,13 @@ from common import RAW, ROOT
 from us_precise import LIST, load_outlines, metric, polygons
 
 FIELDS = os.path.join(RAW, "us", "ca_dwr_vineyards_2023.geojsonl")
+WA_FIELDS = os.path.join(RAW, "us", "wa_wsda_wine_grapes_2025.geojsonl")
+OR_FIELDS = os.path.join(RAW, "us", "or_osm_vineyards.geojsonl")
+SRC_WA = "WSDA, 2025"
+NOTE_WA = "Measured on the wine grape fields of the state's land use map. Juice grapes are not counted. The state checks each area every two to four years, so vines pulled out since then can still be counted."
+NOTE_WA_PART = "Only the part in Washington is measured, on the wine grape fields of the state's land use map. Juice grapes are not counted. The state checks each area every two to four years, so vines pulled out since then can still be counted."
+# the two files of the Northwest load together: where they are shown, the vineyards of the OpenStreetMap tiles are not
+NW_BOX = [-124.8, 41.99, -116.5, 49.0]
 DATA = os.path.join(ROOT, "web", "data")
 AC = 0.40468564
 SRC = "California DWR, 2023"
@@ -47,11 +60,15 @@ REGIONS = [
         salado_creek diablo_grande squaw_valley_miramonte"""),
     ("g:US/CA/southern-california", "Southern California", """south_coast malibu_coast cucamonga_valley sierra_pelona_valley leona_valley antelope_valley_of_the_california_high_desert tehachapi_mountains
         palos_verdes_peninsula yucaipa_valley"""),
+    ("g:US/OR/willamette-and-southern-oregon", "Willamette and Southern Oregon", "willamette_valley southern_oregon"),
+    ("g:US/WA", None, ""),  # the whole state, as it stands in the tree
 ]
 # the wide and best known AVAs stay open to everyone in the Deep Regions; the others count as previews
 OPEN = set("""napa_valley northern_sonoma sonoma_coast sonoma_valley russian_river_valley alexander_valley dry_creek_valley los_carneros oakville rutherford stags_leap_district howell_mountain
     paso_robles monterey santa_maria_valley santa_ynez_valley san_luis_obispo_coast santa_cruz_mountains san_francisco_bay sta__rita_hills santa_lucia_highlands livermore_valley edna_valley
-    mendocino clear_lake anderson_valley lodi clarksburg sierra_foothills madera south_coast temecula_valley malibu_coast""".split())
+    mendocino clear_lake anderson_valley lodi clarksburg sierra_foothills madera south_coast temecula_valley malibu_coast
+    willamette_valley dundee_hills southern_oregon rogue_valley umpqua_valley
+    columbia_valley yakima_valley walla_walla_valley red_mountain columbia_gorge horse_heaven_hills puget_sound""".split())
 FED = [["The name of an AVA", "At least 85% of the grapes come from inside it (27 CFR 4.25)."],
        ["A grape name", "At least 75% of the wine is that grape (27 CFR 4.23)."],
        ["A vintage", "At least 95% of the grapes are from that year when the label names an AVA (27 CFR 4.27)."]]
@@ -62,6 +79,24 @@ PASO = ["Paso Robles on the label", "A wine that names a smaller AVA inside Paso
 LODI = ["Lodi on the label", "A wine that names a smaller AVA inside Lodi must also say Lodi " + BPC % 25245]
 MONTEREY = ["Monterey County on the label", "A wine that names an AVA lying entirely inside Monterey County must also say Monterey County " + BPC % 25247]
 MENDOCINO = ["Mendocino County on the label", "A wine that names an AVA lying entirely inside Mendocino County must also say Mendocino County " + BPC % 25248]
+
+
+WASHINGTON = ["Washington on the label", "At least 95% of the grapes come from Washington (Revised Code of Washington, 66.28.110)."]
+WASHINGTON_2 = ["Washington on the label", "Next to the name of an AVA that Washington shares with another state, at least 95% of the grapes come from that AVA or from Washington (Revised Code of Washington, 66.28.110)."]
+OREGON = [["The name of an AVA", "In Oregon at least 95% of the grapes come from inside it, and all of them from Oregon (Oregon Administrative Rules, 845-010-0920). Federal law asks for 85%."],
+          ["A grape name", "In Oregon at least 90% of the wine is that grape. For 18 grapes, such as Cabernet Sauvignon, Syrah and Tempranillo, 75% is enough (Oregon Administrative Rules, 845-010-0915)."]]
+
+
+def rules(k, d, name, inside):
+    """What the names on the label mean for one AVA: the state's own rules first, then the federal ones they do not replace."""
+    st = d["states"]
+    if st == ["OR"]:
+        return OREGON + [FED[2]]
+    if st == ["WA"]:
+        return [WASHINGTON] + FED
+    if "WA" in st:
+        return [WASHINGTON_2] + FED
+    return state_rule(k, d, name, inside) + FED
 
 
 def state_rule(k, d, name, inside):
@@ -131,6 +166,9 @@ def main():
     out = os.path.join(DATA, "ca-vines.pmtiles")
     tippecanoe(out, [("vineyards", FIELDS)], 7, 13, ["-X"])
 
+    tippecanoe(os.path.join(DATA, "wa-vines.pmtiles"), [("vineyards", WA_FIELDS)], 7, 13, ["-X"])
+    tippecanoe(os.path.join(DATA, "or-vines.pmtiles"), [("vineyards", OR_FIELDS)], 7, 13, ["-X"])
+
     # ---- planted vines of every Californian AVA
     fields = [json.loads(x) for x in open(FIELDS, encoding="utf-8")]
     geo = load_outlines()
@@ -166,6 +204,30 @@ def main():
             n += 1
     print(f"  planted vines measured for {n} AVAs; Napa Valley {det['us-ava-napa_valley']['vine_area_ha']:,} ha")
 
+    # ---- the same for Washington. AVAs shared with a neighbour are left out, except Columbia Valley, which is almost all in Washington
+    gs = [metric(shape(json.loads(x)["geometry"])) for x in open(WA_FIELDS, encoding="utf-8")]
+    gs = [g if g.is_valid else shapely.make_valid(g) for g in gs]
+    idx, n = STRtree(gs), 0
+    for k, g in geo.items():
+        d = det[k]
+        part_only = k == "us-ava-columbia_valley"
+        if d["states"] != ["WA"] and not part_only:
+            continue
+        m = metric(g)
+        shapely.prepare(m)
+        ha, cnt = 0, 0
+        for i in idx.query(m, predicate="intersects"):
+            a = gs[i].area if m.contains(gs[i]) else gs[i].intersection(m).area
+            ha += a / 1e4
+            cnt += a > gs[i].area / 2
+        for f in ("vine_area_ha", "vine_area_src", "vine_area_note", "vine_fields"):
+            d.pop(f, None)
+        if ha >= 1 and cnt:
+            d["vine_area_ha"] = round(ha, 1) if ha < 100 else round(ha)
+            d["vine_area_src"], d["vine_fields"], d["vine_area_note"] = SRC_WA, int(cnt), NOTE_WA_PART if part_only else NOTE_WA
+            n += 1
+    print(f"  Washington: {n} AVAs measured; Columbia Valley {det['us-ava-columbia_valley']['vine_area_ha']:,} ha, Red Mountain {det['us-ava-red_mountain']['vine_area_ha']:,} ha")
+
     # ---- single vineyards
     lv = label_vineyards()
     for k, d in det.items():
@@ -180,9 +242,12 @@ def main():
     for d in det.values():
         d.pop("deep_open", None)
         d.pop("rules", None)
-    ca, taken = nodes["g:US/CA"][3], {}
+    taken = {}
     for key, name, kids in REGIONS:
-        kids = ["us-ava-" + k for k in kids.split()]
+        whole = name is None
+        name = name or nodes[key][0]
+        kids = list(nodes[key][3]) if whole else ["us-ava-" + k for k in kids.split()]
+        state = nodes["/".join(key.split("/")[:2])][3]
         parent = {}
         for p, n in nodes.items():
             if p.startswith("us-ava") and len(n) > 3:
@@ -199,28 +264,32 @@ def main():
         for x in seen:
             if taken.setdefault(x, key) != key:
                 raise SystemExit(f"{x} sits in two Deep Regions")
-        for k in kids:
-            if k in parent:
-                main_[k] = parent[k]
-            else:
-                main_.pop(k, None)
-                if k in ca:
-                    ca.remove(k)
-        box = shapely.union_all([geo[k].envelope for k in seen]).bounds
-        nodes[key] = [name, "subregion", [round(v, 4) for v in box], kids, len(seen)]
+        if not whole:
+            for k in kids:
+                if k in parent:
+                    main_[k] = parent[k]
+                else:
+                    main_.pop(k, None)
+                    if k in state:
+                        state.remove(k)
+            box = shapely.union_all([geo[k].envelope for k in seen]).bounds
+            nodes[key] = [name, "subregion", [round(v, 4) for v in box], kids, len(seen)]
         for k, up in seen.items():
             d = det[k]
             if k[7:] in OPEN:
                 d["deep_open"] = True
-            d["rules"] = state_rule(k, d, have[k][0], up) + FED
+            d["rules"] = rules(k, d, have[k][0], up)
         print(f"  {name}: {len(seen)} AVAs, {sum(1 for k in seen if k[7:] in OPEN)} open")
-    keys = [r[0] for r in REGIONS]
-    nodes["g:US/CA"][3] = keys + [c for c in ca if c not in keys]
+    for st in ("g:US/CA", "g:US/OR"):
+        keys = [r[0] for r in REGIONS if r[0].startswith(st + "/")]
+        nodes[st][3] = keys + [c for c in nodes[st][3] if c not in keys]
     left = [c for c in nodes["g:US/CA"][3] if c.startswith("us-ava")]
     print("  still directly under California:", ", ".join(c[7:] for c in left))
 
     more = [f for f in man.get("more", []) if f["file"] != "ca-vines.pmtiles"]
     man["more"] = more + [{"file": "ca-vines.pmtiles", "minzoom": 7, "maxzoom": 13, "bounds": [round(v, 4) for v in b], "label": "California"}]
+    # a list of its own: the apps that know "more" only know the file of California
+    man["fields"] = [{"file": f, "minzoom": 7, "maxzoom": 13, "bounds": NW_BOX, "label": n} for f, n in (("wa-vines.pmtiles", "Washington"), ("or-vines.pmtiles", "Oregon"))]
     with open(os.path.join(DATA, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(man, f, indent=1)
     ru.save("details-us.json", det)
