@@ -1,0 +1,128 @@
+{
+ "name": "la-romanee",
+ "tiles": "fr-dijon",
+ "center": [
+  4.9494,
+  47.162
+ ],
+ "km": 3,
+ "exag": 1.7,
+ "style": "ink",
+ "music": [
+  "house",
+  41
+ ],
+ "cam": [
+  [
+   0,
+   4.9494,
+   47.1615,
+   1150,
+   300,
+   58
+  ],
+  [
+   "b1",
+   4.9494,
+   47.1617,
+   820,
+   322,
+   55
+  ],
+  [
+   "b2",
+   4.9489,
+   47.1618,
+   560,
+   344,
+   51
+  ],
+  [
+   "b4",
+   4.9489,
+   47.1618,
+   640,
+   372,
+   54
+  ],
+  [
+   "end",
+   4.9494,
+   47.1615,
+   1150,
+   360,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#7a2740",
+   "a": 0.6
+  },
+  {
+   "rank": "grand_cru",
+   "color": "#d0566c",
+   "a": 0.78
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a222",
+   "color": "#f3e6d0",
+   "in": "b1",
+   "out": "b2+0.1",
+   "lift": 14,
+   "a": 0.75
+  },
+  {
+   "id": "fr-inao-a190",
+   "in": "b2+0.2",
+   "lift": 30
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-inao-a222",
+   "text": "Romanée-Conti",
+   "in": "b1+0.2",
+   "out": "b2",
+   "size": 60,
+   "up": 130
+  },
+  {
+   "id": "fr-inao-a222",
+   "text": "Romanée-Conti",
+   "in": "b2+0.4",
+   "out": "b4",
+   "size": 42
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Vosne-Romanée, Burgundy",
+   "title": "France's *smallest* appellation is here. Can you spot it?"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "A good guess, but no",
+   "title": "Not Romanée-Conti"
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b4-0.1",
+   "kick": "Just above it",
+   "title": "*La Romanée*",
+   "sub": "0.8 hectares. About one football pitch."
+  },
+  {
+   "in": "b4+0.1",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Where should we *fly* next?",
+   "sub": "Tell us a vineyard."
+  }
+ ]
+}
