@@ -1,20 +1,21 @@
-"""The voice of every video since 28 Dec 2026 (Stefano): Enceladus, Google Chirp 3 HD.
-English comes from the American Enceladus, French, Italian, German and Spanish wine names from the Enceladus of that
-country, put into the English sentence. The key stays in the edge function "voice" (Supabase), never here.
+"""The voice of every video since 29 Dec 2026 (Stefano): his own cloned voice "Stefano", ElevenLabs Eleven v4.
+It says the whole script in one go, so the tone is the same in every line. Wine names are given to it as IPA, from "native" in
+pronounce.json. The key stays in the edge function "voice" (Supabase), never here.
 
-  1. voice_tts.py DIR/lines.json DIR     lines.json: {"speed": 0.95, "lines": [{"text": ...}]}; "voice" and "lang" are ignored
-     Stops when a name is not in pronounce.json (exit 2). Else prints two SQL statements (also DIR/run.sql, DIR/get.sql).
+  1. voice_tts.py DIR/lines.json DIR     lines.json: {"lines": [{"text": ...}]}; "speed", "voice" and "lang" are ignored
+     Stops when a name has no native sound in pronounce.json (exit 2). Else prints two SQL statements (also DIR/run.sql, DIR/get.sql).
   2. Run the first with the Supabase connector (execute_sql, project budizvexjzlbzzcmlaey), wait 25 seconds, then run the
      second with _save_result_to_file true. No rows or fewer than asked: wait 15 seconds and run the second again.
   3. voice_tts.py --build DIR [FILE]     (FILE = the saved result, only if it is not found by itself) writes l0.wav, l1.wav ... and DIR/spoken.json, prints every duration and check.
-Names already made are kept in native/ and used again, so a name sounds the same in every video.
-Only if Supabase or Google does not answer: voice_kokoro.py has the old voice."""
+Every take is a little different: a line under LISTEN AGAIN was not heard as written, so run steps 1 to 3 again (at most twice).
+Fallback only when step 3 says so: add --enceladus in step 1 (Google Chirp 3 HD, the voice of 28 Dec 2026; names cut in from native/)."""
 import sys, os, json, re, uuid, glob, io, base64, difflib, unicodedata, subprocess
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import wine_say as W
 SR, EN = 24000, "en-US-Chirp3-HD-Enceladus"
 NAT = {"fr": ("fr-FR", "et puis", "et voilà"), "it": ("it-IT", "e poi", "ed ecco"), "de": ("de-DE", "und dann", "und weiter"), "es": ("es-ES", "y luego", "y ya está")}
+STEFANO = "eleven:w5Z792u067sLAiAwBbH8"
 FN = "https://budizvexjzlbzzcmlaey.supabase.co/functions/v1/voice"
 # Said in English even inside a wine text: a name made only of these keeps the American voice.
 KEEP = set("""grand grands cru crus premier premiers champagne bordeaux pinot noir noirs blanc blancs gris chardonnay merlot cabernet
@@ -247,5 +248,79 @@ def build(out):
     for r in res: print(f"l{r['i']}.wav {r['dur']}s | {r['text']}\n     names: {', '.join(r['names']) or '-'}\n     heard: {r['heard']}")
     if todo: print("\nNOT PLACED:", "; ".join(f"line {i} {n}" for i, n in todo), "\nThese names still have the American reading. Change the words around the name (a comma or a full stop after it helps most) and start again from step 1. Never publish a line with a name that is not placed.")
 
+# ---------- Stefano's voice
+PLAIN = re.compile(r"^(?:(?:grands?|premiers?) crus?|crus?|pinot noir|blanc de (?:blancs|noirs)|sauvignon blanc|cabernet franc)$", re.I)
+def sound(name, lang):
+    """Native IPA of one name, and the words that are missing."""
+    low = name.casefold(); ph = W.NATIVE_PHRASES; parts, miss, at, toks = [], [], 0, list(W.WORD.finditer(name))
+    while at < len(toks):
+        s = toks[at].start(); hit = next((k for k in sorted(ph, key=len, reverse=True) if low.startswith(k, s) and not re.match(r"\w", low[s + len(k):])), None)
+        if hit:
+            e = s + len(hit); parts.append((s, e, ph[hit]))
+            while at < len(toks) and toks[at].start() < e: at += 1
+            continue
+        w = toks[at].group().casefold(); p = W.NATIVE.get(lang, {}).get(w) or W.NATIVE_LINK.get(lang, {}).get(w)
+        if not p: miss.append(toks[at].group())
+        parts.append((s, toks[at].end(), p or "")); at += 1
+    txt = ""
+    for i, (s, e, p) in enumerate(parts): txt += ("" if i == 0 or name[parts[i - 1][1]:s] == "'" else " ") + p
+    return txt, miss
+
+def spell(t):
+    """The line as the voice gets it: names as /IPA/. Returns text, names, missing names."""
+    t = t.replace("’", "'").replace("—", ", ").replace("/", " "); _, miss = W.say(t, "en-us"); miss = set(miss); cut = []; ns = []
+    for a, b, l, *_ in names(t):                    # "Richebourg, La Tâche" is two names
+        for m in re.finditer(r"[^,]+", t[a:b]): q = m.group(); ns.append((a + m.start() + len(q) - len(q.lstrip()), a + m.end(), l))
+    for m in W.WORD.finditer(t):                    # Meursault's: the name with an English s
+        e = W._entry(m.group())
+        if e and re.match(r"'s\b", t[m.end():]) and not any(a <= m.start() < b for a, b, _ in ns): ns.append((m.start(), m.end(), e["lang"]))
+    for a, b, l in sorted(ns):
+        n = t[a:b]
+        if PLAIN.match(n) or n.casefold() in KEEP: continue
+        p, u = sound(n, l); miss |= set(u); s = re.match(r"'s\b", t[b:])
+        if s: p += "s" if p[-1] in "ptkf" else "z"; b += 2
+        cut.append((a, b, p, n))
+    out, at = "", 0
+    for a, b, p, _ in cut:
+        out += f"{t[at:a]}/{p}/"; at = b
+    return out + t[at:], [c[3] for c in cut], miss
+
+def plan_stefano(src, out):
+    cfg = json.load(open(src, encoding="utf-8")); os.makedirs(out, exist_ok=True); lines, missing = [], set()
+    for L in cfg["lines"]:
+        said, ns, miss = spell(L["text"]); missing |= miss; lines.append({"text": L["text"], "said": said, "names": ns})
+    if missing:
+        print("STOP. No native sound in pronounce.json for:", ", ".join(sorted(missing)), "\nLook up how each name is said in its own country and add it under \"native\", in its language, as standard IPA (see its neighbours; a name of several words that needs a liaison goes under \"native_phrases\"). A new name also goes under \"names\" with \"ipa\" and \"lang\". Ordinary English words go under \"english\". Then run again.", file=sys.stderr); sys.exit(2)
+    r = {"id": str(uuid.uuid4()), "voice": STEFANO, "rate": 1.0, "lines": [{"text": l["said"]} for l in lines]}
+    json.dump({"engine": "stefano", "lines": lines, "runs": [r]}, open(f"{out}/plan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    run = f"with r as (insert into public.voice_runs (id, voice, rate, lines) values\n('{r['id']}','{r['voice']}',1.0,$voice${json.dumps(r['lines'], ensure_ascii=False)}$voice$::jsonb)\nreturning id)\nselect net.http_post(url := '{FN}', body := jsonb_build_object('id', id), timeout_milliseconds := 120000) from r;"
+    get = f"select content from net._http_response where content like '%\"id\":\"{r['id']}\"%';"
+    open(f"{out}/run.sql", "w").write(run); open(f"{out}/get.sql", "w").write(get)
+    print(f"Voice: Stefano (ElevenLabs). {len(lines)} lines, {sum(len(l['said']) for l in lines)} characters.\n"
+          f"NEXT, with the Supabase connector (execute_sql, project budizvexjzlbzzcmlaey):\n\n--- 1. run\n{run}\n\n--- 2. wait 25 seconds, then run with _save_result_to_file true (1 row expected)\n{get}\n\n--- 3. python3 {os.path.abspath(__file__)} --build {out}")
+
+def build_stefano(out, P):
+    import soundfile as sf
+    r = P["runs"][0]; got = fetch([r["id"]]).get(r["id"])
+    if not isinstance(got, list) or len(got) != len(P["lines"]):
+        print("MISSING", got or "no answer yet: run get.sql again with _save_result_to_file true", file=sys.stderr)
+        if got and re.search("key_not_set|cap_reached|not_allowed", str(got)): print("Stefano's voice is not available now. Do not try it again in this run: start from step 1 with --enceladus at the end, and tell Stefano why.", file=sys.stderr)
+        elif got: print("After two tries: start again from step 1 with --enceladus at the end, and tell Stefano that his voice failed and why.", file=sys.stderr)
+        sys.exit(3)
+    res, again = [], []
+    for i, (l, b) in enumerate(zip(P["lines"], got)):
+        x = trim(wav(b), 0.01, 0.06); sf.write(f"{out}/l{i}.wav", x, SR); h = [w[0] for w in ears(x)]
+        plain = re.sub(r"/[^/]+/", " ", l["said"]); own = [m.group().casefold() for m in WD.finditer(plain)]
+        lost = [w for w in own if len(w) > 3 and not any(like(w, y) > 0.6 for y in h)]; d = len(x) / SR; words = len(l["text"].split())
+        odd = len(lost) > max(1, len(own) // 5) or not 0.12 * words < d < 0.9 * words + 1.5
+        if odd: again.append(i)
+        res.append({"i": i, "dur": round(d, 2), "text": l["text"], "said": l["said"], "names": l["names"], "heard": " ".join(h)})
+    json.dump({"voice": "Stefano", "lines": res}, open(f"{out}/spoken.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for q in res: print(f"l{q['i']}.wav {q['dur']}s | {q['text']}\n     names: {', '.join(q['names']) or '-'}\n     heard: {q['heard']}")
+    if again: print("\nLISTEN AGAIN: line", ", ".join(map(str, again)), "\nNot heard as written, or an odd length. Compare text and heard (names may look strange, that is normal). If ordinary words are wrong, run steps 1 to 3 again.")
+
 if __name__ == "__main__":
-    build(sys.argv[2]) if sys.argv[1] == "--build" else plan(sys.argv[1], sys.argv[2])
+    args = [a for a in sys.argv[1:] if a != "--enceladus"]
+    if args[0] == "--build":
+        P = json.load(open(f"{args[1]}/plan.json", encoding="utf-8")); build_stefano(args[1], P) if P.get("engine") == "stefano" else build(args[1])
+    else: (plan if "--enceladus" in sys.argv else plan_stefano)(args[0], args[1])

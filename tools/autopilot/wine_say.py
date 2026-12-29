@@ -13,6 +13,10 @@ ENGLISH = {w.casefold() for w in _D["english"]}
 LINK = {"fr": {"de": "də", "du": "duː", "des": "deɪ", "la": "lɑː", "le": "lə", "les": "leɪ", "lès": "leɪ", "à": "ɑː", "en": "ɑːn", "aux": "oʊ", "sur": "sˈuːɹ", "et": "eɪ", "d": "d", "l": "l"},
         "it": {"di": "di", "del": "dɛl", "della": "dˌɛlə", "dei": "deɪ", "la": "lɑː", "le": "leɪ", "d": "d", "e": "eɪ"},
         "es": {"del": "dɛl", "de": "deɪ", "la": "lɑː"}, "de": {}}
+NATIVE = {l: {k.casefold(): v for k, v in m.items()} for l, m in _D.get("native", {}).items()}      # standard IPA, for Stefano's voice
+NATIVE_PHRASES = {k.casefold(): v for k, v in _D.get("native_phrases", {}).items()}
+NATIVE_LINK = {"fr": {"de": "də", "du": "dy", "des": "de", "la": "la", "le": "lə", "les": "le", "lès": "lɛ", "à": "a", "en": "ɑ̃", "aux": "o", "au": "o", "sur": "syʁ", "et": "e", "d": "d", "l": "l", "grand": "ɡʁɑ̃", "cru": "kʁy", "crus": "kʁy", "premier": "pʁəmje", "premiers": "pʁəmje", "blanc": "blɑ̃", "noir": "nwaʁ"},
+               "it": {"di": "di", "del": "del", "della": "della", "dei": "dei", "la": "la", "le": "le", "d": "d", "e": "e"}, "es": {"del": "del", "de": "de", "la": "la"}, "de": {}}
 WORD = re.compile(r"[^\W\d_]+")
 _tok = None
 
