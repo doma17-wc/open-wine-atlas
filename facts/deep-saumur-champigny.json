@@ -1,0 +1,241 @@
+{
+ "slug": "deep-saumur-champigny",
+ "place": "Saumur-Champigny",
+ "atlas_id": "fr-inao-a122",
+ "made": "2026-12-30",
+ "hook": {
+  "text": "Why is it called Champigny?",
+  "answer": "Vins de Loire: the name could derive from the Latin campus igni, field of fire, due to the particularly warm microclimate. INAO: climate relatively warm and dry, 550-600 mm rain in the sheltered area.",
+  "source": "Vins de Loire (InterLoire); INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018)",
+  "url": [
+   "https://www.vinsdeloire.fr/en/loire-wines/saumur-champigny/all-about-saumur-champigny",
+   "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  ]
+ },
+ "station": {
+  "name": "Angers-Beaucouzé (fiche: BEAUCOUZE)",
+  "id": "49020001",
+  "height_m": 50,
+  "lat": 47.478889,
+  "lon": -0.614167,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_49020001.pdf"
+ },
+ "comparison_station": {
+  "name": "Nantes-Bouguenais",
+  "id": "44020001",
+  "height_m": 26,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf",
+  "note": "Values reused from facts/deep-savennieres.json (same fiche)."
+ },
+ "monthly": {
+  "angers_precip_mm": [
+   69.9,
+   54.4,
+   52.8,
+   54.7,
+   59.4,
+   48.7,
+   45,
+   48.2,
+   56.5,
+   71.9,
+   72.9,
+   74.9
+  ],
+  "nantes_precip_mm": [
+   87.9,
+   67.5,
+   58.4,
+   58.3,
+   61,
+   48.5,
+   44.2,
+   50.3,
+   59.5,
+   88.8,
+   94.1,
+   101
+  ],
+  "angers_sun_h": [
+   68.4,
+   97.7,
+   142.3,
+   179.6,
+   205,
+   224.2,
+   235.3,
+   225.3,
+   191.7,
+   120.9,
+   84.1,
+   70.8
+  ],
+  "angers_sun_year": 1845.1,
+  "angers_tmean_year": 12.6
+ },
+ "derived": {
+  "angers_sum": 709.3,
+  "nantes_sum": 819.5,
+  "nantes_rounded": 820,
+  "dist_centre_angers_station_km": 54.1,
+  "cabernet_franc_min_pct": 85
+ },
+ "derived_code": "sum(A); sum(N); round(sum(N)); haversine((47.22558,-0.00141) atlas centre, (47.478889,-0.614167) station); 100-15",
+ "facts": [
+  {
+   "claim": "Delimited area 2,078 ha (2078.3)",
+   "value": 2078.3,
+   "unit": "ha",
+   "source": "Open Wine Atlas details-fr.json area_ha (INAO geodata 2026-08-31)",
+   "url": "https://openwineatlas.com/places/france/saumur-champigny"
+  },
+  {
+   "claim": "8 communes: Chacé, Montsoreau, Parnay, Saint-Cyr-en-Bourg, Saumur, Souzay-Champigny, Turquant, Varrains",
+   "value": 8,
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) IV.1; Vins de Loire '8 communes close to Saumur'",
+   "url": [
+    "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf",
+    "https://www.vinsdeloire.fr/en/loire-wines/saumur-champigny/all-about-saumur-champigny"
+   ]
+  },
+  {
+   "claim": "Bordered to the north by the Loire; crossed south to north by the Thouet and the Dive",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) X.1.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  },
+  {
+   "claim": "Red still wines only",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) III",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  },
+  {
+   "claim": "Chinon starts just to the east (Chinon outline from Candes-Saint-Martin, next to Montsoreau)",
+   "source": "Open Wine Atlas search.json bboxes fr-inao-a85 west 0.0559 vs fr-inao-a122 east 0.0662; Chinon communes list",
+   "url": "https://openwineatlas.com/places/france/saumur-champigny"
+  },
+  {
+   "claim": "Name could derive from the Latin campus igni, field of fire, due to the particularly warm microclimate",
+   "source": "Vins de Loire (InterLoire)",
+   "url": "https://www.vinsdeloire.fr/en/loire-wines/saumur-champigny/all-about-saumur-champigny",
+   "note": "Hedged on screen: 'may come from'."
+  },
+  {
+   "claim": "Rain 550 to 600 mm a year in the sheltered Saumur area; over 800 mm on the Mauges hills",
+   "value": [
+    550,
+    600
+   ],
+   "unit": "mm",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) X.1.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  },
+  {
+   "claim": "Slopes from 40 to 110 m; Turonian cuesta; woods of conifers and deciduous trees, oak and chestnut dominant, on the hilltops",
+   "value": [
+    40,
+    110
+   ],
+   "unit": "m",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) X.1.a",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  },
+  {
+   "claim": "1066: monks of Saint-Florent cleared the Bois Doré slope from Saumur to Montsoreau",
+   "value": 1066,
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  },
+  {
+   "claim": "Tuffeau: soft chalky limestone; quarried to build the Loire châteaux, caves used as cellars",
+   "source": "Open Wine Atlas study.json lesson Saumur",
+   "url": "https://openwineatlas.com"
+  },
+  {
+   "claim": "Turonian chalky soils (rendzines, brown calcareous), well drained; immense cavities dug to extract stone for houses, then used as mushroom farms or cellars",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) X.1.a and X.3",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  },
+  {
+   "claim": "Rain 709.3 mm a year at Angers-Beaucouzé, 50 m, 1991-2020",
+   "value": 709.3,
+   "unit": "mm",
+   "source": "Météo-France fiche 49020001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_49020001.pdf"
+  },
+  {
+   "claim": "Rain 819.5 mm a year at Nantes-Bouguenais, 26 m (shown 820)",
+   "value": 819.5,
+   "unit": "mm",
+   "source": "Météo-France fiche 44020001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf"
+  },
+  {
+   "claim": "Angers-Beaucouzé station 54 km west of the appellation centre (shown 54 km)",
+   "value": 54.1,
+   "unit": "km",
+   "source": "computed",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_49020001.pdf"
+  },
+  {
+   "claim": "Main grape Cabernet Franc; accessory Cabernet Sauvignon and Pineau d'Aunis, together at most 15% of the vines (so Cabernet Franc at least 85%)",
+   "value": 85,
+   "unit": "%",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) V.1, V.2",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  },
+  {
+   "claim": "Wines fresh, round and supple ('Frais, ronds et souples')",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) X.2",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf"
+  },
+  {
+   "claim": "First recognised by decree of 31 December 1957",
+   "value": 1957,
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) I",
+   "url": "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf",
+   "note": "Caption only."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which grape leads Saumur-Champigny?",
+   "options": [
+    "Chenin Blanc",
+    "Cabernet Franc",
+    "Gamay"
+   ],
+   "answer": "B, Cabernet Franc",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) V.1"
+  },
+  {
+   "q": "Which river borders it to the north?",
+   "options": [
+    "Loire",
+    "Vienne",
+    "Cher"
+   ],
+   "answer": "A, the Loire",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) X.1.a"
+  },
+  {
+   "q": "What were the caves under the vines first dug for?",
+   "options": [
+    "Building stone",
+    "Wine cellars",
+    "Mushrooms"
+   ],
+   "answer": "A, building stone (later cellars and mushroom farms)",
+   "source": "INAO, cahier des charges AOC Saumur-Champigny (décret 2011-649, modified; national opposition draft after CNAOV 6 Sept 2018) X.1.a"
+  }
+ ],
+ "dropped": [
+  "Sun and Heat layers dropped for Name and Stone (Angers sun 1845 h kept in facts only)",
+  "'Warm' soils: INAO says good thermal behaviour; on screen only 'drains well'",
+  "No Saumur station with 1991-2020 normals found; Angers-Beaucouzé used",
+  "The INAO text read is the 2018 national-opposition draft; atlas registered date 1976 (EU register) not used"
+ ]
+}

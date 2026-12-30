@@ -843,8 +843,9 @@
    "series": "",
    "not_before": "2026-12-30",
    "why": "Loire study path: the Cabernet Franc red of Saumur on tuffeau chalk, the stone of the Loire châteaux and cellars",
-   "status": "planned",
-   "note": "Added 2026-12-24 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Saumur or Angers-Beaucouzé (see facts/deep-savennieres.json)."
+   "status": "posted",
+   "note": "Added 2026-12-24 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Saumur or Angers-Beaucouzé (see facts/deep-savennieres.json). Made 2026-12-30. Hook 'Why is it called Champigny?' from Vins de Loire (campus igni, hedged) and INAO X.1.a (550-600 mm sheltered). INAO text read: 2018 national-opposition draft (3.14-CDC). Climate: Météo-France Angers-Beaucouzé 49020001 vs Nantes-Bouguenais 1991-2020. Sun and Heat dropped for Name and Stone. Voice Stefano (ElevenLabs).",
+   "slot": "2026-12-30T17:50+01:00"
   },
   {
    "slug": "deep-saint-peray",
@@ -895,6 +896,16 @@
    "why": "Bordeaux study path: the sweet white next to Sauternes, which may also be sold as Sauternes; noble rot from the Ciron fogs",
    "status": "planned",
    "note": "Added 2026-12-29 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Bordeaux-Mérignac (see facts/deep-sauternes.json)."
+  },
+  {
+   "slug": "deep-beaune",
+   "place": "Beaune",
+   "atlas_id": "fr-inao-a134",
+   "series": "",
+   "not_before": "2027-01-05",
+   "why": "Burgundy study path: the wine capital of the Côte de Beaune, mostly red Pinot Noir, many premiers crus and no grand cru; the Hospices de Beaune",
+   "status": "planned",
+   "note": "Added 2026-12-30 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Dijon-Longvic (see facts/deep-clos-de-vougeot.json) or a Beaune station."
   }
  ]
 }

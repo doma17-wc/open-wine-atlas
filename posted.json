@@ -1206,6 +1206,25 @@
     "Open Wine Atlas details-fr.json fr-inao-a287",
     "Open Wine Atlas study.json Southern Rhône and rosé lessons"
    ]
+  },
+  {
+   "slug": "deep-saumur-champigny",
+   "place": "Saumur-Champigny",
+   "slot": "2026-12-30T17:50+01:00",
+   "hook": "Why is it called Champigny?",
+   "classic": true,
+   "style": "Name as the subject: Saumur-Champigny tinted deep red, Chinon faint red next door; 2.6 s low 3D push-in from the Loire side looking south over the parcels (terrain 2.0, zoom 11.9 to 12.05, bearing 172 to 180, pitch 46-48, no globe, labels off), hook and title from frame 0; place shot pulls out flat from the appellation to Chinon (zoom 11.55 to 10.45) with Saumur and Chinon markers; layers Place, Name, Terrain, Stone, Rain, Grapes (new Name layer answers the hook: field of fire, 550-600 mm in the sheltered area; new Stone layer on tuffeau and the quarry caves; Sun and Heat dropped); name shot pitched 38-46 turning NNE; 3D tracking shot (terrain 2.2, pitch 60-63) dollying east along the Loire slopes from Saumur towards Montsoreau, bearing 170 to 190; stone shot with Slope; rain flat zoom out west to the Angers-Beaucouzé marker, months chart vs Nantes-Bouguenais; grapes shot pitched with Aspect; quiz on a calm flat wide shot (5.1 + 3.0 + 3.0 s); 60.5 s; cover from the 3D shot; music pulse seed 38; voice Stefano (ElevenLabs), shared voice_mix.",
+   "music": "pulse",
+   "voice": "stefano",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=8981137374442964896",
+   "sources": [
+    "https://extranet.inao.gouv.fr/fichier/3.14-CDC-Saumur-Champigny-modifi%C3%A9.pdf",
+    "https://www.vinsdeloire.fr/en/loire-wines/saumur-champigny/all-about-saumur-champigny",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_49020001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_44020001.pdf",
+    "Open Wine Atlas details-fr.json fr-inao-a122",
+    "Open Wine Atlas study.json (Loire, Saumur)"
+   ]
   }
  ]
 }

@@ -1,0 +1,177 @@
+{
+ "voice": "stefano",
+ "engine": "ElevenLabs (voice_tts.py)",
+ "characters": 620,
+ "lines": [
+  {
+   "text": "Why is it called Champigny?",
+   "start": 0.15,
+   "end": 1.75,
+   "segment": [
+    0,
+    3.0
+   ]
+  },
+  {
+   "text": "Saumur-Champigny is red only, from eight communes by the Loire.",
+   "start": 3.15,
+   "end": 7.36,
+   "segment": [
+    3.0,
+    8.0
+   ]
+  },
+  {
+   "text": "The name may mean field of fire, for a warm spot. Sheltered by hills, it gets just 550 to 600 millimetres of rain.",
+   "start": 8.15,
+   "end": 17.03,
+   "segment": [
+    8.0,
+    17.6
+   ]
+  },
+  {
+   "text": "The slopes rise from 40 to 110 metres. Monks of Saint-Florent cleared them in 1066.",
+   "start": 17.75,
+   "end": 24.71,
+   "segment": [
+    17.6,
+    25.4
+   ]
+  },
+  {
+   "text": "Below is tuffeau, a soft chalk that drains well. Its quarries became cellars.",
+   "start": 25.55,
+   "end": 31.01,
+   "segment": [
+    25.4,
+    31.6
+   ]
+  },
+  {
+   "text": "Angers gets 709 millimetres a year. Nantes, nearer the ocean, 820.",
+   "start": 31.75,
+   "end": 37.51,
+   "segment": [
+    31.6,
+    38.0
+   ]
+  },
+  {
+   "text": "At least 85 percent is Cabernet Franc, for fresh, supple reds.",
+   "start": 38.15,
+   "end": 43.03,
+   "segment": [
+    38.0,
+    43.6
+   ]
+  },
+  {
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "start": 43.85,
+   "end": 47.79,
+   "segment": [
+    43.6,
+    55.0
+   ]
+  },
+  {
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "start": 55.25,
+   "end": 59.66,
+   "segment": [
+    55.1,
+    60.5
+   ]
+  }
+ ],
+ "spoken": {
+  "voice": "Stefano",
+  "lines": [
+   {
+    "i": 0,
+    "dur": 1.6,
+    "text": "Why is it called Champigny?",
+    "said": "Why is it called /ʃɑ̃piɲi/?",
+    "names": [
+     "Champigny"
+    ],
+    "heard": "why is it called champigny"
+   },
+   {
+    "i": 1,
+    "dur": 4.21,
+    "text": "Saumur-Champigny is red only, from eight communes by the Loire.",
+    "said": "/somyʁ ʃɑ̃piɲi/ is red only, from eight communes by the /lwaʁ/.",
+    "names": [
+     "Saumur-Champigny",
+     "Loire"
+    ],
+    "heard": "samir champigny is read only from eight communes by the loire"
+   },
+   {
+    "i": 2,
+    "dur": 8.88,
+    "text": "The name may mean field of fire, for a warm spot. Sheltered by hills, it gets just 550 to 600 millimetres of rain.",
+    "said": "The name may mean field of fire, for a warm spot. Sheltered by hills, it gets just 550 to 600 millimetres of rain.",
+    "names": [],
+    "heard": "the name may mean field of fire for a warm spot sheltered by hills it gets just 550 to 600mm of rain"
+   },
+   {
+    "i": 3,
+    "dur": 6.96,
+    "text": "The slopes rise from 40 to 110 metres. Monks of Saint-Florent cleared them in 1066.",
+    "said": "The slopes rise from 40 to 110 metres. Monks of /sɛ̃ flɔʁɑ̃/ cleared them in 1066.",
+    "names": [
+     "Saint-Florent"
+    ],
+    "heard": "the slopes rise from 40 to 110 meters monks of saint florent cleared them in 1066"
+   },
+   {
+    "i": 4,
+    "dur": 5.46,
+    "text": "Below is tuffeau, a soft chalk that drains well. Its quarries became cellars.",
+    "said": "Below is /tyfo/, a soft chalk that drains well. Its quarries became cellars.",
+    "names": [
+     "tuffeau"
+    ],
+    "heard": "below is tufor a soft chalk that drains well its quarries became cellars"
+   },
+   {
+    "i": 5,
+    "dur": 5.76,
+    "text": "Angers gets 709 millimetres a year. Nantes, nearer the ocean, 820.",
+    "said": "/ɑ̃ʒe/ gets 709 millimetres a year. /nɑ̃t/, nearer the ocean, 820.",
+    "names": [
+     "Angers",
+     "Nantes"
+    ],
+    "heard": "ange gets seven hundred nine millimetres a year nantes nearer the ocean eight hundred twenty"
+   },
+   {
+    "i": 6,
+    "dur": 4.88,
+    "text": "At least 85 percent is Cabernet Franc, for fresh, supple reds.",
+    "said": "At least 85 percent is Cabernet Franc, for fresh, supple reds.",
+    "names": [],
+    "heard": "at least eighty five per cent is cabernet franc for fresh supple reds"
+   },
+   {
+    "i": 7,
+    "dur": 3.94,
+    "text": "Test yourself. Three questions. Answers in the first comment.",
+    "said": "Test yourself. Three questions. Answers in the first comment.",
+    "names": [],
+    "heard": "test yourself three questions answers in the first comment"
+   },
+   {
+    "i": 8,
+    "dur": 4.41,
+    "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+    "said": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+    "names": [],
+    "heard": "study it at openwineatlascom follow for the next deep dive"
+   }
+  ]
+ }
+}

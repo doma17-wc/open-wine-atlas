@@ -1,0 +1,563 @@
+{
+ "slug": "deep-saumur-champigny",
+ "id": "fr-inao-a122",
+ "duration": 60.5,
+ "fpsMap": 10,
+ "xfade": 0.5,
+ "globe": false,
+ "music": [
+  "pulse",
+  38
+ ],
+ "markers": [
+  {
+   "lng": -0.0769,
+   "lat": 47.26,
+   "label": "Saumur",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": 0.2425,
+   "lat": 47.1675,
+   "label": "Chinon",
+   "shots": [
+    1
+   ]
+  },
+  {
+   "lng": -0.614167,
+   "lat": 47.478889,
+   "label": "Angers-Beaucouzé · 50 m",
+   "shots": [
+    5
+   ]
+  }
+ ],
+ "hl": [
+  {
+   "source": "fr-tours",
+   "id": "fr-inao-a85",
+   "color": "#b8404c",
+   "fill": 0.22,
+   "line": 1.0,
+   "shots": [
+    1
+   ]
+  },
+  {
+   "source": "fr-angers",
+   "id": "fr-inao-a122",
+   "color": "#c2304a",
+   "fill": 0.45,
+   "line": 2.2,
+   "shots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "open",
+   "dur": 2.6,
+   "fps": 10,
+   "pad": {
+    "top": 380,
+    "bottom": 140
+   },
+   "cam": [
+    [
+     0,
+     -0.01,
+     47.232,
+     11.9,
+     172,
+     46
+    ],
+    [
+     2.6,
+     -0.01,
+     47.228,
+     12.05,
+     180,
+     48
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.0
+  },
+  {
+   "name": "place",
+   "dur": 6.4,
+   "fps": 15,
+   "pad": {
+    "top": 100,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     -0.008,
+     47.222,
+     11.55,
+     0,
+     0
+    ],
+    [
+     6.4,
+     0.09,
+     47.2,
+     10.45,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "name",
+   "dur": 10.1,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     -0.01,
+     47.215,
+     11.9,
+     20,
+     38
+    ],
+    [
+     10.1,
+     -0.01,
+     47.215,
+     12.1,
+     40,
+     46
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.35,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "terrain3d",
+   "dur": 8.3,
+   "fps": 6,
+   "pad": {
+    "top": 300,
+    "bottom": 300
+   },
+   "cam": [
+    [
+     0,
+     -0.05,
+     47.245,
+     13.0,
+     170,
+     60
+    ],
+    [
+     8.3,
+     0.03,
+     47.224,
+     13.1,
+     190,
+     63
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "pts": false
+   },
+   "labels": false,
+   "terrain": 2.2
+  },
+  {
+   "name": "stone",
+   "dur": 6.7,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 500
+   },
+   "cam": [
+    [
+     0,
+     0.02,
+     47.228,
+     13.2,
+     200,
+     44
+    ],
+    [
+     6.7,
+     0.02,
+     47.228,
+     13.4,
+     212,
+     50
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "slope": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "rain",
+   "dur": 6.9,
+   "fps": 10,
+   "pad": {
+    "top": 250,
+    "bottom": 600
+   },
+   "cam": [
+    [
+     0,
+     -0.008,
+     47.222,
+     11.7,
+     0,
+     0
+    ],
+    [
+     6.9,
+     -0.3,
+     47.33,
+     9.75,
+     0,
+     0
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "markers": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "grapes",
+   "dur": 6.1,
+   "fps": 6,
+   "pad": {
+    "top": 200,
+    "bottom": 520
+   },
+   "cam": [
+    [
+     0,
+     -0.03,
+     47.235,
+     12.7,
+     330,
+     40
+    ],
+    [
+     6.1,
+     -0.03,
+     47.235,
+     12.9,
+     318,
+     46
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.3,
+    "aspect": true,
+    "pts": false
+   },
+   "labels": false
+  },
+  {
+   "name": "quiz",
+   "dur": 16.9,
+   "fps": 6,
+   "pad": {
+    "top": 100,
+    "bottom": 560
+   },
+   "cam": [
+    [
+     0,
+     -0.008,
+     47.222,
+     11.3,
+     0,
+     0
+    ],
+    [
+     16.9,
+     -0.008,
+     47.222,
+     11.42,
+     -4,
+     6
+    ]
+   ],
+   "layers": {
+    "alt": true,
+    "altOpacity": 0.45,
+    "pts": false
+   },
+   "labels": false
+  }
+ ],
+ "segments": [
+  {
+   "kind": "title",
+   "t0": -0.1,
+   "t1": 3.0,
+   "fadeIn": 0.05,
+   "kicker": "France · Deep dive",
+   "title": "Saumur-<br>Champigny",
+   "sub": "Why is it called<br>Champigny?"
+  },
+  {
+   "kind": "chips",
+   "t0": 3.0,
+   "t1": 43.6,
+   "items": [
+    "Place",
+    "Name",
+    "Terrain",
+    "Stone",
+    "Rain",
+    "Grapes"
+   ],
+   "spans": [
+    [
+     3.0,
+     8.0
+    ],
+    [
+     8.0,
+     17.6
+    ],
+    [
+     17.6,
+     25.4
+    ],
+    [
+     25.4,
+     31.6
+    ],
+    [
+     31.6,
+     38.0
+    ],
+    [
+     38.0,
+     99
+    ]
+   ]
+  },
+  {
+   "kind": "card",
+   "t0": 3.1,
+   "t1": 7.9,
+   "kicker": "Layer 1 · The place",
+   "n": "2,078",
+   "u": "ha",
+   "c": "in 8 communes next to Saumur, with the Loire to the north. Chinon starts just to the east.",
+   "src": "Open Wine Atlas (INAO geodata) · INAO",
+   "count": {
+    "v": 2078,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7
+  },
+  {
+   "kind": "card",
+   "t0": 8.1,
+   "t1": 12.7,
+   "kicker": "Layer 2 · The name",
+   "n": "Field of fire?",
+   "u": "",
+   "c": "The name may come from the Latin <i>campus igni</i>, for its warm microclimate.",
+   "src": "Vins de Loire (InterLoire)"
+  },
+  {
+   "kind": "card",
+   "t0": 12.8,
+   "t1": 17.5,
+   "kicker": "Layer 2 · The name",
+   "n": "550–600",
+   "u": "mm",
+   "c": "of rain a year in the sheltered Saumur area. Over 800&nbsp;mm on the Mauges hills.",
+   "src": "INAO (cahier des charges)"
+  },
+  {
+   "kind": "card",
+   "t0": 17.7,
+   "t1": 21.4,
+   "kicker": "Layer 3 · Terrain",
+   "n": "40–110",
+   "u": "m",
+   "c": "A chain of slopes on the Turonian cuesta, woods of oak and chestnut on top.",
+   "src": "INAO (cahier des charges)"
+  },
+  {
+   "kind": "card",
+   "t0": 21.5,
+   "t1": 25.3,
+   "kicker": "Layer 3 · Terrain",
+   "n": "1066",
+   "u": "",
+   "c": "Monks of Saint-Florent cleared the slope from Saumur to Montsoreau.",
+   "src": "INAO (cahier des charges)"
+  },
+  {
+   "kind": "card",
+   "t0": 25.5,
+   "t1": 31.5,
+   "kicker": "Layer 4 · Stone",
+   "n": "Tuffeau",
+   "u": "",
+   "c": "Soft, chalky Turonian limestone that drains well. Its quarries became cellars and mushroom farms.",
+   "src": "INAO · Open Wine Atlas Study"
+  },
+  {
+   "kind": "card",
+   "t0": 31.7,
+   "t1": 37.9,
+   "kicker": "Layer 5 · Rain",
+   "n": "709",
+   "u": "mm",
+   "c": "a year at Angers-Beaucouzé, 50&nbsp;m, 54&nbsp;km west. Nantes, nearer the Atlantic: 820&nbsp;mm.",
+   "src": "Météo-France normals 1991–2020",
+   "count": {
+    "v": 709.3,
+    "d": 0
+   },
+   "delay": 0.15,
+   "grow": 0.7,
+   "chart": {
+    "type": "months",
+    "a": [
+     69.9,
+     54.4,
+     52.8,
+     54.7,
+     59.4,
+     48.7,
+     45,
+     48.2,
+     56.5,
+     71.9,
+     72.9,
+     74.9
+    ],
+    "b": [
+     87.9,
+     67.5,
+     58.4,
+     58.3,
+     61,
+     48.5,
+     44.2,
+     50.3,
+     59.5,
+     88.8,
+     94.1,
+     101
+    ],
+    "max": 105,
+    "bands": [],
+    "hot": [],
+    "labels": [],
+    "legend": "<span style='color:#e2b45f'>■</span> Angers-Beaucouzé 50&nbsp;m &nbsp; ▢ Nantes-Bouguenais 26&nbsp;m &nbsp;·&nbsp; mm"
+   }
+  },
+  {
+   "kind": "card",
+   "t0": 38.1,
+   "t1": 43.5,
+   "kicker": "Layer 6 · Grapes",
+   "n": "≥ 85",
+   "u": "%",
+   "c": "Cabernet Franc. Cabernet Sauvignon and Pineau d'Aunis: 15% at most together.",
+   "src": "INAO (cahier des charges)"
+  },
+  {
+   "kind": "card",
+   "t0": 43.7,
+   "t1": 48.8,
+   "kicker": "Test yourself",
+   "n": "Q1",
+   "u": "",
+   "c": "Which grape leads Saumur-Champigny?<br>A&nbsp;&nbsp;Chenin Blanc<br>B&nbsp;&nbsp;Cabernet Franc<br>C&nbsp;&nbsp;Gamay",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 48.9,
+   "t1": 51.9,
+   "kicker": "Test yourself",
+   "n": "Q2",
+   "u": "",
+   "c": "Which river borders it to the north?<br>A&nbsp;&nbsp;Loire<br>B&nbsp;&nbsp;Vienne<br>C&nbsp;&nbsp;Cher",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "card",
+   "t0": 52.0,
+   "t1": 55.0,
+   "kicker": "Test yourself",
+   "n": "Q3",
+   "u": "",
+   "c": "What were the caves under the vines first dug for?<br>A&nbsp;&nbsp;Building stone<br>B&nbsp;&nbsp;Wine cellars<br>C&nbsp;&nbsp;Mushrooms",
+   "src": "Answers in the first comment"
+  },
+  {
+   "kind": "outro",
+   "t0": 55.1,
+   "t1": 999,
+   "fadeIn": 0.7,
+   "kicker": "Answers in the first comment",
+   "title": "Saumur-<br>Champigny",
+   "small": "Study it on openwineatlas.com · Terrain, climate and soil for each wine place",
+   "next": "Follow for the next one: Saint-Péray",
+   "srcs": "Sources: INAO · Vins de Loire · Météo-France normals 1991–2020 · Open Wine Atlas"
+  }
+ ],
+ "cover": {
+  "shot": 3,
+  "at": 0.7,
+  "kicker": "Deep dive · France",
+  "title": "Saumur-<br>Champigny",
+  "size": 150,
+  "sub": "Why is it called<br>Champigny?"
+ }
+}
