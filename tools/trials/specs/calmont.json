@@ -1,0 +1,113 @@
+{
+ "name": "calmont",
+ "tiles": "de-rlp",
+ "center": [
+  7.12,
+  50.1035
+ ],
+ "km": 5,
+ "exag": 1.0,
+ "style": "moss",
+ "music": [
+  "house",
+  77
+ ],
+ "gap": 0.25,
+ "tail": 0.8,
+ "water": [
+  {
+   "at": [
+    7.1354,
+    50.0906
+   ],
+   "tol": 1.5,
+   "color": "#3d7f8f"
+  }
+ ],
+ "cam": [
+  [
+   0,
+   7.121,
+   50.105,
+   1300,
+   60,
+   71
+  ],
+  [
+   "b1",
+   7.12,
+   50.105,
+   1600,
+   30,
+   66
+  ],
+  [
+   "b2",
+   7.1205,
+   50.1062,
+   1300,
+   5,
+   67
+  ],
+  [
+   "b3",
+   7.1205,
+   50.1062,
+   1250,
+   -20,
+   67
+  ],
+  [
+   "end",
+   7.1185,
+   50.1045,
+   2300,
+   -38,
+   62
+  ]
+ ],
+ "hl": [
+  {
+   "id": "de-rlp-440209",
+   "color": "#e6bd50",
+   "in": 0,
+   "lift": 8,
+   "a": 0.74
+  }
+ ],
+ "labels": [],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Mosel, Germany",
+   "title": "How *steep* can a vineyard get?"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "Bremm, on the Mosel",
+   "title": "This is the *Calmont*",
+   "sub": "Riesling, on slate."
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b3-0.1",
+   "kick": "Average slope",
+   "title": "*36 degrees.* Some parts pass 50",
+   "sub": "Often called Europe's steepest vineyard."
+  },
+  {
+   "in": "b3+0.1",
+   "out": "b4-0.1",
+   "kick": "On this slope",
+   "title": "The work is done *by hand*"
+  },
+  {
+   "in": "b4+0.05",
+   "kick": "3D at true scale",
+   "title": "Would *you* pick here?"
+  }
+ ],
+ "scrim": 0.4
+}

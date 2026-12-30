@@ -1,0 +1,154 @@
+{
+ "name": "la-grande-rue",
+ "tiles": "fr-dijon",
+ "center": [
+  4.95,
+  47.1606
+ ],
+ "km": 3,
+ "exag": 1.8,
+ "style": "wine",
+ "music": [
+  "pulse",
+  61
+ ],
+ "gap": 0.15,
+ "tail": 0.65,
+ "cam": [
+  [
+   0,
+   4.9494,
+   47.1606,
+   1000,
+   262,
+   56
+  ],
+  [
+   "b1",
+   4.9487,
+   47.1609,
+   1080,
+   282,
+   52
+  ],
+  [
+   "b2",
+   4.9492,
+   47.1611,
+   860,
+   304,
+   50
+  ],
+  [
+   "b3",
+   4.9494,
+   47.1612,
+   840,
+   322,
+   52
+  ],
+  [
+   "end",
+   4.9495,
+   47.1613,
+   1080,
+   340,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#6b3a3f",
+   "a": 0.55
+  },
+  {
+   "rank": "grand_cru",
+   "color": "#a8485a",
+   "a": 0.7
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a189",
+   "in": 0,
+   "lift": 30
+  },
+  {
+   "id": "fr-inao-a222",
+   "color": "#f3e6d0",
+   "in": "b1",
+   "out": "b2",
+   "lift": 16,
+   "a": 0.8
+  },
+  {
+   "id": "fr-inao-a191",
+   "color": "#e79aa6",
+   "in": "b1+1.5",
+   "out": "b2",
+   "lift": 16,
+   "a": 0.8
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-inao-a222",
+   "text": "Romanée-Conti",
+   "in": "b1+.1",
+   "out": "b2-.05",
+   "size": 54,
+   "up": 90
+  },
+  {
+   "id": "fr-inao-a191",
+   "text": "La Tâche",
+   "in": "b1+1.6",
+   "out": "b2-.05",
+   "size": 54,
+   "up": 90
+  },
+  {
+   "id": "fr-inao-a189",
+   "text": "La Grande Rue",
+   "in": "b3+.1",
+   "size": 62,
+   "up": 130,
+   "color": "#f0cd80"
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Vosne-Romanée, Burgundy",
+   "title": "Between two *legends.* Why was it not a grand cru?"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "On each side",
+   "title": "Two *grand crus*",
+   "sub": "Two of the most famous names in Burgundy."
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b3-0.1",
+   "kick": "The 1930s",
+   "title": "Its owner *did not ask*",
+   "sub": "Perhaps because of higher tax on grand cru land."
+  },
+  {
+   "in": "b3+0.1",
+   "out": "b4-0.1",
+   "kick": "La Grande Rue, 1.6 hectares",
+   "title": "Grand cru since *1992*"
+  },
+  {
+   "in": "b4+0.05",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Would *you* have asked?"
+  }
+ ],
+ "scrim": 0.35
+}

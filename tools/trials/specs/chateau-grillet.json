@@ -1,0 +1,112 @@
+{
+ "name": "chateau-grillet",
+ "tiles": "fr-valence",
+ "center": [
+  4.7535,
+  45.45
+ ],
+ "km": 5,
+ "exag": 1.6,
+ "style": "dawn",
+ "music": [
+  "house",
+  52
+ ],
+ "water": [
+  {
+   "at": [
+    4.7569,
+    45.454
+   ],
+   "tol": 1.0,
+   "color": "#5f8fa0"
+  }
+ ],
+ "cam": [
+  [
+   0,
+   4.752,
+   45.4512,
+   2500,
+   285,
+   58
+  ],
+  [
+   "b1",
+   4.7512,
+   45.451,
+   1900,
+   300,
+   54
+  ],
+  [
+   "b2",
+   4.7505,
+   45.4514,
+   1330,
+   322,
+   52
+  ],
+  [
+   "b3",
+   4.7507,
+   45.4515,
+   1230,
+   344,
+   52
+  ],
+  [
+   "end",
+   4.7511,
+   45.4517,
+   1750,
+   356,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "ids": [
+    "fr-inao-a270",
+    "fr-inao-a266"
+   ],
+   "color": "#7f9a4e",
+   "a": 0.72
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a266",
+   "in": "b2",
+   "lift": 30
+  }
+ ],
+ "labels": [],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Northern Rhône, France",
+   "title": "*One estate* has its own appellation. Can you spot it?"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "Nearly all the green",
+   "title": "That is Condrieu. *Look closer*"
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b3-0.1",
+   "kick": "One estate, one appellation",
+   "title": "*Château-Grillet*",
+   "sub": "3.8 hectares. Viognier only."
+  },
+  {
+   "in": "b3+0.1",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Follow for the *next flight*"
+  }
+ ],
+ "scrim": 0.4
+}

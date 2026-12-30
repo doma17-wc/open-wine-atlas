@@ -1,0 +1,100 @@
+{
+ "name": "montrachet-guess",
+ "tiles": "fr-dijon",
+ "center": [
+  4.7381,
+  46.9446
+ ],
+ "km": 3.6,
+ "exag": 2.3,
+ "style": "snow",
+ "music": [
+  "lofi",
+  33
+ ],
+ "tail": 1.1,
+ "cam": [
+  [
+   0,
+   4.7379,
+   46.9462,
+   1500,
+   338,
+   58
+  ],
+  [
+   "b1",
+   4.7379,
+   46.9462,
+   1300,
+   352,
+   55
+  ],
+  [
+   "b2",
+   4.7382,
+   46.9462,
+   1080,
+   370,
+   53
+  ],
+  [
+   "end",
+   4.7384,
+   46.9462,
+   1500,
+   388,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#b9a27a",
+   "a": 0.6
+  },
+  {
+   "rank": "grand_cru",
+   "color": "#8f6f3f",
+   "a": 0.7
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a207",
+   "color": "#e0a838",
+   "in": 0,
+   "lift": 26
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-inao-a207",
+   "text": "Montrachet",
+   "in": "b2+.1",
+   "size": 76,
+   "up": 170
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Côte de Beaune, Burgundy",
+   "title": "Can you name this *grand cru* from above?"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "Hint",
+   "title": "Both *t's* are silent",
+   "sub": "8 hectares. Only Chardonnay. Two villages share it."
+  },
+  {
+   "in": "b2+0.1",
+   "kick": "Shared by Puligny and Chassagne",
+   "title": "*Montrachet.* Did you get it?"
+  }
+ ],
+ "scrim": 0.55
+}

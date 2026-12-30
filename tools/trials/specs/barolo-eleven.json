@@ -1,0 +1,252 @@
+{
+ "name": "barolo-eleven",
+ "tiles": "overview",
+ "center": [
+  7.945,
+  44.625
+ ],
+ "km": 30,
+ "exag": 3.0,
+ "style": "ink",
+ "music": [
+  "lofi",
+  18
+ ],
+ "gap": 0.15,
+ "tail": 0.65,
+ "fog": 45000,
+ "cam": [
+  [
+   0,
+   7.948,
+   44.622,
+   13500,
+   20,
+   57
+  ],
+  [
+   "b1",
+   7.944,
+   44.62,
+   9500,
+   8,
+   53
+  ],
+  [
+   "b2",
+   7.95,
+   44.64,
+   18500,
+   -6,
+   50
+  ],
+  [
+   "b3",
+   7.968,
+   44.634,
+   17500,
+   -20,
+   50
+  ],
+  [
+   "end",
+   7.962,
+   44.636,
+   20500,
+   -34,
+   53
+  ]
+ ],
+ "tint": [
+  {
+   "ids": [
+    "it-deep-barolo-la-morra",
+    "it-deep-barolo-monforte-d-alba",
+    "it-deep-barolo-novello",
+    "it-deep-barolo-verduno",
+    "it-deep-barolo-grinzane-cavour",
+    "it-deep-barolo-diano-d-alba",
+    "it-deep-barolo-roddi",
+    "it-deep-barolo-cherasco"
+   ],
+   "color": "#6f5a5e",
+   "a": 0.55
+  },
+  {
+   "ids": [
+    "it-deep-barolo-barolo",
+    "it-deep-barolo-castiglione-falletto",
+    "it-deep-barolo-serralunga-d-alba"
+   ],
+   "color": "#8a4a55",
+   "a": 0.6
+  }
+ ],
+ "hl": [
+  {
+   "id": "it-deep-barolo-la-morra",
+   "color": "#c07a86",
+   "in": "b2+.3",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-monforte-d-alba",
+   "color": "#c07a86",
+   "in": "b2+1.0",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-novello",
+   "color": "#c07a86",
+   "in": "b2+.5",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-verduno",
+   "color": "#c07a86",
+   "in": "b2+.5",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-grinzane-cavour",
+   "color": "#c07a86",
+   "in": "b2+.7",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-diano-d-alba",
+   "color": "#c07a86",
+   "in": "b2+.7",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-roddi",
+   "color": "#c07a86",
+   "in": "b2+.6",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-cherasco",
+   "color": "#c07a86",
+   "in": "b2+.6",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-serralunga-d-alba",
+   "color": "#c07a86",
+   "in": "b2+1.9",
+   "out": "b3+.4",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-castiglione-falletto",
+   "color": "#c07a86",
+   "in": "b2+1.4",
+   "out": "b3+.4",
+   "lift": 110,
+   "a": 0.8
+  },
+  {
+   "id": "it-deep-barolo-barolo",
+   "color": "#f0c869",
+   "in": 0,
+   "lift": 230,
+   "a": 0.92
+  },
+  {
+   "id": "it-deep-barolo-castiglione-falletto",
+   "color": "#f0c869",
+   "in": "b3+.1",
+   "lift": 230,
+   "a": 0.92
+  },
+  {
+   "id": "it-deep-barolo-serralunga-d-alba",
+   "color": "#f0c869",
+   "in": "b3+.1",
+   "lift": 230,
+   "a": 0.92
+  }
+ ],
+ "labels": [
+  {
+   "id": "it-deep-barolo-barolo",
+   "text": "Barolo",
+   "in": "b1",
+   "size": 60,
+   "up": 110
+  },
+  {
+   "id": "it-deep-barolo-la-morra",
+   "text": "La Morra",
+   "in": "b2+.3",
+   "out": "b3",
+   "size": 46,
+   "up": 50
+  },
+  {
+   "id": "it-deep-barolo-monforte-d-alba",
+   "text": "Monforte d'Alba",
+   "in": "b2+1.0",
+   "out": "b3",
+   "size": 46,
+   "up": 150
+  },
+  {
+   "id": "it-deep-barolo-serralunga-d-alba",
+   "text": "Serralunga d'Alba",
+   "in": "b2+1.9",
+   "size": 46,
+   "up": 120
+  },
+  {
+   "id": "it-deep-barolo-castiglione-falletto",
+   "text": "Castiglione Falletto",
+   "in": "b3+.2",
+   "size": 46,
+   "up": 150
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Piedmont, Italy",
+   "title": "Barolo is *one village.* Its wine comes from eleven."
+  },
+  {
+   "in": "b1+0.05",
+   "out": "b2-0.1",
+   "kick": "The village",
+   "title": "The name came from *here*"
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b3-0.1",
+   "kick": "The wine",
+   "title": "*Eleven* villages"
+  },
+  {
+   "in": "b3+0.1",
+   "out": "b4-0.1",
+   "kick": "In gold",
+   "title": "Only *three* lie fully inside",
+   "sub": "The other eight only in part."
+  },
+  {
+   "in": "b4+0.05",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Which one would you *visit first?*"
+  }
+ ],
+ "scrim": 0.35
+}

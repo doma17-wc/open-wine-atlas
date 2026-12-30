@@ -3,12 +3,15 @@
 
   flyover.py spec.json OUTDIR [--still t1,t2,...]     --still writes only those frames as jpg (look at them first)
 
-spec: {"name", "tiles": "fr-dijon", "center": [lon,lat], "km": 6, "exag": 1.8, "style": "ink|dawn|wine|snow",
+spec: {"name", "tiles": "fr-dijon", "center": [lon,lat], "km": 6, "exag": 1.8, "style": "ink|dawn|wine|snow|moss",
   "cam": [[t, lon, lat, distance_m, bearing, pitch], ...]      pitch 0 = straight down, 60 = tilted
   "tint": [{"rank": "grand_cru", "color": "#..", "a": 0.6}, {"ids": [...], ...}]     flat colours on the ground, first to last
   "hl": [{"id", "color", "lift": 30, "in": 2.0, "out": 9.0}]    vineyards that rise and light up
   "labels": [{"id" or "at": [lon,lat], "text", "in", "out", "size"}]
   "text": [{"in", "out", "kick", "title", "sub", "pos": "top|bottom"}]      "*word*" in a title is gold
+  "water": [{"at": [lon,lat], "tol": 1.0, "color": "#.."}]    a river or lake: the flat ground joined to that point, within tol metres
+  "fog": 9000 for close flights, 30000 and more for a whole region
+  "scrim": 0.5     darkens the picture softly behind the text at the top and behind the foot line (light styles, bright vineyards)
   "secs": 11, "end": true}      end true: the last text sits on a darker picture
 Relief: tiles.mapterhorn.com. Outlines: web/data/<tiles>.pmtiles of the main branch (OWA_MAIN, default /home/claude/main)."""
 import json, math, gzip, sys, os, io, subprocess, hashlib, re
@@ -25,6 +28,7 @@ STY = {  # shadow, light, haze at the horizon, sky top, vineyard green, sun azim
  "ink":  dict(lo=(4,11,16),  hi=(66,94,96),   haze=(150,120,92), sky=(12,22,34),  vine=(58,74,50),  sun=(118,24), con=.10),
  "dawn": dict(lo=(38,24,38), hi=(214,170,138),haze=(246,196,150),sky=(96,86,128), vine=(126,132,82),sun=(100,17), con=.10),
  "wine": dict(lo=(18,5,11),  hi=(112,60,66),  haze=(196,120,96), sky=(34,10,22),  vine=(92,58,50),  sun=(120,22), con=.12),
+ "moss": dict(lo=(8,20,20),  hi=(138,154,106), haze=(206,176,126),sky=(44,78,92), vine=(104,122,64), sun=(122,24), con=.10),
  "snow": dict(lo=(96,112,134),hi=(244,243,238),haze=(236,232,226),sky=(150,176,204),vine=(196,200,176),sun=(130,26), con=.16)}
 def rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def merc(lon, lat, z): n = 2**z; return (lon+180)/360*n, (1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2*n
@@ -155,6 +159,16 @@ def ground(Z0, Z, cell, st, P=None, half=0, tint=()):
     cz = Z0/10.; w = np.hypot(*np.gradient(Z0, cell))*cell/10+1e-4; ln = np.clip(1.1-np.abs((cz-np.round(cz))/w), 0, 1)*np.clip((.35-w)*6, 0, 1); C = C+(np.array(st["haze"], np.float32)-C)*(ln*st["con"])[..., None]
     if edge is not None: C = C+(np.array((255, 240, 214), np.float32)-C)*(edge*.5)[..., None]
     return C.astype(np.float32)
+def water(C, Z, g, half, cell, ws, k=1):
+    """Paints rivers on the ground: cells level with the seed point and joined to it."""
+    for w in ws:
+        x, y = g.xy(*w["at"]); i, j = int((x+half)/cell), int((half-y)/cell); n = Z.shape[0]
+        if not (3 < i < n-3 and 3 < j < n-3): continue
+        z = float(np.median(Z[j-2:j+3, i-2:i+3])); lb, _ = ndi.label(np.abs(Z-z) < w.get("tol", 1.)*k); v = lb[j-2:j+3, i-2:i+3]; v = v[v > 0]
+        if not len(v): continue
+        m = cv2.GaussianBlur(cv2.morphologyEx((lb == np.bincount(v).argmax()).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.2)[..., None]*.92
+        C = C*(1-m)+np.array(rgb(w.get("color", "#3f7f92")), np.float32)*m
+    return C.astype(np.float32)
 def ease(x): x = min(1, max(0, x)); return x*x*x*(x*(x*6-15)+10)
 def cam_at(K, t, lin):
     K = [list(map(float, k)) for k in K]
@@ -216,7 +230,9 @@ def main(spec, out, stills=None):
     miss = [i for i in need if i not in P]
     if miss: sys.exit(f"not inside the picture or not in {s['tiles']}: {miss}")
     z0 = float(np.median(Zn)); HN0 = (cv2.GaussianBlur((Zn-z0).astype(np.float32), (0, 0), 3/cell)*ex).astype(np.float32); HF = ((Zf-z0)*ex).astype(np.float32)-2
-    T = ground(Zn, HN0, cell, st, P, half, s.get("tint", [])); TF = ground(Zf, HF, cf, st).reshape(-1, 3)
+    T = ground(Zn, HN0, cell, st, P, half, s.get("tint", [])); TF = ground(Zf, HF, cf, st)
+    if s.get("water"): T = water(T, Zn, g, half, cell, s["water"]); TF = water(TF, Zf, g, hf, cf, s["water"], 2.5)
+    TF = TF.reshape(-1, 3)
     mips, offs, ns, o = [], [], [], 0; A = T
     while A.shape[0] >= 32 and len(ns) < 7:
         n = A.shape[0]; mips.append(A.reshape(-1, 3)); offs.append(o); ns.append(n); o += n*n; m = n//2*2; A = (A[:m:2, :m:2]+A[1:m:2, :m:2]+A[:m:2, 1:m:2]+A[1:m:2, 1:m:2])/4
@@ -233,7 +249,7 @@ def main(spec, out, stills=None):
         m = mask(P[l["id"]], half, cell); d = ndi.distance_transform_edt(m > .5); j, i = np.unravel_index(d.argmax(), d.shape); return (i+.5)*cell-half, half-(j+.5)*cell
     LB = [(l, *spot(l)) for l in s.get("labels", [])]; TXT = [(x, text_layer(x, 0)) for x in s.get("text", [])]
     foot = text_foot(s.get("foot", "openwineatlas.com · official outlines · for adults 18+")); fpx = H/2/math.tan(math.radians(21)); secs = s["secs"]; q_ = float(s.get("res", .667)); w2, h2 = int(W*q_)//2*2, int(H*q_)//2*2; buf = np.zeros((h2, w2, 3), np.float32); hz, sk = np.array(st["haze"], np.float32), np.array(st["sky"], np.float32)
-    vg = 1-.34*np.clip(np.hypot((np.arange(w2)-w2/2)/(w2*.75), 0)[None]**2+(np.abs(np.arange(h2)-h2/2)/(h2*.62))[:, None]**4, 0, 1); vg = vg[..., None].astype(np.float32); HN = HN0.copy()
+    vg = 1-.34*np.clip(np.hypot((np.arange(w2)-w2/2)/(w2*.75), 0)[None]**2+(np.abs(np.arange(h2)-h2/2)/(h2*.62))[:, None]**4, 0, 1); Y_ = np.arange(h2)/h2*H; vg = vg*(1-s.get("scrim", 0)*np.maximum(1/(1+np.exp((Y_-760)/95)), .45*np.exp(-((Y_-1575)/70)**2)))[:, None]; vg = vg[..., None].astype(np.float32); HN = HN0.copy()
     top = float(max(HN0.max(), HF.max()))+80
     def frame(t):
         lon, lat, dist, brg, pit = cam_at(s["cam"], t, 0); tx, ty = g.xy(lon, lat); ma = np.zeros(len(mb), np.float32); ml = np.zeros(len(mb), np.float32)
