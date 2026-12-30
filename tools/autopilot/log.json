@@ -12775,5 +12775,184 @@
   "experiment": "",
   "metricool uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "warm charcoal page, faded map of reel A, amber kicker, teal rule, text left, runs/2026-12-30/stories.py",
+  "title": "Tuscany reel teaser: Four Tuscan names. Only one is not Sangiovese. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "1353651268175087762",
+  "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "study buddy quiz carousel, 3 questions, 5 slides, hook map Pouilly-Fuissé, answers map Mâcon (hook h1 at 92 px via render92.py copy; all three answers are A in study.json order)",
+  "title": "Burgundy quiz: Tag the friend you study with. Who gets 3 out of 3?",
+  "hook": "",
+  "places": [
+   "Pouilly-Fuissé",
+   "Mâcon"
+  ],
+  "question keys": [
+   "bourgogne-chalonnaise-maconnais#q10",
+   "bourgogne-chalonnaise-maconnais#q7",
+   "bourgogne-chalonnaise-maconnais#q15"
+  ],
+  "experiment": "",
+  "metricool uuid": "-4284164706123297842",
+  "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: warm charcoal recoloured dark map in the lower part, flat amber appellations, Bolgheri teal, text top left under OPEN WINE ATLAS · TUSCANY and a short teal rule, amber chips with leader lines, Tyrrhenian Sea in italic blue, one still per place on cards 2 to 4; runs/2026-12-30/reel_a.py; hook 4.8, Chianti Classico 6.44, Brunello 4.83, Vino Nobile 7.39, Bolgheri 7.71, member 3.3 s; preset pulse seed 135, music: pulse, 34.8 s",
+  "title": "Four Tuscan names. Only one is not Sangiovese. (Chianti Classico at least 80%, Brunello di Montalcino 100%, Vino Nobile di Montepulciano at least 70% Prugnolo Gentile, Bolgheri reds mostly Cabernet Sauvignon, Merlot and Cabernet Franc: study.json italy-toscana; outlines whole communes, no areas quoted)",
+  "hook": "Four Tuscan names. Only one is not Sangiovese.",
+  "places": [
+   "Chianti Classico",
+   "Brunello di Montalcino",
+   "Vino Nobile di Montepulciano",
+   "Bolgheri"
+  ],
+  "question keys": [],
+  "experiment": "EXPERIMENT: only-one built on a grape rule across a whole region (wide map, coast to inland)",
+  "metricool uuid": "8916708435365479936",
+  "voice": "stefano"
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question cluster",
+  "style": "NEW COLOUR: midnight navy recoloured dark map in the middle, Entre-deux-Mers gold with a dark gold-text chip, outlined brand pill top centre, text centred at the bottom, river names Garonne, Dordogne, Gironde in italic light blue, white Bordeaux chip and dot, blue tidal chips on card 3; runs/2026-12-30/reel_b.py; hook 4.81, rivers 4.64, tidal 3.98, dry white 7.25, member 3.3 s; preset house seed 134, music: house, 24.3 s",
+  "title": "Entre-deux-Mers means between two seas. Why? (land between the tidal Garonne and Dordogne, dry white only, reds sold as Bordeaux or Bordeaux Supérieur: study.json bordeaux overview and south-west; 65,426.5 ha delimited area details-fr.json)",
+  "hook": "Entre-deux-Mers means between two seas. Why?",
+  "places": [
+   "Entre-deux-Mers"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-4252455299597778002",
+  "voice": "stefano"
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "3477194202023152426",
+  "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Napa Valley",
+  "title": "Napa quiz: Mountain or valley floor? Get all 4?",
+  "hook": [
+   "Napa Valley"
+  ],
+  "places": [
+   "usa-napa#q16",
+   "usa-napa#q9",
+   "usa-napa#q11",
+   "usa-napa#q7"
+  ],
+  "question keys": "EXPERIMENT: first Napa quiz from the USA path",
+  "experiment": "",
+  "metricool uuid": "-8747271504361863231",
+  "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: river port of the Libournais (answer D, Libourne, shown on the 20:20 story), with the Viré-Clessé answer (B, white only) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "bordeaux-right-bank#q9"
+  ],
+  "experiment": "",
+  "metricool uuid": "9222764068470212707",
+  "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "dark page, amber rounded frame, shots.py notebook (crop y 40 to 1040)",
+  "title": "Inside the Atlas story: 'Your study notes, pinned to places.' (notebook in My atlas)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "1495469886228480854",
+  "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: earliest tirage date for Champagne (answer A, 1 January of the year after harvest, still to show), with the Libourne answer (D) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "north-france-champagne-method#q9"
+  ],
+  "experiment": "",
+  "metricool uuid": "-7727601531322609749",
+  "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 476 confirmed (474 on 29 Dec, +2). Followers 9,078 on 2026-12-29 (9,013 on 28 Dec, +65; target 120).",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-30",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Champagne tirage answer (A, 1 January of the year after harvest) still to show. First full day of Stefano's own voice (ElevenLabs) on both map reels: compare skip and watch time with the Enceladus days (29 Dec) and the kokoro days before. Data 22 to 29 Dec (reels): Sancerre red why 9,252 (skip 50.0%), Three Nebbiolo only one 6,640 (45.8%), Saint-Joseph deep dive 5,142, Haut-Médoc why 4,824 (61.7%), Vouvray vs Montlouis 4,683, Saint-Emilion vs Pomerol 4,457, Chalonnaise only one 3,276 (55.3%), Pommard vs Volnay why 2,521 after one day (60.6%), Rhône only one sweet 2,336 after one day (59.2%), Inside languages 801 (71.0%). Quizzes 1,334 to 2,911. Trial La Romanée 1,393 after 14 h (53.8%). Questions left: famous paths nearly used up (Chalonnaise-Mâconnais 1 left, Napa 1 left after today, Bordeaux right bank, Champagne, Alsace, Loire, Veneto, Mosel 0 to 3 each); from now take Sparkling traditional, Port, Austria, Rhine, Provence, Duero or Foundations paths with a famous map. pronounce.json: added Entre-deux-Mers (phrase and native), Mers, Supérieur, Bordeaux Supérieur. Burgundy this week: Mon (A), Tue (B); none today (most Burgundy sets used in the last 30 days), so Thu to Sun needs one. Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Size games this week: none. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
  }
 ]

@@ -1,6 +1,7 @@
 {
 "about": "Fixed pronunciation of wine names for the reel voice (IPA, American base; wine_say.py adapts it for the British voices). A name that is missing stops the voice until it is added here. 'capital' = only when written with a capital letter. 'english' = ordinary words the voice reads on its own. Since 29 Dec 2026 'native' holds the standard IPA of the name's own language, used by Stefano's ElevenLabs voice (voice_tts.py stops when it is missing); 'native_phrases' is for groups with a liaison.",
 "phrases": {
+"entre-deux-mers": "ˌɑːntɹə dˈɜː mˈɛɹ",
 "grand cru": "ɡɹˈɑːn kɹˈuː",
 "grands crus": "ɡɹˈɑːn kɹˈuː",
 "grand crus": "ɡɹˈɑːn kɹˈuː",
@@ -29,6 +30,8 @@
 "dom perignon": "dˌɔm pɛɹiːnjˈɔːn"
 },
 "native_phrases": {
+"entre-deux-mers": "ɑ̃tʁə dø mɛʁ",
+"bordeaux supérieur": "bɔʁdo sypeʁjœʁ",
 "côte d'or": "kot dɔʁ",
 "côte de nuits": "kot də nɥi",
 "côte de beaune": "kot də bon",
@@ -44,6 +47,9 @@
 "haut-médoc": "o medɔk"
 },
 "names": {
+"Entre": {"ipa": "ˈɑːntɹə", "lang": "fr"},
+"Mers": {"ipa": "mˈɛɹ", "lang": "fr"},
+"Supérieur": {"ipa": "sˌuːpɛɹjˈɜː", "lang": "fr"},
 "Abruzzo": {"ipa": "əbɹˈuːtsoʊ", "lang": "it"},
 "Acclivi": {"ipa": "æklˈiːvi", "lang": "it"},
 "Aglianico": {"ipa": "æljˈɑːnikoʊ", "lang": "it"},
@@ -1111,7 +1117,7 @@
 "Œnothèque": {"ipa": "ˌeɪnoʊtˈɛk", "lang": "fr"}
 },
 "native": {
-"fr": {
+"fr": {"Entre": "ɑ̃tʁ", "Mers": "mɛʁ", "Supérieur": "sypeʁjœʁ", "Deux": "dø", 
 "Aligoté": "aliɡɔte",
 "Aloxe": "alɔs",
 "Alsace": "alzas",
