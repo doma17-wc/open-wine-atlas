@@ -1,0 +1,185 @@
+{
+ "voice": "stefano",
+ "engine": "ElevenLabs (voice_tts.py)",
+ "characters": 675,
+ "runs": 2,
+ "note": "Run 1 discarded: line 4 said 'the vines climb from 124 to 644 m', but the 124-644 m range is the whole delimited area, so it was reworded to 'the land climbs'.",
+ "lines": [
+  {
+   "text": "Bubbles in the Rhône? Since 1829.",
+   "start": 0.15,
+   "end": 3.44,
+   "segment": [
+    0,
+    3.75
+   ]
+  },
+  {
+   "text": "Saint-Péray is the southernmost cru of the northern Rhône, facing Valence.",
+   "start": 3.9,
+   "end": 8.49,
+   "segment": [
+    3.75,
+    8.8
+   ]
+  },
+  {
+   "text": "In 1829, Louis-Alexandre Faure made the first sparkling Saint-Péray. Today a tenth of it sparkles, fermented a second time in bottle.",
+   "start": 8.95,
+   "end": 18.34,
+   "segment": [
+    8.8,
+    18.65
+   ]
+  },
+  {
+   "text": "The land climbs from 124 to 644 metres, with terraced slopes below the castle of Crussol.",
+   "start": 18.8,
+   "end": 26.64,
+   "segment": [
+    18.65,
+    26.95
+   ]
+  },
+  {
+   "text": "Most of the ground is granite. The hill of Crussol is limestone.",
+   "start": 27.1,
+   "end": 31.07,
+   "segment": [
+    26.95,
+    32.4
+   ]
+  },
+  {
+   "text": "The nearest station, 19 kilometres away, gets 877 millimetres of rain a year, more than Lyon.",
+   "start": 32.55,
+   "end": 39.6,
+   "segment": [
+    32.4,
+    39.9
+   ]
+  },
+  {
+   "text": "It is white only: Marsanne and Roussanne, still or sparkling.",
+   "start": 40.05,
+   "end": 44.56,
+   "segment": [
+    39.9,
+    45.4
+   ]
+  },
+  {
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "start": 45.55,
+   "end": 49.49,
+   "segment": [
+    45.4,
+    56.9
+   ]
+  },
+  {
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "start": 57.05,
+   "end": 61.52,
+   "segment": [
+    56.9,
+    62.3
+   ]
+  }
+ ],
+ "spoken": {
+  "voice": "Stefano",
+  "lines": [
+   {
+    "i": 0,
+    "dur": 3.29,
+    "text": "Bubbles in the Rhône? Since 1829.",
+    "said": "Bubbles in the /ʁon/? Since 1829.",
+    "names": [
+     "Rhône"
+    ],
+    "heard": "bubbles in the rhone since 1829"
+   },
+   {
+    "i": 1,
+    "dur": 4.59,
+    "text": "Saint-Péray is the southernmost cru of the northern Rhône, facing Valence.",
+    "said": "/sɛ̃ peʁɛ/ is the southernmost cru of the northern /ʁon/, facing /valɑ̃s/.",
+    "names": [
+     "Saint-Péray",
+     "Rhône",
+     "Valence"
+    ],
+    "heard": "saint pere is the southernmost crew of the northern rhone facing valence"
+   },
+   {
+    "i": 2,
+    "dur": 9.39,
+    "text": "In 1829, Louis-Alexandre Faure made the first sparkling Saint-Péray. Today a tenth of it sparkles, fermented a second time in bottle.",
+    "said": "In 1829, /lwi alɛksɑ̃dʁ foʁ/ made the first sparkling /sɛ̃ peʁɛ/. Today a tenth of it sparkles, fermented a second time in bottle.",
+    "names": [
+     "Louis-Alexandre Faure",
+     "Saint-Péray"
+    ],
+    "heard": "in eighteen twenty nine louis alexandre ford made the first sparkling saint pere to day a tenth of it sparkles fermented a second time in bottle"
+   },
+   {
+    "i": 3,
+    "dur": 7.84,
+    "text": "The land climbs from 124 to 644 metres, with terraced slopes below the castle of Crussol.",
+    "said": "The land climbs from 124 to 644 metres, with terraced slopes below the castle of /kʁysɔl/.",
+    "names": [
+     "Crussol"
+    ],
+    "heard": "the land climbs from one hundred twenty four to six hundred forty four metres with terraced slopes below the castle of crusole"
+   },
+   {
+    "i": 4,
+    "dur": 3.97,
+    "text": "Most of the ground is granite. The hill of Crussol is limestone.",
+    "said": "Most of the ground is granite. The hill of /kʁysɔl/ is limestone.",
+    "names": [
+     "Crussol"
+    ],
+    "heard": "most of the ground is granite the hill of crusole is limestone"
+   },
+   {
+    "i": 5,
+    "dur": 7.05,
+    "text": "The nearest station, 19 kilometres away, gets 877 millimetres of rain a year, more than Lyon.",
+    "said": "The nearest station, 19 kilometres away, gets 877 millimetres of rain a year, more than /ljɔ̃/.",
+    "names": [
+     "Lyon"
+    ],
+    "heard": "the nearest station 19 kilometers away gets 877 millimeters of rain a year more than lyon"
+   },
+   {
+    "i": 6,
+    "dur": 4.51,
+    "text": "It is white only: Marsanne and Roussanne, still or sparkling.",
+    "said": "It is white only: /maʁsan/ and /ʁusan/, still or sparkling.",
+    "names": [
+     "Marsanne",
+     "Roussanne"
+    ],
+    "heard": "it is white only marson and rouson still or sparkling"
+   },
+   {
+    "i": 7,
+    "dur": 3.94,
+    "text": "Test yourself. Three questions. Answers in the first comment.",
+    "said": "Test yourself. Three questions. Answers in the first comment.",
+    "names": [],
+    "heard": "test yourself three questions answers in the first comment"
+   },
+   {
+    "i": 8,
+    "dur": 4.47,
+    "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+    "said": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+    "names": [],
+    "heard": "study it at openwineatlascom follow for the next deep dive"
+   }
+  ]
+ }
+}

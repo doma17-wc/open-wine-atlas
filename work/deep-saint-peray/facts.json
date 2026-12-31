@@ -1,0 +1,202 @@
+{
+ "slug": "deep-saint-peray",
+ "place": "Saint-Péray",
+ "atlas_id": "fr-inao-a285",
+ "made": "2026-12-31",
+ "hook": {
+  "text": "Bubbles in the Rhône? Since 1829.",
+  "source": "Inter Rhône: Louis-Alexandre Faure, 'in 1829 he produced the first Saint-Péray sparkling wine', inspired by the Champagne method",
+  "url": "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-saint-peray"
+ },
+ "topical": "New Year's Eve 2026 (31 Dec): sparkling wine theme. Released on 31 December.",
+ "station": {
+  "name": "Romans",
+  "id": "26281001",
+  "height_m": 156,
+  "lat": 45.05,
+  "lon": 4.9986,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
+  "precip_mm": [
+   52.3,
+   41.8,
+   51.5,
+   72.9,
+   83.7,
+   66.1,
+   59,
+   68.8,
+   104.4,
+   115.8,
+   106,
+   54.4
+  ],
+  "note": "Values from facts/deep-saint-joseph.json and deep-crozes-hermitage.json (same official fiche). Nearest station already sourced; 19 km NE of the appellation centre. No sunshine normals here, so no Sun layer."
+ },
+ "comparison_station": {
+  "name": "Lyon-Bron",
+  "id": "69029001",
+  "height_m": 202,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_69029001.pdf",
+  "precip_mm": [
+   49.8,
+   41.6,
+   49.4,
+   68.9,
+   80.9,
+   74.1,
+   67.4,
+   65.5,
+   82.5,
+   99.8,
+   87.2,
+   53.7
+  ],
+  "note": "Values from facts/deep-cote-rotie.json"
+ },
+ "derived": {
+  "rain_year_romans": 876.7,
+  "rain_year_lyon": 820.8,
+  "romans_son": 326.2,
+  "romans_son_share_pct": 37.2,
+  "km_romans_centre": 19.0,
+  "bearing_note": "Romans is NE of the centre",
+  "relief_m": 520
+ },
+ "derived_code": "work/deep-saint-peray/derive.py (sums of monthly values; haversine from the atlas centre 44.93702, 4.81765)",
+ "claims": [
+  {
+   "claim": "128 ha of vines in production in 2025",
+   "value": 128,
+   "source": "Inter Rhône key figures ('128 HA, Production area in 2025')",
+   "url": "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-saint-peray"
+  },
+  {
+   "claim": "facing Valence, right bank of the Rhône",
+   "source": "INAO: 'sur la rive droite du Rhône, face à la ville de Valence'",
+   "url": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "claim": "southernmost cru of the northern Rhône",
+   "source": "INAO: 'le cru le plus au sud de la partie septentrionale des Côtes du Rhône'",
+   "url": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "claim": "2 communes: Saint-Péray and Toulaud (part)",
+   "source": "INAO; atlas communes",
+   "url": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "claim": "1829: Louis-Alexandre Faure makes the first sparkling Saint-Péray, on the Champagne model",
+   "value": 1829,
+   "source": "Inter Rhône",
+   "url": "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-saint-peray"
+  },
+  {
+   "claim": "sparkling is 10% of volumes, second fermentation in bottle; the rest still",
+   "value": 10,
+   "source": "INAO: 'Le Saint-Péray mousseux ne représente que 10% des volumes et est élaboré selon la méthode de deuxième fermentation en bouteille'",
+   "url": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "claim": "altitude 124 to 644 m in the delimited area",
+   "value": [
+    124,
+    644
+   ],
+   "source": "Open Wine Atlas terrain e = [124, 333, 644, 163, 515]",
+   "url": "web/data/details-fr.json (fr-inao-a285)"
+  },
+  {
+   "claim": "slope vineyard generally in terraces at the foot of the Crussol hill",
+   "source": "INAO: 'au pied de la colline de Crussol, un vignoble de pentes aménagé généralement en terrasses'",
+   "url": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "claim": "hills of Toulaud at the top (west)",
+   "source": "Atlas communes and terrain; Toulaud is the western commune",
+   "url": "web/data/details-fr.json (fr-inao-a285)"
+  },
+  {
+   "claim": "15th century: villagers leave the walls of the château de Crussol to plant vines in the valley (Mialan)",
+   "source": "INAO: 'Au XVème siècle, quittant l'enceinte du château de Crussol, les villageois s'installent dans la vallée du Mialan pour y cultiver leurs vignes'",
+   "url": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "claim": "bedrock 77% granite, 20% mixed sedimentary; 'Other 3%' is the remainder (100-77-20)",
+   "value": [
+    77,
+    20,
+    3
+   ],
+   "source": "Open Wine Atlas bedrock",
+   "url": "web/data/details-fr.json (fr-inao-a285)"
+  },
+  {
+   "claim": "Crussol is a limestone (Jurassic) spur",
+   "source": "Inter Rhône: 'a fortress built on a limestone spur'; 'the Jurassic limestone of the Mountain of Crussol'",
+   "url": "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-saint-peray"
+  },
+  {
+   "claim": "877 mm rain a year at Romans (156 m, 19 km NE); wettest season autumn (Sep-Nov 326 mm, 37%); Lyon-Bron 821 mm",
+   "value": [
+    876.7,
+    820.8
+   ],
+   "source": "Météo-France normals 1991-2020",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf"
+  },
+  {
+   "claim": "white only, from Marsanne and Roussanne, still and sparkling",
+   "source": "INAO: 'Elaboré à partir des cépages Marsanne et Roussanne ... vin effervescent et tranquille'; atlas grapes 'Marsanne B/Roussanne B'",
+   "url": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "claim": "Valence 7 km (atlas near_city)",
+   "value": 7,
+   "source": "Open Wine Atlas",
+   "url": "web/data/details-fr.json (fr-inao-a285)"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which grapes make Saint-Péray?",
+   "options": [
+    "Syrah and Viognier",
+    "Marsanne and Roussanne",
+    "Chardonnay and Pinot Noir"
+   ],
+   "answer": "B. Marsanne and Roussanne",
+   "source": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "q": "How does its sparkling wine get its bubbles?",
+   "options": [
+    "Second fermentation in bottle",
+    "Second fermentation in tank",
+    "Added gas"
+   ],
+   "answer": "A. Second fermentation in bottle",
+   "source": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  },
+  {
+   "q": "Which city faces it across the Rhône?",
+   "options": [
+    "Lyon",
+    "Valence",
+    "Avignon"
+   ],
+   "answer": "B. Valence",
+   "source": "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315"
+  }
+ ],
+ "dropped": [
+  "Wikipedia says 4/5 of production is sparkling (outdated); INAO's current 10% used instead",
+  "Inter Rhône intro 'around 100 ha' conflicts with its 128 ha key figure; key figure used",
+  "Full INAO cahier des charges (lees time, yields) not reachable; no rule numbers used beyond atlas data",
+  "Château de Crussol coordinates not confirmed, so no marker"
+ ]
+}
