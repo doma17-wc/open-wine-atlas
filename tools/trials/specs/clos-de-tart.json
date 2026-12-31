@@ -1,0 +1,116 @@
+{
+ "name": "clos-de-tart",
+ "tiles": "fr-dijon",
+ "center": [
+  4.9594,
+  47.1956
+ ],
+ "km": 3,
+ "exag": 1.8,
+ "style": "ink",
+ "music": [
+  "house",
+  91
+ ],
+ "gap": 0.25,
+ "tail": 0.8,
+ "cam": [
+  [
+   0,
+   4.9588,
+   47.1962,
+   1420,
+   250,
+   57
+  ],
+  [
+   "b1",
+   4.9586,
+   47.1963,
+   1500,
+   272,
+   54
+  ],
+  [
+   "b2",
+   4.9588,
+   47.1964,
+   1080,
+   296,
+   51
+  ],
+  [
+   "b3",
+   4.9588,
+   47.1965,
+   1300,
+   318,
+   54
+  ],
+  [
+   "end",
+   4.959,
+   47.1966,
+   1750,
+   330,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#7a2740",
+   "a": 0.55
+  },
+  {
+   "rank": "grand_cru",
+   "color": "#b9485e",
+   "a": 0.75
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a161",
+   "in": 0,
+   "lift": 28
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-inao-a161",
+   "text": "Clos de Tart",
+   "in": "b2+.1",
+   "size": 64,
+   "up": 230,
+   "color": "#faf4e8"
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Côte de Nuits, Burgundy",
+   "title": "*Four owners* in almost 900 years. Which vineyard?"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "1141",
+   "title": "First, *the nuns*",
+   "sub": "Until the Revolution. Then two families. Since 2017, one holding."
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b3-0.1",
+   "kick": "Grand cru, 7.5 hectares",
+   "title": "*Clos de Tart*",
+   "sub": "One wall. One owner. Never divided."
+  },
+  {
+   "in": "b3+0.05",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Could *your family* do that?"
+  }
+ ],
+ "scrim": 0.35
+}

@@ -13,7 +13,7 @@
   "voice": "enceladus",
   "uuid": "593667956567328218",
   "results": null,
-  "early": "2026-12-30 03:22, after about 14 hours: 1,393 views, skip rate 53.8%, watch 6.6 s of 13.2 s, 5 shares, 1 save (not yet 48 hours)"
+  "early": "2026-12-31 03:22: 1,494 views, skip rate 52.2%, watch 6.9 s of 13.2 s, 8 saves, 1 share, about 39 hours (not yet 48 hours)"
  },
  {
   "date": "2026-12-30",
@@ -28,7 +28,8 @@
   "test": "VARIATION length: 9 s against 13 to 16 s, guess with a hint",
   "voice": "stefano",
   "uuid": "7262381681617682920",
-  "results": null
+  "results": null,
+  "early": "2026-12-31 03:22: 1,708 views, skip 52.7%, watch 5.7 s of 9 s, 4 saves, 0 shares, about 20 hours (not yet 48 hours)"
  },
  {
   "date": "2026-12-30",
@@ -43,7 +44,8 @@
   "test": "VARIATION hook: a why question with a story, not a search",
   "voice": "stefano",
   "uuid": "-6403868044770131072",
-  "results": null
+  "results": null,
+  "early": "2026-12-31 03:22: 9,104 views, skip 42.5%, watch 11.2 s of 15.8 s, 17 saves, 5 shares, about 16 hours. Check for winner from 1 Jan 11:10 (not yet 48 hours)"
  },
  {
   "date": "2026-12-30",
@@ -58,7 +60,8 @@
   "test": "BEST RECIPE (find it) with a new place, same slot as La Romanée; ends with follow",
   "voice": "stefano",
   "uuid": "7510764400391046545",
-  "results": null
+  "results": null,
+  "early": "2026-12-31 03:22: 1,322 views, skip 54.6%, watch 5.9 s of 14.6 s, 4 saves, 0 shares, about 14 hours (not yet 48 hours)"
  },
  {
   "date": "2026-12-30",
@@ -73,7 +76,8 @@
   "test": "BEST RECIPE (3D flight, famous name, contrast) on a whole region of 11 villages",
   "voice": "stefano",
   "uuid": "-6582563978644272955",
-  "results": null
+  "results": null,
+  "early": "2026-12-31 03:22: 104 views, skip 62.2%, watch 5.6 s of 15.7 s, 1 save, 0 shares, about 11 hours (not yet 48 hours)"
  },
  {
   "date": "2026-12-30",
@@ -88,6 +92,82 @@
   "test": "BOLD: landscape with sky and river at true scale, less famous place, number as the answer",
   "voice": "stefano",
   "uuid": "5531282368859555218",
+  "results": null,
+  "early": "2026-12-31 03:22: 1,275 views, skip 47.7%, watch 6.4 s of 14.7 s, 2 saves, 3 shares, about 6 hours (not yet 48 hours)"
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "07:40",
+  "name": "clos-de-tart",
+  "hook": "Only four owners in almost 900 years. Which vineyard?",
+  "region": "Burgundy",
+  "format": "flight-number",
+  "style": "ink",
+  "music": "house 91",
+  "secs": 15.1,
+  "test": "VARIATION hook: a surprising number plus a which question",
+  "voice": "stefano",
+  "uuid": "-3551831106641313448",
+  "results": null
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "11:10",
+  "name": "nuits-no-grand-cru",
+  "hook": "It named the Côte de Nuits. Why no grand cru?",
+  "region": "Burgundy",
+  "format": "flight-story",
+  "style": "wine",
+  "music": "pulse 73",
+  "secs": 14.6,
+  "test": "BEST RECIPE (La Grande Rue: why, story, wine, pulse, 11:10) with a new place",
+  "voice": "stefano",
+  "uuid": "-4959753751949784962",
+  "results": null
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "13:40",
+  "name": "chablis-seven",
+  "hook": "Seven famous names. One grand cru. How?",
+  "region": "Burgundy",
+  "format": "flight-names",
+  "style": "snow",
+  "music": "house 28",
+  "secs": 9.7,
+  "test": "VARIATION length: under 10 s with a how hook, names on the first frame",
+  "voice": "stefano",
+  "uuid": "-4062156558372288143",
+  "results": null
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "16:30",
+  "name": "rooster-border",
+  "hook": "Florence against Siena. Did a rooster decide?",
+  "region": "Tuscany",
+  "format": "flight-race",
+  "style": "moss",
+  "music": "pulse 15",
+  "secs": 15.7,
+  "test": "BOLD: a legend as a race of two lines over 50 km (new: paths)",
+  "voice": "stefano",
+  "uuid": "-6158750387187662146",
+  "results": null
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "21:10",
+  "name": "hermitage-knight",
+  "hook": "A knight climbed this hill and never left. Why?",
+  "region": "Rhône",
+  "format": "flight-story",
+  "style": "dawn, river",
+  "music": "lofi 47",
+  "secs": 15.5,
+  "test": "BEST RECIPE (why, story) outside Burgundy, another slot and look",
+  "voice": "stefano",
+  "uuid": "-5737698047421886716",
   "results": null
  }
 ]

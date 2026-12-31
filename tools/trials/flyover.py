@@ -7,10 +7,13 @@ spec: {"name", "tiles": "fr-dijon", "center": [lon,lat], "km": 6, "exag": 1.8, "
   "cam": [[t, lon, lat, distance_m, bearing, pitch], ...]      pitch 0 = straight down, 60 = tilted
   "tint": [{"rank": "grand_cru", "color": "#..", "a": 0.6}, {"ids": [...], ...}]     flat colours on the ground, first to last
   "hl": [{"id", "color", "lift": 30, "in": 2.0, "out": 9.0}]    vineyards that rise and light up
-  "labels": [{"id" or "at": [lon,lat], "text", "in", "out", "size"}]
+  "labels": [{"id" or "at": [lon,lat], "text", "in", "out", "size", "up", "dx"}]    "dx" with "up": 0 puts the name beside its dot, without a line
   "text": [{"in", "out", "kick", "title", "sub", "pos": "top|bottom"}]      "*word*" in a title is gold
   "water": [{"at": [lon,lat], "tol": 1.0, "color": "#.."}]    a river or lake: the flat ground joined to that point, within tol metres
+  "paths": [{"pts": [[lon,lat], ...], "in", "to", "out", "color", "width", "text", "size"}]    a line that grows over the ground from "in" to "to", with a dot (and a name) at its head
   "fog": 9000 for close flights, 30000 and more for a whole region
+  "far": 130000      half width in metres of the land around the picture, for a camera 100 km high
+  "dem": 14      zoom of the relief; 12 for a picture wider than 35 km (far fewer tiles)
   "scrim": 0.5     darkens the picture softly behind the text at the top and behind the foot line (light styles, bright vineyards)
   "secs": 11, "end": true}      end true: the last text sits on a darker picture
 Relief: tiles.mapterhorn.com. Outlines: web/data/<tiles>.pmtiles of the main branch (OWA_MAIN, default /home/claude/main)."""
@@ -88,6 +91,7 @@ def samp3(A, off, n, x, y, c):
 @njit(parallel=True, fastmath=True, cache=True)
 def draw(out, O, R, f, HN, hn, cn, HF, hf, cf, TX, offs, ns, TF, MK, mb, mc, ma, ml, sun, haze, sky, fogd, top):
     Hh, Ww = out.shape[0], out.shape[1]; K = MK.shape[0]
+    far = hf*1.3+2*max(0., math.sqrt(O[0]**2+O[1]**2+O[2]**2)-hf)      # a camera high above a whole region
     for j in prange(Hh):
         for i in range(Ww):
             a = (i+.5-Ww/2)/f; b = (Hh/2-j-.5)/f
@@ -99,7 +103,7 @@ def draw(out, O, R, f, HN, hn, cn, HF, hf, cf, TX, offs, ns, TF, MK, mb, mc, ma,
                 else: h = samp(HF, (x+hf)/cf-.5, (hf-y)/cf-.5)
                 g = z-h
                 if g < .02+t*2e-5: hit = True; break
-                if t > hf*1.3 or (dz > 0 and g > 1500): break
+                if t > far or (dz > 0 and g > 1500): break
                 tp = t; t += max(g*.42, .35+t*.0006)
             up = max(0., min(1., dz*2.2+.02)); sr = 1-(1-up)**2
             if not hit:
@@ -225,7 +229,7 @@ def put(fr, L, a):
 def fade(t, x, d=.28): return ease((t-x["in"])/d+(1 if x["in"] <= 0 else 0))*ease((x.get("out", 1e9)-t)/d)
 def main(spec, out, stills=None):
     s = json.load(open(spec, encoding="utf-8")); os.makedirs(out, exist_ok=True); st = STY[s.get("style", "ink")]; ex = s.get("exag", 1.8); g = Geo(*s["center"]); half = s.get("km", 6)*500; cell = max(.9, half/1600)
-    Zn = dem(g, half, cell, 14); hf = 22000; cf = 24.; Zf = dem(g, hf, cf, 11); P = outlines(g, s["tiles"], half)
+    Zn = dem(g, half, cell, s.get("dem", 14)); hf = max(22000, int(s.get("far", half*1.8))); cf = hf/22000*24.; Zf = dem(g, hf, cf, 11 if hf < 60000 else 9); P = outlines(g, s["tiles"], half)
     need = [h["id"] for h in s.get("hl", [])]+[i for t in s.get("tint", []) for i in t.get("ids", [])]+[l["id"] for l in s.get("labels", []) if "id" in l]
     miss = [i for i in need if i not in P]
     if miss: sys.exit(f"not inside the picture or not in {s['tiles']}: {miss}")
@@ -250,7 +254,9 @@ def main(spec, out, stills=None):
     LB = [(l, *spot(l)) for l in s.get("labels", [])]; TXT = [(x, text_layer(x, 0)) for x in s.get("text", [])]
     foot = text_foot(s.get("foot", "openwineatlas.com · official outlines · for adults 18+")); fpx = H/2/math.tan(math.radians(21)); secs = s["secs"]; q_ = float(s.get("res", .667)); w2, h2 = int(W*q_)//2*2, int(H*q_)//2*2; buf = np.zeros((h2, w2, 3), np.float32); hz, sk = np.array(st["haze"], np.float32), np.array(st["sky"], np.float32)
     vg = 1-.34*np.clip(np.hypot((np.arange(w2)-w2/2)/(w2*.75), 0)[None]**2+(np.abs(np.arange(h2)-h2/2)/(h2*.62))[:, None]**4, 0, 1); Y_ = np.arange(h2)/h2*H; vg = vg*(1-s.get("scrim", 0)*np.maximum(1/(1+np.exp((Y_-760)/95)), .45*np.exp(-((Y_-1575)/70)**2)))[:, None]; vg = vg[..., None].astype(np.float32); HN = HN0.copy()
-    top = float(max(HN0.max(), HF.max()))+80
+    top = float(max(HN0.max(), HF.max()))+80; PT = []
+    for pp in s.get("paths", []):
+        q2 = np.array([g.xy(*p) for p in pp["pts"]]); sg = np.r_[0, np.cumsum(np.hypot(*np.diff(q2, axis=0).T))]; k2 = np.linspace(0, sg[-1], 160); PT.append((pp, ndi.gaussian_filter1d(np.interp(k2, sg, q2[:, 0]), 5, mode="nearest"), ndi.gaussian_filter1d(np.interp(k2, sg, q2[:, 1]), 5, mode="nearest")))
     def frame(t):
         lon, lat, dist, brg, pit = cam_at(s["cam"], t, 0); tx, ty = g.xy(lon, lat); ma = np.zeros(len(mb), np.float32); ml = np.zeros(len(mb), np.float32)
         if HL:
@@ -273,9 +279,26 @@ def main(spec, out, stills=None):
             u, w = W/2+v@rt/dep*fpx, H/2-v@upv/dep*fpx
             if not (40 < u < W-40 and 150 < w < H-150): continue
             if im is None: im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-            c = rgb(l["color"]) if l.get("color") else IVORY; ft = F(CI if l.get("it") else CG, l.get("size", 46)); up = l.get("up", 90); A = int(255*a); tw = d.textlength(l["text"], font=ft); lx0 = min(max(u-tw/2, 50), W-tw-50)
-            d.line((u, w, u, w-up), fill=c+(int(A*.8),), width=2); d.ellipse((u-5, w-5, u+5, w+5), fill=c+(A,)); d.text((lx0, w-up-l.get("size", 46)*1.22), l["text"], font=ft, fill=c+(A,), stroke_width=4, stroke_fill=(8, 8, 12, int(A*.75)))
+            c = rgb(l["color"]) if l.get("color") else IVORY; ft = F(CI if l.get("it") else CG, l.get("size", 46)); up = l.get("up", 90); A = int(255*a); tw = d.textlength(l["text"], font=ft); lx0 = min(max(u-tw/2+l.get("dx", 0), 50), W-tw-50)
+            d.line((u, w, u, w-(0 if l.get("dx") else up)), fill=c+(int(A*.8),), width=2); d.ellipse((u-5, w-5, u+5, w+5), fill=c+(A,)); d.text((lx0, w-up-l.get("size", 46)*(.62 if l.get("dx") else 1.22)), l["text"], font=ft, fill=c+(A,), stroke_width=4, stroke_fill=(8, 8, 12, int(A*.75)))
         if im is not None: L = np.asarray(im).astype(np.float32); put(fr, L, 1)
+        for w_, (pp, lx, ly) in enumerate(PT):
+            a = fade(t, pp)
+            if a <= 0: continue
+            u_ = min(1, max(0, (t-pp["in"])/max(.01, pp["to"]-pp["in"]))); u_ = u_*u_*(3-2*u_) if pp.get("ease", True) else u_; m = max(2, int(round(u_*(len(lx)-1)))+1); Q = []
+            for x_, y_ in zip(lx[:m], ly[:m]):
+                z_ = float(samp(HN, (x_+half)/cell-.5, (half-y_)/cell-.5)) if max(abs(x_), abs(y_)) < half-2*cell else float(samp(HF, (x_+hf)/cf-.5, (hf-y_)/cf-.5))
+                v = np.array((x_, y_, z_+pp.get("up", 30)))-O; dep = v@fw
+                if dep > 10: Q.append((W/2+v@rt/dep*fpx, H/2-v@upv/dep*fpx))
+            if len(Q) < 2: continue
+            q8 = np.round(np.array(Q)*16).astype(np.int32); c = rgb(pp.get("color", "#f0cd80")); wd = pp.get("width", 9); hx, hy = Q[-1]; L = np.zeros((H, W, 4), np.float32)
+            sh_ = np.zeros((H, W), np.uint8); cv2.polylines(sh_, [q8], False, 255, wd+8, cv2.LINE_AA, 4); cv2.circle(sh_, (int(hx*16), int(hy*16)), (wd+13)*16, 255, -1, cv2.LINE_AA, 4); sh_ = cv2.GaussianBlur(sh_, (0, 0), 5).astype(np.float32)*.7
+            li_ = np.zeros((H, W), np.uint8); cv2.polylines(li_, [q8], False, 255, wd, cv2.LINE_AA, 4); cv2.circle(li_, (int(hx*16), int(hy*16)), (wd+7)*16, 255, -1, cv2.LINE_AA, 4); k_ = li_.astype(np.float32)[..., None]/255
+            L[..., 3] = np.maximum(sh_, li_); L[..., :3] = np.array((8, 8, 12), np.float32)*(1-k_)+np.array(c, np.float32)*k_
+            if pp.get("text"):
+                im = Image.fromarray(np.clip(L, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); ft = F(CG, pp.get("size", 46)); tw = d.textlength(pp["text"], font=ft); x0_ = min(max(hx+(36 if pp.get("side", 1) > 0 else -36-tw), 40), W-tw-40)
+                d.text((x0_, hy-pp.get("size", 46)*.62), pp["text"], font=ft, fill=c+(255,), stroke_width=4, stroke_fill=(8, 8, 12, 200)); L = np.asarray(im).astype(np.float32)
+            put(fr, L, a)
         if s.get("end") and TXT: k = ease((t-TXT[-1][0]["in"])/.4)*.58; fr = fr*(1-k)+np.array((8, 8, 12), np.float32)*k
         for x, L in TXT: put(fr, L, fade(t, x))
         put(fr, foot, .85); return np.clip(fr, 0, 255).astype(np.uint8)

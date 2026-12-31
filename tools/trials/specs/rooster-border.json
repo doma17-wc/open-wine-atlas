@@ -1,0 +1,209 @@
+{
+ "name": "rooster-border",
+ "tiles": "overview",
+ "center": [
+  11.29,
+  43.545
+ ],
+ "km": 60,
+ "dem": 12,
+ "exag": 2.2,
+ "style": "moss",
+ "music": [
+  "pulse",
+  15
+ ],
+ "gap": 0.15,
+ "tail": 0.65,
+ "fog": 260000,
+ "cam": [
+  [
+   0,
+   11.29,
+   43.672,
+   178000,
+   344,
+   42
+  ],
+  [
+   "b1",
+   11.29,
+   43.667,
+   168000,
+   351,
+   40
+  ],
+  [
+   "b2",
+   11.29,
+   43.657,
+   160000,
+   358,
+   40
+  ],
+  [
+   "b3",
+   11.29,
+   43.632,
+   150000,
+   367,
+   42
+  ],
+  [
+   "b4",
+   11.29,
+   43.637,
+   152000,
+   374,
+   44
+  ],
+  [
+   "end",
+   11.29,
+   43.657,
+   164000,
+   381,
+   46
+  ]
+ ],
+ "tint": [
+  {
+   "ids": [
+    "it-eupdo-PDO-IT-A1235"
+   ],
+   "color": "#8c4a3a",
+   "a": 0.55
+  }
+ ],
+ "hl": [
+  {
+   "id": "it-eupdo-PDO-IT-A1235",
+   "color": "#d9a441",
+   "in": "b4",
+   "lift": 260,
+   "a": 0.8
+  }
+ ],
+ "labels": [
+  {
+   "at": [
+    11.2558,
+    43.7696
+   ],
+   "text": "Florence",
+   "in": 0,
+   "size": 64,
+   "up": 0,
+   "dx": 150
+  },
+  {
+   "at": [
+    11.3308,
+    43.3188
+   ],
+   "text": "Siena",
+   "in": 0,
+   "size": 64,
+   "up": 0,
+   "dx": -115
+  },
+  {
+   "at": [
+    11.3067,
+    43.4358
+   ],
+   "text": "Fonterutoli",
+   "in": "b3+.5",
+   "out": "b4",
+   "size": 56,
+   "up": 0,
+   "color": "#faf4e8",
+   "dx": -190
+  }
+ ],
+ "paths": [
+  {
+   "pts": [
+    [
+     11.2558,
+     43.7696
+    ],
+    [
+     11.245,
+     43.7
+    ],
+    [
+     11.315,
+     43.585
+    ],
+    [
+     11.288,
+     43.47
+    ],
+    [
+     11.3067,
+     43.4358
+    ]
+   ],
+   "in": "b2+1.6",
+   "to": "b3+.6",
+   "color": "#f0c050",
+   "width": 10
+  },
+  {
+   "pts": [
+    [
+     11.3308,
+     43.3188
+    ],
+    [
+     11.322,
+     43.38
+    ],
+    [
+     11.3067,
+     43.4358
+    ]
+   ],
+   "in": "b3-.3",
+   "to": "b3+.6",
+   "color": "#ffffff",
+   "width": 10
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Tuscany, a medieval legend",
+   "title": "Florence against Siena. Did a *rooster* decide?"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "The deal",
+   "title": "Two knights ride at *cockcrow*",
+   "sub": "The border is where they meet."
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b3-0.1",
+   "kick": "The trick",
+   "title": "Florence kept its rooster *hungry*",
+   "sub": "It crowed long before dawn."
+  },
+  {
+   "in": "b3+0.1",
+   "out": "b4-0.1",
+   "kick": "The result",
+   "title": "They met near *Siena*"
+  },
+  {
+   "in": "b4+0.05",
+   "kick": "The black rooster today",
+   "title": "The sign of *Chianti Classico*"
+  }
+ ],
+ "scrim": 0.4,
+ "far": 150000
+}

@@ -1,0 +1,250 @@
+{
+ "name": "chablis-seven",
+ "tiles": "fr-dijon",
+ "center": [
+  3.8035,
+  47.8215
+ ],
+ "km": 5,
+ "exag": 1.7,
+ "style": "snow",
+ "music": [
+  "house",
+  28
+ ],
+ "gap": 0.15,
+ "tail": 0.6,
+ "cam": [
+  [
+   0,
+   3.8045,
+   47.8272,
+   4700,
+   322,
+   56
+  ],
+  [
+   "b1",
+   3.8045,
+   47.8268,
+   4600,
+   330,
+   54
+  ],
+  [
+   "b2",
+   3.8045,
+   47.8268,
+   4600,
+   340,
+   54
+  ],
+  [
+   "end",
+   3.8045,
+   47.8272,
+   4900,
+   346,
+   57
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#c9bd98",
+   "a": 0.5
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-d441",
+   "color": "#e0a838",
+   "in": 0,
+   "out": "b1+.5",
+   "lift": 34,
+   "a": 0.92
+  },
+  {
+   "id": "fr-inao-d444",
+   "color": "#c9743c",
+   "in": 0,
+   "out": "b1+.5",
+   "lift": 34,
+   "a": 0.92
+  },
+  {
+   "id": "fr-inao-d446",
+   "color": "#e8c56a",
+   "in": 0,
+   "out": "b1+.5",
+   "lift": 34,
+   "a": 0.92
+  },
+  {
+   "id": "fr-inao-d442",
+   "color": "#b85a4a",
+   "in": 0,
+   "out": "b1+.5",
+   "lift": 34,
+   "a": 0.92
+  },
+  {
+   "id": "fr-inao-d445",
+   "color": "#dba04a",
+   "in": 0,
+   "out": "b1+.5",
+   "lift": 34,
+   "a": 0.92
+  },
+  {
+   "id": "fr-inao-d443",
+   "color": "#c98a2e",
+   "in": 0,
+   "out": "b1+.5",
+   "lift": 34,
+   "a": 0.92
+  },
+  {
+   "id": "fr-inao-d440",
+   "color": "#a8603a",
+   "in": 0,
+   "out": "b1+.5",
+   "lift": 34,
+   "a": 0.92
+  },
+  {
+   "id": "fr-inao-a147",
+   "color": "#e0a838",
+   "in": "b1+.1",
+   "lift": 34
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-inao-d441",
+   "text": "Bougros",
+   "in": 0,
+   "out": "b1+.1",
+   "size": 44,
+   "up": 50
+  },
+  {
+   "id": "fr-inao-d444",
+   "text": "Preuses",
+   "in": 0,
+   "out": "b1+.1",
+   "size": 44,
+   "up": 125
+  },
+  {
+   "id": "fr-inao-d446",
+   "text": "Vaudésir",
+   "in": 0,
+   "out": "b1+.1",
+   "size": 44,
+   "up": 30
+  },
+  {
+   "id": "fr-inao-d442",
+   "text": "Grenouilles",
+   "in": 0,
+   "out": "b1+.1",
+   "size": 44,
+   "up": 30
+  },
+  {
+   "id": "fr-inao-d445",
+   "text": "Valmur",
+   "in": 0,
+   "out": "b1+.1",
+   "size": 44,
+   "up": 135
+  },
+  {
+   "id": "fr-inao-d443",
+   "text": "Les Clos",
+   "in": 0,
+   "out": "b1+.1",
+   "size": 44,
+   "up": 70
+  },
+  {
+   "id": "fr-inao-d440",
+   "text": "Blanchot",
+   "in": 0,
+   "out": "b1+.1",
+   "size": 44,
+   "up": 150
+  },
+  {
+   "id": "fr-inao-d441",
+   "text": "Bougros",
+   "in": "b2",
+   "size": 44,
+   "up": 50
+  },
+  {
+   "id": "fr-inao-d444",
+   "text": "Preuses",
+   "in": "b2",
+   "size": 44,
+   "up": 125
+  },
+  {
+   "id": "fr-inao-d446",
+   "text": "Vaudésir",
+   "in": "b2",
+   "size": 44,
+   "up": 30
+  },
+  {
+   "id": "fr-inao-d442",
+   "text": "Grenouilles",
+   "in": "b2",
+   "size": 44,
+   "up": 30
+  },
+  {
+   "id": "fr-inao-d445",
+   "text": "Valmur",
+   "in": "b2",
+   "size": 44,
+   "up": 135
+  },
+  {
+   "id": "fr-inao-d443",
+   "text": "Les Clos",
+   "in": "b2",
+   "size": 44,
+   "up": 70
+  },
+  {
+   "id": "fr-inao-d440",
+   "text": "Blanchot",
+   "in": "b2",
+   "size": 44,
+   "up": 150
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "One hill in Burgundy",
+   "title": "*Seven* famous names. *One* grand cru. How?"
+  },
+  {
+   "in": "b1+0.05",
+   "out": "b2-0.05",
+   "kick": "Chardonnay, 106.6 hectares",
+   "title": "*Chablis Grand Cru*",
+   "sub": "One appellation. Seven parts, called climats."
+  },
+  {
+   "in": "b2+0.05",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Which one is *yours?*"
+  }
+ ],
+ "scrim": 0.55
+}

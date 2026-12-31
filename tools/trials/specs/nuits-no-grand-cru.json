@@ -1,0 +1,134 @@
+{
+ "name": "nuits-no-grand-cru",
+ "tiles": "fr-dijon",
+ "center": [
+  4.94,
+  47.129
+ ],
+ "km": 6,
+ "exag": 2.0,
+ "style": "wine",
+ "music": [
+  "pulse",
+  73
+ ],
+ "gap": 0.2,
+ "tail": 0.7,
+ "cam": [
+  [
+   0,
+   4.9385,
+   47.129,
+   3300,
+   342,
+   60
+  ],
+  [
+   "b1",
+   4.9378,
+   47.1255,
+   2400,
+   336,
+   56
+  ],
+  [
+   "b2",
+   4.9365,
+   47.123,
+   1450,
+   330,
+   53
+  ],
+  [
+   "b3",
+   4.9365,
+   47.1232,
+   1300,
+   342,
+   53
+  ],
+  [
+   "end",
+   4.937,
+   47.1245,
+   2300,
+   352,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#a8485a",
+   "a": 0.72
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-d1016",
+   "color": "#c4566a",
+   "in": 0,
+   "out": "b1+.4",
+   "lift": 22,
+   "a": 0.85
+  },
+  {
+   "id": "fr-inao-d1010",
+   "in": "b1",
+   "lift": 28
+  }
+ ],
+ "labels": [
+  {
+   "at": [
+    4.9493,
+    47.137
+   ],
+   "text": "Nuits-Saint-Georges",
+   "in": 0,
+   "out": "b1+.2",
+   "size": 54,
+   "up": 80
+  },
+  {
+   "id": "fr-inao-d1010",
+   "text": "Les Saint-Georges",
+   "in": "b2+.1",
+   "size": 56,
+   "up": 190
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "Nuits-Saint-Georges, Burgundy",
+   "title": "It named the Côte de Nuits. Why *no grand cru?*"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "In red: all its premier cru land",
+   "title": "Its most famous: *Les Saint-Georges*"
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b3-0.1",
+   "kick": "The 1930s",
+   "title": "*Henri Gouges* helped write the rules",
+   "sub": "He owned vines in Les Saint-Georges himself."
+  },
+  {
+   "in": "b3+0.1",
+   "out": "b4-0.1",
+   "kick": "So the story goes",
+   "title": "He argued *against* a grand cru"
+  },
+  {
+   "in": "b4+0.05",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Modesty, or a *mistake?*"
+  }
+ ],
+ "scrim": 0.35
+}

@@ -1,0 +1,137 @@
+{
+ "name": "hermitage-knight",
+ "tiles": "fr-valence",
+ "center": [
+  4.846,
+  45.075
+ ],
+ "km": 7,
+ "exag": 1.5,
+ "style": "dawn",
+ "music": [
+  "lofi",
+  47
+ ],
+ "gap": 0.3,
+ "tail": 1.0,
+ "water": [
+  {
+   "at": [
+    4.8385,
+    45.0675
+   ],
+   "tol": 1.0,
+   "color": "#5f8fa0"
+  }
+ ],
+ "cam": [
+  [
+   0,
+   4.847,
+   45.0805,
+   4300,
+   338,
+   62
+  ],
+  [
+   "b1",
+   4.8465,
+   45.08,
+   3500,
+   350,
+   60
+  ],
+  [
+   "b2",
+   4.8455,
+   45.0793,
+   2700,
+   362,
+   58
+  ],
+  [
+   "b3",
+   4.8465,
+   45.0797,
+   3100,
+   374,
+   58
+  ],
+  [
+   "end",
+   4.847,
+   45.0805,
+   4200,
+   384,
+   62
+  ]
+ ],
+ "tint": [
+  {
+   "ids": [
+    "fr-inao-a280"
+   ],
+   "color": "#a89a5e",
+   "a": 0.35
+  },
+  {
+   "ids": [
+    "fr-inao-a282"
+   ],
+   "color": "#8a3f3c",
+   "a": 0.75
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a282",
+   "color": "#e2a24a",
+   "in": "b3",
+   "lift": 24,
+   "a": 0.85
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-inao-a282",
+   "text": "Hermitage",
+   "in": "b3+.4",
+   "size": 76,
+   "up": 170
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-0.1",
+   "kick": "One hill above the Rhône",
+   "title": "A *knight* climbed this hill and never left. Why?"
+  },
+  {
+   "in": "b1+0.1",
+   "out": "b2-0.1",
+   "kick": "The legend, 1224",
+   "title": "He came home *wounded* from war",
+   "sub": "Gaspard de Stérimberg, back from a crusade."
+  },
+  {
+   "in": "b2+0.1",
+   "out": "b3-0.1",
+   "kick": "Up on the hill",
+   "title": "He lived here as a *hermit*"
+  },
+  {
+   "in": "b3+0.1",
+   "out": "b4-0.1",
+   "kick": "The hermit gave it the name",
+   "title": "*Hermitage*",
+   "sub": "145.5 hectares. Syrah, Marsanne and Roussanne."
+  },
+  {
+   "in": "b4+0.05",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Would *you* have stayed?"
+  }
+ ],
+ "scrim": 0.45
+}

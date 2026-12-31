@@ -16,9 +16,9 @@ def val(v):
         if m: return round((s["secs"] if m[1] == "end" else (B if m[1] == "b" else E)[int(m[2])])+float((m[3] or "0").replace(" ", "")), 2)
     return v
 s["cam"] = [[val(k[0])]+k[1:] for k in s["cam"]]
-for g in ("hl", "labels", "text"):
+for g in ("hl", "labels", "text", "paths"):
     for x in s.get(g, []):
-        for k in ("in", "out"):
+        for k in ("in", "to", "out"):
             if k in x: x[k] = val(x[k])
 R = f"{D}/{s['name']}.json"; json.dump(s, open(R, "w"), ensure_ascii=False, indent=1); json.dump(B, open(f"{D}/starts.json", "w")); print("beats", B, "secs", s["secs"])
 run = lambda *c: subprocess.run([str(x) for x in c], check=True)
