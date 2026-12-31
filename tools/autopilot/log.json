@@ -12954,5 +12954,190 @@
   "experiment": "",
   "metricool uuid": "",
   "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "claret page, faded claret map of reel A, gold kicker centred, aqua rule, runs/2026-12-31/stories.py",
+  "title": "Bordeaux reel teaser: Five first growths. Only one is not in the Médoc. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Pauillac",
+   "Margaux",
+   "Pessac-Léognan"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-242124662345741559",
+  "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Crémant de Loire, answers map Muscadet Sèvre et Maine",
+  "title": "Loire quiz: Muscadet to Crémant. Get all 4?",
+  "hook": "Muscadet to Crémant. Get all 4?",
+  "places": [
+   "Crémant de Loire",
+   "Muscadet Sèvre et Maine"
+  ],
+  "question keys": [
+   "north-france-loire-west#q9",
+   "north-france-loire-west#q13",
+   "north-france-loire-west#q16",
+   "north-france-loire-centre#q10"
+  ],
+  "experiment": "",
+  "metricool uuid": "-6522066549128412431",
+  "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: claret recoloured dark map in the lower two thirds, flat gold Pauillac and Margaux, Pessac-Léognan aqua, text centred at the top under OPEN WINE ATLAS · BORDEAUX and a short aqua rule, chips with leader lines, Gironde in italic blue, white Bordeaux chip and dot, one still per place on cards 2 to 4; runs/2026-12-31/reel_a.py; hook 4.39, Pauillac 5.53, Margaux 3.29, Haut-Brion 5.08, 1855 5.3, member 3.33 s; preset lofi seed 137, music: lofi, 27.3 s",
+  "title": "Five first growths. Only one is not in the Médoc. (Pauillac: Lafite Rothschild, Latour, Mouton Rothschild since 1973; Margaux: Château Margaux; Haut-Brion in Pessac, Graves, only 1855 red outside the Médoc: study.json bordeaux; areas details-fr.json Pauillac 1,636.3 ha, Margaux 1,873.8 ha)",
+  "hook": "Five first growths. Only one is not in the Médoc.",
+  "places": [
+   "Pauillac",
+   "Margaux",
+   "Pessac-Léognan"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-2984536566958370861",
+  "voice": "stefano"
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question cluster",
+  "style": "NEW COLOUR: slate blue-grey recoloured dark map in the top 60%, Corton garnet and Corton-Charlemagne cream painted on top, outlined brand pill top left, text bottom left over a slate gradient with a garnet rule, chips with leader lines; runs/2026-12-31/reel_b.py; hook 3.9, hill 5.06, Corton 5.29, Corton-Charlemagne 5.02, legend 7.92, member 3.3 s; preset house seed 138, music: house, 30.8 s",
+  "title": "Did an emperor’s beard make this hill white? (Corton 160.5 ha, mostly red, only red grand cru of the Côte de Beaune; Corton-Charlemagne 71.9 ha, white only, upper slopes, named after Charlemagne: study.json bourgogne; the beard told as a legend; areas details-fr.json, overlap, total off)",
+  "hook": "Did an emperor’s beard make this hill white?",
+  "places": [
+   "Corton",
+   "Corton-Charlemagne"
+  ],
+  "question keys": [],
+  "experiment": "EXPERIMENT: legend hook (the trial reel winner recipe: why plus story) on a map reel in slot B",
+  "metricool uuid": "-6297104433084216436",
+  "voice": "stefano"
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "1157376458663282211",
+  "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Jerez-Xérès-Sherry, answers map Manzanilla-Sanlúcar de Barrameda",
+  "title": "Sherry quiz: Flor or no flor? Get all 4?",
+  "hook": "Flor or no flor? Get all 4?",
+  "places": [
+   "Jerez-Xérès-Sherry",
+   "Manzanilla-Sanlúcar de Barrameda"
+  ],
+  "question keys": [
+   "iberia-jerez#q4",
+   "iberia-jerez#q7",
+   "iberia-jerez#q12",
+   "iberia-jerez#q13"
+  ],
+  "experiment": "",
+  "metricool uuid": "4502513946793627182",
+  "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: largest share of Voltis in a Champagne blend (answer B, 10%, shown on the 20:20 story), with the Champagne tirage answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "north-france-champagne-region#q12"
+  ],
+  "experiment": "",
+  "metricool uuid": "928551157306576271",
+  "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "slate page, light blue rounded frame, shots.py game-clues (crop y 620 to 1620)",
+  "title": "Inside the Atlas story: 'Which place is this? One clue at a time.' (study game guess from the clues)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "3435078721747831673",
+  "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: from which vintage Pouilly-Loché and Pouilly-Vinzelles have premiers crus (answer D, 2024, still to show), with the Voltis answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "bourgogne-chalonnaise-maconnais#q13"
+  ],
+  "experiment": "",
+  "metricool uuid": "635077625984862180",
+  "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 482 confirmed (476 on 30 Dec, +6). Followers 9,254 on 2026-12-30 (9,078 on 29 Dec, +176; target 120).",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2026-12-31",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Pouilly-Loché and Pouilly-Vinzelles answer (D, 2024) still to show. Stefano's voice day 1 (30 Dec): Tuscany only one 7,804 views in a day, skip 50.8%, watch 11.6 s (best map reel A of the month so far); Entre-deux-Mers why 1,835 (68.2%, single place, weak). Trial La Grande Rue (why plus story) 9,104, skip 42.5%, watch 11.2 s: copied the legend hook to slot B today. Data 23 to 30 Dec (reels): Haut-Médoc why 4,957, Two neighbours classification 4,498, Saint-Joseph deep dive 5,334, Three Nebbiolo 7,071. Quizzes 730 (Napa) to 2,979. Chablis vs Petit Chablis dropped: outlines overlap almost fully in the atlas, so a size claim would mislead. stills.py: several shots in one spec keep the previous paint (gold cleared, red kept); render one shot per spec. Questions left: famous paths almost used up (north-france 7, Chalonnaise 0 after today, Napa 1); next: Port, Austria, Rhine, Provence, Duero, Jerez, Foundations. Burgundy this week: Mon (A), Tue (B), Thu (B). Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Size games this week: none. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
  }
 ]
