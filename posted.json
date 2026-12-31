@@ -1225,6 +1225,23 @@
     "Open Wine Atlas details-fr.json fr-inao-a122",
     "Open Wine Atlas study.json (Loire, Saumur)"
    ]
+  },
+  {
+   "slug": "deep-saint-peray",
+   "place": "Saint-Péray",
+   "slot": "2026-12-31T17:50+01:00",
+   "hook": "Bubbles in the Rhône? Since 1829.",
+   "classic": true,
+   "style": "New Year's Eve sparkling theme: Saint-Péray tinted pale gold, Cornas faint red on the place shot; 2.6 s low 3D push-in from the south-east looking NW over the Crussol ridge into the appellation (terrain 2.0, zoom 12.5 to 12.75, bearing 300 to 308, pitch 56-58, no globe, labels off), hook and title from frame 0; place shot pulls out flat towards Valence (zoom 11.9 to 10.95) with a Valence marker; layers Place, Bubbles, Terrain, Soil, Rain, Grapes (new Bubbles layer answers the hook: 1829 Faure, 10% sparkling by second fermentation in bottle; Sun and Heat dropped); bubbles shot pitched 40-46 over the village looking SW; 3D slow orbit round the Crussol side (terrain 2.4, bearing 200 to 262, pitch 62-66); soil shot looking east at Crussol with Slope and a shares chart (granite 77%); rain flat zoom out NE to the Romans marker (rerendered once so the label clears the chips), months chart vs Lyon-Bron; grapes shot pitched with Aspect; quiz on a calm flat wide shot (5.1 + 3.0 + 3.0 s); 62.3 s; cover from the 3D orbit; music house seed 41; voice Stefano (ElevenLabs, 2 runs), shared voice_mix.",
+   "music": "house",
+   "voice": "stefano",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=-7380552695483183434",
+   "sources": [
+    "https://www.inao.gouv.fr/produit/saint-peray-mousseux-22315",
+    "https://vins-rhone.com/en/cotes-du-rhone-cru-aoc-saint-peray",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_69029001.pdf"
+   ]
   }
  ]
 }

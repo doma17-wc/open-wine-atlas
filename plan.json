@@ -854,8 +854,9 @@
    "series": "",
    "not_before": "2026-12-31",
    "why": "Rhône study path: the southernmost northern Rhône appellation, white only from Marsanne and Roussanne, still and traditional-method sparkling; New Year's Eve",
-   "status": "planned",
-   "note": "Added 2026-12-25 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Romans 26281001 normals in facts/deep-saint-joseph.json."
+   "status": "posted",
+   "note": "Added 2026-12-25 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Romans 26281001 normals in facts/deep-saint-joseph.json.",
+   "slot": "2026-12-31T17:50+01:00"
   },
   {
    "slug": "deep-vacqueyras",
@@ -906,6 +907,16 @@
    "why": "Burgundy study path: the wine capital of the Côte de Beaune, mostly red Pinot Noir, many premiers crus and no grand cru; the Hospices de Beaune",
    "status": "planned",
    "note": "Added 2026-12-30 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Dijon-Longvic (see facts/deep-clos-de-vougeot.json) or a Beaune station."
+  },
+  {
+   "slug": "deep-mercurey",
+   "place": "Mercurey",
+   "atlas_id": "fr-inao-a203",
+   "series": "",
+   "not_before": "2027-01-06",
+   "why": "Burgundy study path (Côte Chalonnaise): the largest village appellation of the Côte Chalonnaise, mostly red Pinot Noir, many premiers crus",
+   "status": "planned",
+   "note": "Added 2026-12-31 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Mâcon or Dijon-Longvic (see facts/deep-pouilly-fuisse.json, deep-clos-de-vougeot.json)."
   }
  ]
 }
