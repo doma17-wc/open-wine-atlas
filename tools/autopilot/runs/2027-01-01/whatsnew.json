@@ -1,0 +1,6 @@
+{"slides": [
+ {"kind": "cover", "eyebrow": "What's new in the Atlas · 25 Dec to 1 Jan", "title": "What's new in the Atlas", "text": "Two changes this week, live on the site now.", "shots": ["napa-deep.png"]},
+ {"kind": "shots", "eyebrow": "1 · Napa and Sonoma", "title": "Napa and Sonoma, in depth", "text": "A Deep Region: notes for all 36 AVAs, and every vineyard field of California on the map.", "shots": ["napa-deep.png", "napa-map.png"], "caps": ["Oakville, Napa Valley", "Vineyard fields layer"]},
+ {"kind": "shots", "eyebrow": "2 · Search", "title": "Search reads a whole label", "text": "Type the words on a wine label. The atlas finds the place.", "shots": ["label-search.png"], "caps": ["Read from the label: Clos de Vougeot"]},
+ {"kind": "end", "eyebrow": "Open Wine Atlas", "title": "See what's new", "list": ["Napa and Sonoma as a Deep Region", "Every vineyard field of California", "Search by the words on a label"], "url": "openwineatlas.com"}
+]}

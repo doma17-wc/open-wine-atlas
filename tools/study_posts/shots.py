@@ -572,6 +572,24 @@ async def s_verzenay_top(pg, a):
     await _sheet(pg, "fr-champ-51613", 8000)
 
 
+async def s_napa_deep(pg, a):
+    await _sheet(pg, "us-ava-oakville", 10000)
+
+
+async def s_napa_map(pg, a):
+    await _sheet(pg, "us-ava-oakville", 10000)
+    await pg.evaluate("document.querySelector('.sheet')?.classList.remove('open')")
+    await pg.wait_for_timeout(1500)
+    await pg.evaluate(owa.IDLE)
+    await pg.wait_for_timeout(1000)
+
+
+async def s_label_search(pg, a):
+    await pg.locator("#q").click()
+    await pg.locator("#q").type("Vieilles Vignes Clos de Vougeot Grand Cru 2019", delay=30)
+    await pg.wait_for_timeout(3500)
+
+
 SCENES = {
     "margaux-sea": ("Place sheet: Margaux, distance to the sea (open coast, Dec 2026)", None, s_margaux_sea),
     "margaux-eu": ("Place sheet: Margaux, on the EU register since", None, s_margaux_eu),
@@ -606,6 +624,9 @@ SCENES = {
     "deep-grandcru": ("Burgundy Deep: a grand cru sheet, open to all (Romanée-Conti)", None, s_deep_grandcru),
     "deep-preview": ("Burgundy Deep: a free preview sheet (Les Amoureuses, place 1 of 3)", None, s_deep_preview),
     "deep-wall": ("Burgundy Deep: the wall after 3 free places (Cros Parantoux)", "deep3", s_deep_wall),
+    "napa-deep": ("Napa and Sonoma Deep Region: Oakville sheet (Dec 2026)", None, s_napa_deep),
+    "napa-map": ("Napa and Sonoma Deep Region: Oakville on the map with vineyard fields", None, s_napa_map),
+    "label-search": ("Search reads a whole wine label", None, s_label_search),
     "deep-map": ("Burgundy Deep: Vosne-Romanée climats on the map", None, s_deep_map),
     "deep-lesson": ("Burgundy study path: first lesson", None, s_deep_lesson),
     "games": ("Study tab: the six games", "study", s_games),

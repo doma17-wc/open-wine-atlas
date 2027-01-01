@@ -13139,5 +13139,191 @@
   "experiment": "",
   "metricool uuid": "",
   "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "granite page, faded copper ribbon map of reel A on the right, text left with copper rule, runs/2027-01-01/stories.py",
+  "title": "Rhône reel teaser: Five Syrah names. Only one allows no white grapes. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Côte-Rôtie",
+   "Hermitage",
+   "Crozes-Hermitage",
+   "Saint-Joseph",
+   "Cornas"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "7468989725047148283",
+  "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Champagne; New Year tie-in",
+  "title": "Champagne quiz: Last night's bubbles. Get all 4?",
+  "hook": "Last night's bubbles. Get all 4?",
+  "places": [
+   "Champagne"
+  ],
+  "question keys": [
+   "sparkling-sweet-fortified-traditional#q1",
+   "sparkling-sweet-fortified-traditional#q4",
+   "sparkling-sweet-fortified-traditional#q5",
+   "sparkling-sweet-fortified-traditional#q9"
+  ],
+  "experiment": "",
+  "metricool uuid": "3012177334157723104",
+  "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LAYOUT: granite brown-grey recoloured dark map, the whole northern Rhône as a tall copper ribbon on the right, text column on the left with a copper vertical rule, Cornas ice blue, chips with leader lines, Rhône in italic blue; runs/2027-01-01/reel_a.py; hook 5.01, Côte-Rôtie 3.56, Hermitage+Crozes 5.92, Saint-Joseph 3.15, Cornas 5.47, member 3.4 s; preset house seed 140, music: house, 26.9 s",
+  "title": "Five Syrah names. Only one allows no white grapes. (Côte-Rôtie up to 20% Viognier, Hermitage and Crozes-Hermitage up to 15% Marsanne and Roussanne, Saint-Joseph up to 10%, Cornas 100% Syrah: study.json rhone-south northern Rhône; details-fr.json grapes and areas Côte-Rôtie 505.2, Hermitage 145.5, Crozes-Hermitage 4,226.4, Saint-Joseph 3,436.9, Cornas 541.6 ha)",
+  "hook": "Five Syrah names. Only one allows no white grapes.",
+  "places": [
+   "Côte Rôtie",
+   "Hermitage",
+   "Crozes-Hermitage",
+   "Saint-Joseph",
+   "Cornas"
+  ],
+  "question keys": [],
+  "experiment": "EXPERIMENT: one grape rule across a whole appellation chain (60 km tall map, text beside the map instead of above)",
+  "metricool uuid": "-6291272896371864012",
+  "voice": "stefano"
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW COLOUR: olive-black recoloured dark map in the top 60%, Pomerol gold, Lalande-de-Pomerol coral, brand label centred with gold and coral rules, Barbanne in italic light blue on the stream, text centred at the bottom; runs/2027-01-01/reel_b.py; hook 4.83, neighbours 5.87, Pomerol 8.25, Lalande 9.18, answer 7.09, member 3.3 s; preset pulse seed 143, music: pulse, 38.9 s",
+  "title": "Bigger than Pomerol. Still not Pomerol. Why? (Pomerol 963.9 ha, red only, Merlot-led, no official classification; Lalande-de-Pomerol 1,386.6 ha in Lalande-de-Pomerol and Néac; Barbanne stream between: study.json bordeaux-right-bank; areas details-fr.json)",
+  "hook": "Bigger than Pomerol. Still not Pomerol. Why?",
+  "places": [
+   "Pomerol",
+   "Lalande-de-Pomerol"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-130922128029167958",
+  "voice": "stefano"
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-687825215906364407",
+  "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "15:05",
+  "type": "post",
+  "format": "whats-new",
+  "style": "render.py feature, 4 slides (cover, Napa and Sonoma Deep Region with two phones, label search, end); new shots.py scenes napa-deep, napa-map, label-search",
+  "title": "What's new in the Atlas, 25 Dec to 1 Jan: Napa and Sonoma as a Deep Region with notes for 36 AVAs and California vineyard fields (#96), search reads a whole label (28 Dec). Geological map left out: its tiles come from outside servers and could not be captured here",
+  "hook": "What's new in the Atlas",
+  "places": [
+   "Oakville",
+   "Clos de Vougeot"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-8411056243548928494",
+  "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: how Provence keeps rosé pale (answer C, short skin contact, shown on the 20:20 story), with the Pouilly-Loché and Pouilly-Vinzelles answer (D, 2024) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "rhone-south-provence#q9"
+  ],
+  "experiment": "",
+  "metricool uuid": "3007442476086283745",
+  "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "olive page, gold rounded frame, shots.py compare (crop y 660 to 1660)",
+  "title": "Inside the Atlas story: 'Two crus. Drawn at the same scale.' (compare, Romanée-Conti vs La Tâche)",
+  "hook": "",
+  "places": [
+   "Romanée-Conti",
+   "La Tâche"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-5136665355936512857",
+  "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: which grape may be sold as Muscat in Alsace (answer B, Muscat Ottonel, still to show), with the Provence answer (C) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "north-france-alsace#q13"
+  ],
+  "experiment": "",
+  "metricool uuid": "6634297905263558917",
+  "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 485 confirmed (482 on 31 Dec, +3). Followers 9,254 on 2026-12-30 (latest day in Metricool; target 120 a day).",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Muscat Ottonel answer (B) still to show. Data 25 to 31 Dec (reels): Trial La Grande Rue why plus story 14,031 (skip 41.3%, watch 11.8 s), Tuscany only one 10,979 (50.7%, 11.7 s, best map reel A), Three Nebbiolo 7,319, Saint-Joseph deep dive 5,515, Haut-Médoc why 5,026, Vouvray vs Montlouis 4,779, Four Burgundy villages 3,630, Saumur-Champigny deep dive 3,514, Pommard vs Volnay 3,065, Rhône sweet 2,821; first day of 31 Dec: first growths 1,653 (63.5%), Corton legend 591 (59.1%, weak, second single-legend map reel in a row that did not take off: keep legends for the trial flights). Quizzes 957 to 3,036, declining (Napa 957, Sherry 993). pronounce.json: added Barbanne, Néac. shots.py: scenes napa-deep, napa-map, label-search. Questions left in famous paths: almost none (Alsace 2 minus today, Loire centre 1, Veneto 1, Mosel 1, Napa 1); sparkling traditional 8 left, Provence 8, Bordeaux south-west 15. Burgundy this week: Mon (A), Tue (B), Thu (B). Share prompt today: Send this to your study group (tomorrow: Save this for your exam). Size games this week: none. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
  }
 ]
