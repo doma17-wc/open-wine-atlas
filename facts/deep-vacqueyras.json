@@ -1,0 +1,265 @@
+{
+ "slug": "deep-vacqueyras",
+ "place": "Vacqueyras",
+ "atlas_id": "fr-inao-a288",
+ "made": "2027-01-01",
+ "hook": {
+  "text": "Why the “valley of stones”?",
+  "basis": "INAO: the name comes from Vallis Quadreria, 'Vallée de Pierres'; the vineyard lies on the alluvial Garrigues terrace of the Ouvèze with rolled pebbles (galets roulés) in red clay",
+  "source": "INAO cahier des charges (PNO 2020) X.1.b",
+  "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+ },
+ "station": {
+  "name": "Orange",
+  "id": "84087001",
+  "height_m": 57,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf",
+  "note": "Monthly values reused from facts/deep-chateauneuf.json (official fiche read 2026-11-01); the shell could not reach data.gouv.fr today. No sunshine at Orange, so no Sun layer."
+ },
+ "comparison_station": {
+  "name": "Paris-Montsouris",
+  "id": "75114001",
+  "height_m": 75,
+  "service": "Météo-France",
+  "period": "1991-2020",
+  "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf"
+ },
+ "monthly": {
+  "orange_precip_mm": [
+   54.8,
+   36.6,
+   44.5,
+   63,
+   60.1,
+   37.4,
+   38.4,
+   40.2,
+   105.3,
+   94.5,
+   96.6,
+   48.2
+  ],
+  "paris_precip_mm": [
+   47.6,
+   41.8,
+   45.2,
+   45.8,
+   69,
+   51.3,
+   59.4,
+   58,
+   44.7,
+   55.2,
+   54.3,
+   62
+  ],
+  "orange_tmean": [
+   6.2,
+   7.2,
+   10.8,
+   13.6,
+   17.7,
+   21.9,
+   24.5,
+   24.2,
+   19.7,
+   15.4,
+   10.1,
+   6.7
+  ],
+  "orange_gust16_days_year": 125.7
+ },
+ "derived": {
+  "rain_year": 719.6,
+  "son_rain": 296.4,
+  "son_share_pct": 41.2,
+  "paris_year": 634.3,
+  "aproct_tmean": 19.57,
+  "km_orange_to_centre": 8.9,
+  "alt_ratio_gigondas": 2.52
+ },
+ "derived_code": "work/deep-vacqueyras/derive.py",
+ "facts": [
+  {
+   "claim": "1,421 ha in production in 2025",
+   "value": 1421,
+   "unit": "ha",
+   "source": "Inter Rhône key figures",
+   "url": "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-vacqueyras"
+  },
+  {
+   "claim": "Communes: Vacqueyras and Sarrians (Vaucluse)",
+   "source": "INAO cahier IV.1; Inter Rhône; Open Wine Atlas details",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Recognised as AOC Vacqueyras in 1990, in the family of the Crus des Côtes du Rhône; Côtes du Rhône Villages with the village name from 1967",
+   "value": [
+    1990,
+    1967
+   ],
+   "source": "INAO cahier I and X; Inter Rhône",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Name from Latin Vallis Quadreria, 'Vallée de Pierres' (valley of stones)",
+   "source": "INAO cahier X.1.b (Inter Rhône spells it Vallea Quadreia)",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Vineyard on the wide terraces of the Ouvèze; alluvial Garrigues terrace with poor clay-limestone soils, red clay matrix and rolled pebbles",
+   "source": "INAO cahier X.1",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Vacqueyras on the flank of the Dentelles de Montmirail, a limestone massif",
+   "source": "INAO cahier X.1",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Vineyards between 60 m and 160 m",
+   "value": [
+    60,
+    160
+   ],
+   "unit": "m",
+   "source": "INAO cahier X.1",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Terrain inside the outline 34 to 260 m, mean 98 m",
+   "value": [
+    34,
+    98,
+    260
+   ],
+   "unit": "m",
+   "source": "Open Wine Atlas details-fr.json terrain e fr-inao-a288"
+  },
+  {
+   "claim": "Gigondas mean terrain 247 m",
+   "value": 247,
+   "unit": "m",
+   "source": "Open Wine Atlas details-fr.json terrain e fr-inao-a281"
+  },
+  {
+   "claim": "Bedrock under the area: mixed sedimentary rocks 57%, unconsolidated sediments 43%",
+   "value": [
+    57,
+    43
+   ],
+   "unit": "%",
+   "source": "Open Wine Atlas details-fr.json bedrock fr-inao-a288"
+  },
+  {
+   "claim": "Orange (57 m), 8.9 km west of the outline centre: 720 mm a year, 1991-2020",
+   "value": 719.6,
+   "unit": "mm",
+   "source": "Météo-France fiche 84087001; distance derived",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf"
+  },
+  {
+   "claim": "41% of the rain falls September to November at Orange (derived: 296.4 of 719.6 mm)",
+   "value": 41.2,
+   "unit": "%",
+   "source": "derived"
+  },
+  {
+   "claim": "Paris-Montsouris 634 mm a year, 1991-2020",
+   "value": 634.3,
+   "unit": "mm",
+   "source": "Météo-France fiche 75114001",
+   "url": "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf"
+  },
+  {
+   "claim": "Mistral blows on more than 100 days a year",
+   "value": 100,
+   "unit": "days",
+   "source": "INAO cahier X.1",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Orange: 126 days a year with gusts of 16 m/s or more (125.7), 1991-2020",
+   "value": 125.7,
+   "unit": "days",
+   "source": "Météo-France fiche 84087001",
+   "url": "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf"
+  },
+  {
+   "claim": "Red: Grenache N at least 50%; Mourvèdre and Syrah together at least 20%; accessory varieties at most 10%",
+   "value": [
+    50,
+    20,
+    10
+   ],
+   "unit": "%",
+   "source": "INAO cahier V",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Red, white and rosé allowed; white from Bourboulenc, Clairette, Grenache blanc, Marsanne, Roussanne, Viognier",
+   "source": "INAO cahier III and V",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "2009: reds 95%, rosés 2%, whites 3% of production",
+   "value": [
+    95,
+    2,
+    3
+   ],
+   "unit": "%",
+   "source": "INAO cahier X (figures for 2009)",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "claim": "Reds need 12.5% natural alcohol at least",
+   "value": 12.5,
+   "unit": "%",
+   "source": "INAO cahier VII",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What does the old name Vallis Quadreria mean?",
+   "options": [
+    "Valley of stones",
+    "Valley of vines",
+    "Valley of wind"
+   ],
+   "answer": "A, valley of stones",
+   "source": "INAO cahier X.1.b",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "q": "How much Grenache must a red Vacqueyras contain?",
+   "options": [
+    "At least 30%",
+    "At least 50%",
+    "At least 70%"
+   ],
+   "answer": "B, at least 50%",
+   "source": "INAO cahier V",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  },
+  {
+   "q": "Which limestone massif rises next to it?",
+   "options": [
+    "Dentelles de Montmirail",
+    "Alpilles",
+    "Massif Central"
+   ],
+   "answer": "A, the Dentelles de Montmirail",
+   "source": "INAO cahier X.1",
+   "url": "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf"
+  }
+ ],
+ "dropped": [
+  "Exact AOC decree day (INAO gives 9 August and 15 August 1990 in different sections): only the year 1990 is used",
+  "Colour split for 2025: not published; the 2009 split is labelled as 2009",
+  "Atlas 'registered 1973-09-18' not used (does not match the 1990 AOC)"
+ ]
+}

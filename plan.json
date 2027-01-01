@@ -865,8 +865,9 @@
    "series": "",
    "not_before": "2027-01-01",
    "why": "Rhône study path: southern Rhône cru below the Dentelles de Montmirail, next to Gigondas; red, white and rosé",
-   "status": "planned",
-   "note": "Added 2026-12-26 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Carpentras or Orange."
+   "status": "posted",
+   "note": "Added 2026-12-26 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Carpentras or Orange.",
+   "slot": "2027-01-01T17:50+01:00"
   },
   {
    "slug": "deep-moulin-a-vent",
@@ -917,6 +918,16 @@
    "why": "Burgundy study path (Côte Chalonnaise): the largest village appellation of the Côte Chalonnaise, mostly red Pinot Noir, many premiers crus",
    "status": "planned",
    "note": "Added 2026-12-31 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Mâcon or Dijon-Longvic (see facts/deep-pouilly-fuisse.json, deep-clos-de-vougeot.json)."
+  },
+  {
+   "slug": "deep-lirac",
+   "place": "Lirac",
+   "atlas_id": "fr-inao-a283",
+   "series": "",
+   "not_before": "2027-01-07",
+   "why": "Rhône study path: the west-bank cru next to Tavel that makes red, white and rosé; galets roulés and sandy soils across the Rhône from Châteauneuf-du-Pape",
+   "status": "planned",
+   "note": "Added 2027-01-01 to keep 6+ planned and 5+ classics. Slot 17:50. Check rules in the INAO cahier des charges; Météo-France 1991-2020 normals for Orange or Nîmes (see facts/deep-tavel.json, deep-chateauneuf.json)."
   }
  ]
 }

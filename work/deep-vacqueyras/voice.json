@@ -1,0 +1,179 @@
+{
+ "voice": "stefano",
+ "engine": "ElevenLabs (voice_tts.py)",
+ "characters": 610,
+ "runs": 2,
+ "note": "Run 1 discarded: lines 1, 3 and 5 were too long for their cards and the outro window was too short; quiz cards moved 1 s earlier (overlay not yet rendered), lines shortened. Latin name Vallis Quadreria kept on screen only (no confirmed native sound).",
+ "lines": [
+  {
+   "text": "Why the valley of stones?",
+   "start": 0.15,
+   "end": 1.72,
+   "segment": [
+    0,
+    3.75
+   ]
+  },
+  {
+   "text": "Vacqueyras: a Rhône cru since 1990.",
+   "start": 3.9,
+   "end": 7.23,
+   "segment": [
+    3.75,
+    8.8
+   ]
+  },
+  {
+   "text": "Its old Latin name means the valley of stones. Rolled pebbles lie in red clay, on the terraces of the Ouvèze.",
+   "start": 8.95,
+   "end": 15.88,
+   "segment": [
+    8.8,
+    18.65
+   ]
+  },
+  {
+   "text": "The vines grow between 60 and 160 metres. Gigondas, next door, sits much higher.",
+   "start": 18.8,
+   "end": 25.59,
+   "segment": [
+    18.65,
+    26.95
+   ]
+  },
+  {
+   "text": "The Mistral blows on more than 100 days a year.",
+   "start": 27.1,
+   "end": 30.01,
+   "segment": [
+    26.95,
+    32.4
+   ]
+  },
+  {
+   "text": "The nearest station gets 720 millimetres a year, 41 percent of it in autumn.",
+   "start": 32.55,
+   "end": 38.08,
+   "segment": [
+    32.4,
+    39.9
+   ]
+  },
+  {
+   "text": "A red Vacqueyras is at least half Grenache, with Syrah and Mourvèdre. In 2009, 95 percent of the wine was red.",
+   "start": 40.05,
+   "end": 48.01,
+   "segment": [
+    39.9,
+    49.6
+   ]
+  },
+  {
+   "text": "Test yourself. Three questions. Answers in the first comment.",
+   "start": 49.75,
+   "end": 53.68,
+   "segment": [
+    49.6,
+    60.1
+   ]
+  },
+  {
+   "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+   "start": 60.35,
+   "end": 64.7,
+   "segment": [
+    60.2,
+    65.3
+   ]
+  }
+ ],
+ "spoken": {
+  "voice": "Stefano",
+  "lines": [
+   {
+    "i": 0,
+    "dur": 1.57,
+    "text": "Why the valley of stones?",
+    "said": "Why the valley of stones?",
+    "names": [],
+    "heard": "why the valley of stones"
+   },
+   {
+    "i": 1,
+    "dur": 3.33,
+    "text": "Vacqueyras: a Rhône cru since 1990.",
+    "said": "/vakeʁas/: a /ʁon kʁy/ since 1990.",
+    "names": [
+     "Vacqueyras",
+     "Rhône cru"
+    ],
+    "heard": "vaquelas aron crew since nineteen ninety"
+   },
+   {
+    "i": 2,
+    "dur": 6.93,
+    "text": "Its old Latin name means the valley of stones. Rolled pebbles lie in red clay, on the terraces of the Ouvèze.",
+    "said": "Its old Latin name means the valley of stones. Rolled pebbles lie in red clay, on the terraces of the /uvɛz/.",
+    "names": [
+     "Ouvèze"
+    ],
+    "heard": "its old latin name means the valley of stones rolled pebbles lie in red clay on the terraces of the uvez"
+   },
+   {
+    "i": 3,
+    "dur": 6.79,
+    "text": "The vines grow between 60 and 160 metres. Gigondas, next door, sits much higher.",
+    "said": "The vines grow between 60 and 160 metres. /ʒiɡɔ̃das/, next door, sits much higher.",
+    "names": [
+     "Gigondas"
+    ],
+    "heard": "the vines grow between sixty and one hundred and sixty meters gigondas next door sits much higher"
+   },
+   {
+    "i": 4,
+    "dur": 2.91,
+    "text": "The Mistral blows on more than 100 days a year.",
+    "said": "The /mistʁal/ blows on more than 100 days a year.",
+    "names": [
+     "Mistral"
+    ],
+    "heard": "the mistral blows on more than 100 days a year"
+   },
+   {
+    "i": 5,
+    "dur": 5.53,
+    "text": "The nearest station gets 720 millimetres a year, 41 percent of it in autumn.",
+    "said": "The nearest station gets 720 millimetres a year, 41 percent of it in autumn.",
+    "names": [],
+    "heard": "the nearest station gets 720mm a year 41 of it in autumn"
+   },
+   {
+    "i": 6,
+    "dur": 7.96,
+    "text": "A red Vacqueyras is at least half Grenache, with Syrah and Mourvèdre. In 2009, 95 percent of the wine was red.",
+    "said": "A red /vakeʁas/ is at least half Grenache, with Syrah and /muʁvɛdʁ/. In 2009, 95 percent of the wine was red.",
+    "names": [
+     "Vacqueyras",
+     "Mourvèdre"
+    ],
+    "heard": "a red vaquirasse is at least half grenache with syrah and mourvebre in 2009 95 of the wine was red"
+   },
+   {
+    "i": 7,
+    "dur": 3.93,
+    "text": "Test yourself. Three questions. Answers in the first comment.",
+    "said": "Test yourself. Three questions. Answers in the first comment.",
+    "names": [],
+    "heard": "test yourself three questions answers in the first comment"
+   },
+   {
+    "i": 8,
+    "dur": 4.35,
+    "text": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+    "said": "Study it at open wine atlas dot com. Follow for the next deep dive.",
+    "names": [],
+    "heard": "study it at openwineatlascom follow for the next deep dive"
+   }
+  ]
+ }
+}

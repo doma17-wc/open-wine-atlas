@@ -1242,6 +1242,23 @@
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_26281001.pdf",
     "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_69029001.pdf"
    ]
+  },
+  {
+   "slug": "deep-vacqueyras",
+   "place": "Vacqueyras",
+   "slot": "2027-01-01T17:50+01:00",
+   "hook": "Why the “valley of stones”?",
+   "classic": true,
+   "style": "Name as the subject with a neighbour comparison: Vacqueyras tinted sand gold, Gigondas faint red on the place, 3D and wind shots; 3.0 s flat top-down pull-back with a slow 8 degree turn over the whole appellation (zoom 11.95 to 11.8, no globe, labels off), hook and title from frame 0; place shot pulls out flat towards Gigondas and the Orange marker; layers Place, Name, Terrain, Wind, Rain, Grapes (new Name layer answers the hook: Vallis Quadreria, valley of stones; galets on the Garrigues terrace of the Ouvèze; Sun and Heat dropped, Wind added, Soil folded into Name); name shot pitched 40-46 turning NNE; 3D push looking east at the Dentelles de Montmirail (terrain 2.4, pitch 62-65, bearing 62 to 84) with a Dentelles marker; terrain card with a compare chart Vacqueyras 98 m vs Gigondas 247 m; wind shot pitched with Slope; rain flat zoom out west to the Orange marker, months chart vs Paris-Montsouris; grapes shot pitched looking SSW with Aspect, two cards (Grenache 50% rule, 95% red shares chart); quiz on a calm flat wide shot (4.1 + 3.0 + 3.0 s); 65.3 s; cover from the 3D shot; music pulse seed 42; voice Stefano (ElevenLabs, 2 runs), shared voice_mix.",
+   "music": "pulse",
+   "voice": "stefano",
+   "planner_url": "https://app.metricool.com/planner/calendar?blogId=7132077&openWithPostUuid=9039020962047675418",
+   "sources": [
+    "https://extranet.inao.gouv.fr/fichier/CDCVacqueyrasPNO2020.pdf",
+    "https://www.vins-rhone.com/en/cotes-du-rhone-cru-aoc-vacqueyras",
+    "https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_84087001.pdf",
+    "https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_75114001.pdf"
+   ]
   }
  ]
 }
