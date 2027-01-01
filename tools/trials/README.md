@@ -12,8 +12,8 @@ Since 29 Dec 2026 Stefano wants 5 Trial Reels a day ("puoi veramente fare i vide
 - DIR needs l0.wav, l1.wav ... from ../autopilot/voice_tts.py first. Times in the spec can be beats: "b1" (line 1 starts), "e1" (line 1 ends), "end".
 - Worked example: specs/la-romanee.json with la-romanee.lines.json. All fields are explained at the top of flyover.py.
 - `tiles` is the file that holds the outlines: fr-dijon (Côte d'Or, Chablis), fr-macon (Mâconnais, Beaujolais, Côte Chalonnaise), fr-bordeaux, fr-avignon and fr-valence (Rhône), fr-colmar, fr-tours, fr-angers, de-rlp, us-ava ... `overview` for a whole region. If an id is not in the file, flyover.py stops and says so.
-- `km` 3 for one vineyard, 6 to 8 for a village, 12 and more for a region (raise `lift` and the camera distance with it). Styles: ink, dawn, wine, snow, moss. `paths` draws a line that grows over the ground (worked example: specs/rooster-border.json). `water` paints a river, `scrim` darkens the picture behind the text (0.35 to 0.55), `fog` 45000 for a whole region.
+- `km` 3 for one vineyard, 6 to 8 for a village, 12 and more for a region (raise `lift` and the camera distance with it). Styles: ink, dawn, wine, snow, moss, lava, lake. `glow` is a low sun or its path on water, `steep` lights only terrace walls (worked example for both: specs/lavaux-three-suns.json). `paths` draws a line that grows over the ground (worked example: specs/rooster-border.json). `water` paints a river, `scrim` darkens the picture behind the text (0.35 to 0.55), `fog` 45000 for a whole region.
 - The foot line "for adults 18+" stays on every frame.
-- One foreground command must end within 10 minutes: render one reel per command.
+- One foreground command must end within 10 minutes: render one reel per command. A film with the camera near the horizon is slower: `--part 1/2`, then `--part 2/2` in a second command.
 
 `log.json` has one object per reel, with what was tested and, later, its numbers.

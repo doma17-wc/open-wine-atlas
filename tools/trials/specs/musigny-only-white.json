@@ -1,0 +1,142 @@
+{
+ "name": "musigny-only-white",
+ "tiles": "fr-dijon",
+ "center": [
+  4.9575,
+  47.19
+ ],
+ "km": 9.6,
+ "exag": 1.8,
+ "style": "ink",
+ "music": [
+  "house",
+  112
+ ],
+ "gap": 0.2,
+ "tail": 0.7,
+ "fog": 30000,
+ "scrim": 0.25,
+ "cam": [
+  [
+   0,
+   4.9585,
+   47.1935,
+   12800,
+   338,
+   46
+  ],
+  [
+   "e0",
+   4.957,
+   47.187,
+   8600,
+   322,
+   48
+  ],
+  [
+   "b1+.6",
+   4.9545,
+   47.1755,
+   3000,
+   300,
+   52
+  ],
+  [
+   "b2+.4",
+   4.954,
+   47.1772,
+   1750,
+   288,
+   52
+  ],
+  [
+   "b3",
+   4.954,
+   47.1775,
+   1900,
+   306,
+   55
+  ],
+  [
+   "end",
+   4.9545,
+   47.177,
+   2700,
+   330,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#5d3038",
+   "a": 0.45
+  },
+  {
+   "rank": "grand_cru",
+   "color": "#d0485f",
+   "a": 0.85
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a162",
+   "color": "#e79aa6",
+   "in": "b1",
+   "out": "b2+.1",
+   "lift": 16,
+   "a": 0.7
+  },
+  {
+   "id": "fr-inao-a211",
+   "color": "#fbf1cf",
+   "in": "b2",
+   "lift": 34,
+   "a": 0.95
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-inao-a162",
+   "text": "Clos de Vougeot",
+   "in": "b1+.15",
+   "out": "b2+.1",
+   "size": 54,
+   "up": 90
+  },
+  {
+   "id": "fr-inao-a211",
+   "text": "Musigny",
+   "in": "b2+.3",
+   "size": 74,
+   "up": 150,
+   "color": "#f0cd80"
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-.1",
+   "kick": "Côte de Nuits, Burgundy",
+   "title": "24 grands crus. Only one may also make *white.*"
+  },
+  {
+   "in": "b1+.05",
+   "out": "b2-.1",
+   "kick": "A hint",
+   "title": "Just *above* this wall"
+  },
+  {
+   "in": "b2+.05",
+   "out": "b3-.1",
+   "kick": "The only one of the 24",
+   "title": "*Musigny*",
+   "sub": "10.9 hectares. About 0.6 of them are Chardonnay."
+  },
+  {
+   "in": "b3+.05",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "*Red* or *white* first?"
+  }
+ ]
+}

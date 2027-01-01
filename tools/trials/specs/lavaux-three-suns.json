@@ -1,0 +1,168 @@
+{
+ "name": "lavaux-three-suns",
+ "tiles": "overview",
+ "center": [
+  6.757,
+  46.486
+ ],
+ "km": 6,
+ "dem": 15,
+ "exag": 1.25,
+ "style": "lake",
+ "music": [
+  "house",
+  143
+ ],
+ "gap": 0.25,
+ "tail": 0.8,
+ "fog": 26000,
+ "far": 60000,
+ "scrim": 0.3,
+ "foot": "openwineatlas.com · orange: steeper than 38° · for adults 18+",
+ "water": [
+  {
+   "at": [
+    6.735,
+    46.475
+   ],
+   "tol": 1.5,
+   "color": "#3f7d98"
+  }
+ ],
+ "cam": [
+  [
+   0,
+   6.757,
+   46.4878,
+   3300,
+   322,
+   62
+  ],
+  [
+   "b1+.1",
+   6.749,
+   46.4835,
+   2700,
+   290,
+   77.5
+  ],
+  [
+   "b2",
+   6.748,
+   46.4828,
+   2600,
+   287,
+   78
+  ],
+  [
+   "b2+1.6",
+   6.748,
+   46.4826,
+   2500,
+   284,
+   78
+  ],
+  [
+   "b3-.5",
+   6.749,
+   46.483,
+   2500,
+   285,
+   77.5
+  ],
+  [
+   "b3+1.5",
+   6.7565,
+   46.4885,
+   1700,
+   332,
+   58
+  ],
+  [
+   "end",
+   6.757,
+   46.488,
+   2700,
+   372,
+   64
+  ]
+ ],
+ "hl": [
+  {
+   "id": "ch-reg-vd-lavaux",
+   "color": "#ff9a3c",
+   "in": "b3+.2",
+   "lift": 0,
+   "a": 0.9,
+   "steep": 38
+  }
+ ],
+ "glow": [
+  {
+   "at": [
+    6.156,
+    46.608
+   ],
+   "z": 4200,
+   "in": "b1-.3",
+   "out": "b3-.2",
+   "size": 330,
+   "color": "#ffdf9a"
+  },
+  {
+   "at": [
+    6.7613,
+    46.4812
+   ],
+   "z": -70,
+   "in": "b2-.2",
+   "out": "b3-.1",
+   "size": 95,
+   "streak": 1,
+   "color": "#ffe2a0",
+   "a": 1.1
+  }
+ ],
+ "labels": [
+  {
+   "id": "ch-reg-vd-calamin",
+   "text": "Lavaux",
+   "in": 0,
+   "out": "b1-.2",
+   "size": 70,
+   "up": 120
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-.1",
+   "kick": "Lake Geneva, Switzerland",
+   "title": "These vines have *three suns.* How?"
+  },
+  {
+   "in": "b1+.05",
+   "out": "b2-.1",
+   "kick": "Sun one",
+   "title": "The *sky*"
+  },
+  {
+   "in": "b2+.05",
+   "out": "b3-.1",
+   "kick": "Sun two",
+   "title": "The *lake*"
+  },
+  {
+   "in": "b3+.05",
+   "out": "b4-.1",
+   "kick": "Sun three",
+   "title": "The *stone walls*",
+   "sub": "At least 400 kilometres. They give the heat back."
+  },
+  {
+   "in": "b4+.05",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "*Follow* for more maps from above"
+  }
+ ]
+}

@@ -12,8 +12,16 @@
   "test": "first 3D flight, hook as a search",
   "voice": "enceladus",
   "uuid": "593667956567328218",
-  "results": null,
-  "early": "2026-12-31 03:22: 1,494 views, skip rate 52.2%, watch 6.9 s of 13.2 s, 8 saves, 1 share, about 39 hours (not yet 48 hours)"
+  "results": {
+   "views": 1511,
+   "skip_rate": 52.2,
+   "watch_s": 6.931,
+   "watch_share": 0.53,
+   "saves": 8,
+   "shares": 1,
+   "shares_per_1000": 0.7,
+   "read": "2027-01-01 03:22, about 62 hours"
+  }
  },
  {
   "date": "2026-12-30",
@@ -29,7 +37,7 @@
   "voice": "stefano",
   "uuid": "7262381681617682920",
   "results": null,
-  "early": "2026-12-31 03:22: 1,708 views, skip 52.7%, watch 5.7 s of 9 s, 4 saves, 0 shares, about 20 hours (not yet 48 hours)"
+  "early": "2027-01-01 03:22: 1,823 views, skip 52.8%, watch 6.8 s of 8.97 s, 5 saves, 0 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-30",
@@ -45,7 +53,7 @@
   "voice": "stefano",
   "uuid": "-6403868044770131072",
   "results": null,
-  "early": "2026-12-31 03:22: 9,104 views, skip 42.5%, watch 11.2 s of 15.8 s, 17 saves, 5 shares, about 16 hours. Check for winner from 1 Jan 11:10 (not yet 48 hours)"
+  "early": "2027-01-01 03:22: 14,031 views, skip 41.3%, watch 11.8 s of 15.8 s, 41 saves, 11 shares (not yet 48 hours). Above 5,000 views: WINNER CANDIDATE, 48 hours are full on 1 Jan 11:10, decide in the run of 2 Jan for 19:20"
  },
  {
   "date": "2026-12-30",
@@ -61,7 +69,7 @@
   "voice": "stefano",
   "uuid": "7510764400391046545",
   "results": null,
-  "early": "2026-12-31 03:22: 1,322 views, skip 54.6%, watch 5.9 s of 14.6 s, 4 saves, 0 shares, about 14 hours (not yet 48 hours)"
+  "early": "2027-01-01 03:22: 1,415 views, skip 54.5%, watch 6.0 s of 14.6 s, 4 saves, 0 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-30",
@@ -77,7 +85,7 @@
   "voice": "stefano",
   "uuid": "-6582563978644272955",
   "results": null,
-  "early": "2026-12-31 03:22: 104 views, skip 62.2%, watch 5.6 s of 15.7 s, 1 save, 0 shares, about 11 hours (not yet 48 hours)"
+  "early": "2027-01-01 03:22: 743 views, skip 54.2%, watch 6.9 s of 15.7 s, 3 saves, 9 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-30",
@@ -93,7 +101,7 @@
   "voice": "stefano",
   "uuid": "5531282368859555218",
   "results": null,
-  "early": "2026-12-31 03:22: 1,275 views, skip 47.7%, watch 6.4 s of 14.7 s, 2 saves, 3 shares, about 6 hours (not yet 48 hours)"
+  "early": "2027-01-01 03:22: 1,734 views, skip 48.3%, watch 6.3 s of 14.7 s, 7 saves, 4 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -108,7 +116,8 @@
   "test": "VARIATION hook: a surprising number plus a which question",
   "voice": "stefano",
   "uuid": "-3551831106641313448",
-  "results": null
+  "results": null,
+  "early": "2027-01-01 03:22: 1,448 views, skip 48.1%, watch 7.9 s of 15.1 s, 6 saves, 1 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -123,7 +132,8 @@
   "test": "BEST RECIPE (La Grande Rue: why, story, wine, pulse, 11:10) with a new place",
   "voice": "stefano",
   "uuid": "-4959753751949784962",
-  "results": null
+  "results": null,
+  "early": "2027-01-01 03:22: 1,504 views, skip 53.8%, watch 6.7 s of 14.6 s, 4 saves, 1 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -138,7 +148,8 @@
   "test": "VARIATION length: under 10 s with a how hook, names on the first frame",
   "voice": "stefano",
   "uuid": "-4062156558372288143",
-  "results": null
+  "results": null,
+  "early": "2027-01-01 03:22: 178 views, skip 50.0%, watch 5.3 s of 9.7 s, 0 saves, 0 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -153,7 +164,8 @@
   "test": "BOLD: a legend as a race of two lines over 50 km (new: paths)",
   "voice": "stefano",
   "uuid": "-6158750387187662146",
-  "results": null
+  "results": null,
+  "early": "2027-01-01 03:22: 219 views, skip 64.1%, watch 3.6 s of 15.7 s, 1 saves, 0 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -168,6 +180,82 @@
   "test": "BEST RECIPE (why, story) outside Burgundy, another slot and look",
   "voice": "stefano",
   "uuid": "-5737698047421886716",
+  "results": null,
+  "early": "2027-01-01 03:22: 260 views, skip 50.0%, watch 6.6 s of 15.5 s, 0 saves, 0 shares (not yet 48 hours)"
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "07:40",
+  "name": "musigny-only-white",
+  "hook": "24 grands crus. Only one may also make white. Which?",
+  "region": "Burgundy",
+  "format": "flight-only-one",
+  "style": "ink",
+  "music": "house 112",
+  "secs": 13.2,
+  "test": "VARIATION hook: the 'only one' hook of the best map reels (Tuscany 10,979, Nebbiolo 7,319) as a 3D flight",
+  "voice": "stefano",
+  "uuid": "-5146767040558512984",
+  "results": null
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "11:10",
+  "name": "clos-saint-jacques",
+  "hook": "Nine grands crus in this village. Why not this one?",
+  "region": "Burgundy",
+  "format": "flight-story",
+  "style": "wine",
+  "music": "pulse 84",
+  "secs": 13.5,
+  "test": "BEST RECIPE (La Grande Rue: why, story, wine, pulse, 11:10) with a new place, now with a number in the hook",
+  "voice": "stefano",
+  "uuid": "-5994867595603591097",
+  "results": null
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "13:40",
+  "name": "champagne-seventeen",
+  "hook": "Last night's Champagne. Where did it grow?",
+  "region": "Champagne",
+  "format": "flight-region",
+  "style": "snow, village mosaic",
+  "music": "lofi 61",
+  "secs": 13.7,
+  "test": "VARIATION hook: tied to the day (1 January), a whole region of villages",
+  "voice": "stefano",
+  "uuid": "1417136497689772388",
+  "results": null
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "16:30",
+  "name": "etna-volcano",
+  "hook": "Why plant vines on a live volcano?",
+  "region": "Sicily",
+  "format": "flight-story",
+  "style": "lava (new), glow, 1,000 m line",
+  "music": "pulse 129",
+  "secs": 15.2,
+  "test": "BEST RECIPE (why, story) outside Burgundy; also tests if 16:30 is a weak slot",
+  "voice": "stefano",
+  "uuid": "9003026896052240745",
+  "results": null
+ },
+ {
+  "date": "2027-01-01",
+  "slot": "21:10",
+  "name": "lavaux-three-suns",
+  "hook": "These vines have three suns. How?",
+  "region": "Switzerland",
+  "format": "flight-riddle",
+  "style": "lake (new), sun, glitter, walls lit by steepness",
+  "music": "house 143",
+  "secs": 15.9,
+  "test": "BOLD: a riddle with light effects, terrace walls from real relief, less famous place, ends with follow",
+  "voice": "stefano",
+  "uuid": "-1089396111526312023",
   "results": null
  }
 ]

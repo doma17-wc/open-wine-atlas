@@ -1,0 +1,559 @@
+{
+ "name": "champagne-seventeen",
+ "tiles": "overview",
+ "center": [
+  4.03,
+  49.08
+ ],
+ "km": 52,
+ "dem": 12,
+ "exag": 3.2,
+ "style": "snow",
+ "music": [
+  "lofi",
+  61
+ ],
+ "gap": 0.25,
+ "tail": 0.9,
+ "fog": 160000,
+ "far": 90000,
+ "scrim": 0.36,
+ "foot": "openwineatlas.com · whole village outlines · for adults 18+",
+ "cam": [
+  [
+   0,
+   4.03,
+   49.1,
+   60000,
+   24,
+   46
+  ],
+  [
+   "b1",
+   4.03,
+   49.1,
+   68000,
+   14,
+   42
+  ],
+  [
+   "b2",
+   4.06,
+   49.09,
+   66000,
+   4,
+   40
+  ],
+  [
+   "b2+1.6",
+   4.07,
+   49.1,
+   62000,
+   0,
+   42
+  ],
+  [
+   "b3+.5",
+   4.12,
+   49.145,
+   45000,
+   -12,
+   46
+  ],
+  [
+   "end",
+   4.115,
+   49.145,
+   42000,
+   -32,
+   52
+  ]
+ ],
+ "tint": [
+  {
+   "ids": [
+    "fr-champ-02051",
+    "fr-champ-02213",
+    "fr-champ-02484",
+    "fr-champ-02748",
+    "fr-champ-51007",
+    "fr-champ-51029",
+    "fr-champ-51039",
+    "fr-champ-51045",
+    "fr-champ-51052",
+    "fr-champ-51063",
+    "fr-champ-51076",
+    "fr-champ-51086",
+    "fr-champ-51092",
+    "fr-champ-51105",
+    "fr-champ-51119",
+    "fr-champ-51124",
+    "fr-champ-51145",
+    "fr-champ-51158",
+    "fr-champ-51173",
+    "fr-champ-51188",
+    "fr-champ-51195",
+    "fr-champ-51200",
+    "fr-champ-51210",
+    "fr-champ-51230",
+    "fr-champ-51247",
+    "fr-champ-51256",
+    "fr-champ-51275",
+    "fr-champ-51291",
+    "fr-champ-51308",
+    "fr-champ-51320",
+    "fr-champ-51328",
+    "fr-champ-51344",
+    "fr-champ-51363",
+    "fr-champ-51374",
+    "fr-champ-51379",
+    "fr-champ-51392",
+    "fr-champ-51403",
+    "fr-champ-51416",
+    "fr-champ-51425",
+    "fr-champ-51440",
+    "fr-champ-51450",
+    "fr-champ-51465",
+    "fr-champ-51472",
+    "fr-champ-51496",
+    "fr-champ-51527",
+    "fr-champ-51535",
+    "fr-champ-51563",
+    "fr-champ-51577",
+    "fr-champ-51584",
+    "fr-champ-51591",
+    "fr-champ-51601",
+    "fr-champ-51611",
+    "fr-champ-51622",
+    "fr-champ-51631",
+    "fr-champ-51641",
+    "fr-champ-51647"
+   ],
+   "color": "#efd9a0",
+   "a": 0.85
+  },
+  {
+   "ids": [
+    "fr-champ-02053",
+    "fr-champ-02228",
+    "fr-champ-02510",
+    "fr-champ-10420",
+    "fr-champ-51014",
+    "fr-champ-51030",
+    "fr-champ-51040",
+    "fr-champ-51048",
+    "fr-champ-51056",
+    "fr-champ-51069",
+    "fr-champ-51079",
+    "fr-champ-51088",
+    "fr-champ-51093",
+    "fr-champ-51109",
+    "fr-champ-51120",
+    "fr-champ-51136",
+    "fr-champ-51152",
+    "fr-champ-51163",
+    "fr-champ-51177",
+    "fr-champ-51190",
+    "fr-champ-51196",
+    "fr-champ-51201",
+    "fr-champ-51217",
+    "fr-champ-51238",
+    "fr-champ-51249",
+    "fr-champ-51266",
+    "fr-champ-51281",
+    "fr-champ-51294",
+    "fr-champ-51309",
+    "fr-champ-51321",
+    "fr-champ-51333",
+    "fr-champ-51346",
+    "fr-champ-51364",
+    "fr-champ-51375",
+    "fr-champ-51384",
+    "fr-champ-51393",
+    "fr-champ-51410",
+    "fr-champ-51418",
+    "fr-champ-51429",
+    "fr-champ-51444",
+    "fr-champ-51454",
+    "fr-champ-51466",
+    "fr-champ-51479",
+    "fr-champ-51518",
+    "fr-champ-51529",
+    "fr-champ-51536",
+    "fr-champ-51564",
+    "fr-champ-51580",
+    "fr-champ-51585",
+    "fr-champ-51592",
+    "fr-champ-51602",
+    "fr-champ-51612",
+    "fr-champ-51624",
+    "fr-champ-51633",
+    "fr-champ-51643",
+    "fr-champ-51657"
+   ],
+   "color": "#d6ae58",
+   "a": 0.85
+  },
+  {
+   "ids": [
+    "fr-champ-02146",
+    "fr-champ-02239",
+    "fr-champ-02595",
+    "fr-champ-51002",
+    "fr-champ-51020",
+    "fr-champ-51036",
+    "fr-champ-51042",
+    "fr-champ-51049",
+    "fr-champ-51058",
+    "fr-champ-51072",
+    "fr-champ-51081",
+    "fr-champ-51089",
+    "fr-champ-51102",
+    "fr-champ-51111",
+    "fr-champ-51121",
+    "fr-champ-51140",
+    "fr-champ-51153",
+    "fr-champ-51171",
+    "fr-champ-51181",
+    "fr-champ-51192",
+    "fr-champ-51198",
+    "fr-champ-51202",
+    "fr-champ-51218",
+    "fr-champ-51239",
+    "fr-champ-51252",
+    "fr-champ-51267",
+    "fr-champ-51282",
+    "fr-champ-51298",
+    "fr-champ-51310",
+    "fr-champ-51325",
+    "fr-champ-51338",
+    "fr-champ-51348",
+    "fr-champ-51365",
+    "fr-champ-51376",
+    "fr-champ-51387",
+    "fr-champ-51396",
+    "fr-champ-51413",
+    "fr-champ-51421",
+    "fr-champ-51431",
+    "fr-champ-51445",
+    "fr-champ-51457",
+    "fr-champ-51468",
+    "fr-champ-51480",
+    "fr-champ-51523",
+    "fr-champ-51532",
+    "fr-champ-51558",
+    "fr-champ-51568",
+    "fr-champ-51581",
+    "fr-champ-51586",
+    "fr-champ-51597",
+    "fr-champ-51605",
+    "fr-champ-51613",
+    "fr-champ-51627",
+    "fr-champ-51636",
+    "fr-champ-51644"
+   ],
+   "color": "#f6e8c4",
+   "a": 0.85
+  },
+  {
+   "ids": [
+    "fr-champ-02166",
+    "fr-champ-02389",
+    "fr-champ-02645",
+    "fr-champ-51005",
+    "fr-champ-51028",
+    "fr-champ-51038",
+    "fr-champ-51044",
+    "fr-champ-51050",
+    "fr-champ-51061",
+    "fr-champ-51073",
+    "fr-champ-51085",
+    "fr-champ-51090",
+    "fr-champ-51103",
+    "fr-champ-51112",
+    "fr-champ-51122",
+    "fr-champ-51142",
+    "fr-champ-51157",
+    "fr-champ-51172",
+    "fr-champ-51186",
+    "fr-champ-51194",
+    "fr-champ-51199",
+    "fr-champ-51204",
+    "fr-champ-51225",
+    "fr-champ-51245",
+    "fr-champ-51254",
+    "fr-champ-51273",
+    "fr-champ-51287",
+    "fr-champ-51305",
+    "fr-champ-51314",
+    "fr-champ-51327",
+    "fr-champ-51342",
+    "fr-champ-51362",
+    "fr-champ-51367",
+    "fr-champ-51378",
+    "fr-champ-51390",
+    "fr-champ-51398",
+    "fr-champ-51414",
+    "fr-champ-51422",
+    "fr-champ-51437",
+    "fr-champ-51448",
+    "fr-champ-51461",
+    "fr-champ-51471",
+    "fr-champ-51484",
+    "fr-champ-51526",
+    "fr-champ-51534",
+    "fr-champ-51562",
+    "fr-champ-51576",
+    "fr-champ-51582",
+    "fr-champ-51589",
+    "fr-champ-51599",
+    "fr-champ-51609",
+    "fr-champ-51614",
+    "fr-champ-51629",
+    "fr-champ-51637",
+    "fr-champ-51645"
+   ],
+   "color": "#c2964a",
+   "a": 0.85
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-champ-51029",
+   "color": "#c98f2b",
+   "in": "b2+0.00",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51612",
+   "color": "#c98f2b",
+   "in": "b2+0.05",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51153",
+   "color": "#c98f2b",
+   "in": "b2+0.10",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51196",
+   "color": "#c98f2b",
+   "in": "b2+0.15",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51367",
+   "color": "#c98f2b",
+   "in": "b2+0.20",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51413",
+   "color": "#c98f2b",
+   "in": "b2+0.25",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51030",
+   "color": "#c98f2b",
+   "in": "b2+0.30",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51576",
+   "color": "#c98f2b",
+   "in": "b2+0.35",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51007",
+   "color": "#c98f2b",
+   "in": "b2+0.40",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51044",
+   "color": "#c98f2b",
+   "in": "b2+0.45",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51079",
+   "color": "#c98f2b",
+   "in": "b2+0.50",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51338",
+   "color": "#c98f2b",
+   "in": "b2+0.55",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51450",
+   "color": "#c98f2b",
+   "in": "b2+0.60",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51536",
+   "color": "#c98f2b",
+   "in": "b2+0.65",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51564",
+   "color": "#c98f2b",
+   "in": "b2+0.70",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51613",
+   "color": "#c98f2b",
+   "in": "b2+0.75",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51614",
+   "color": "#c98f2b",
+   "in": "b2+0.80",
+   "lift": 130,
+   "a": 0.92
+  },
+  {
+   "id": "fr-champ-51007",
+   "color": "#b3263f",
+   "in": "b3+0.10",
+   "lift": 260,
+   "a": 0.93
+  },
+  {
+   "id": "fr-champ-51044",
+   "color": "#b3263f",
+   "in": "b3+0.22",
+   "lift": 260,
+   "a": 0.93
+  },
+  {
+   "id": "fr-champ-51079",
+   "color": "#b3263f",
+   "in": "b3+0.34",
+   "lift": 260,
+   "a": 0.93
+  },
+  {
+   "id": "fr-champ-51338",
+   "color": "#b3263f",
+   "in": "b3+0.46",
+   "lift": 260,
+   "a": 0.93
+  },
+  {
+   "id": "fr-champ-51450",
+   "color": "#b3263f",
+   "in": "b3+0.58",
+   "lift": 260,
+   "a": 0.93
+  },
+  {
+   "id": "fr-champ-51536",
+   "color": "#b3263f",
+   "in": "b3+0.70",
+   "lift": 260,
+   "a": 0.93
+  },
+  {
+   "id": "fr-champ-51564",
+   "color": "#b3263f",
+   "in": "b3+0.82",
+   "lift": 260,
+   "a": 0.93
+  },
+  {
+   "id": "fr-champ-51613",
+   "color": "#b3263f",
+   "in": "b3+0.94",
+   "lift": 260,
+   "a": 0.93
+  },
+  {
+   "id": "fr-champ-51614",
+   "color": "#b3263f",
+   "in": "b3+1.06",
+   "lift": 260,
+   "a": 0.93
+  }
+ ],
+ "labels": [
+  {
+   "at": [
+    3.9566,
+    49.0403
+   ],
+   "text": "Épernay",
+   "in": 0,
+   "out": "b2-.1",
+   "size": 54,
+   "up": 70
+  },
+  {
+   "at": [
+    4.05,
+    49.135
+   ],
+   "text": "Montagne de Reims",
+   "in": "b3+.5",
+   "size": 54,
+   "up": 60
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-.1",
+   "kick": "1 January, Champagne",
+   "title": "Last night's *Champagne.* Where did it grow?"
+  },
+  {
+   "in": "b1+.05",
+   "out": "b2-.1",
+   "kick": "Every patch is a village",
+   "title": "More than *300* villages"
+  },
+  {
+   "in": "b2+.05",
+   "out": "b3-.1",
+   "kick": "In gold",
+   "title": "Only *17* are grand cru"
+  },
+  {
+   "in": "b3+.05",
+   "out": "b4-.1",
+   "kick": "In red",
+   "title": "*Nine* around one hill",
+   "sub": "The Montagne de Reims."
+  },
+  {
+   "in": "b4+.05",
+   "kick": "Look at your bottle",
+   "title": "Is there a *village* on the label?"
+  }
+ ]
+}

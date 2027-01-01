@@ -2,11 +2,15 @@
 """3D flight over one vineyard, drawn from the atlas' own outlines and real relief. Made for the Trial Reels (29 Dec 2026).
 
   flyover.py spec.json OUTDIR [--still t1,t2,...]     --still writes only those frames as jpg (look at them first)
+                                                       --part 1/2 writes only that part of the film (name-silent1.mp4), for films that need more than 10 minutes
 
-spec: {"name", "tiles": "fr-dijon", "center": [lon,lat], "km": 6, "exag": 1.8, "style": "ink|dawn|wine|snow|moss",
+spec: {"name", "tiles": "fr-dijon", "center": [lon,lat], "km": 6, "exag": 1.8, "style": "ink|dawn|wine|snow|moss|lava|lake",
   "cam": [[t, lon, lat, distance_m, bearing, pitch], ...]      pitch 0 = straight down, 60 = tilted
   "tint": [{"rank": "grand_cru", "color": "#..", "a": 0.6}, {"ids": [...], ...}]     flat colours on the ground, first to last
   "hl": [{"id", "color", "lift": 30, "in": 2.0, "out": 9.0}]    vineyards that rise and light up
+        "steep": 36 on a vineyard lights only its ground steeper than that many degrees (terrace walls)
+  "glow": [{"at": [lon,lat], "z": 900, "in", "out", "size": 260, "streak": 0, "color": "#ffd890", "a": 1}]    a light: a low sun ("z" metres above the picture's
+        middle height, "at" far away) or its path on water ("streak": 1, the "water" must be blue)
   "labels": [{"id" or "at": [lon,lat], "text", "in", "out", "size", "up", "dx"}]    "dx" with "up": 0 puts the name beside its dot, without a line
   "text": [{"in", "out", "kick", "title", "sub", "pos": "top|bottom"}]      "*word*" in a title is gold
   "water": [{"at": [lon,lat], "tol": 1.0, "color": "#.."}]    a river or lake: the flat ground joined to that point, within tol metres
@@ -32,6 +36,8 @@ STY = {  # shadow, light, haze at the horizon, sky top, vineyard green, sun azim
  "dawn": dict(lo=(38,24,38), hi=(214,170,138),haze=(246,196,150),sky=(96,86,128), vine=(126,132,82),sun=(100,17), con=.10),
  "wine": dict(lo=(18,5,11),  hi=(112,60,66),  haze=(196,120,96), sky=(34,10,22),  vine=(92,58,50),  sun=(120,22), con=.12),
  "moss": dict(lo=(8,20,20),  hi=(138,154,106), haze=(206,176,126),sky=(44,78,92), vine=(104,122,64), sun=(122,24), con=.10),
+ "lava": dict(lo=(9,7,10),    hi=(168,138,120), haze=(214,104,58), sky=(34,16,28),  vine=(92,84,60),  sun=(112,22), con=.07),
+ "lake": dict(lo=(30,40,38),  hi=(188,184,138),haze=(255,214,158),sky=(92,140,176), vine=(124,140,78),sun=(228,20), con=.05),
  "snow": dict(lo=(96,112,134),hi=(244,243,238),haze=(236,232,226),sky=(150,176,204),vine=(196,200,176),sun=(130,26), con=.16)}
 def rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def merc(lon, lat, z): n = 2**z; return (lon+180)/360*n, (1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2*n
@@ -227,7 +233,7 @@ def put(fr, L, a):
     if not len(ys): return
     y0, y1 = ys[0], ys[-1]+1; q = L[y0:y1, :, 3:]/255*a; fr[y0:y1] = fr[y0:y1]*(1-q)+L[y0:y1, :, :3]*q
 def fade(t, x, d=.28): return ease((t-x["in"])/d+(1 if x["in"] <= 0 else 0))*ease((x.get("out", 1e9)-t)/d)
-def main(spec, out, stills=None):
+def main(spec, out, stills=None, part=None):
     s = json.load(open(spec, encoding="utf-8")); os.makedirs(out, exist_ok=True); st = STY[s.get("style", "ink")]; ex = s.get("exag", 1.8); g = Geo(*s["center"]); half = s.get("km", 6)*500; cell = max(.9, half/1600)
     Zn = dem(g, half, cell, s.get("dem", 14)); hf = max(22000, int(s.get("far", half*1.8))); cf = hf/22000*24.; Zf = dem(g, hf, cf, 11 if hf < 60000 else 9); P = outlines(g, s["tiles"], half)
     need = [h["id"] for h in s.get("hl", [])]+[i for t in s.get("tint", []) for i in t.get("ids", [])]+[l["id"] for l in s.get("labels", []) if "id" in l]
@@ -243,7 +249,10 @@ def main(spec, out, stills=None):
     TX = np.concatenate(mips).astype(np.float32); offs, ns = np.array(offs), np.array(ns)
     HL = s.get("hl", []); boxes, crops = [], []
     for h in HL:
-        m = cv2.GaussianBlur(mask(P[h["id"]], half, cell), (0, 0), 1.); m = np.clip((m-.5)*2.2+.5, 0, 1); ys, xs = np.where(m > .02); pd = int(60/cell); q = max(ys.max()-ys.min(), xs.max()-xs.min())+2*pd; boxes.append((max(0, xs.min()-pd), max(0, ys.min()-pd), q)); crops.append(m)
+        m = cv2.GaussianBlur(mask(P[h["id"]], half, cell), (0, 0), 1.); m = np.clip((m-.5)*2.2+.5, 0, 1)
+        if h.get("steep"): m = m*cv2.GaussianBlur((np.degrees(np.arctan(np.hypot(*np.gradient(Zn.astype(np.float32), cell)))) > h["steep"]).astype(np.float32), (0, 0), .8)
+        m = m.astype(np.float32)
+        ys, xs = np.where(m > .02); pd = int(60/cell); q = max(ys.max()-ys.min(), xs.max()-xs.min())+2*pd; boxes.append((max(0, xs.min()-pd), max(0, ys.min()-pd), q)); crops.append(m)
     q = max([b[2] for b in boxes] or [4]); MK = np.zeros((max(1, len(HL)), q, q), np.float32)
     for k, (b, m) in enumerate(zip(boxes, crops)): c = m[b[1]:b[1]+q, b[0]:b[0]+q]; MK[k, :c.shape[0], :c.shape[1]] = c
     mb = np.array([(b[0], b[1], q) for b in boxes] or [(0, 0, 0)], np.float32); mc = np.array([rgb(h.get("color", "#f0c869")) for h in HL] or [(0, 0, 0)], np.float32)
@@ -257,7 +266,9 @@ def main(spec, out, stills=None):
     top = float(max(HN0.max(), HF.max()))+80; PT = []
     for pp in s.get("paths", []):
         q2 = np.array([g.xy(*p) for p in pp["pts"]]); sg = np.r_[0, np.cumsum(np.hypot(*np.diff(q2, axis=0).T))]; k2 = np.linspace(0, sg[-1], 160); PT.append((pp, ndi.gaussian_filter1d(np.interp(k2, sg, q2[:, 0]), 5, mode="nearest"), ndi.gaussian_filter1d(np.interp(k2, sg, q2[:, 1]), 5, mode="nearest")))
+    NS = None
     def frame(t):
+        nonlocal NS
         lon, lat, dist, brg, pit = cam_at(s["cam"], t, 0); tx, ty = g.xy(lon, lat); ma = np.zeros(len(mb), np.float32); ml = np.zeros(len(mb), np.float32)
         if HL:
             for k, h in enumerate(HL):
@@ -270,6 +281,19 @@ def main(spec, out, stills=None):
         sh = s.get("shift", .10); O = np.array((tx, ty, tz))-fw*dist+upv*dist*sh*0
         gz = samp(HF, (O[0]+hf)/cf-.5, (hf-O[1])/cf-.5); O[2] = max(O[2], gz+25); R = np.array((rt, upv, fw))
         draw(buf, O, R, fpx*q_, HN, half, cell, HF, float(hf), cf, TX, offs, ns, TF, MK, mb, mc, ma, ml, sunv, hz, sk, s.get("fog", 9000.), top); fr = cv2.resize(buf*vg, (W, H), interpolation=cv2.INTER_CUBIC)
+        W_, H_, ax_, ay_ = W//2, H//2, np.arange(W//2)*2., np.arange(H//2)*2.
+        for w_ in s.get("glow", []):
+            a = fade(t, w_, .6)*w_.get("a", 1.)
+            if a <= 0: continue
+            gx_, gy_ = g.xy(*w_["at"]); v = np.array((gx_, gy_, w_.get("z", 0.)*ex))-O; dep = v@fw
+            if dep < 10: continue
+            u, w = W/2+v@rt/dep*fpx, H/2-v@upv/dep*fpx; sz = w_.get("size", 260)*(1+.03*math.sin(t*2.1)); dx_ = (ax_-u).astype(np.float32); dy_ = (ay_-w).astype(np.float32)
+            if w_.get("streak"):      # the sun's path: short flat flashes, only where the picture is water blue
+                if NS is None: NS = [(lambda q: (q-q.mean())/q.std())(cv2.GaussianBlur(np.random.default_rng(k_).standard_normal((H_, W_)).astype(np.float32), (0, 0), sigmaX=6.5, sigmaY=.9)) for k_ in range(6)]
+                k_ = t*5; i_ = int(k_); k_ -= i_; N_ = NS[i_ % 6]*(1-k_)+NS[(i_+1) % 6]*k_; hz_ = H/2-fpx/math.tan(p); yy = np.maximum(0, ay_-hz_).astype(np.float32); f2 = fr[::2, ::2]
+                L = np.exp(-(dx_[None]/(sz*(.45+yy[:, None]/260)))**2)*np.clip(.16+.62*(N_-.1), 0, 1)*np.clip((f2[..., 2]-f2[..., 0]-18)/30, 0, 1)*(yy[:, None] > 0)
+            else: r2 = (dx_[None]**2+dy_[:, None]**2)/sz**2; L = np.exp(-r2*2.2)*.55+np.exp(-(r2*26)**2)*.9
+            L = cv2.resize(np.clip(L*a, 0, 1).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; fr = fr+(255-fr)*L*(np.array(rgb(w_.get("color", "#ffd890")), np.float32)/255)
         im = None
         for l, lx, ly in LB:
             a = fade(t, l)
@@ -306,13 +330,14 @@ def main(spec, out, stills=None):
     if stills:
         for t in stills: Image.fromarray(frame(t)).save(f"{out}/{n}-{t:05.2f}.jpg", quality=90)
         return
-    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{out}/{n}-silent.mp4"], stdin=subprocess.PIPE)
-    N = round(secs*FPS)
-    for i in range(N):
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{out}/{n}-silent{part[0] if part else ''}.mp4"], stdin=subprocess.PIPE)
+    N = round(secs*FPS); t0_ = __import__('time').time()
+    for i in (range(N*(part[0]-1)//part[1], N*part[0]//part[1]) if part else range(N)):
         fr = frame(i/FPS); ff.stdin.write(fr.tobytes())
+        if i % 60 == 59: print(f"{i+1}/{N} frames, {__import__('time').time()-t0_:.0f} s", flush=True)
         if i == 0: Image.fromarray(fr).save(f"{out}/{n}-cover.jpg", quality=92)
     ff.stdin.close(); ff.wait(); print("done", f"{out}/{n}-silent.mp4", N, "frames")
 def text_foot(t):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = F(MO, 24); w = d.textlength(t, font=f); d.text(((W-w)/2, 1560), t, font=f, fill=(238, 232, 220, 235), stroke_width=3, stroke_fill=(8, 8, 12, 120)); return np.asarray(im).astype(np.float32)
 if __name__ == "__main__":
-    a = sys.argv; main(a[1], a[2], [float(x) for x in a[a.index("--still")+1].split(",")] if "--still" in a else None)
+    a = sys.argv; main(a[1], a[2], [float(x) for x in a[a.index("--still")+1].split(",")] if "--still" in a else None, [int(x) for x in a[a.index("--part")+1].split("/")] if "--part" in a else None)

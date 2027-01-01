@@ -1,0 +1,184 @@
+{
+ "name": "clos-saint-jacques",
+ "tiles": "fr-dijon",
+ "center": [
+  4.964,
+  47.2205
+ ],
+ "km": 4.6,
+ "exag": 1.8,
+ "style": "wine",
+ "music": [
+  "pulse",
+  84
+ ],
+ "gap": 0.2,
+ "tail": 0.8,
+ "scrim": 0.4,
+ "fog": 12000,
+ "cam": [
+  [
+   0,
+   4.9605,
+   47.2284,
+   1550,
+   316,
+   56
+  ],
+  [
+   "b1",
+   4.9615,
+   47.2262,
+   2300,
+   328,
+   55
+  ],
+  [
+   "b1+1.3",
+   4.9628,
+   47.2222,
+   3300,
+   338,
+   54
+  ],
+  [
+   "b2+.2",
+   4.9622,
+   47.2235,
+   2900,
+   334,
+   54
+  ],
+  [
+   "b2+1.3",
+   4.9605,
+   47.2285,
+   1700,
+   322,
+   54
+  ],
+  [
+   "b3+.5",
+   4.9605,
+   47.2287,
+   1350,
+   316,
+   54
+  ],
+  [
+   "end",
+   4.9605,
+   47.2285,
+   1600,
+   338,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#6b3a3f",
+   "a": 0.5
+  },
+  {
+   "rank": "grand_cru",
+   "color": "#b04a5e",
+   "a": 0.75
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-d597",
+   "in": 0,
+   "lift": 28
+  },
+  {
+   "id": "fr-inao-a148",
+   "color": "#f3e6d0",
+   "in": "b1+.9",
+   "out": "b2+.3",
+   "lift": 20,
+   "a": 0.82
+  },
+  {
+   "id": "fr-inao-a149",
+   "color": "#e9c7c0",
+   "in": "b1+1.1",
+   "out": "b2+.3",
+   "lift": 20,
+   "a": 0.82
+  }
+ ],
+ "labels": [
+  {
+   "at": [
+    4.9649,
+    47.2136
+   ],
+   "text": "Chambertin",
+   "in": "b1+1.2",
+   "out": "b2+.1",
+   "size": 54,
+   "up": 110
+  },
+  {
+   "id": "fr-inao-a149",
+   "text": "Clos de Bèze",
+   "in": "b1+1.2",
+   "out": "b2+.2",
+   "size": 46,
+   "up": 80
+  },
+  {
+   "id": "fr-inao-d597",
+   "text": "Clos Saint-Jacques",
+   "in": "b1+.1",
+   "out": "b2+.2",
+   "size": 54,
+   "up": 80,
+   "color": "#f0cd80"
+  },
+  {
+   "id": "fr-inao-d597",
+   "text": "Clos Saint-Jacques",
+   "in": "b3+.1",
+   "size": 62,
+   "up": 10,
+   "dx": 1,
+   "color": "#f0cd80"
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-.1",
+   "kick": "Gevrey-Chambertin, Burgundy",
+   "title": "*Nine* grands crus here. Why not this one?"
+  },
+  {
+   "in": "b1+.05",
+   "out": "b2-.1",
+   "kick": "One reason given",
+   "title": "It does not *touch* Chambertin"
+  },
+  {
+   "in": "b2+.05",
+   "out": "b3-.1",
+   "kick": "The other story, 1930s",
+   "title": "A count *skipped the forms*",
+   "sub": "Nobody else asked for him, the story goes."
+  },
+  {
+   "in": "b3+.05",
+   "out": "b4-.1",
+   "kick": "Clos Saint-Jacques, 6.7 hectares",
+   "title": "Still *premier cru*",
+   "sub": "Five growers share the slope."
+  },
+  {
+   "in": "b4+.02",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Would *you* promote it?"
+  }
+ ]
+}
