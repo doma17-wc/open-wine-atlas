@@ -13325,5 +13325,191 @@
   "experiment": "",
   "metricool uuid": "",
   "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "08:50",
+  "type": "story",
+  "format": "teaser",
+  "style": "ink navy page, faded cream map of reel A, green dot in the brand line, text centred, runs/2027-01-02/stories.py",
+  "title": "Chablis reel teaser: Seven grands crus. One is named after frogs. Sub: Which one? Guess, then watch.",
+  "hook": "",
+  "places": [
+   "Chablis Grand Cru"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-4314713586868662549",
+  "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "09:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook and answers map Champagne",
+  "title": "Sparkling quiz: Sec means dry? Get all 4?",
+  "hook": "Sec means dry? Get all 4?",
+  "places": [
+   "Champagne"
+  ],
+  "question keys": [
+   "sparkling-sweet-fortified-traditional#q13",
+   "sparkling-sweet-fortified-traditional#q11",
+   "sparkling-sweet-fortified-traditional#q8",
+   "sparkling-sweet-fortified-traditional#q3"
+  ],
+  "experiment": "",
+  "metricool uuid": "3188803987844841895",
+  "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "10:05",
+  "type": "reel",
+  "format": "only one cluster",
+  "style": "NEW LOOK: ink navy recoloured dark map, the seven climats in chalk cream with parcel lines, Grenouilles frog green, centred text at the top under OPEN WINE ATLAS ● CHABLIS (green dot), cream chips with leader lines around the hill; runs/2027-01-02/reel_a.py; secs 4.83, 6.64, 4.48, 8.1, 6.38, 3.3; preset lofi seed 149, music: lofi, 34.1 s",
+  "title": "Seven grands crus. One is named after frogs. (Chablis Grand Cru 106.6 ha; Les Clos 29.3, Vaudésir 16.4, Bougros 15.9, Blanchot 13.1, Preuses 11.7, Valmur 10.8, Grenouilles 9.4 ha: details-fr.json; seven climats study.json bourgogne-chablis#q4; Grenouilles at the foot of the slope by the Serein, name linked to the frogs: told as 'the story goes')",
+  "hook": "Seven grands crus. One is named after frogs. Which one?",
+  "places": [
+   "Chablis Grand Cru Blanchot",
+   "Bougros",
+   "Grenouilles",
+   "Les Clos",
+   "Preuses",
+   "Valmur",
+   "Vaudésir"
+  ],
+  "question keys": [],
+  "experiment": "EXPERIMENT: name-meaning riddle (what a name means) on a famous cluster, instead of a grape or colour rule",
+  "metricool uuid": "-4099891465868916182",
+  "voice": "stefano"
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "12:10",
+  "type": "reel",
+  "format": "question vs",
+  "style": "NEW COLOUR: indigo recoloured dark map in the top 60%, Bourgueil ruby, Chinon pale gold, rivers Loire and Vienne in italic light blue, outlined brand pill top left, text bottom left with a two-tone ruby and gold vertical rule; runs/2027-01-02/reel_b.py; secs 4.15, 7.6, 6.35, 9.46, 3.3; preset house seed 152, music: house, 31.2 s",
+  "title": "Two Loire reds. Which one also makes white? (Bourgueil 3,436 ha red and rosé; Chinon 6,781.7 ha red, rosé and white from Chenin; both mainly Cabernet Franc; Bourgueil north of the Loire, Chinon on the Vienne: details-fr.json wines and rivers, study.json north-france-loire-centre#q3)",
+  "hook": "Two Loire reds. Which one also makes white?",
+  "places": [
+   "Bourgueil",
+   "Chinon"
+  ],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-6565295151776119583",
+  "voice": "stefano"
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "12:50",
+  "type": "story",
+  "format": "member",
+  "style": "",
+  "title": "Founding Member (standard card)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-6798674568099574553",
+  "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "15:05",
+  "type": "post",
+  "format": "quiz",
+  "style": "quiz carousel, 4 questions, 6 slides, hook map Jurançon, answers map Cahors",
+  "title": "South-West France quiz: Malbec, Tannat, Manseng. Get all 4?",
+  "hook": "Malbec, Tannat, Manseng. Get all 4?",
+  "places": [
+   "Jurançon",
+   "Cahors"
+  ],
+  "question keys": [
+   "bordeaux-south-west#q1",
+   "bordeaux-south-west#q9",
+   "bordeaux-south-west#q2",
+   "bordeaux-south-west#q11"
+  ],
+  "experiment": "",
+  "metricool uuid": "-5993937048128109035",
+  "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "15:30",
+  "type": "story",
+  "format": "question",
+  "style": "",
+  "title": "Question story: what restanques are (answer A, Bandol's terraces facing the sea, shown on the 20:20 story), with the Muscat Ottonel answer (B) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "rhone-south-provence#q14"
+  ],
+  "experiment": "",
+  "metricool uuid": "1721687176286716446",
+  "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "18:50",
+  "type": "story",
+  "format": "inside",
+  "style": "aubergine page, light blue rounded frame, shots.py rec-steep (crop y 300 to 1300)",
+  "title": "Inside the Atlas story: 'The steepest vineyards, measured.' (records in My atlas)",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "-5493595735886641914",
+  "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "20:20",
+  "type": "story",
+  "format": "question",
+  "style": "prev label 'Earlier today' (OWA_PREV_LABEL)",
+  "title": "Question story: which region may not produce Liebfraumilch (answer D, Mosel, still to show), with the restanques answer (A) on top",
+  "hook": "",
+  "places": [],
+  "question keys": [
+   "germany-austria-rhine#q10"
+  ],
+  "experiment": "",
+  "metricool uuid": "-7816280506904590417",
+  "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "06:00",
+  "type": "note",
+  "format": "founding count",
+  "style": "",
+  "title": "Founding Members: 486 confirmed (485 on 1 Jan, +1). Followers 9,373 on 2026-12-31 (9,254 on 30 Dec, +119; target 120).",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "06:00",
+  "type": "note",
+  "format": "open items",
+  "style": "",
+  "title": "No stock drafts today. Liebfraumilch answer (D, Mosel) still to show. Data 26 Dec to 1 Jan (reels): Trial La Grande Rue 14,867 (skip 41.3%, 11.9 s), Tuscany only one 11,653 (50.4%, 11.8 s), Three Nebbiolo 7,488, Haut-Médoc why 5,059, Four Burgundy villages 3,764; 1 Jan first day: Pomerol vs Lalande 2,436 (52.3%), Syrah only one 2,405 (61.5%); first growths 1,939. Quizzes 1,068 to 3,074, Champagne New Year 1,765, What's new 585. Today: experiment on A is a name-meaning riddle (Grenouilles = frogs). OWA_PREV_LABEL must be unset (not empty) for the 'Yesterday' label. Questions left in famous paths: sparkling traditional 4 (q6, q7, q12, q16), Provence 7, Bordeaux south-west 11, Rhine 5. Burgundy this week: Mon (A), Tue (B), Thu (B), Sat (A). Share prompt today: Save this for your exam (tomorrow: Send this to your study group). Size games this week: none. auto-media force-pushed (orphan) and cleared.",
+  "hook": "",
+  "places": [],
+  "question keys": [],
+  "experiment": "",
+  "metricool uuid": "",
+  "voice": false
  }
 ]
