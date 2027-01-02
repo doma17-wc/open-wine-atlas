@@ -1,0 +1,123 @@
+{
+ "name": "monts-damnes",
+ "tiles": "fr-tours",
+ "center": [
+  2.797,
+  47.34
+ ],
+ "km": 5,
+ "dem": 14,
+ "exag": 1.6,
+ "style": "moss",
+ "music": [
+  "lofi",
+  83
+ ],
+ "gap": 0.22,
+ "tail": 0.9,
+ "scrim": 0.35,
+ "fog": 16000,
+ "foot": "openwineatlas.com · red: steeper than 18° · for adults 18+",
+ "cam": [
+  [
+   0,
+   2.79583,
+   47.34169,
+   1700,
+   374,
+   68
+  ],
+  [
+   "b1",
+   2.7956,
+   47.34142,
+   2300,
+   366,
+   66
+  ],
+  [
+   "b2",
+   2.79533,
+   47.3416,
+   1500,
+   352,
+   68
+  ],
+  [
+   "b3",
+   2.79513,
+   47.34148,
+   1350,
+   340,
+   69
+  ],
+  [
+   "end",
+   2.7946,
+   47.34164,
+   2300,
+   324,
+   66
+  ]
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a109",
+   "color": "#e8452c",
+   "in": 0,
+   "lift": 0,
+   "a": 0.9,
+   "steep": 18,
+   "clip": [
+    2.7872,
+    47.3395,
+    2.8045,
+    47.3432
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "at": [
+    2.7983,
+    47.3377
+   ],
+   "text": "Chavignol",
+   "in": "b1+.1",
+   "out": "b1+1.75",
+   "size": 54,
+   "up": 70
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-.1",
+   "kick": "Loire Valley, France",
+   "title": "Why is this hill called *the damned mountains?*"
+  },
+  {
+   "in": "b1+.05",
+   "out": "b2-.1",
+   "kick": "Chavignol, Sancerre",
+   "title": "*Les Monts Damnés*"
+  },
+  {
+   "in": "b2+.05",
+   "out": "b3-.1",
+   "kick": "How steep?",
+   "title": "The work is done *by hand*"
+  },
+  {
+   "in": "b3+.05",
+   "out": "b4-.1",
+   "kick": "The name",
+   "title": "*Damned,* for the hard work"
+  },
+  {
+   "in": "b4+.02",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Would *you* pick here?"
+  }
+ ]
+}

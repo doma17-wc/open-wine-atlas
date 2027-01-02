@@ -36,8 +36,16 @@
   "test": "VARIATION length: 9 s against 13 to 16 s, guess with a hint",
   "voice": "stefano",
   "uuid": "7262381681617682920",
-  "results": null,
-  "early": "2027-01-01 03:22: 1,823 views, skip 52.8%, watch 6.8 s of 8.97 s, 5 saves, 0 shares (not yet 48 hours)"
+  "results": {
+   "views": 1832,
+   "skip_rate": 52.9,
+   "watch_s": 6.781,
+   "watch_share": 0.76,
+   "saves": 5,
+   "shares": 0,
+   "shares_per_1000": 0.0,
+   "read": "2027-01-02 03:22, over 48 hours"
+  }
  },
  {
   "date": "2026-12-30",
@@ -52,8 +60,17 @@
   "test": "VARIATION hook: a why question with a story, not a search",
   "voice": "stefano",
   "uuid": "-6403868044770131072",
-  "results": null,
-  "early": "2027-01-01 03:22: 14,031 views, skip 41.3%, watch 11.8 s of 15.8 s, 41 saves, 11 shares (not yet 48 hours). Above 5,000 views: WINNER CANDIDATE, 48 hours are full on 1 Jan 11:10, decide in the run of 2 Jan for 19:20"
+  "results": {
+   "views": 14867,
+   "skip_rate": 41.3,
+   "watch_s": 11.857,
+   "watch_share": 0.75,
+   "saves": 45,
+   "shares": 11,
+   "shares_per_1000": 0.7,
+   "read": "2027-01-02 03:22, over 48 hours"
+  },
+  "winner": "2027-01-02 19:20, normal reel on instagram, tiktok, youtube (specs/la-grande-rue-2.json, new ending 'Lower tax or grand cru?', new camera and music), uuid 7288688145994499195"
  },
  {
   "date": "2026-12-30",
@@ -68,8 +85,16 @@
   "test": "BEST RECIPE (find it) with a new place, same slot as La Romanée; ends with follow",
   "voice": "stefano",
   "uuid": "7510764400391046545",
-  "results": null,
-  "early": "2027-01-01 03:22: 1,415 views, skip 54.5%, watch 6.0 s of 14.6 s, 4 saves, 0 shares (not yet 48 hours)"
+  "results": {
+   "views": 1421,
+   "skip_rate": 54.5,
+   "watch_s": 5.999,
+   "watch_share": 0.41,
+   "saves": 4,
+   "shares": 0,
+   "shares_per_1000": 0.0,
+   "read": "2027-01-02 03:22, over 48 hours"
+  }
  },
  {
   "date": "2026-12-30",
@@ -84,8 +109,16 @@
   "test": "BEST RECIPE (3D flight, famous name, contrast) on a whole region of 11 villages",
   "voice": "stefano",
   "uuid": "-6582563978644272955",
-  "results": null,
-  "early": "2027-01-01 03:22: 743 views, skip 54.2%, watch 6.9 s of 15.7 s, 3 saves, 9 shares (not yet 48 hours)"
+  "results": {
+   "views": 768,
+   "skip_rate": 55.7,
+   "watch_s": 6.701,
+   "watch_share": 0.43,
+   "saves": 3,
+   "shares": 9,
+   "shares_per_1000": 11.7,
+   "read": "2027-01-02 03:22, over 48 hours"
+  }
  },
  {
   "date": "2026-12-30",
@@ -100,8 +133,16 @@
   "test": "BOLD: landscape with sky and river at true scale, less famous place, number as the answer",
   "voice": "stefano",
   "uuid": "5531282368859555218",
-  "results": null,
-  "early": "2027-01-01 03:22: 1,734 views, skip 48.3%, watch 6.3 s of 14.7 s, 7 saves, 4 shares (not yet 48 hours)"
+  "results": {
+   "views": 1752,
+   "skip_rate": 48.3,
+   "watch_s": 6.307,
+   "watch_share": 0.43,
+   "saves": 7,
+   "shares": 4,
+   "shares_per_1000": 2.3,
+   "read": "2027-01-02 03:22, over 48 hours"
+  }
  },
  {
   "date": "2026-12-31",
@@ -117,7 +158,7 @@
   "voice": "stefano",
   "uuid": "-3551831106641313448",
   "results": null,
-  "early": "2027-01-01 03:22: 1,448 views, skip 48.1%, watch 7.9 s of 15.1 s, 6 saves, 1 shares (not yet 48 hours)"
+  "early": "2027-01-02 03:22: 1,518 views, skip 47.8%, watch 8.0 s of 15.1 s, 6 saves, 1 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -133,7 +174,7 @@
   "voice": "stefano",
   "uuid": "-4959753751949784962",
   "results": null,
-  "early": "2027-01-01 03:22: 1,504 views, skip 53.8%, watch 6.7 s of 14.6 s, 4 saves, 1 shares (not yet 48 hours)"
+  "early": "2027-01-02 03:22: 1,776 views, skip 53.5%, watch 7.1 s of 14.6 s, 6 saves, 1 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -149,7 +190,7 @@
   "voice": "stefano",
   "uuid": "-4062156558372288143",
   "results": null,
-  "early": "2027-01-01 03:22: 178 views, skip 50.0%, watch 5.3 s of 9.7 s, 0 saves, 0 shares (not yet 48 hours)"
+  "early": "2027-01-02 03:22: 266 views, skip 48.4%, watch 5.4 s of 9.7 s, 0 saves, 0 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -165,7 +206,7 @@
   "voice": "stefano",
   "uuid": "-6158750387187662146",
   "results": null,
-  "early": "2027-01-01 03:22: 219 views, skip 64.1%, watch 3.6 s of 15.7 s, 1 saves, 0 shares (not yet 48 hours)"
+  "early": "2027-01-02 03:22: 578 views, skip 61.3%, watch 5.0 s of 15.7 s, 1 saves, 1 shares (not yet 48 hours)"
  },
  {
   "date": "2026-12-31",
@@ -181,7 +222,7 @@
   "voice": "stefano",
   "uuid": "-5737698047421886716",
   "results": null,
-  "early": "2027-01-01 03:22: 260 views, skip 50.0%, watch 6.6 s of 15.5 s, 0 saves, 0 shares (not yet 48 hours)"
+  "early": "2027-01-02 03:22: 1,544 views, skip 49.9%, watch 6.7 s of 15.5 s, 4 saves, 4 shares (not yet 48 hours)"
  },
  {
   "date": "2027-01-01",
@@ -196,7 +237,8 @@
   "test": "VARIATION hook: the 'only one' hook of the best map reels (Tuscany 10,979, Nebbiolo 7,319) as a 3D flight",
   "voice": "stefano",
   "uuid": "-5146767040558512984",
-  "results": null
+  "results": null,
+  "early": "2027-01-02 03:22: 182 views, skip 52.0%, watch 5.7 s of 13.2 s, 0 saves, 0 shares (not yet 48 hours)"
  },
  {
   "date": "2027-01-01",
@@ -211,7 +253,8 @@
   "test": "BEST RECIPE (La Grande Rue: why, story, wine, pulse, 11:10) with a new place, now with a number in the hook",
   "voice": "stefano",
   "uuid": "-5994867595603591097",
-  "results": null
+  "results": null,
+  "early": "2027-01-02 03:22: 1,676 views, skip 54.4%, watch 6.5 s of 13.5 s, 8 saves, 1 shares (not yet 48 hours)"
  },
  {
   "date": "2027-01-01",
@@ -226,7 +269,8 @@
   "test": "VARIATION hook: tied to the day (1 January), a whole region of villages",
   "voice": "stefano",
   "uuid": "1417136497689772388",
-  "results": null
+  "results": null,
+  "early": "2027-01-02 03:22: 767 views, skip 64.6%, watch 4.6 s of 13.7 s, 3 saves, 0 shares (not yet 48 hours)"
  },
  {
   "date": "2027-01-01",
@@ -241,7 +285,8 @@
   "test": "BEST RECIPE (why, story) outside Burgundy; also tests if 16:30 is a weak slot",
   "voice": "stefano",
   "uuid": "9003026896052240745",
-  "results": null
+  "results": null,
+  "early": "2027-01-02 03:22: 1,282 views, skip 42.6%, watch 6.8 s of 15.2 s, 0 saves, 1 shares (not yet 48 hours)"
  },
  {
   "date": "2027-01-01",
@@ -256,6 +301,82 @@
   "test": "BOLD: a riddle with light effects, terrace walls from real relief, less famous place, ends with follow",
   "voice": "stefano",
   "uuid": "-1089396111526312023",
+  "results": null,
+  "early": "2027-01-02 03:22: 400 views, skip 48.5%, watch 7.4 s of 15.9 s, 1 saves, 0 shares (not yet 48 hours)"
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "07:40",
+  "name": "grands-echezeaux",
+  "hook": "Its name says big. So why is it four times smaller?",
+  "region": "Burgundy",
+  "format": "flight-neighbours",
+  "style": "ink",
+  "music": "house 171",
+  "secs": 15.8,
+  "test": "VARIATION hook: a contradiction (name against number), two neighbours in two colours on the first frame",
+  "voice": "stefano",
+  "uuid": "666418964992443696",
+  "results": null
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "11:10",
+  "name": "batard-legend",
+  "hook": "Why is a grand cru called the Bastard?",
+  "region": "Burgundy",
+  "format": "flight-story",
+  "style": "wine",
+  "music": "pulse 157",
+  "secs": 15.1,
+  "test": "BEST RECIPE (La Grande Rue: why, story, wine, pulse, 11:10) with a new place and a provocative name, a family of three vineyards",
+  "voice": "stefano",
+  "uuid": "-4009078560220625082",
+  "results": null
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "13:40",
+  "name": "monts-damnes",
+  "hook": "Why is this hill called the damned mountains?",
+  "region": "Loire",
+  "format": "flight-story",
+  "style": "moss, slope in red",
+  "music": "lofi 83",
+  "secs": 14.1,
+  "test": "BEST RECIPE (why is it called, story) outside Burgundy; the steep ground lit from the first frame",
+  "voice": "stefano",
+  "uuid": "-6004542703836577223",
+  "results": null
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "16:30",
+  "name": "saint-emilion-church",
+  "hook": "There is a church inside this hill. Who built it?",
+  "region": "Bordeaux",
+  "format": "flight-riddle",
+  "style": "dawn, glow",
+  "music": "lofi 95",
+  "secs": 11.8,
+  "test": "VARIATION length: 12 s, three lines only, a hidden thing, name of the place only at the end, no closing question on screen",
+  "voice": "stefano",
+  "uuid": "-6419779453073799557",
+  "results": null
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "21:10",
+  "name": "flying-saucers",
+  "hook": "Why did this wine village ban flying saucers?",
+  "region": "Rhône",
+  "format": "flight-story",
+  "style": "night (new), flying saucer (new)",
+  "music": "pulse 188",
+  "secs": 14.7,
+  "test": "BOLD: a true and funny story for people who do not care about wine, an object that flies through the map",
+  "voice": "stefano",
+  "uuid": "-2268856448419151728",
   "results": null
  }
 ]

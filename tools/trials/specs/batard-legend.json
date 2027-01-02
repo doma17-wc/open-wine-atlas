@@ -1,0 +1,158 @@
+{
+ "name": "batard-legend",
+ "tiles": "fr-dijon",
+ "center": [
+  4.7405,
+  46.946
+ ],
+ "km": 3.4,
+ "exag": 1.9,
+ "style": "wine",
+ "music": [
+  "pulse",
+  157
+ ],
+ "gap": 0.2,
+ "tail": 0.8,
+ "scrim": 0.38,
+ "cam": [
+  [
+   0,
+   4.7385,
+   46.9455,
+   1250,
+   292,
+   55
+  ],
+  [
+   "b1",
+   4.7385,
+   46.9462,
+   1650,
+   304,
+   54
+  ],
+  [
+   "b2",
+   4.7378,
+   46.9475,
+   1150,
+   316,
+   54
+  ],
+  [
+   "b3",
+   4.7405,
+   46.9478,
+   1450,
+   330,
+   54
+  ],
+  [
+   "b4",
+   4.7395,
+   46.9468,
+   1500,
+   344,
+   55
+  ],
+  [
+   "end",
+   4.7395,
+   46.9465,
+   1900,
+   356,
+   58
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#6b3a3f",
+   "a": 0.45
+  },
+  {
+   "rank": "grand_cru",
+   "color": "#a8485a",
+   "a": 0.6
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a130",
+   "in": 0,
+   "lift": 26
+  },
+  {
+   "id": "fr-inao-a157",
+   "color": "#cfe0ee",
+   "in": "b2",
+   "lift": 26,
+   "a": 0.9
+  },
+  {
+   "id": "fr-inao-d1076",
+   "color": "#f0a9b4",
+   "in": "b3",
+   "lift": 26,
+   "a": 0.9
+  }
+ ],
+ "labels": [
+  {
+   "id": "fr-inao-a157",
+   "text": "Chevalier",
+   "in": "b2+.2",
+   "size": 54,
+   "up": 90,
+   "color": "#dfeaf4"
+  },
+  {
+   "id": "fr-inao-d1076",
+   "text": "Les Pucelles",
+   "in": "b3+.2",
+   "size": 54,
+   "up": 80,
+   "color": "#f6c3ca"
+  },
+  {
+   "id": "fr-inao-a130",
+   "text": "Bâtard-Montrachet",
+   "in": "b3+1.9",
+   "size": 62,
+   "up": 30
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-.1",
+   "kick": "Puligny-Montrachet, Burgundy",
+   "title": "Why is a grand cru called *the Bastard?*"
+  },
+  {
+   "in": "b1+.05",
+   "out": "b2-.1",
+   "kick": "The legend",
+   "title": "A lord *divided* his land",
+   "sub": "Between all of his children."
+  },
+  {
+   "in": "b2+.05",
+   "out": "b3-.1",
+   "kick": "His eldest son",
+   "title": "*Chevalier,* the knight"
+  },
+  {
+   "in": "b3+.05",
+   "out": "b4-.1",
+   "kick": "Pucelles means maidens",
+   "title": "His daughters, and *the bastard*"
+  },
+  {
+   "in": "b4+.02",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Who would *you* visit first?"
+  }
+ ]
+}

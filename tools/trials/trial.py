@@ -7,7 +7,7 @@ import json, os, re, subprocess, sys, glob
 import soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(os.path.dirname(H), "autopilot")
 if not os.path.exists(A): A = os.environ["OWA_AUTOPILOT"]
-spec, D = sys.argv[1], sys.argv[2]; s = json.load(open(spec, encoding="utf-8")); n = len(glob.glob(f"{D}/l[0-9]*.wav")); gap = s.get("gap", .3); t = .15; B, E = [], []
+spec, D = sys.argv[1], os.path.abspath(sys.argv[2]); s = json.load(open(spec, encoding="utf-8")); n = len(glob.glob(f"{D}/l[0-9]*.wav")); gap = s.get("gap", .3); t = .15; B, E = [], []
 for i in range(n): d = sf.info(f"{D}/l{i}.wav").duration; B.append(round(t, 2)); E.append(round(t+d, 2)); t += d+gap
 s["secs"] = round(E[-1]+s.get("tail", .9), 2)
 def val(v):
@@ -16,10 +16,13 @@ def val(v):
         if m: return round((s["secs"] if m[1] == "end" else (B if m[1] == "b" else E)[int(m[2])])+float((m[3] or "0").replace(" ", "")), 2)
     return v
 s["cam"] = [[val(k[0])]+k[1:] for k in s["cam"]]
-for g in ("hl", "labels", "text", "paths", "glow"):
+for g in ("hl", "labels", "text", "paths", "glow", "ufo"):
     for x in s.get(g, []):
         for k in ("in", "to", "out"):
             if k in x: x[k] = val(x[k])
+for x in s.get("ufo", []):
+    x["keys"] = [[val(k[0])]+k[1:] for k in x["keys"]]
+    if "beam" in x: x["beam"] = [val(v) for v in x["beam"]]
 R = f"{D}/{s['name']}.json"; json.dump(s, open(R, "w"), ensure_ascii=False, indent=1); json.dump(B, open(f"{D}/starts.json", "w")); print("beats", B, "secs", s["secs"])
 run = lambda *c: subprocess.run([str(x) for x in c], check=True)
 sheet = lambda F, o: run("montage", *F, "-tile", "5x", "-geometry", "360x640+4+4", o)

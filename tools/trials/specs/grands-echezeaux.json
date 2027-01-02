@@ -1,0 +1,139 @@
+{
+ "name": "grands-echezeaux",
+ "tiles": "fr-dijon",
+ "center": [
+  4.952,
+  47.1705
+ ],
+ "km": 3.4,
+ "exag": 1.8,
+ "style": "ink",
+ "music": [
+  "house",
+  171
+ ],
+ "gap": 0.1,
+ "tail": 0.65,
+ "scrim": 0.35,
+ "cam": [
+  [
+   0,
+   4.9515,
+   47.172,
+   1650,
+   268,
+   52
+  ],
+  [
+   "b1",
+   4.9515,
+   47.1722,
+   1850,
+   284,
+   50
+  ],
+  [
+   "b2",
+   4.953,
+   47.1722,
+   1350,
+   300,
+   52
+  ],
+  [
+   "b3",
+   4.9535,
+   47.1722,
+   950,
+   316,
+   52
+  ],
+  [
+   "end",
+   4.9525,
+   47.172,
+   1500,
+   334,
+   56
+  ]
+ ],
+ "tint": [
+  {
+   "rank": "premier_cru",
+   "color": "#5d3038",
+   "a": 0.4
+  },
+  {
+   "rank": "grand_cru",
+   "color": "#7e3446",
+   "a": 0.55
+  }
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a179",
+   "color": "#d9667c",
+   "in": 0,
+   "lift": 16,
+   "a": 0.85
+  },
+  {
+   "id": "fr-inao-a184",
+   "color": "#f0c869",
+   "in": 0,
+   "lift": 30
+  }
+ ],
+ "labels": [
+  {
+   "text": "Échezeaux",
+   "in": "b1+.1",
+   "out": "b2+.1",
+   "size": 54,
+   "up": 80,
+   "at": [
+    4.95,
+    47.1723
+   ]
+  },
+  {
+   "id": "fr-inao-a184",
+   "text": "Grands-Échezeaux",
+   "in": "b1+1.9",
+   "size": 58,
+   "up": 60
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-.1",
+   "kick": "Flagey-Échezeaux, Burgundy",
+   "title": "Its name says *big.* So why is it four times *smaller?*"
+  },
+  {
+   "in": "b1+.05",
+   "out": "b2-.1",
+   "kick": "Two grands crus, side by side",
+   "title": "38.8 hectares against *9.1*"
+  },
+  {
+   "in": "b2+.05",
+   "out": "b3-.1",
+   "kick": "What old growers say",
+   "title": "It was never about *size*"
+  },
+  {
+   "in": "b3+.05",
+   "out": "b4-.1",
+   "kick": "Grands, for its rows",
+   "title": "*Longer* rows of vines",
+   "sub": "Échezeaux is cut into many more parts."
+  },
+  {
+   "in": "b4+.02",
+   "kick": "3D from the Open Wine Atlas",
+   "title": "Did *you* know?"
+  }
+ ]
+}

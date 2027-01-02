@@ -4,11 +4,12 @@
   flyover.py spec.json OUTDIR [--still t1,t2,...]     --still writes only those frames as jpg (look at them first)
                                                        --part 1/2 writes only that part of the film (name-silent1.mp4), for films that need more than 10 minutes
 
-spec: {"name", "tiles": "fr-dijon", "center": [lon,lat], "km": 6, "exag": 1.8, "style": "ink|dawn|wine|snow|moss|lava|lake",
+spec: {"name", "tiles": "fr-dijon", "center": [lon,lat], "km": 6, "exag": 1.8, "style": "ink|dawn|wine|snow|moss|lava|lake|night",
   "cam": [[t, lon, lat, distance_m, bearing, pitch], ...]      pitch 0 = straight down, 60 = tilted
   "tint": [{"rank": "grand_cru", "color": "#..", "a": 0.6}, {"ids": [...], ...}]     flat colours on the ground, first to last
   "hl": [{"id", "color", "lift": 30, "in": 2.0, "out": 9.0}]    vineyards that rise and light up
-        "steep": 36 on a vineyard lights only its ground steeper than that many degrees (terrace walls)
+        "steep": 36 on a vineyard lights only its ground steeper than that many degrees (terrace walls); "clip": [lon0,lat0,lon1,lat1] keeps only the part in that box
+  "ufo": [{"keys": [[t, lon, lat, metres above ground], ...], "size": 500, "in", "out", "beam": [t_on, t_off], "color": "#ffe9a0"}]    a flying saucer (size = width in metres)
   "glow": [{"at": [lon,lat], "z": 900, "in", "out", "size": 260, "streak": 0, "color": "#ffd890", "a": 1}]    a light: a low sun ("z" metres above the picture's
         middle height, "at" far away) or its path on water ("streak": 1, the "water" must be blue)
   "labels": [{"id" or "at": [lon,lat], "text", "in", "out", "size", "up", "dx"}]    "dx" with "up": 0 puts the name beside its dot, without a line
@@ -38,6 +39,7 @@ STY = {  # shadow, light, haze at the horizon, sky top, vineyard green, sun azim
  "moss": dict(lo=(8,20,20),  hi=(138,154,106), haze=(206,176,126),sky=(44,78,92), vine=(104,122,64), sun=(122,24), con=.10),
  "lava": dict(lo=(9,7,10),    hi=(168,138,120), haze=(214,104,58), sky=(34,16,28),  vine=(92,84,60),  sun=(112,22), con=.07),
  "lake": dict(lo=(30,40,38),  hi=(188,184,138),haze=(255,214,158),sky=(92,140,176), vine=(124,140,78),sun=(228,20), con=.05),
+ "night":dict(lo=(6,10,26),   hi=(112,132,172),haze=(70,88,134), sky=(8,12,34),   vine=(74,92,112), sun=(236,30), con=.08),
  "snow": dict(lo=(96,112,134),hi=(244,243,238),haze=(236,232,226),sky=(150,176,204),vine=(196,200,176),sun=(130,26), con=.16)}
 def rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def merc(lon, lat, z): n = 2**z; return (lon+180)/360*n, (1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2*n
@@ -251,6 +253,8 @@ def main(spec, out, stills=None, part=None):
     for h in HL:
         m = cv2.GaussianBlur(mask(P[h["id"]], half, cell), (0, 0), 1.); m = np.clip((m-.5)*2.2+.5, 0, 1)
         if h.get("steep"): m = m*cv2.GaussianBlur((np.degrees(np.arctan(np.hypot(*np.gradient(Zn.astype(np.float32), cell)))) > h["steep"]).astype(np.float32), (0, 0), .8)
+        if h.get("clip"):
+            (a0, b0), (a1, b1) = g.xy(*h["clip"][:2]), g.xy(*h["clip"][2:]); k_ = np.zeros_like(m); k_[max(0, int((half-b1)/cell)):int((half-b0)/cell), max(0, int((a0+half)/cell)):int((a1+half)/cell)] = 1; m = m*cv2.GaussianBlur(k_, (0, 0), 8/cell)
         m = m.astype(np.float32)
         ys, xs = np.where(m > .02); pd = int(60/cell); q = max(ys.max()-ys.min(), xs.max()-xs.min())+2*pd; boxes.append((max(0, xs.min()-pd), max(0, ys.min()-pd), q)); crops.append(m)
     q = max([b[2] for b in boxes] or [4]); MK = np.zeros((max(1, len(HL)), q, q), np.float32)
@@ -294,6 +298,9 @@ def main(spec, out, stills=None, part=None):
                 L = np.exp(-(dx_[None]/(sz*(.45+yy[:, None]/260)))**2)*np.clip(.16+.62*(N_-.1), 0, 1)*np.clip((f2[..., 2]-f2[..., 0]-18)/30, 0, 1)*(yy[:, None] > 0)
             else: r2 = (dx_[None]**2+dy_[:, None]**2)/sz**2; L = np.exp(-r2*2.2)*.55+np.exp(-(r2*26)**2)*.9
             L = cv2.resize(np.clip(L*a, 0, 1).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; fr = fr+(255-fr)*L*(np.array(rgb(w_.get("color", "#ffd890")), np.float32)/255)
+        for w_ in s.get("ufo", []):
+            a = fade(t, w_, .5)
+            if a > 0: fr = saucer(fr, t, w_, a, O, rt, upv, fw, g, lambda x_, y_: float(samp(HN, (x_+half)/cell-.5, (half-y_)/cell-.5)), fpx, p)
         im = None
         for l, lx, ly in LB:
             a = fade(t, l)
@@ -337,6 +344,32 @@ def main(spec, out, stills=None, part=None):
         if i % 60 == 59: print(f"{i+1}/{N} frames, {__import__('time').time()-t0_:.0f} s", flush=True)
         if i == 0: Image.fromarray(fr).save(f"{out}/{n}-cover.jpg", quality=92)
     ff.stdin.close(); ff.wait(); print("done", f"{out}/{n}-silent.mp4", N, "frames")
+def saucer(fr, t, w, a, O, rt, upv, fw, g, hgt, fpx, p):
+    """A flying saucer with rim lights and, between beam[0] and beam[1], a cone of light down to the ground."""
+    def pj(x, y, z): v = np.array((x, y, z))-O; d = max(1., float(v@fw)); return W/2+v@rt/d*fpx, H/2-v@upv/d*fpx, d
+    K = w["keys"]; lon, lat, up = cam_at([[k[0], k[1], k[2], max(1, k[3]), 0, 0] for k in K], t, 0)[:3]; x, y = g.xy(lon, lat); z0 = hgt(x, y); up += 12*math.sin(t*2.3); cx, cy, dep = pj(x, y, z0+up); gx, gy, gd = pj(x, y, z0); R_ = w["size"]/2/dep*fpx; sq = max(.16, math.cos(p))*.8
+    if not (-R_ < cx < W+R_ and -R_ < cy < H+R_): return fr
+    col = np.array(rgb(w.get("color", "#ffe9a0")), np.float32); b = w.get("beam")
+    if b:
+        k = ease((t-b[0])/.5)*ease((b[1]-t)/.4)*a
+        if k > 0:
+            m = np.zeros((H//2, W//2), np.float32); Rg = R_*1.25; c8 = lambda *q: np.round(np.array(q)*8).astype(np.int32)
+            cv2.fillPoly(m, [c8((cx-R_*.3, cy), (cx+R_*.3, cy), (cx+Rg, gy), (cx-Rg, gy))], 1., cv2.LINE_AA, 4); cv2.ellipse(m, (int(gx/2), int(gy/2)), (max(1, int(Rg/2)), max(1, int(Rg*sq/2))), 0, 0, 180, 1., -1, cv2.LINE_AA)
+            yy = np.arange(H//2)*2.; m *= np.clip(1-.62*(yy-cy)/max(1., gy-cy), .25, 1).astype(np.float32)[:, None]*.5
+            pool = np.zeros_like(m); cv2.ellipse(pool, (int(gx/2), int(gy/2)), (max(1, int(Rg/2)), max(1, int(Rg*sq/2))), 0, 0, 360, .42, -1, cv2.LINE_AA)
+            L = np.clip(cv2.GaussianBlur(m, (0, 0), 5)+cv2.GaussianBlur(pool, (0, 0), 7), 0, .85)*k*(.94+.06*math.sin(t*19)); L = cv2.resize(L, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; fr = fr+(255-fr)*L*(col/255)
+    S = 2; n = int(R_*2.6)*S//2*2
+    if n < 12: return fr
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = n/2; r = R_*S; E = lambda ox, oy, rx, ry, f: d.ellipse((c+ox-rx, c+oy-ry, c+ox+rx, c+oy+ry), fill=f)
+    E(0, r*.10, r, r*sq*.72, (34, 38, 54, 255))
+    for q in range(12): u = q/11; E(0, -r*.03*u, r*(1-.16*u), r*sq*(.72-.15*u), tuple(int(v) for v in np.array((92, 100, 124))*(1-u)+np.array((196, 204, 220))*u)+(255,))
+    E(0, -r*.05, r*.50, r*sq*.33, (70, 80, 106, 255)); d.pieslice((c-r*.44, c-r*.56, c+r*.44, c+r*.46), 180, 360, fill=(126, 190, 214, 225)); d.chord((c-r*.44, c-r*.05-r*sq*.28, c+r*.44, c-r*.05+r*sq*.28), 0, 180, fill=(104, 166, 192, 225)); d.pieslice((c-r*.34, c-r*.46, c+r*.10, c+r*.10), 185, 285, fill=(226, 244, 250, 120))
+    for i in range(14):
+        an = i/14*2*math.pi+t*1.3; yy = math.sin(an)
+        if yy > -.25: q = r*(.05+.012*math.sin(t*9+i*2)); E(math.cos(an)*r*.93, yy*r*sq*.66+r*.03, q, q, tuple(int(v) for v in col)+(255,))
+    im = im.rotate(7*math.sin(t*1.7), resample=Image.BICUBIC).resize((n//S, n//S), Image.LANCZOS); q = np.asarray(im).astype(np.float32); n2 = n//S; x0, y0 = int(cx-n2/2), int(cy-n2/2); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(W, x0+n2), min(H, y0+n2)
+    if X1 > X0 and Y1 > Y0: q = q[Y0-y0:Y1-y0, X0-x0:X1-x0]; A = q[..., 3:]/255*a; fr[Y0:Y1, X0:X1] = fr[Y0:Y1, X0:X1]*(1-A)+q[..., :3]*A
+    return fr
 def text_foot(t):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = F(MO, 24); w = d.textlength(t, font=f); d.text(((W-w)/2, 1560), t, font=f, fill=(238, 232, 220, 235), stroke_width=3, stroke_fill=(8, 8, 12, 120)); return np.asarray(im).astype(np.float32)
 if __name__ == "__main__":

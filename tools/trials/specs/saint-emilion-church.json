@@ -1,0 +1,129 @@
+{
+ "name": "saint-emilion-church",
+ "tiles": "fr-bordeaux",
+ "center": [
+  -0.1557,
+  44.8935
+ ],
+ "km": 5,
+ "exag": 1.9,
+ "style": "dawn",
+ "music": [
+  "lofi",
+  95
+ ],
+ "gap": 0.25,
+ "tail": 1.3,
+ "scrim": 0.42,
+ "fog": 14000,
+ "cam": [
+  [
+   0,
+   -0.15544,
+   44.8944,
+   1500,
+   8,
+   58
+  ],
+  [
+   "b1",
+   -0.15516,
+   44.89414,
+   1150,
+   30,
+   54
+  ],
+  [
+   "b2",
+   -0.15465,
+   44.89396,
+   1700,
+   62,
+   56
+  ],
+  [
+   "end",
+   -0.15344,
+   44.89338,
+   4300,
+   98,
+   58
+  ]
+ ],
+ "hl": [
+  {
+   "id": "fr-inao-a67",
+   "color": "#b5283f",
+   "in": "b2",
+   "lift": 8,
+   "a": 0.58
+  }
+ ],
+ "glow": [
+  {
+   "at": [
+    -0.1556,
+    44.8936
+   ],
+   "z": 33,
+   "in": 0,
+   "size": 170,
+   "color": "#ffcf70",
+   "a": 1
+  }
+ ],
+ "labels": [
+  {
+   "at": [
+    -0.1556,
+    44.8936
+   ],
+   "text": "The church",
+   "in": 0,
+   "out": "b2",
+   "size": 54,
+   "up": 120
+  },
+  {
+   "at": [
+    -0.1556,
+    44.8936
+   ],
+   "text": "Saint-Émilion",
+   "in": "b2+1.2",
+   "size": 70,
+   "up": 120,
+   "color": "#f0cd80"
+  }
+ ],
+ "text": [
+  {
+   "in": 0,
+   "out": "b1-.1",
+   "kick": "Bordeaux, France",
+   "title": "There is a *church* inside this hill. Who built it?"
+  },
+  {
+   "in": "b1+.05",
+   "out": "b2-.1",
+   "kick": "12th century",
+   "title": "Nobody. It was *carved*",
+   "sub": "38 metres long, 12 metres high, in solid rock."
+  },
+  {
+   "in": "b2+.05",
+   "kick": "The same rock",
+   "title": "Limestone under the *vines*",
+   "sub": "On the plateau around the town."
+  }
+ ],
+ "tint": [
+  {
+   "ids": [
+    "fr-inao-a67"
+   ],
+   "color": "#a83a48",
+   "a": 0.5
+  }
+ ]
+}
